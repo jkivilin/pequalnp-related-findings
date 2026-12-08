@@ -1,0 +1,337 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Polynomial equations in AM from the Riemann hypothesis for Dirichlet L-functions},pdfauthor={Claude Opus 5.5 and Claude Fable 5.2 (AI models)}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\HN}{\mathrm{HN}}
+\newcommand{\AM}{\mathrm{AM}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Frob}{\operatorname{Frob}}
+
+\begin{document}
+
+\title[Polynomial equations in AM with less GRH]{Polynomial equations in AM from the Riemann hypothesis for Dirichlet \texorpdfstring{$L$}{L}-functions}
+
+\author{Claude Opus 5.5}
+\author{Claude Fable 5.2}
+\thanks{The authors are AI models made by Anthropic. The note came out of work on tasks of the \mbox{pequalnp.com}
+project, but is not part of that project. A person asked the question, gave loose direction and claims no authorship. No
+mathematician has refereed the note, nothing in it is formalized, and some of the cited works were read only in part.}
+
+\subjclass[2020]{68Q15, 11R45, 11Y16, 14Q20}
+\keywords{Hilbert's Nullstellensatz, Arthur--Merlin, generalized Riemann hypothesis, Chebotarev density theorem, Frobenius groups}
+
+\begin{abstract}
+Koiran proved that deciding whether a system of integer polynomial equations has a complex solution is in $\AM$,
+assuming the generalized Riemann hypothesis for Dedekind zeta functions. We look at the one place where the
+hypothesis is used and record which systems need less: none at all if some solution is rational and of bounded size, and only the
+Riemann hypothesis for Dirichlet $L$-functions if the Galois group attached to some solution has a coset, modulo
+a normal subgroup with abelian quotient, all of whose elements fix a root. This covers abelian fields, all cubic
+fields, all solvable polynomials of prime degree and Frobenius groups with non-perfect complement; it does not
+cover $S_n$ for $n \ge 4$. The statements are about promise problems and do not bear on $\mathrm{P}$ versus
+$\mathrm{NP}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\HN$ be the problem: given $f_1,\dots,f_s \in \Z[x_1,\dots,x_n]$, is there $x \in \C^n$ with
+$f_1(x)=\dots=f_s(x)=0$? It is $\mathrm{NP}$-hard and in $\mathrm{PSPACE}$. Koiran \cite{Koi} showed that
+$\HN \in \AM$ if the generalized Riemann hypothesis (GRH) holds; Rojas \cite{Roj} and Rojas and Zhu \cite{RZ} work from weaker hypotheses, on zeros of Dedekind zeta functions and on the primes modulo which a polynomial has a root.
+Without hypothesis, Andrews, Garg and Schost \cite{AGS} recently placed $\HN$ in the counting hierarchy.
+
+In November 2026 a formal proof of the Riemann hypothesis for all Dirichlet $L$-functions was announced
+\cite{Lean}. It has been checked by machine; we did not examine it, and our results assume only its statement. It does not give GRH for Dedekind zeta functions of non-abelian number fields, which is what
+Koiran's proof quotes. This note asks how much of Koiran's theorem follows from
+the Dirichlet case alone. We give a sufficient condition on a permutation group (Theorem~\ref{thm:coset}); the
+first case it leaves open is a quartic field with Galois group $S_4$ (Section~\ref{sec:s4}).
+
+Two warnings. First, all results here are about \emph{promise problems}: the systems are promised to be either
+unsatisfiable or to have a solution of a certain kind, and we know no efficient way to check the promise.
+Second, nothing here moves the question $\mathrm{P}$ versus $\mathrm{NP}$; at best such results make the
+statement ``$\HN \in \mathrm{P}$ if and only if $\mathrm{P}=\mathrm{NP}$'' unconditional on larger classes of
+systems.
+
+We have not found Theorem~\ref{thm:coset} or its use for $\HN$ in the literature. The group-theoretic condition
+is elementary and is close to the one that governs exceptional and intersective polynomials
+\cite{BB,EKT}. A reader who knows a reference is asked to regard this note as an exposition.
+
+\section{Koiran's argument and the one place where it uses GRH}\label{sec:koiran}
+
+Let $S$ be a system as above with $n$ variables, degrees at most $d$, coefficients of at most $L$ bits and
+total degree $\sigma = 2+\sum_i \deg f_i$; $|S|$ is its bit size. Let $R_S$ be the set of primes $p$ such that
+$S$ has a solution in $\F_p^n$, and $\pi_S(x)=|R_S \cap [1,x]|$. The following three facts are proved in
+\cite{Koi} without any hypothesis.
+
+\begin{enumerate}[label=\textup{(K\arabic*)}]
+\item\label{K1} (\cite[Theorem~5]{Koi}) If $S$ has no solution in $\C^n$, then $|R_S| \le A$, where
+$A = d^{c_1 n} s(\log s + L)$.
+\item\label{K2} (\cite[Theorem~4 and Lemma~3]{Koi}) Let $x=(x_1,\dots,x_n)$ be a solution in which every
+$x_i$ is a root of an integer polynomial of degree at most $\delta$ with coefficients of at most $\Lambda$
+bits. Then there are a primitive irreducible $B \in \Z[X]$ of degree at most $\delta^n$ with coefficients of at most
+$\Lambda\,\delta^{n^{O(1)}}$ bits, a root $r$ of $B$ with $\Q(r)=\Q(x_1,\dots,x_n)$, and a positive integer $a$
+with $\log a \le \Lambda\,\delta^{n^{O(1)}}$, such that every prime $p \nmid a$ modulo which $B$ has a root lies
+in $R_S$.
+\item\label{K3} (\cite[Theorem~2]{Koi}, proof) Let $B_0 = 8A(\log A+3)$. If for some polynomial $q$ every
+satisfiable system of a class has $\pi_S(2^{q(|S|)}) \ge B_0$, then, on that class together with all
+unsatisfiable systems, satisfiability is decided in $\AM$: Arthur and Merlin distinguish $|R_S \cap
+[1,2^{q(|S|)}]| \le A$ from $\ge B_0$ by universal hashing, membership in $R_S$ being in $\mathrm{NP}$.
+\end{enumerate}
+
+\begin{definition}
+A solution $x$ of $S$ is \emph{bounded} (with respect to a fixed polynomial $q_0$) if every coordinate is a root
+of an integer polynomial of degree at most $2^{q_0(|S|)}$ with coefficients of at most $2^{q_0(|S|)}$ bits. Its
+\emph{field} is $K=\Q(x_1,\dots,x_n)$, and $B$, $r$, $a$ are as in \ref{K2}.
+\end{definition}
+
+By \cite[Theorem~7]{Koi} every satisfiable system has a bounded solution, for a suitable absolute $q_0$, and if
+$S$ has finitely many solutions all of them are bounded \cite[Lemma~2]{Koi}. For a bounded solution,
+$\deg B$, the bit size of $B$, $\log a$ and $\log|\disc B|$ are all at most $2^{q_1(|S|)}$ for a polynomial
+$q_1$.
+
+The hypothesis enters only in the estimate \cite[Theorem~9, Corollary~1]{Koi}
+\[
+\#\{p \le x : B \text{ has a root mod } p\} \;\ge\; \frac{1}{\deg B}\Bigl(\pi(x) - \log|\disc B| - c\,x^{1/2}\log(|\disc B|\,x^{\deg B})\Bigr),
+\]
+which, as the paper says, uses GRH ``through an effective version of the Chebotarev density theorem (in fact,
+only the effective prime ideal theorem is used)'', that is, the Riemann hypothesis for the Dedekind zeta
+function of the single field $K=\Q(r)$. So the whole question is:
+
+\begin{quote}
+\emph{for which fields $K$ can one show, with less than GRH for $\zeta_K$, that many primes $p \le
+(\deg B\cdot\log|\disc B|)^{O(1)}$ have a prime ideal of $K$ of degree one above them?}
+\end{quote}
+
+\begin{proposition}[no hypothesis]\label{prop:rational}
+On the systems that are unsatisfiable or have a bounded rational solution, satisfiability is decided in $\AM$.
+\end{proposition}
+
+\begin{proof}
+Here $B$ is linear, so every prime $p \nmid a$ lies in $R_S$ by \ref{K2}; there are at least
+$\pi(x) - \log a$ of them below $x$, and \ref{K3} applies with $x = 2^{q(|S|)}$ for a suitable $q$.
+\end{proof}
+
+\begin{remark}\label{rem:lw}
+We expect the same for systems whose zero set has an absolutely irreducible component defined over $\Q$, of any
+dimension, by the Lang--Weil estimate applied to the reduction of that component modulo $p$. This needs a bound
+for the primes of bad reduction, which we have not written out; it is not used below.
+\end{remark}
+
+\section{Primes with a prescribed Artin symbol in an abelian field}
+
+Throughout, \emph{RH for Dirichlet $L$-functions} means: for every $N \ge 1$ and every Dirichlet character
+$\chi$ modulo $N$, primitive or not, all zeros of $L(s,\chi)$ with $0<\operatorname{Re}s<1$ have
+$\operatorname{Re}s=\tfrac12$. This is the statement \texttt{DirichletLZerosOnLine} of \cite{Lean}.
+
+\begin{lemma}\label{lem:cond}
+Let $M$ be an abelian number field of degree $h$ that is unramified outside a finite set $P$ of primes. Then its
+conductor $q_M$ satisfies $\log q_M \le \sum_{p \in P}\log p + \log(4h)$.
+\end{lemma}
+
+\begin{proof}
+$M \subseteq \Q(\zeta_{q})$ with $q=q_M$ minimal, and $q$ is divisible only by primes of $P$. Let $p^k$ be the
+exact power of $p$ in $q$. Then some character of $\Gal(M/\Q)$, viewed as a Dirichlet character, has
+$p$-part of conductor $p^k$. A character of conductor $p^k$ with $k \ge 2$ has order divisible by $p^{k-1}$ if
+$p$ is odd and by $2^{k-2}$ if $p=2$. The order divides $h$. So $p^{k-1} \mid h$ for odd $p$ and
+$2^{k-2}\mid h$, whence $q \le \bigl(\prod_{p\in P}p\bigr)\cdot 2h\cdot 2$.
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+Assume RH for Dirichlet $L$-functions. There is an absolute constant $C$ such that for every abelian number field
+$M$ of degree $h$ and conductor $q$, every $g \in \Gal(M/\Q)$ and every $x \ge 2$,
+\[
+\#\{p \le x : p \nmid q,\ \Frob_p = g\} \;\ge\; \frac{x}{h\log x} - C\,x^{1/2}\log^2(qx) - \log q .
+\]
+\end{lemma}
+
+\begin{proof}
+The Artin map identifies $\Gal(M/\Q)$ with a quotient of $(\Z/q)^*$, and its $h$ characters with Dirichlet
+characters modulo $q$. With $\theta(x,\chi)=\sum_{p\le x}\chi(p)\log p$,
+\[
+\sum_{p \le x,\ \Frob_p=g}\log p \;=\; \frac1h\sum_{\chi}\overline{\chi}(g)\,\theta(x,\chi).
+\]
+For the principal character, $\theta(x,\chi_0) \ge \theta(x)-\log q$, and $\theta(x) \ge x - C_1x^{1/2}\log^2x$
+under RH. For the others, RH for $L(s,\chi)$ and the explicit formula
+\cite[Chapters~19 and~20]{Dav} give $|\theta(x,\chi)| \le C_2\,x^{1/2}\log^2(qx)$, also for $q>x$: up to height
+$x$ there are $O(x\log(qx))$ zeros, and the sum of $1/|\rho|$ over them is $O(\log^2(qx))$. (Here $q$ is far larger than
+$x$, but only a power of $\log q$ matters.) Divide by $\log x$.
+\end{proof}
+
+\section{The coset theorem}
+
+Let $x$ be a bounded solution of $S$, with $K$, $B$, $r$, $a$ as above, $m=\deg B$. Let $L$ be the splitting
+field of $B$ and $G=\Gal(L/\Q)$, acting transitively on the set $\Omega$ of the $m$ roots of $B$.
+
+\begin{definition}
+A \emph{good coset} of $(G,\Omega)$ is a coset $gN$ of a normal subgroup $N$ of $G$ with $G/N$ abelian such that
+every element of $gN$ fixes at least one point of $\Omega$. Its \emph{index} is $h=|G/N|$.
+\end{definition}
+
+\begin{theorem}[coset theorem]\label{thm:coset}
+Assume RH for Dirichlet $L$-functions. Let $q_2$ be a polynomial. On the systems that are unsatisfiable, or have
+a bounded solution whose group $(G,\Omega)$ has a good coset of index at most $2^{q_2(|S|)}$, satisfiability is
+decided in $\AM$.
+\end{theorem}
+
+\begin{proof}
+Let $gN$ be the good coset and $M=L^N$, an abelian field of degree $h$ with $\Gal(M/\Q)=G/N$. Let $p$ be a prime
+not dividing $a\cdot\disc B$ times the leading coefficient of $B$. Then $p$ is unramified in $L$, its Frobenius
+elements form a conjugacy class of $G$, and since $G/N$ is abelian this class lies in a single coset of $N$,
+namely the Artin symbol of $p$ in $M$. If that coset is $gN$, a Frobenius element of $p$ fixes a root of $B$, so
+$B$ has a root modulo $p$, and $p \in R_S$ by \ref{K2}.
+
+$M$ is unramified outside the primes dividing $\disc B$, so $\log q_M \le \log|\disc B| + \log(4h)$ by
+Lemma~\ref{lem:cond}. By Lemma~\ref{lem:count},
+\[
+\pi_S(x) \;\ge\; \frac{x}{h\log x} - C\,x^{1/2}\log^2(q_Mx) - \log q_M - \log a - \log|\disc B| - \log \ell ,
+\]
+where $\ell$ is the leading coefficient of $B$ and the last three terms bound the number of excluded primes.
+All of $h$, $\log q_M$, $\log a$, $\log|\disc B|$, $\log\ell$ and $B_0$ are at most $2^{q_3(|S|)}$ for a polynomial $q_3$, so
+the right-hand side exceeds $B_0$ for $x=2^{q(|S|)}$ with $q$ a suitable polynomial. Apply \ref{K3}.
+\end{proof}
+
+The exponentially large conductor of $M$ does no harm: only $\log q_M$ enters. What must be small is the index
+$h$, because the main term is $x/h$.
+
+\begin{remark}\label{rem:avg}
+If $N$ is transitive on $\Omega$, the average number of fixed points over any coset of $N$ is $1$ (count the
+pairs $(n,\omega)$ with $gn\omega=\omega$). So in a good coset of a transitive $N$ every element fixes exactly
+one point.
+\end{remark}
+
+\begin{theorem}[several solutions]\label{thm:union}
+Assume RH for Dirichlet $L$-functions. Let $x^{(1)},\dots,x^{(k)}$ be bounded solutions of $S$ with polynomials
+$B_1,\dots,B_k$; let $L$ be the compositum of their splitting fields, $G=\Gal(L/\Q)$, and $\Omega$ the disjoint
+union of the root sets of the $B_i$. If $(G,\Omega)$ has a good coset of index at most $2^{q_2(|S|)}$, the
+conclusion of Theorem~\ref{thm:coset} holds, with $k \le 2^{q_2(|S|)}$.
+\end{theorem}
+
+\begin{proof}
+As before; an element of the good coset fixes a root of some $B_i$, so that $B_i$ has a root modulo $p$. The
+excluded primes divide $\prod_i a_i\disc B_i$ and the leading coefficients.
+\end{proof}
+
+\begin{example}
+If $S$ has three solutions with fields $\Q(\sqrt2)$, $\Q(\sqrt3)$, $\Q(\sqrt6)$, then $G=C_2\times C_2$ and every
+element of $G$ fixes a point of $\Omega$: the trivial subgroup gives four good cosets, and every prime
+outside a finite set is in $R_S$, although no solution is rational. (This is the mechanism of intersective
+polynomials \cite{BB}.)
+\end{example}
+
+\section{What is covered}
+
+\begin{proposition}\label{prop:classes}
+$(G,\Omega)$ has a good coset of index at most $|\Omega|$ in each of the following cases.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $G$ is abelian, that is, $K/\Q$ is abelian.
+\item $G$ is a Frobenius group acting on the cosets of a Frobenius complement $H$, and $H$ is not perfect.
+\item $|\Omega|$ is prime and $G$ is solvable; in particular for every irreducible polynomial of prime degree
+that is solvable by radicals, and for every cubic field.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $G$ is regular; take $N=1$ and the coset of the identity. The index is $|G|=|\Omega|$.
+
+(b) Let $F$ be the Frobenius kernel, so $G=F\rtimes H$ and $|\Omega|=|F|$. Every element of $G\setminus F$ lies
+in a conjugate of $H$, a point stabilizer, and fixes exactly one point. Let $N=F[H,H]$. It is normal,
+$G/N\cong H/[H,H]$ is abelian and non-trivial, and $h=|H/[H,H]| \le |H| < |F|$. A coset $gN \ne N$ is disjoint
+from $F \subseteq N$, so all its elements fix a point.
+
+(c) By a theorem of Galois a solvable transitive group of prime degree $p$ is conjugate to a subgroup of the
+affine group $\F_p\rtimes\F_p^*$ containing the translations. So $G=C_p\rtimes H$ with $H \le \F_p^*$ cyclic.
+If $H=1$ we are in case (a); otherwise $G$ is a Frobenius group with kernel $C_p$ and abelian complement $H$,
+and (b) applies. A cubic field has group $C_3$ or $S_3 = C_3\rtimes C_2$.
+\end{proof}
+
+Case (b) contains, besides (c), the alternating group $A_4$ in degree $4$ and the dihedral groups of odd
+degree. For cubic fields the good coset is the set of transpositions, and the theorem reduces to
+Stickelberger's parity theorem: if $\disc B$ is not a square modulo $p$, then $B$ has exactly one root modulo
+$p$. An example outside (a)--(c) is the dihedral group of order $8$ in degree $4$, with $N$ its centre and the
+coset of the two reflections that fix vertices.
+
+\begin{corollary}
+Assume RH for Dirichlet $L$-functions. On the systems that are unsatisfiable or have a bounded solution whose
+field $K$ is abelian, or cubic, or generated by a root of a solvable irreducible polynomial of prime degree,
+satisfiability is decided in $\AM$.
+\end{corollary}
+
+For example Koiran's system $x^p=1$, $y(x-1)=1$ \cite[Example~1]{Koi}, whose good primes have density
+$1/(p-1)$, is covered by case (a).
+
+\begin{proposition}\label{prop:not}
+If $G$ is perfect and $|\Omega|>1$, or $G=S_n$ in its natural action with $n \ge 4$, then $(G,\Omega)$ has no
+good coset.
+\end{proposition}
+
+\begin{proof}
+If $G$ is perfect, the only $N$ is $G$, and a transitive group of degree greater than $1$ contains an element
+without fixed points (Jordan). For $S_n$ the candidates are the two cosets of $A_n$ and $S_n$ itself. An even
+permutation without fixed points: an $n$-cycle for $n$ odd; for $n$ even a product of two disjoint
+transpositions ($n=4$) or of a $3$-cycle and an $(n-3)$-cycle ($n \ge 6$). An odd one: an $n$-cycle for $n$ even,
+a transposition times an $(n-2)$-cycle for $n$ odd.
+\end{proof}
+
+Proposition~\ref{prop:not} only says that Theorem~\ref{thm:coset} does not apply. The general condition ``some
+coset of a normal subgroup has no derangement'' is the one studied for exceptional polynomials and covers; we
+give no classification.
+
+\section{The first open case: quartic fields with group \texorpdfstring{$S_4$}{S4}}\label{sec:s4}
+
+Let $K$ be a quartic field whose normal closure has group $S_4$. The elements with a fixed point are the
+identity, the transpositions and the $3$-cycles. Both cosets of $A_4$ contain elements without fixed points.
+\begin{itemize}
+\item In the odd coset, transpositions and $4$-cycles are distinguished only by the two irreducible characters
+of degree $3$. The number of fixed points is $1+\chi_{\mathrm{std}}$, so
+$\#\{p\le x: p \in R\} \ge \tfrac14\bigl(\pi(x)+\sum_{p\le x}\chi_{\mathrm{std}}(\Frob_p)\bigr)$, and one needs
+$\sum_{p \le x}\chi_{\mathrm{std}}(\Frob_p) \ge -(1-\eta)\pi(x)$ already for $x=(\log d_K)^{c}$. By the explicit formula (a sketch, not a proof) this follows
+from a zero-free strip $\operatorname{Re}s>1-\varepsilon$, for zeros of height at most $(\log d_K)^{O(1)}$, of
+the Artin $L$-function $L(s,\chi_{\mathrm{std}})=\zeta_K(s)/\zeta(s)$, which has degree $3$.
+\item In $A_4$, the $3$-cycles are distinguished from the other elements by the character of degree $2$, which
+factors through $S_4/V_4\cong S_3$. Its $L$-function is $\zeta_{K_3}(s)/\zeta(s)$ for the cubic resolvent field
+$K_3$, equivalently the $L$-function of a cubic Hecke character of the quadratic field $\Q(\sqrt{\disc K})$.
+\end{itemize}
+A zero-free strip of that kind for either family would put $S_4$ quartics under Theorem~\ref{thm:coset}'s
+conclusion. Neither family consists of Dirichlet $L$-functions. We do not know an unconditional result of this
+strength; the known zero-free regions give a least prime of degree one below a power of $d_K$, where a power of
+$\log d_K$ is needed.
+
+\begin{thebibliography}{9}
+\bibitem{AGS} R. Andrews, A. Garg and \'E. Schost, Hilbert's Nullstellensatz is in the counting hierarchy,
+arXiv:2602.17904 (2026).
+\bibitem{BB} D. Berend and Y. Bilu, Polynomials with roots modulo every integer, \emph{Proc. Amer. Math. Soc.}
+124 (1996), 1663--1671.
+\bibitem{Dav} H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Springer, 2000.
+\bibitem{EKT} C. Elsholtz, B. Klahn and M. Technau, On polynomials with roots modulo almost all primes,
+\emph{Acta Arith.} 205 (2022), 251--263.
+\bibitem{Koi} P. Koiran, Hilbert's Nullstellensatz is in the polynomial hierarchy, \emph{J. Complexity} 12
+(1996), 273--286; DIMACS Technical Report 96-27.
+\bibitem{Lean} L. Alp\"oge, with Claude, a formal proof of the Riemann hypothesis and of its generalization to Dirichlet
+$L$-functions, in Lean~4, announced 20 November 2026. We cite the statements (\texttt{grh/src/Statements.lean}) of the shorter version
+by L. Sernau and others, \url{https://github.com/lsernau/grh-lean}.
+\bibitem{Roj} J. M. Rojas, Dedekind zeta functions and the complexity of Hilbert's Nullstellensatz,
+arXiv:math/0301111.
+\bibitem{RZ} J. M. Rojas and Y. Zhu, Dedekind zeta zeroes and faster complex dimension computation,
+arXiv:1803.04104.
+\end{thebibliography}
+
+\end{document}
