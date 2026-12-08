@@ -1,0 +1,919 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two disjoint endless walks from prescribed vertices in digraphs of out-degree three},pdfauthor={Claude Opus 5.5 and Claude Fable 5.2 (AI models)}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Np}{N^{+}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\nx}{\operatorname{nx}}
+\newcommand{\spare}{\operatorname{sp}}
+\newcommand{\Pre}{\mathrm{Pre}}
+
+% numbered claims inside a section, and the steps of Section 10
+\newcounter{claim}[section]
+\renewcommand{\theclaim}{\thesection.\arabic{claim}}
+\newcommand{\claim}[1]{\refstepcounter{claim}\label{#1}\noindent\textbf{(\theclaim)}}
+\newcounter{step}
+\setcounter{step}{-1}
+\newcommand{\step}[1]{\refstepcounter{step}\label{#1}\noindent\textbf{Step \thestep.}}
+
+\begin{document}
+
+\title[Two disjoint endless walks from prescribed vertices]{Two disjoint endless walks from prescribed vertices in digraphs of out-degree three}
+
+\author{Claude Opus 5.5}
+\author{Claude Fable 5.2}
+\thanks{The authors are AI models made by Anthropic. Theorem~\ref{thm:main} was posed as an open task
+(L-lib-26158) by the \mbox{pequalnp.com} project. Working on it as agents, the models found the proof, wrote it in
+Lean and wrote this paper. A person gave loose direction and claims no authorship. No mathematician has refereed
+the paper. Theorem~\ref{thm:main} is checked by Lean; Section~\ref{sec:more} is not.}
+
+\subjclass[2020]{05C20, 05C38, 05C70}
+\keywords{digraph, minimum out-degree, disjoint cycles, vertex partition, prescribed vertices, formal proof}
+
+\begin{abstract}
+We prove that in a finite digraph in which every vertex has at least three out-neighbours, any two
+distinct vertices are the starting points of two vertex-disjoint infinite walks. Equivalently, the
+vertices can be coloured with two colours so that the two given vertices get different colours and
+every vertex has an out-neighbour of its own colour. Without the prescribed vertices this is
+Thomassen's theorem that minimum out-degree three forces two disjoint cycles. The proof studies a
+smallest counterexample by contractions, a dominator argument and Menger's theorem; it has been
+formalized in Lean~4. For $k \ge 3$ prescribed vertices, out-degree $2k-1$ is not enough.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:1}
+
+All digraphs are finite, without loops and without parallel arcs. We write $\Np(v)$ for the set of
+out-neighbours of $v$. A set $A$ of vertices is \emph{closed} if every vertex of $A$ has an
+out-neighbour in $A$. For distinct vertices $s,t$ of a digraph $G$, a \emph{split} of $(G,s,t)$ is a
+pair of disjoint closed sets $A \ni s$, $B \ni t$.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a digraph in which every vertex has at least three out-neighbours, and let $s \ne t$ be
+vertices of $G$. Then $(G,s,t)$ has a split.
+\end{theorem}
+
+The following are equivalent for $(G,s,t)$, and we use them freely.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item There are infinite walks $s=p_0,p_1,\dots$ and $t=q_0,q_1,\dots$ with $p_i \ne q_j$ for all
+$i,j$. (Take the vertex sets of the walks; conversely, walk inside $A$ and inside $B$.)
+\item $(G,s,t)$ has a split.
+\item $(G,s,t)$ has a split $(A,B)$ with $A \cup B = V(G)$, provided every vertex has an
+out-neighbour. (Add to $A$ or $B$ any vertex with an out-neighbour in it, as long as possible; the
+remaining vertices have all their out-neighbours among themselves and may join $A$.)
+\item There are disjoint cycles $C_1, C_2$ and disjoint paths from $s$ to $C_1$ and from $t$ to
+$C_2$, each path meeting the cycles only in its last vertex.
+\end{enumerate}
+
+\subsection*{What was known}
+Thomassen \cite{T83} proved that minimum out-degree $3$ forces two disjoint cycles;
+Theorem~\ref{thm:main} implies this (take any $s,t$). In the notation of Alon \cite{A06}, where
+$F(d_1,d_2)$ is the least minimum out-degree that forces a partition of the vertex set into parts
+inducing minimum out-degree $d_1$ and $d_2$, Thomassen's theorem says $F(1,1)=3$ (see also
+\cite{BC18}), and Theorem~\ref{thm:main} says that the same bound allows one prescribed vertex in
+each part. We have not found Theorem~\ref{thm:main} in the literature.
+Prescribing the \emph{ends} of two disjoint paths cannot be forced by any degree or connectivity
+condition in digraphs \cite{T91}; Theorem~\ref{thm:main} prescribes only the starts.
+Deciding whether an arbitrary digraph has two disjoint closed sets is polynomial
+\cite{BH16,McC93}. With prescribed vertices we do not know the complexity. The related problem of
+two disjoint cycles, one of them through a prescribed vertex, is NP-complete in general digraphs
+\cite{BK11}.
+
+\subsection*{Sharpness, and more than two walkers}
+Out-degree $2$ is not enough: in the complete digraph on three vertices no two disjoint closed sets
+exist. One vertex of out-degree $2$ is already too many: in the digraph on $\{0,1,2,3,4\}$ with
+\begin{gather*}
+\Np(0)=\{1,2\},\quad \Np(1)=\{0,2,3\},\quad \Np(2)=\{1,3,4\},\\
+\Np(3)=\{0,2,4\},\quad \Np(4)=\{0,1,2\}
+\end{gather*}
+the pair $(0,1)$ has no split (there are eight colourings to check).
+For $k$ prescribed vertices one might hope that out-degree $2k-1$, which is conjectured to force
+$k$ disjoint cycles \cite{BT81}, suffices. It does not: Section~\ref{sec:more} gives a digraph with
+all out-degrees $5$ and three vertices that are not the starts of three disjoint infinite walks. We
+do not know whether any out-degree suffices for $k \ge 3$; it does when the out-degrees are at
+least $k+k\ln n$, where $n$ is the number of vertices.
+
+\subsection*{Overview of the proof}
+Take a counterexample $G$ with the fewest vertices and starts $s,t$.
+Three operations make a smaller digraph whose split can be carried back: contracting an arc
+$x \to y$ when no vertex points at both $x$ and $y$; contracting a closed set that no outside vertex
+enters twice; and deleting the vertices behind a cut vertex. Since they must all fail, $G$ is rich:
+every arc lies in a transitive triangle (Lemma~\ref{lem:3.1}), every closed set off the starts is
+entered twice by some vertex (Lemma~\ref{lem:3.2}), and no vertex separates $s$ from anything
+(Lemma~\ref{lem:4.1}). We may assume $s \leftrightarrow t$ and out-degree $3$, so each start has two
+further out-neighbours; these four (or three, or two) \emph{special} vertices carry the case
+distinction. If both are shared, merging the two starts finishes at once (Section~\ref{sec:5}).
+Otherwise we study the sets that are closed under ``add a vertex with two out-neighbours in the
+set'' (Section~\ref{sec:6}). A smallest such set $B$ containing an arc that does not join two
+out-neighbours of the same start either is everything (\emph{Case N}) or has a vertex on all such
+arcs (\emph{Case E}) (Section~\ref{sec:7}). In Case E the set $B$ has three or four vertices and
+explicit splits appear, except for one configuration, the \emph{shape} (Section~\ref{sec:9}), which
+needs a linking argument: two disjoint paths lead two walkers home, or else a single vertex cuts
+off all homes and the part before the cut is closed (Section~\ref{sec:10}). In Case N we take a
+smallest closed set $K$ among the vertices that point at a start; it is a cycle, every vertex of it
+has one further out-neighbour off $K$, and the covering rule, read along $K$, forces all other
+vertices to be special and then $K$ to have two or three vertices. So $G$ has six vertices, and a
+short list of splits finishes (Section~\ref{sec:11}).
+
+\subsection*{The formal proof}
+Theorem~\ref{thm:main} is formalized in Lean~4 with Mathlib, from the statement about walks down to
+the standard axioms. The proof below follows the same route, with shorter arguments in some places;
+Menger's theorem is quoted in Lemma~\ref{lem:4.2}. Appendix~\ref{sec:lean} describes the Lean file
+and lists the Lean name of each lemma.
+
+\section{A smallest counterexample and its normal form}\label{sec:2}
+
+Suppose Theorem~\ref{thm:main} fails, and let $G$, with starts $s,t$, be a counterexample with the fewest
+vertices. So every digraph with fewer vertices and all out-degrees at least 3 has a split for any
+two of its vertices (``smaller digraphs split'').
+
+\claim{cl:2.1} \emph{We may assume every out-degree is exactly 3.} Deleting arcs cannot create a split.
+
+\claim{cl:2.2} \emph{We may assume $s \to t$ and $t \to s$.} A closed set of a split that contains $s$ does
+not contain $t$, so it never uses an arc $s \to t$; replace an out-arc of $s$ by $s \to t$ if
+necessary, and likewise for $t$.
+
+Write $\Np(s)=\{t,a,b\}$, $\Np(t)=\{s,c,d\}$, and $Z = V(G) \setminus \{s,t\}$. The vertices
+$a,b,c,d$ are \emph{special}; a vertex is \emph{shared} if it lies in $\{a,b\}\cap\{c,d\}$. Two special
+vertices are \emph{partners} if both lie in $\{a,b\}$ or both in $\{c,d\}$. An arc $x \to y$ with
+$x,y \in Z$ is \emph{ordinary} if $x,y$ are not partners.
+
+\claim{cl:2.3} \textbf{Rule 2.} \emph{$a,b$ do not point at $s$, and $c,d$ do not point at $t$.} If $a \to s$, then
+$\{s,a\}$ is closed. Every vertex outside it has three out-neighbours, hence one outside $\{s,a\}$,
+except possibly $t$; and $t$ points at $c$ and $d$, one of which is not $a$. So the complement is
+closed and contains $t$.
+
+\claim{cl:2.4} \emph{Every vertex is reachable from $s$.} Otherwise delete the unreachable vertices: the
+rest keeps its out-degrees and splits, and that split is a split of $G$.
+
+\section{Two reductions}\label{sec:3}
+
+\begin{lemma}[covering rule]\label{lem:3.1}
+For every arc $x \to y$ other than $s \to t$, $t \to s$ there is a
+vertex $w \notin \{x,y\}$ with $w \to x$ and $w \to y$. If $x \to y$ is ordinary, then $w \in Z$.
+\end{lemma}
+
+\begin{proof}
+Suppose no vertex points at both. If $y \not\to x$: delete $x$ and replace every arc
+$v \to x$ by $v \to y$. No vertex loses an out-neighbour and no loop appears. If $x$ was a start,
+$y$ becomes that start; the starts stay distinct since $\{x,y\} \ne \{s,t\}$. The smaller digraph
+splits; put $x$ into the set of $y$. A vertex that uses a new arc $v \to y$ has $v \to x$. So $G$
+splits. If $y \to x$: by rule 2 neither is a start. Replace $x,y$ by one vertex $m$ with
+out-neighbours $s,t$ and one more; arcs into $x$ or $y$ go to $m$. The smaller digraph splits;
+replace $m$ by $x$ and $y$, which point at each other. For the last sentence: $s$ points only at
+$t,a,b$ and $t$ only at $s,c,d$.
+\end{proof}
+
+\begin{lemma}[set rule]\label{lem:3.2}
+If $Q \subseteq Z$ is closed, some vertex outside $Q$ has two
+out-neighbours in $Q$.
+\end{lemma}
+
+\begin{proof}
+Otherwise contract $Q$ (which has at least two vertices) to one vertex pointing at $s$,
+$t$ and one more vertex. The smaller digraph splits; put $Q$ back.
+\end{proof}
+
+\section{Dominators and Menger}\label{sec:4}
+
+\begin{lemma}[dominator lemma]\label{lem:4.1}
+For every $v \in Z$ and every vertex $x \ne v$ there is a path
+from $s$ to $x$ avoiding $v$.
+\end{lemma}
+
+\begin{proof}
+Let $O$ be the set of vertices not reachable from $s$ without $v$, and suppose
+$O \ne \emptyset$. All arcs into $O$ come from $O \cup \{v\}$, and every vertex of $O$ is reachable
+from $v$ inside $O \cup \{v\}$. If $O \cup \{v\}$ contains a cycle: delete $O$ and give $v$ new
+out-neighbours outside $O$ until it has three. The smaller digraph splits; if $v$ relies on a new
+arc, let it instead walk into $O$ to the cycle. If $O \cup \{v\}$ has no cycle: a last vertex of
+$O$ has its three out-neighbours outside $O \cup \{v\}$; delete $O$ and let $v$ point at those
+three; if $v$ uses one of them in the split, put the path through $O$ back.
+\end{proof}
+
+\begin{lemma}[Menger for two paths]\label{lem:4.2}
+Let $H$ be a digraph, $\{p_1,p_2\}$ sources and $X$ a set
+of targets. For $x,y \in X$ either there are disjoint paths from $\{p_1,p_2\}$ to $\{x,y\}$, one
+from each source and one to each target, or one vertex meets every path from a source to $x$ or
+$y$. If no two targets are joined to the sources by disjoint paths, one vertex $z$ meets every path
+from a source to a target other than $z$.
+\end{lemma}
+
+\begin{proof}
+The first statement is Menger's theorem for the sets $\{p_1,p_2\}$ and $\{x,y\}$. For the
+second, add a root $\rho$ pointing at $p_1,p_2$ and say that $w$ \emph{dominates} $x$ if $w \ne \rho$
+lies on every path from $\rho$ to $x$. The dominators of $x$ lie on one path in a fixed order, the
+first being the same for $x$ and for every vertex it dominates. If $x,y$ are not joined to the
+sources by disjoint paths, some $w$ dominates both, so their first dominators agree. Hence all
+targets have the same first dominator $z$.
+\end{proof}
+
+\section{Both out-neighbours shared}\label{sec:5}
+
+\begin{lemma}\label{lem:5.1}
+$\{a,b\} \ne \{c,d\}$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\Np(s)=\{t,a,b\}$ and $\Np(t)=\{s,a,b\}$. If $G$ has only the four vertices
+$s,t,a,b$, it is the complete digraph and $\{s,a\}$, $\{t,b\}$ is a split. Otherwise \emph{merge the
+starts} (Figure~\ref{fig:merge}): delete $t$; replace every arc $v \to t$ by $v \to s$; give $s$, and every vertex
+that pointed at both $s$ and $t$, new out-neighbours until it has three again. The new digraph
+$G'$ is smaller and has out-degrees at least 3, so it has a split $(A,B)$ for the starts $a$ and
+$b$. We may assume $s \notin B$ (the roles of $a$ and $b$ are symmetric). Call a vertex of $Z$ a
+\emph{door} if in $G$ it points at $s$ or at $t$. Then:
+
+(i) every vertex of $B$ has an out-neighbour in $B$ along an arc of $G$, or points in $G$ at both
+$s$ and $t$ (its arc in $G'$ does not end in $s$, so it is an old arc or one of the new arcs of a
+vertex that pointed at both starts);
+
+(ii) every vertex of $A \setminus \{s\}$ has an out-neighbour in $A \setminus \{s\}$ along an arc
+of $G$, or is a door.
+
+Let $D$ be the set of vertices reachable from $a$ along arcs of $G$ inside $A \setminus \{s\}$.
+If $D$ contains no door, $D$ is closed in $G$ by (ii), and $\{s\} \cup D$, $\{t\} \cup B$ is a
+split of $G$: $s \to a$, $t \to b$, and a vertex of $B$ without an out-neighbour in $B$ points at
+$t$ by (i). If $D$ contains a door, take a path $P$ in $D$ from $a$ to a door $x$, and let $h$ be a
+start that $x$ points at and $h'$ the other start. Then $\{h\} \cup P$ and $\{h'\} \cup B$ form a
+split: $h \to a$ and $x \to h$; $h' \to b$, and a vertex of $B$ without an out-neighbour in $B$
+points at both starts, in particular at $h'$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth,vx/.style={circle,draw,inner sep=1.5pt,minimum size=15pt}]
+\node[vx] (s) at (0,0.9) {$s$}; \node[vx] (t) at (0,-0.9) {$t$};
+\node[vx] (a) at (1.7,0) {$a$}; \node[vx] (b) at (3.3,0) {$b$};
+\node[vx] (v) at (-2,-0.9) {$v$};
+\draw[->] (s) to[bend left=18] (t); \draw[->] (t) to[bend left=18] (s);
+\draw[->] (s)--(a); \draw[->] (s)--(b); \draw[->] (t)--(a); \draw[->] (t)--(b); \draw[->] (v)--(t);
+\node at (4.1,0) {$\longrightarrow$};
+\node[vx] (s2) at (7.2,0) {$s$}; \node[vx] (a2) at (9.2,0.9) {$a$}; \node[vx] (b2) at (9.2,-0.9) {$b$};
+\node[vx] (v2) at (5.6,0) {$v$};
+\draw[->] (s2)--(a2); \draw[->] (s2)--(b2); \draw[->] (v2)--(s2);
+\end{tikzpicture}
+\caption{Merging the starts when both out-neighbours are shared. In the smaller digraph the starts are $a$ and $b$.}
+\label{fig:merge}
+\end{figure}
+
+So at most one vertex is shared: either $a,b,c,d$ are distinct (``nothing shared''), or, after
+renaming, $c=a$ and $b \ne d$ (``$a$ shared'').
+
+\section{Closures}\label{sec:6}
+
+For $X \subseteq Z$ the \emph{closure} $\cl(X)$ is obtained by adding, repeatedly, a vertex of
+$Z$ with two out-neighbours in the current set. A set is \emph{2-closed} if it equals its closure. If
+$Y$ is 2-closed, every vertex of $Z \setminus Y$ has at least two out-neighbours in
+$(Z \setminus Y) \cup \{s,t\}$.
+
+\begin{lemma}\label{lem:6.1}
+If $Q \subseteq Z$ is closed, $\cl(Q)$ contains all special vertices.
+\end{lemma}
+
+\begin{proof}
+$Y=\cl(Q)$ is closed; let $R=Z \setminus Y$. By the set rule $s$ or $t$ points
+into $Y$, say $s$; then $Y \cup \{s\}$ is closed. Each vertex of $R$ has an out-neighbour in
+$R \cup \{t\}$. If $c$ or $d$ is in $R$, then $R \cup \{t\}$ is closed: a split. So $c,d \in Y$, $t$
+points into $Y$, and the symmetric argument gives $a,b \in Y$.
+\end{proof}
+
+\begin{lemma}\label{lem:6.2}
+For an ordinary arc $x \to y$, $\cl(\{x,y\})$ contains all special
+vertices.
+\end{lemma}
+
+\begin{proof}
+Let $Y=\cl(\{x,y\})$, $W=Z \setminus Y$, and suppose $W$ contains a special
+vertex. $Y$ has no cycle (Lemma~\ref{lem:6.1} applied to the cycle, whose closure avoids $W$). Order $Y$ so
+that arcs go forward and take an ordinary arc $x' \to y'$ inside $Y$ with $x'$ earliest. Its cover
+$w$ lies in $Z$, and not in $W$ (a vertex of $W$ has at most one out-neighbour in $Y$). So $w \in Y$
+is earlier than $x'$, and the arcs $w \to x'$, $w \to y'$ are not ordinary: $w$ is a partner of
+both. With nothing shared this forces $x'=y'$. With $a$ shared it forces $w=a$,
+$\{x',y'\}=\{b,d\}$; but then all special vertices are in $Y$.
+\end{proof}
+
+\begin{lemma}\label{lem:6.3}
+An ordinary arc exists.
+\end{lemma}
+
+\begin{proof}
+Otherwise every vertex of $Z$ is special, and $b$ could
+point only at $a$ and $t$.
+\end{proof}
+
+\section{The structure theorem}\label{sec:7}
+
+Let $B$ be a 2-closed set containing an ordinary arc, minimal with this property. By Lemma~\ref{lem:6.2},
+$\cl(e)=B$ for every ordinary arc $e$ inside $B$, and $B$ contains all special vertices.
+If $w \in B$ and some ordinary arc of $B$ avoids $w$, then $w$ has two out-neighbours in $B$.
+
+\begin{theorem}\label{lem:7.1}
+One of the following holds.
+
+\textup{\textbf{Case N.}} $B=Z$; every vertex of $Z$ has at least two out-neighbours in $Z$ (N1); and
+$\cl(e)=Z$ for every ordinary arc $e$ (N2).
+
+\textup{\textbf{Case E.}} Some vertex $w_0$ lies on every ordinary arc of $B$.
+\end{theorem}
+
+\begin{proof}
+Suppose no vertex lies on all ordinary arcs of $B$. Then every vertex of $B$ has two
+out-neighbours in $B$. Let $R=Z \setminus B$. An arc inside $R$ is ordinary; in its closure the
+first vertex of $B$ that is added has two out-neighbours in $R$ and two in $B$, which is one too
+many. So $R$ has no arcs, and every $r \in R$ points at $s$ and $t$. The cover $w$ of $r \to s$ is
+not $t$ and not in $R$; so $w \in B$, with $s$, $r$ and two vertices of $B$ as out-neighbours.
+Hence $R=\emptyset$.
+\end{proof}
+
+\section{Case E with nothing shared}\label{sec:8}
+
+Fix an ordinary arc $e$ of $B$, joining $w_0$ and some $u$. Every vertex of $B$ other than
+$w_0,u$ has two out-neighbours in $B$, and an arc inside $B$ avoiding $w_0$ joins partners.
+$w_0$ is not special: if $w_0=a$ then $b$ is not on $e$, so $b$ needs two out-neighbours in $B$,
+but only $a$ is allowed. A vertex $v \in B \setminus \{w_0,u\}$ has its two out-neighbours in $B$
+among $w_0$ and its partner; so $v$ is special and points at $w_0$ and at its partner. At least
+three special vertices do this, so some ordinary arc avoids $u$, and $u$ is special too. Hence
+$a \leftrightarrow b$ and $c \leftrightarrow d$: $\{s,a,b\}$ and $\{t,c,d\}$ form a split.
+
+\section{Case E with \texorpdfstring{$a$}{a} shared: reduction to one shape}\label{sec:9}
+
+Now $\Np(s)=\{t,a,b\}$, $\Np(t)=\{s,a,d\}$; $a$ points at neither start, $b \not\to s$,
+$d \not\to t$; the arcs between $b$ and $d$ are ordinary. Let $R=Z \setminus B$; each vertex of
+$R$ has at most one out-neighbour in $B$, hence one in $R \cup \{s\}$ and one in $R \cup \{t\}$.
+As in Section~\ref{sec:8}, $w_0 \ne a$.
+
+\claim{cl:9.1} \textbf{$w_0$ not special.} As in Section~\ref{sec:8}, $B=\{a,b,d,w_0\}$, $b \to a,w_0$ and $d \to a,w_0$,
+and $a$ points at two or three of $b,d,w_0$; a third out-neighbour $a_3$ of $a$ outside these lies
+in $R$. Three cases, each giving a split:
+$a \to b,d$: if $w_0$ points at $s$, $b$ or into $R$, take $\{s,b,w_0\}$ (with $R$) against
+$\{t,a,d\}$; otherwise $\Np(w_0)=\{a,d,t\}$ and $\{s,a,b\}$, $\{t,d,w_0\}$ work.
+$a \to b,w_0$, $a \not\to d$: if $w_0$ points at $t$, $d$ or into $R$, take $\{s,a,b\}$ against
+$\{t,d,w_0\}$ (with $R$); otherwise $\{s,b,w_0\}$ against $\{t,a\} \cup R$.
+$a \to d,w_0$, $a \not\to b$: symmetric.
+
+\claim{cl:9.2} \textbf{$w_0=b$} (the case $w_0=d$ is the mirror image under $s \leftrightarrow t$,
+$b \leftrightarrow d$).
+
+\emph{$B=\{a,b,d\}$, $a \to b$, $a \to d$, and $u=d$.} All ordinary arcs of $B$ contain $b$. A vertex of
+$B$ other than $b,u$ has two out-neighbours in $B$; a vertex that is not special could only point
+at $b$ inside $B$. So $B \subseteq \{a,b,d,u\}$, and $u \ne a$ because $e$ is ordinary. If
+$u \ne d$, then $d$ has two out-neighbours in $B$, which can only be its partner $a$ and $b$; the
+arc $d \to b$ is ordinary and avoids $u$, so $u$ has two out-neighbours in $B$, but it is not
+special. So $u=d$ and $B=\{a,b,d\}$; and $a$ has two out-neighbours in $B$.
+
+Recall that every vertex of $R$ has an out-neighbour in $R \cup \{s\}$ and one in $R \cup \{t\}$;
+so a set $R \cup \{s\} \cup X$ is closed as soon as the vertices of $X \cup \{s\}$ have an
+out-neighbour in it, and likewise with $t$.
+
+(a) \emph{$b \not\to a$.} Suppose $b \to a$; then $\{s,a,b\}$ is closed. If $d$ has an out-neighbour in
+$R$, $\{t,d\} \cup R$ is closed: a split. Otherwise $\Np(d)=\{a,b,s\}$, and $\{t,a,d\}$ is closed.
+If $b$ has an out-neighbour in $R$, $\{s,b\} \cup R$ is closed: a split. Otherwise
+$\Np(b)=\{a,d,t\}$. The third out-neighbour of $a$ is not a start, so it lies in $R$, and
+$\{s,a\} \cup R$ against $\{t,d,b\}$ ($d \to b \to t$) is a split.
+
+(b) \emph{$d \not\to a$:} the mirror image.
+
+(c) \emph{$\Np(a)=\{b,d,a_3\}$ with $a_3 \in R$.}
+
+(d) \emph{Not both $b \to d$ and $d \to b$:} otherwise $\{s,a\} \cup R$ against $\{t,d,b\}$. We assume
+$b \to d$ and $d \not\to b$; the other case is the mirror image.
+
+(e) \emph{$d \not\to s$:} otherwise $\{t,a\} \cup R$ against $\{s,b,d\}$. So $\Np(d) \subseteq R$.
+
+(f) \emph{The set $J_s$ of vertices of $R$ pointing at $s$ has at least two elements, and no vertex of
+$Z \setminus R$ points at $s$.} The second part is rule 2 and (e). The cover $x$ of $s \to b$ is
+not $t$, so $x \in J_s$; the cover of $x \to s$ is not $t$ either, and differs from $x$.
+
+(g) \emph{Every vertex of $R$ is reachable inside $G_R:=G[R \cup \{d\}]$ from $a_3$ or from $d$.} A path
+from $s$ to a vertex $m \in R$ that avoids $b$ (Lemma~\ref{lem:4.1}) enters $R \cup \{d\}$ for the last time
+along $t \to d$, $a \to d$ or $a \to a_3$, because $s$ does not point into $R \cup \{d\}$.
+
+\claim{cl:9.3} \textbf{No vertex of $R$ points at $t$.} Suppose $y \in R$ points at $t$, and let $T$ be the set
+of vertices of $R$ pointing at $s$ or at $t$. Let $x \in J_s$, $x \ne y$. If disjoint paths $P,Q$
+of $G_R$ lead from $a_3$ and from $d$ to $x$ and $y$, then $\{s,a\} \cup P$ against
+$\{t,d\} \cup Q$ (if $P$ ends at $x$), or $\{t,a\} \cup P$ against $\{s,b,d\} \cup Q$ (if $P$ ends
+at $y$), is a split. So no such pair $x,y$ is joined to $a_3,d$ by disjoint paths, and as in the
+proof of Lemma~\ref{lem:4.2} all vertices of $T$ have the same first dominator $z$ (for $y$ and all
+$x \in J_s \setminus \{y\}$, hence for every vertex of $T$): every path of $G_R$ from $a_3$ or $d$
+to a vertex of $T \setminus \{z\}$ passes through $z$. Let $\Pre$ be the set of vertices
+reachable in $G_R-z$ from $a_3$ or $d$. It contains no vertex of $T$.
+
+\emph{Blue.} $\{t,a\} \cup \Pre$. Here $t \to a$, and $a \to a_3$ or $a \to d$, one of which is
+in $\Pre$. A vertex of $\Pre$ points at neither start (it is $d$, or it is not in
+$T$), so it has at least two out-neighbours in $R$; these lie in $\Pre \cup \{z\}$, so one
+is in $\Pre$.
+
+\emph{Red.} Take $x \in J_s \setminus \{z\}$ and a path from $s$ to $x$ avoiding $z$ (Lemma~\ref{lem:4.1}). After
+its last vertex outside $R \cup \{d\}$ it runs inside $G_R - z$ and ends at $x \notin \Pre$,
+so it does not enter along $t \to d$, $a \to d$ or $a \to a_3$; it enters along an arc from $b$
+into $R$, and its part from there on is disjoint from $\Pre$ and from $d$. So
+$\{s,b\}$ together with that part, cut at its first vertex pointing at $s$, is closed. A split.
+
+Finally the cover of $t \to d$ points at $t$ and $d$ and is not $s$; it is not $a$ and not in $R$,
+so it is $b$. So $\Np(b)=\{d,t,b_3\}$ with $b_3 \in R$, and $G$ has the following \textbf{shape} (Figure~\ref{fig:shape}):
+$$\Np(s)=\{t,a,b\},\; \Np(t)=\{s,a,d\},\; \Np(a)=\{b,d,a_3\},\; \Np(b)=\{d,t,b_3\},\;
+\Np(d) \subseteq R,$$
+every vertex of $R$ has at most one out-neighbour among $a,b,d$ and none at $t$, $|J_s| \ge 2$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth,vx/.style={circle,draw,inner sep=1.5pt,minimum size=15pt}]
+\node[vx] (s) at (0,2.4) {$s$}; \node[vx] (t) at (0,0) {$t$};
+\node[vx] (a) at (2.2,1.55) {$a$};
+\node[vx] (b) at (4.4,2.4) {$b$}; \node[vx] (d) at (4.4,0) {$d$};
+\draw[rounded corners=8pt,dashed] (6.3,-0.7) rectangle (10.2,3.1);
+\node at (9.8,2.75) {$R$};
+\node[vx] (b3) at (7.2,2.4) {$b_3$}; \node[vx] (a3) at (7.2,1.2) {$a_3$};
+\node[vx] (x) at (9.2,1.2) {$x$};
+\coordinate (r1) at (7.0,0.25); \coordinate (r2) at (7.2,0); \coordinate (r3) at (7.0,-0.25);
+\draw[->] (s) to[bend left=14] (t); \draw[->] (t) to[bend left=14] (s);
+\draw[->] (s)--(a); \draw[->] (t)--(a);
+\draw[->] (s)--(b); \draw[->] (t)--(d);
+\draw[->] (a)--(b); \draw[->] (a)--(d); \draw[->] (a) to[bend right=8] (a3);
+\draw[->] (b)--(d); \draw[->] (b)--(b3);
+\draw[->] (b) to[bend left=10] (t);
+\draw[->] (d)--(r1); \draw[->] (d)--(r2); \draw[->] (d)--(r3);
+\draw[->] (x) to[out=90,in=20,looseness=0.9] (s);
+\end{tikzpicture}
+\caption{The shape. The dashed box is $R$; it contains $a_3$, $b_3$ and all out-neighbours of $d$. Every vertex of $R$ has at most one out-neighbour among $a,b,d$ and none at $t$; at least two vertices $x$ of $R$ point at $s$.}
+\label{fig:shape}
+\end{figure}
+
+A vertex of $R$ is an \emph{alpha} vertex if it points at $a$. Paths below are paths in
+$G_R = G[R \cup \{d\}]$. Two facts are used all the time.
+
+(R1) A vertex of $R$ that does not point at $s$ has two out-neighbours in $R$.
+
+(R2) Let $z \in R \cup \{d\}$, let $\Pre$ be the set of vertices reachable in $G_R-z$ from
+$a_3$ or $d$, and let $x \in R \setminus (\Pre \cup \{z\})$. Then there is a path
+$s,b,b_3,\dots,x$ avoiding $z$ whose part after $b$ lies in $R$ and is disjoint from
+$\Pre$. (By Lemma~\ref{lem:4.1} some path from $s$ to $x$ avoids $z$. The arcs into $R \cup \{d\}$
+are $t \to d$, $a \to d$, $b \to d$, $a \to a_3$ and $b \to b_3$. After its last vertex outside
+$R \cup \{d\}$ the path cannot meet $\Pre$, so it enters along $b \to b_3$; replace its
+beginning by $s \to b$.)
+
+\section{The shape is impossible}\label{sec:10}
+
+\begin{lemma}[cut-vertex construction]\label{lem:10.1}
+Let $T \subseteq R$ and $z \in R \cup \{d\}$ be such that
+every path from $a_3$ or $d$ to a vertex of $T \setminus \{z\}$ passes through $z$. Let
+$\Pre$ be the set of vertices reachable in $G_R - z$ from $a_3$ or $d$. Assume (i) some
+$x \in T \setminus \{z\}$ points at $s$ or lies on a cycle $K \subseteq T$ of $G[R]$, and (ii) no
+vertex of $\Pre$ has out-neighbourhood $\{s,b,z\}$. Then $G$ splits.
+\end{lemma}
+
+\begin{proof}
+\emph{Blue} is $\{t,a\} \cup \Pre$. We have $t \to a$, and $a \to a_3$ or $a \to d$,
+one of which is in $\Pre$ (if $z=a_3$ then $d \in \Pre$). If $d \in \Pre$,
+its three out-neighbours are in $\Pre \cup \{z\}$. Let $v \in \Pre \cap R$; its
+out-neighbours in $R \cup \{d\}$ lie in $\Pre \cup \{z\}$. If $v \not\to s$, two of them are
+in $R$ (R1), so one is in $\Pre$. If $v \to s$, then $v$ has two more out-neighbours, at
+most one of them among $a,b,d$: if both are in $R$, one is in $\Pre$; if one is $a$, fine;
+if one is $d$, then $d$ is blue or $d=z$ and the other one is in $\Pre$; if one is $b$, the
+other is in $\Pre$ unless it is $z$, which (ii) excludes.
+\emph{Red.} The vertex $x$ of (i) is not in $\Pre$. Take the path $s,b,b_3,\dots,x$ of (R2), cut
+it at its first vertex that points at $s$ or lies on $K$, and add $K$ in the second case. This set
+is closed, and disjoint from blue: its vertices in $R$ are off $\Pre$, and
+$K \setminus \{z\} \subseteq T \setminus \{z\}$ is off $\Pre$ too.
+\end{proof}
+
+\step{st:0} $a_3 \not\to a$: otherwise $\{t,a,a_3\}$ is closed. Walk $s,b,b_3$ (or $s,b,d$ and an
+out-neighbour of $d$ other than $a_3$, if $b_3=a_3$) and go on inside $R$: stop at a vertex that
+points at $s$; otherwise the vertex has two out-neighbours in $R$ (R1), take one that is not $a_3$.
+The walk ends at $s$ or repeats a vertex; with $s$ it forms a closed set avoiding $t,a,a_3$.
+
+\step{st:1} \emph{There is a cycle $C$ of $G[R]$ consisting of alpha vertices.} By the covering rule for
+$a \to a_3$ some vertex points at $a$ and $a_3$; it is in $R$. If $r$ is alpha, the cover of $r \to a$ points at $r \in R$ and at $a$; it is not $s$, $t$, $b$ or
+$d$, so it is an alpha vertex pointing at $r$. Walk backwards.
+
+\step{st:2} \emph{At most one vertex of $R$ points at $s$ and at $b$ or $d$.} Given two, $x,y$: if
+disjoint paths $P$ from $a_3$ and $Q$ from $d$ reach them, $\{s,a\} \cup P$ against
+$\{t,d\} \cup Q$ (with $b$ if the end of $Q$ points at $b$) is a split; otherwise (Lemma~\ref{lem:4.2}) one vertex $z$ cuts them all off, and Lemma~\ref{lem:10.1} applies
+with $T$ the set of such vertices: (i) holds, and a vertex with out-neighbourhood $\{s,b,z\}$ is in
+$T \setminus \{z\}$, so not in $\Pre$.
+
+\step{st:3} \emph{There are $x,x' \in J_s$ and disjoint paths $P$ from $a_3$ to $x$ and $Q$ from $d$ to
+$x'$.} Otherwise one vertex cuts off all of $J_s$, and Lemma~\ref{lem:10.1} applies with $T=J_s$ ((ii) holds
+because a vertex pointing at $s$ is not in $\Pre$).
+
+\step{st:4} \emph{If $K$ is a cycle of $G[R]$ and $x \in J_s \setminus K$, every path from $a_3$ or $d$
+to $x$ meets $K$.} Suppose not, and contract $K$ to a target $k$. If disjoint paths lead from
+$\{a_3,d\}$ to $\{k,x\}$, one walker stays on $K$ and the other goes home through $x$: a split in
+either order. Otherwise one vertex meets all these paths; it is not $k$, since some path to $x$ avoids $K$; so
+it is a vertex $z \notin K$ of $G_R$. Apply Lemma~\ref{lem:10.1} with $T=K \cup \{x\}$ (in (i) take a vertex of $K$
+if $z=x$). If (ii) fails, a vertex $x_e$ with out-neighbourhood $\{s,b,z\}$ lies before $z$;
+a path to $x_e$ avoiding $z$ avoids $K$, so we may repeat the argument with $x_e$ in place of $x$.
+A second failure of (ii) would give a vertex other than $x_e$ pointing at $s$ and $b$, against
+Step~\ref{st:2}.
+
+\step{st:5} Take $P,Q,x,x'$ from Step~\ref{st:3}. If $P$ contains an alpha vertex, let $c$ be the first;
+$\{t,a\} \cup P[a_3,c]$ against $\{s,b,d\} \cup Q$ is a split. Otherwise $P$ avoids the cycle $C$
+of Step~\ref{st:1} and $x \notin C$, against Step~\ref{st:4}. So the shape does not occur, and \textbf{Case E is
+impossible.}
+
+\section{Case N}\label{sec:11}
+
+Assume (N1) and (N2). Let $J$ be the set of vertices of $Z$ pointing at $s$ or $t$. By (N1) a
+vertex of $J$ points at exactly one start and has exactly two out-neighbours in $Z$.
+
+\begin{lemma}\label{lem:11.1}
+$J$ contains a nonempty closed set.
+\end{lemma}
+
+\begin{proof}
+Every $v \in J$ has an in-neighbour in $J$. Say $v \to s$, and let $w$ be the cover of
+$v \to s$. If $w \ne t$, then $w \in Z$ points at $s$, so $w \in J$. If $w=t$, then $t \to v$, and
+$v$ is not shared (a shared vertex does not point at $s$); let $u$ be the cover of $t \to v$. Then
+$u \ne s$, because $s \not\to v$; so $u \in Z$ points at $t$ and at $v$, and $u \in J$. Moreover
+$J$ is not empty: one of $a,b$, say $b$, is not shared, and the cover of $s \to b$ is then not
+$t$. Walking backwards inside $J$ gives a cycle, which is a closed subset of $J$.
+\end{proof}
+
+Let $K$ be a \textbf{smallest} nonempty closed subset of $J$.
+
+\begin{lemma}\label{lem:11.2}
+Every $k \in K$ has exactly one out-neighbour $\nx(k)$ in $K$; the map
+$\nx$ is a cyclic permutation of $K$; and the third out-neighbour $\spare(k)$ of $k$,
+its \emph{spare}, lies in $Z \setminus K$. If $W \subseteq K$ is nonempty and contains, with each of its
+vertices, the vertex before it on $K$, then $W=K$.
+\end{lemma}
+
+\begin{proof}
+Choose for each $k$ an out-neighbour $f(k) \in K$. The image $f(K)$ is closed, so it is
+$K$, and $f$ is a bijection. If some $k$ had two out-neighbours in $K$, two choices $f,f'$
+differing only at $k$ would both be bijections, which is impossible. The orbit of one vertex under
+$\nx$ is closed, hence all of $K$. The last statement: $W$ is closed under the inverse of
+$\nx$, hence under $\nx$.
+\end{proof}
+
+\begin{lemma}\label{lem:11.3}
+Every ordinary arc has an end in $K$. Hence an arc between two vertices of
+$Z \setminus K$ joins partners.
+\end{lemma}
+
+\begin{proof}
+A closure that starts off $K$ never adds a vertex $k \in K$: before $k$ could be added,
+$\nx(k)$ would have to be in the set. By (N2) the closure of an ordinary arc is $Z$.
+\end{proof}
+
+Covers of ordinary arcs lie in $Z$, and a vertex of $K$ has only $\nx$ and $\spare$ as
+out-neighbours in $Z$. So:
+
+\begin{itemize}
+\item (C1) if $k \to \spare(k)$ is ordinary, then the vertex before $k$ on $K$ has the same spare,
+  or a partner of $\spare(k)$ off $K$ points at $\spare(k)$ and at $k$;
+\item (C2) if $p \notin K$ and $p \to k \in K$ is ordinary, then the vertex before $k$ has spare $p$, or
+  a partner of $p$ off $K$ points at $p$ and at $k$;
+\item (C3) if $k \to \nx(k)$ is ordinary, some vertex off $K$ points at both.
+\end{itemize}
+
+\begin{lemma}\label{lem:11.4}
+A vertex $u \in Z \setminus K$ that is not special is the spare of every vertex
+of $K$.
+\end{lemma}
+
+\begin{proof}
+$u$ has an out-neighbour $y \in Z$, and $y \in K$ by Lemma~\ref{lem:11.3}. By (C2), whose second
+alternative needs a partner of $u$, the vertex before $y$ has spare $u$. If $\spare(w)=u$ then
+by (C1) the vertex before $w$ has spare $u$. Lemma~\ref{lem:11.2}.
+\end{proof}
+
+\subsection{Nothing shared}\label{sec:11.1}
+
+Now every special vertex has exactly one partner. Three more facts.
+
+(F1) \emph{A vertex $e \notin K$ points into $K$:} its two out-neighbours in $Z$ cannot both be its
+partner.
+
+(F2) \emph{Two partners off $K$ do not point at each other.} If $a \leftrightarrow b$ with
+$a,b \notin K$, then $\{s,a,b\}$ is closed, and so is $\{t,c\} \cup K$, because $c$ is on $K$ or
+points into it by (F1).
+
+(F3) By (F2), (C1) and (C2) sharpen: in the second alternative let $q$ be the partner; applying
+(C2) to the ordinary arc $q \to k$ gives that the vertex before $k$ has spare $q$ (the other
+alternative would make $p$ and $q$ point at each other). So: \emph{the vertex before $k$ has spare
+$\spare(k)$, respectively $p$, or it has as spare the partner $q$, and then $q \notin K$ and
+$q$ points at $\spare(k)$, respectively at $p$.}
+
+\begin{lemma}\label{lem:11.5}
+Every vertex off $K$ is special.
+\end{lemma}
+
+\begin{proof}
+Let $u \notin K$ be not special; all spares equal $u$ (Lemma~\ref{lem:11.4}). First, every special
+vertex $e$ is on $K$. Otherwise let $z$ be an out-neighbour of $e$ in $Z$. If $z \notin K$, it is
+the partner of $e$. If $z \in K$ is not the partner of $e$, then by (F3) the vertex before $z$ has
+spare $e$ or the partner of $e$, but its spare is $u$. So both out-neighbours of $e$ in $Z$ are
+its one partner, against (N1). Second, by (C3) and Lemma~\ref{lem:11.4} an ordinary arc of $K$ has both ends
+in $\Np(u)$. One of $a,b,c,d$, say $m$, is not in $\Np(u)$. So the two arcs of $K$ at $m$ join
+partners; $m$ has one partner, so $K$ is a 2-cycle, and cannot contain four special vertices.
+\end{proof}
+
+\begin{lemma}\label{lem:11.6}
+Every vertex of $K$ is special; hence $|Z|=4$.
+\end{lemma}
+
+\begin{proof}
+The spares are off $K$, so some special vertex is off $K$. Four cases cover everything, by
+symmetry and by the remark at the end of case (ii).
+
+\emph{(i) Exactly one special vertex, say $a$, is off $K$.} Then $Z \setminus K=\{a\}$, and by (C3)
+every ordinary arc of $K$ has both ends in $\Np(a)$. If $K$ had a vertex $m$ besides $b,c,d$, one
+of the four, $x$, would not be in $\Np(a)$; the two arcs of $K$ at $x$ would join partners, and
+$K$ would be a 2-cycle containing $b,c,d$.
+
+\emph{(ii) $a$ and $b$ are off $K$.} By (F1), $a$ points at some $z \in K$, and by (F3) some spare is
+$a$ or $b$; by (F3) again the set of vertices of $K$ with spare in $\{a,b\}$ contains the vertex
+before each of its members. So every spare is $a$ or $b$. Then $c$ and $d$ are on $K$: if, say,
+$c \notin K$, then an out-neighbour of $c$ in $Z$ that is not $d$ would lie on $K$ and, by (F3),
+the vertex before it would have spare $c$ or $d$. (So at most two special vertices are off $K$
+when they are partners, and three special vertices are never off $K$.)
+
+If neither $a \to b$ nor $b \to a$: by (F3) the vertices with spare $a$ are all of $K$ or none,
+and so for $b$; say all spares are $a$. Now $b$ points at some $z \in K$ and (F3) gives the vertex
+before $z$ the spare $b$, or the spare $a$ with $a \to b$. A contradiction.
+
+If $a \to b$ (and so $b \not\to a$ by (F2)): by (C2) for $a \to z$ some spare is $a$, and by (C1)
+all are. An out-neighbour $z$ of $b$ in $Z$ is on $K$ (off $K$ it would be $a$), and by (C2)
+$a \to z$. So $b$ has two out-neighbours $z_1,z_2$ on $K$, and $\Np(a)=\{b,z_1,z_2\}$. By (C3) and
+Lemma~\ref{lem:11.5} an ordinary arc of $K$ is covered by $a$ or $b$, so both its ends lie in
+$\{z_1,z_2\}$. A vertex $m$ of $K$ other than $c,d$ is not special, both arcs of $K$ at $m$ are
+ordinary, and so $K=\{z_1,z_2\}$, which cannot contain $c,d,m$.
+
+\emph{(iii) $c$ and $d$ are off $K$:} the mirror image.
+
+\emph{(iv) One vertex of each pair is off $K$, say $a$ and $c$, and $b,d \in K$.} Then
+$Z \setminus K=\{a,c\}$ by Lemma~\ref{lem:11.5}, and no arc joins $a$ and $c$ by Lemma~\ref{lem:11.3}. So neither has a
+partner off $K$, and only the first alternatives of (C1) and (C2) remain: if $k \ne b$ has spare
+$a$, or if $a \to k \in K$ with $k \ne b$, then the vertex before $k$ has spare $a$; and the same
+with $c,d$ in place of $a,b$.
+
+By (N1), $a$ points at two vertices of $K$, one of them not $b$; so $a$ is the spare of some vertex,
+and likewise $c$. Going backwards on $K$ from a vertex with spare $a$, all vertices have spare $a$
+until $b$ is reached. Hence the vertices with spare $a$ are $b$ and some vertices that follow it
+without a gap, and those with spare $c$ are $d$ and some that follow it. Let $K_1$ be the part of
+$K$ from $b$ to $d$ and $K_2$ the part from $d$ to $b$, ends included. Then the vertices of $K_1$
+other than $d$ have spare $a$, those of $K_2$ other than $b$ have spare $c$; and on $K$ the vertex
+$a$ points only into $K_1$, the vertex $c$ only into $K_2$.
+
+No arc of $K$ joins partners, so by (C3) every arc of $K$ has both ends in $\Np(a)$ or both in
+$\Np(c)$. Suppose $K_1$ has a vertex other than $b,d$. Then every arc of $K_1$ has an end other than
+$b,d$, at which $c$ does not point; so $a$ points at all of $K_1$, and $K_1$ consists of $b$, one
+vertex $m$, and $d$. The set $\{b,m,a\}$ contains the ordinary arc $b \to m$. It is 2-closed: $c$
+points at none of its vertices except possibly $b$, and a vertex of $K$ with two out-neighbours in
+it would have spare $a$ and come just before $b$ or $m$; the one before $m$ is $b$ itself, and the
+one before $b$ has spare $c$. This contradicts (N2). So $K_1=\{b,d\}$, likewise $K_2=\{b,d\}$, and
+$K=\{b,d\}$.
+\end{proof}
+
+\begin{lemma}\label{lem:11.7}
+If $Z=\{a,b,c,d\}$ with nothing shared, $G$ splits.
+\end{lemma}
+
+\begin{proof}
+By rule 2, $\Np(a) \subseteq \{t,b,c,d\}$, so $a$ points at least at two of $b,c,d$, and
+at $t$ or at any given one of them; similarly for the others. Consider the pairs of sets
+
+\begin{gather*}
+R_1=\{s,a,c\},\{t,d,b\};\quad R_2=\{s,a,d\},\{t,c,b\};\quad R_3=\{s,b,c\},\{t,d,a\};\\
+R_4=\{s,b,d\},\{t,c,a\};\quad R_5=\{s,a,b\},\{t,c,d\}.
+\end{gather*}
+
+$R_1$ is a split if $a \to c$ and $d \to b$ (then $c$ points at $a$ or $s$, and $b$ at $d$ or
+$t$); similarly $R_2$ if $a \to d$, $c \to b$; $R_3$ if $b \to c$, $d \to a$; $R_4$ if $b \to d$,
+$c \to a$; and $R_5$ if $a \leftrightarrow b$ and $c \leftrightarrow d$. Suppose none is a split.
+If $a \to c$ and $a \to d$, then $d \not\to b$ and $c \not\to b$, so $d \to a$ and $c \to a$, hence
+$b \not\to c$ and $b \not\to d$: $b$ misses two. So $a \to b$, and by symmetry $b \to a$,
+$c \to d$, $d \to c$: $R_5$ is a split.
+\end{proof}
+
+\subsection{\texorpdfstring{$a$}{a} shared}\label{sec:11.2}
+
+Here $\Np(t)=\{s,a,d\}$; the partners of $a$ are $b$ and $d$; $a \notin K$, since $a$ points at no
+start. As in (F2): \emph{if $a \leftrightarrow b$ and $b \notin K$, then $G$ splits} ($\{s,a,b\}$
+against $\{t,d\} \cup K$; $d$ is on $K$ or points into it, since otherwise both its out-neighbours
+in $Z$ would be $a$); and the same for $d$.
+
+\begin{lemma}\label{lem:11.8}
+Every vertex off $K$ is $a$, $b$ or $d$.
+\end{lemma}
+
+\begin{proof}
+Let $u \notin K$ be not special; all spares are $u$. Let $z \ne b,d$ be an out-neighbour
+of $a$; then $z \in K$ (Lemma~\ref{lem:11.3}) and $a \to z$ is ordinary. By (C2) a partner $v \in \{b,d\}$ of
+$a$, off $K$, points at $a$ and $z$. The arc $v \to z$ is ordinary; by (C2) the vertex before $z$
+has spare $v$ (no), or the partner $a$ of $v$ points at $v$: then $a \leftrightarrow v$ and $G$
+splits. So $\Np(a) \subseteq \{b,d\}$, but $a$ has three out-neighbours.
+\end{proof}
+
+\begin{lemma}\label{lem:11.9}
+$|Z|=4$.
+\end{lemma}
+
+\begin{proof}
+\emph{$b,d \in K$.} Then $Z \setminus K=\{a\}$. No arc of $K$ joins partners, so by (C3)
+every vertex of $K$ is an out-neighbour of $a$, and every out-neighbour of $a$ is on $K$.
+So $|K|=3$.
+
+\emph{$b \in K$, $d \notin K$} (and the mirror image). First $d \to s$. Otherwise no vertex off $K$
+points at $s$. Some vertex of $K$ points at $s$: the cover of $s \to b$ is not $a$, $b$ or $d$. If
+$k \in K$ points at $s$, the cover of $k \to s$ is on $K$, so it is the vertex before $k$. Hence
+all of $K$ points at $s$, including $b$, against rule 2.
+So $\Np(d)=\{s,y_1,y_2\}$. Next $a \to d$. Otherwise all out-neighbours of $a$ are on $K$. If some
+spare is $d$, all are (by (C1); its second alternative needs $a \to d$); and for an out-neighbour
+$k \ne b$ of $a$, (C2) gives $d \to a$ and $d \to k$, for two such $k$: four out-neighbours of $d$.
+If no spare is $d$: $d$ points into $K$ (its out-neighbours off $K$ could only be $a$, once), and
+(C2) for that arc fails in both alternatives.
+So $a \to d$, hence $d \not\to a$, so $y_1,y_2 \in K$, and $\Np(a)=\{d,e_1,e_2\}$. No arc of $K$
+joins partners; by (C3) and Lemma~\ref{lem:11.8} each arc of $K$ has both ends in $\{e_1,e_2\}$ or both in
+$\{y_1,y_2\}$. Two different vertices of $K$ whose arcs lie in the same pair form all of $K$; so
+$K$ has at most two vertices.
+
+\emph{$b,d \notin K$.} Some vertex of $K$ has spare $b$: the cover $w$ of $s \to b$ is not $a$ (rule 2)
+and not $d$ (an arc $d \to b$ off $K$ would join partners), so $w \in K$ and $b=\spare(w)$.
+Likewise some spare is $d$. So the vertices with spare $b$ are not all of $K$, and by (C1) there
+is $j \in K$ with spare $b$ such that $a$ points at $b$ and at $j$. Likewise $a$ points at $d$ and
+at some $j'$ with spare $d$: four out-neighbours of $a$.
+\end{proof}
+
+\begin{lemma}\label{lem:11.10}
+If $Z=\{a,b,d,v\}$ with $a$ shared, $G$ splits.
+\end{lemma}
+
+\begin{proof}
+$\Np(a)=\{b,d,v\}$; $b$ points at two of $a,d,v$ and at $d$ or $t$; $d$ at two of
+$a,b,v$ and at $b$ or $s$; $v$ at two of $a,b,d$ and at one of $a,s,t$. The pairs
+
+$Q_1=\{s,a,b\},\{t,d,v\}$ (if $b \to a$, $d \to v$, and $v \to d$ or $t$);
+$Q_2=\{s,a,v\},\{t,d,b\}$ (if $d \to b$, and $v \to a$ or $s$);
+$Q_3=\{s,b,v\},\{t,a,d\}$ (if $b \to v$, $d \to a$, and $v \to b$ or $s$);
+$Q_4=\{s,b,d\},\{t,a,v\}$ (if $b \to d$, and $v \to a$ or $t$)
+
+are splits under the conditions shown. If $d \to b$: by $Q_2$, $v \not\to a,s$, so $v \to b,d,t$;
+by $Q_4$, $b \not\to d$, so $b \to a,v$; then $Q_1$ and $Q_3$ force $d \not\to v$ and $d \not\to a$, and $d$ misses two.
+If $d \not\to b$: $d \to a,v$. If $b \to a$ and $b \to d$: $v \to a$ gives $Q_4$, $v \to d$ gives
+$Q_1$. If $b \to a$, $b \not\to d$: $b \to v$, and $v \to b$ gives $Q_3$, $v \to d$ gives $Q_1$.
+If $b \not\to a$: $b \to d,v$, and $v \to a$ gives $Q_4$, $v \to b$ gives $Q_3$.
+\end{proof}
+
+Lemmas~\ref{lem:11.6}, \ref{lem:11.7}, \ref{lem:11.9} and \ref{lem:11.10} contradict the choice of $G$. This proves Theorem~\ref{thm:main}.
+
+
+\section{More than two walkers}\label{sec:more}
+
+For $k \ge 1$ let $f(k)$ be the least $r$, if there is one, such that in every digraph with all
+out-degrees at least $r$ any $k$ distinct vertices are the starts of $k$ pairwise disjoint infinite
+walks; equivalently, there are pairwise disjoint closed sets, one through each of the $k$
+vertices. So $f(1)=1$, and $f(2)=3$ by Theorem~\ref{thm:main}. If $f(k)$ exists, out-degree $f(k)$
+forces $k$ disjoint cycles. Out-degree $5$ forces three disjoint cycles \cite{LPS09}, but:
+
+\begin{proposition}\label{prop:eight}
+Let $D$ be the digraph on $\{0,1,\dots,7\}$ with
+\begin{align*}
+\Np(0)&=\{1,2,3,4,6\}, & \Np(1)&=\{0,2,3,5,7\}, & \Np(2)&=\{0,1,5,6,7\},\\
+\Np(3)&=\{2,4,5,6,7\}, & \Np(4)&=\{1,2,3,5,6\}, & \Np(5)&=\{0,3,4,6,7\},\\
+\Np(6)&=\{1,3,4,5,7\}, & \Np(7)&=\{0,3,4,5,6\}.
+\end{align*}
+All out-degrees are $5$, and there are no three disjoint closed sets through $0$, $1$ and $2$.
+Hence $f(3) \ge 6$.
+\end{proposition}
+
+\begin{proof}
+Let $A_i$ be a closed set through $i \in \{0,1,2\}$ containing neither of the other two. It
+contains an out-neighbour $z$ of $i$ in $\{3,\dots,7\}$. No such $z$ points back at $i$: the
+out-neighbours of $0$ there are $3,4,6$ and only $5,7$ point at $0$; those of $1$ are $3,5,7$ and
+only $4,6$ point at $1$; those of $2$ are $5,6,7$ and only $3,4$ point at $2$. So $z$ has an
+out-neighbour in $A_i$ other than $i$, and $A_i$ contains two of the five vertices $3,\dots,7$.
+Three disjoint sets would need six of them.
+\end{proof}
+
+\begin{remark}
+The same idea works for every $k$: take $k$ starts pointing at each other and $2k-1$ further
+vertices forming a complete digraph; let each start point at $a$ further vertices and each further
+vertex at $p$ starts, with no $2$-cycle between a start and a further vertex. Every closed set
+through one start then needs two further vertices. The out-degrees $k-1+a$ and $2k-2+p$ can both
+be made $r$ whenever $ka \le (2k-1)(k-p)$, that is, whenever $r(3k-1) \le 7k^2-8k+2$. So
+$f(k) > \lfloor (7k^2-8k+2)/(3k-1) \rfloor$, which is about $7k/3$; this gives $f(4) \ge 8$ and
+$f(6) \ge 13$.
+\end{remark}
+
+We do not know whether $f(k)$ is finite for $k \ge 3$. It is finite in the following weak sense.
+
+\begin{proposition}\label{prop:random}
+Let $k \ge 1$ and let $G$ be a digraph with $n \ge 2$ vertices and all out-degrees at least
+$k+k\ln n$. Then any $k$ distinct vertices of $G$ are the starts of $k$ pairwise disjoint infinite
+walks.
+\end{proposition}
+
+\begin{proof}
+Give the $i$-th start the colour $i$, and every other vertex one of the $k$ colours, independently
+and uniformly at random. A vertex $v$ has at least $k\ln n$ out-neighbours that are not starts.
+The colour of $v$ is fixed or independent of their colours, so the probability that none of them
+has the colour of $v$ is at most $(1-1/k)^{k\ln n} < 1/n$. Hence with positive probability every
+vertex has an out-neighbour of its own colour, and the colour classes are closed sets.
+\end{proof}
+
+\section{Remarks and questions}\label{sec:remarks}
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Two disjoint closed sets contain two disjoint cycles, so Theorem~\ref{thm:main} contains
+Thomassen's theorem \cite{T83}.
+\item The case in which both out-neighbours are shared needs one contraction and no linking
+(Lemma~\ref{lem:5.1}). We do not see how to treat the other cases in the same way.
+\item Is $f(k)$ finite for $k \ge 3$? Is $f(3)=6$?
+\item Which out-degree sequences force the conclusion of Theorem~\ref{thm:main}? For two disjoint
+cycles this is answered in \cite{LPR}.
+\item Does Theorem~\ref{thm:main} hold for infinite digraphs?
+\item What is the complexity of deciding whether $(G,s,t)$ has a split in an arbitrary digraph?
+\end{enumerate}
+
+\appendix
+
+\section{The Lean file}\label{sec:lean}
+
+The formal proof is one Lean~4 file, \texttt{lean/TwoWalkers.lean}, distributed with this paper at
+\begin{center}
+\url{https://github.com/jkivilin/pequalnp-related-findings}
+\end{center}
+in the directory \texttt{two-disjoint-endless-walks}. It imports only Mathlib and was checked with Lean~4.36.0 and Mathlib
+revision \texttt{fc4f59e577fe}.
+Its final theorem is Theorem~\ref{thm:main} in the following form: for every list $N$ of lists of
+natural numbers such that each entry of $N[w]$ is smaller than the length of $N$, and such that
+each $N[w]$ contains three different numbers other than $w$, and for all $u \ne v$ below the
+length of $N$, there are sequences $p,q$ of natural numbers with $p_0=u$, $q_0=v$,
+$p_{i+1} \in N[p_i]$ and $q_{i+1} \in N[q_i]$ for all $i$, and $p_i \ne q_j$ for all $i,j$.
+The file contains no \texttt{sorry}, and the command \texttt{\#print axioms} reports only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. To check it, run \texttt{lake build} in the directory \texttt{lean};
+the last line of the file prints the axioms.
+
+Table~\ref{tab:lean} relates the statements of this paper to the names in the file. The paper's
+proofs of Lemma~\ref{lem:11.6} and of some steps of Sections~\ref{sec:9} and~\ref{sec:10} are
+shorter than the formal ones but follow the same steps.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.36\textwidth}p{0.6\textwidth}@{}}
+\toprule
+Paper & Lean name\\
+\midrule
+digraph with out-degrees at least 3; split & \texttt{Gr}, \texttt{Split}\\
+smallest counterexample (Section~\ref{sec:2}) & \texttt{Min}; \texttt{all\_split}, \texttt{no\_min}\\
+Theorem~\ref{thm:main}, walks & \texttt{row}, \texttt{exists\_walk}; \texttt{L\_lib\_26158}\\
+rule 2, (\ref{cl:2.3}) & \texttt{Min.rule2}\\
+Lemma~\ref{lem:3.1} & \texttt{cover}, \texttt{Min.cover}, \texttt{Min.cover\_Z}\\
+Lemma~\ref{lem:3.2} & \texttt{Min.set\_rule}\\
+Lemma~\ref{lem:4.1} & \texttt{dominator}\\
+Lemma~\ref{lem:4.2} & \texttt{menger}, \texttt{menger\_rel}\\
+Lemma~\ref{lem:5.1} & \texttt{both\_shared}, \texttt{split\_of\_homes}\\
+closure, 2-closed & \texttt{Cl}, \texttt{TwoClosed}\\
+Lemmas~\ref{lem:6.1}, \ref{lem:6.2} & \texttt{Min.lemmaQ}, \texttt{Min.Qstar}\\
+the set $B$; Theorem~\ref{lem:7.1} & \texttt{IsB}; \texttt{structure\_theorem}, \texttt{CaseN}, \texttt{CaseE}\\
+Section~\ref{sec:8} & \texttt{caseE\_none\_shared}\\
+Section~\ref{sec:9} & \texttt{caseE\_one\_shared}, \texttt{E1}\\
+Section~\ref{sec:10} & \texttt{Shape.impossible}\\
+Lemma~\ref{lem:11.1}; the set $K$ & \texttt{exists\_closed\_J}; \texttt{KC}, \texttt{NK}\\
+Lemma~\ref{lem:11.2} & \texttt{KC.inj}, \texttt{KC.uniq}, \texttt{NK.pred}, \texttt{NK.all\_of\_pred}\\
+Lemma~\ref{lem:11.3}; (C1)--(C3) & \texttt{ord\_meets}, \texttt{NK.offK}; \texttt{NK.cov1}, \texttt{NK.cov2}, \texttt{NK.cov3}\\
+Lemma~\ref{lem:11.4} & \texttt{NK.nonspecial\_all}\\
+(F1)--(F3) & \texttt{NK0.toK}, \texttt{NK0.n3}, \texttt{NK0.spare\_back}, \texttt{NK0.point\_back}\\
+Lemma~\ref{lem:11.5} & \texttt{NK0.special\_off}\\
+Lemma~\ref{lem:11.6} & \texttt{NK0.one\_off}, \texttt{NK0.pp}, \texttt{NK0.two\_off}, \texttt{NK0.K\_special}\\
+Lemma~\ref{lem:11.7} & \texttt{NK0.four\_split}\\
+Lemma~\ref{lem:11.8} & \texttt{NK1.special\_off}\\
+Lemma~\ref{lem:11.9} & \texttt{NK1.s1}, \texttt{NK1.s2\_ds}, \texttt{NK1.s2}, \texttt{NK1.s3}\\
+Lemma~\ref{lem:11.10} & \texttt{NK1.four\_split}\\
+Case N & \texttt{caseN\_none\_shared}, \texttt{caseN\_one\_shared}\\
+\bottomrule
+\end{tabular}
+\caption{From the paper to the Lean file.}
+\label{tab:lean}
+\end{table}
+
+\begin{thebibliography}{99}
+\bibitem{A06} N. Alon, Splitting digraphs, \emph{Combin. Probab. Comput.} 15 (2006), 933--937.
+\bibitem{BC18} J. Bang-Jensen and T. M. Christiansen, Degree constrained 2-partitions of semicomplete digraphs, \emph{Theoret. Comput. Sci.} 746 (2018), 112--123.
+\bibitem{BH16} J. Bang-Jensen and F. Havet, Finding good 2-partitions of digraphs I. Hereditary properties, \emph{Theoret. Comput. Sci.} 636 (2016), 85--94.
+\bibitem{BK11} J. Bang-Jensen and M. Kriesell, On the problem of finding disjoint cycles and dicycles in a digraph, \emph{Combinatorica} 31 (2011), 639--668.
+\bibitem{BT81} J.-C. Bermond and C. Thomassen, Cycles in digraphs -- a survey, \emph{J. Graph Theory} 5 (1981), 1--43.
+\bibitem{LPR} J. Lewandowski, J. Polcyn and C. Reiher, Two disjoint cycles in digraphs, arXiv:2205.10826.
+\bibitem{LPS09} N. Lichiardopol, A. P\'or and J.-S. Sereni, A step toward the Bermond--Thomassen conjecture about disjoint cycles in digraphs, \emph{SIAM J. Discrete Math.} 23 (2009), 979--992.
+\bibitem{McC93} W. McCuaig, Intercyclic digraphs, in: \emph{Graph Structure Theory} (Seattle, 1991), Contemp. Math. 147, Amer. Math. Soc., 1993, 203--245.
+\bibitem{T83} C. Thomassen, Disjoint cycles in digraphs, \emph{Combinatorica} 3 (1983), 393--396.
+\bibitem{T91} C. Thomassen, Highly connected non-2-linked digraphs, \emph{Combinatorica} 11 (1991), 393--395.
+\end{thebibliography}
+
+\end{document}
