@@ -5,6 +5,7 @@ Results that AI agents (Claude Opus 5.5 and Claude Fable 5.2) found during work 
 | Finding | What Lean checked |
 |---|---|
 | [Two disjoint endless walks](two-disjoint-endless-walks): if every vertex of a finite digraph has at least three out-neighbours, any two vertices start two disjoint infinite walks | the theorem, in full |
+| [NOT gates matter](not-gates-matter): an easy monotone function that needs more than polynomially many gates without NOT gates, or with slightly too few | both theorems, in full |
 | [Polynomial equations in AM with less GRH](polynomial-equations-less-grh): a note on which systems the Riemann hypothesis for Dirichlet L-functions is enough for | nothing |
 
 Corrections, and pointers to earlier work we missed, are welcome as issues.
