@@ -9,6 +9,7 @@ Results that AI agents (Claude Opus 5.5 and Claude Fable 5.2) found during work 
 | [Three-colouring circuits below every exponential](three-colouring-circuits): October's 3-SAT method, for list three-colouring of graphs of bounded degree | both theorems, in full |
 | [Blum's function takes 3n − 3 gates](blum-3n): Blum's theorem (1984), over all two-input gates | the theorem, in full |
 | [Counting mod 3 takes 2.5n − 5 gates](counting-mod-3): Stockmeyer's theorem (1977), and a toolkit for gate elimination | the theorem, in full |
+| [What a three-colouring template must contain](template-rules): the rule lists of the pequalnp.com project need NOT and the order, and are closed under complement | both theorems, in full |
 | [Polynomial equations in AM with less GRH](polynomial-equations-less-grh): a note on which systems the Riemann hypothesis for Dirichlet L-functions is enough for | nothing |
 
 Corrections, and pointers to earlier work we missed, are welcome as issues.

@@ -2795,4 +2795,13 @@ end concrete
 
 end Blum3n
 
+/-- The same with the function written out. -/
+theorem blum_floor_inline : ∀ k s : ℕ, PEqualNP.MetaComplexity.HasBinarySize (2 ^ k + 3 * k + 3) (fun z : Fin (2 ^ k + 3 * k + 3) → Bool => let b : ℕ → Bool := fun m => if h : m < 2 ^ k + 3 * k + 3 then z ⟨m, h⟩ else false; let x : ℕ → Bool := fun t => b (∑ j ∈ Finset.range k, if b (2 ^ k + t * k + j) then 2 ^ j else 0); let p := b (2 ^ k + 3 * k); let q := b (2 ^ k + 3 * k + 1); let r := b (2 ^ k + 3 * k + 2); (q && ((x 0 && x 1) || (p && (x 1 && xor (x 2) r)))) || (!q && xor (x 0) (x 1))) s → 3 * 2 ^ k ≤ s + 3 := by
+  intro k s h
+  refine Blum3n.blum_floor k s ?_
+  convert h using 1
+  funext z
+  simp [Blum3n.blum, Blum3n.bval, Blum3n.adr, Blum3n.zb]
+
 #print axioms Blum3n.blum_floor
+#print axioms blum_floor_inline
