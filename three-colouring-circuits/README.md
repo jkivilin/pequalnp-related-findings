@@ -23,7 +23,7 @@ What is here is an independent Lean proof of the circuit form for three-colourin
 
 ## What NOT gates buy here
 
-For a fixed graph, the function in `T1` and `T4` is monotone in the lists, yet the formulas use NOT. Without it, formulas need 2^(cn) leaves on some graphs of bounded degree: a reduction from a theorem of Pitassi and Robere, on paper, in [without-not.md](without-not.md). Larger gaps of this kind are known for other functions. For circuits the question is open.
+For a fixed graph, the function in `T1` and `T4` is monotone in the lists, yet the formulas use NOT. Without it, formulas need 2^(cn) leaves on some graphs of bounded degree: a reduction from a theorem of Pitassi and Robere, on paper, in [without-not.md](without-not.md). Larger gaps of this kind are known for other functions. For circuits the question is open, but one route is closed. **`slice_colouring`:** on the lists with exactly w allowed pairs (false below, true above), the function has circuits *without* NOT of at most 2C · 2^(n/k) + 14(3n)³ gates. This follows from `T1` and Berkowitz's theorem on slice functions ([slice-functions](../slice-functions)). So a lower bound of 2^(cn) for monotone circuits cannot come from a single slice.
 
 ## Checking it
 
