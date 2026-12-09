@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-The circuit definitions that follow are those of the pequalnp.com project
+The circuit and formula definitions that follow are those of the pequalnp.com project
 (github.com/open-goat/pequalnp-proofs, Apache 2.0).
 -/
 
@@ -74,6 +74,33 @@ does not exist reads `false`, so the constant `false` has size zero. -/
 def HasCircuitSize (n : ℕ) (f : (Fin n → Bool) → Bool) (s : ℕ) : Prop :=
   ∃ C : PEqualNP.CircuitLowerBounds.Circuit,
     FanInTwo C ∧ C.size ≤ s ∧ ∀ x : Fin n → Bool, C.eval (List.ofFn x) = f x
+
+end PEqualNP.MetaComplexity
+
+namespace PEqualNP.MetaComplexity
+
+/-- A de Morgan formula on `n` inputs: a literal `lit i b` (the input `i` when `b` is true, its
+negation when `b` is false), or the AND or the OR of two formulas. -/
+inductive DMFormula (n : ℕ) : Type
+  | lit : Fin n → Bool → DMFormula n
+  | and : DMFormula n → DMFormula n → DMFormula n
+  | or : DMFormula n → DMFormula n → DMFormula n
+
+/-- The value of a formula at the input `x`. -/
+def DMFormula.eval {n : ℕ} : DMFormula n → (Fin n → Bool) → Bool
+  | DMFormula.lit i b, x => if b then x i else !x i
+  | DMFormula.and φ ψ, x => φ.eval x && ψ.eval x
+  | DMFormula.or φ ψ, x => φ.eval x || ψ.eval x
+
+/-- The number of leaves of a formula, every occurrence of a literal counted. -/
+def DMFormula.leaves {n : ℕ} : DMFormula n → ℕ
+  | DMFormula.lit _ _ => 1
+  | DMFormula.and φ ψ => φ.leaves + ψ.leaves
+  | DMFormula.or φ ψ => φ.leaves + ψ.leaves
+
+/-- `f` is computed by a de Morgan formula with at most `s` leaves. -/
+def HasLeafSize (n : ℕ) (f : (Fin n → Bool) → Bool) (s : ℕ) : Prop :=
+  ∃ φ : DMFormula n, φ.leaves ≤ s ∧ ∀ x : Fin n → Bool, φ.eval x = f x
 
 end PEqualNP.MetaComplexity
 
@@ -4948,7 +4975,1060 @@ theorem T1 (D k : ℕ) (hk : 1 ≤ k) : ∃ C : ℕ, ∀ (n : ℕ) (G : SimpleGr
 end t1
 
 
+
+/-!
+# Formulas with values in a small field as De Morgan formulas (Spira's balancing)
+-/
+
+
+
+open PEqualNP.MetaComplexity
+
+section leafsize
+
+variable {N : ℕ}
+
+theorem hls_mono {f : BFn N} {s s' : ℕ} (h : HasLeafSize N f s) (hs : s ≤ s') : HasLeafSize N f s' := by
+  obtain ⟨φ, h1, h2⟩ := h
+  exact ⟨φ, le_trans h1 hs, h2⟩
+
+theorem hls_and {f g : BFn N} {s t : ℕ} (hf : HasLeafSize N f s) (hg : HasLeafSize N g t) :
+    HasLeafSize N (fun L => f L && g L) (s + t) := by
+  obtain ⟨φ, h1, h2⟩ := hf
+  obtain ⟨ψ, h3, h4⟩ := hg
+  exact ⟨DMFormula.and φ ψ, Nat.add_le_add h1 h3, fun x => by simp [DMFormula.eval, h2, h4]⟩
+
+theorem hls_or {f g : BFn N} {s t : ℕ} (hf : HasLeafSize N f s) (hg : HasLeafSize N g t) :
+    HasLeafSize N (fun L => f L || g L) (s + t) := by
+  obtain ⟨φ, h1, h2⟩ := hf
+  obtain ⟨ψ, h3, h4⟩ := hg
+  exact ⟨DMFormula.or φ ψ, Nat.add_le_add h1 h3, fun x => by simp [DMFormula.eval, h2, h4]⟩
+
+theorem hls_const (i0 : Fin N) (b : Bool) : HasLeafSize N (fun _ => b) 2 := by
+  cases b
+  · exact ⟨DMFormula.and (DMFormula.lit i0 true) (DMFormula.lit i0 false), le_rfl, fun x => by
+      simp [DMFormula.eval]⟩
+  · exact ⟨DMFormula.or (DMFormula.lit i0 true) (DMFormula.lit i0 false), le_rfl, fun x => by
+      simp [DMFormula.eval]⟩
+
+theorem hls_lit (i : Fin N) (b : Bool) : HasLeafSize N (fun L => if b then L i else !L i) 1 :=
+  ⟨DMFormula.lit i b, le_rfl, fun x => rfl⟩
+
+/-- The OR over a list of functions. -/
+theorem hls_any {β : Type} (i0 : Fin N) (l : List β) (f : β → BFn N) (s : ℕ) (hs : 2 ≤ s)
+    (h : ∀ b ∈ l, HasLeafSize N (f b) s) :
+    HasLeafSize N (fun L => l.any fun b => f b L) ((l.length + 1) * s) := by
+  induction l with
+  | nil => exact hls_mono (hls_const i0 false) (by simpa using hs)
+  | cons a l ih =>
+    have h1 := h a (by simp)
+    have h2 := ih (fun b hb => h b (by simp [hb]))
+    refine hls_mono (hls_or h1 h2) ?_
+    simp only [List.length_cons]
+    nlinarith
+
+end leafsize
+
+section spira
+
+variable {σ : Type}
+
+/-- The number of leaves. -/
+def Formula.lv : Formula σ → ℕ
+  | .var _ => 1
+  | .const _ _ => 1
+  | .add a b => a.lv + b.lv
+  | .mul a b => a.lv + b.lv
+
+theorem Formula.lv_pos (p : Formula σ) : 1 ≤ p.lv := by
+  induction p with
+  | var i => exact le_rfl
+  | const m e => exact le_rfl
+  | add a b iha ihb => show 1 ≤ a.lv + b.lv; omega
+  | mul a b iha ihb => show 1 ≤ a.lv + b.lv; omega
+
+theorem Formula.lv_le_size (p : Formula σ) : p.lv ≤ p.size := by
+  induction p with
+  | var i => exact le_rfl
+  | const m e => exact le_rfl
+  | add a b iha ihb => show a.lv + b.lv ≤ a.size + b.size + 1; omega
+  | mul a b iha ihb => show a.lv + b.lv ≤ a.size + b.size + 1; omega
+
+/-- The same formula with one more variable, the hole. -/
+def Formula.lift : Formula σ → Formula (Option σ)
+  | .var i => .var (some i)
+  | .const m e => .const m e
+  | .add a b => .add a.lift b.lift
+  | .mul a b => .mul a.lift b.lift
+
+theorem Formula.lift_lv (p : Formula σ) : p.lift.lv = p.lv := by
+  induction p with
+  | var i => rfl
+  | const m e => rfl
+  | add a b iha ihb => show a.lift.lv + b.lift.lv = a.lv + b.lv; rw [iha, ihb]
+  | mul a b iha ihb => show a.lift.lv + b.lift.lv = a.lv + b.lv; rw [iha, ihb]
+
+theorem Formula.lift_eval {R : Type} [CommRing R] [Invertible (2 : R)] (p : Formula σ) (y : Option σ → R) :
+    p.lift.eval y = p.eval (fun i => y (some i)) := by
+  induction p with
+  | var i => rfl
+  | const m e => rfl
+  | add a b iha ihb => show a.lift.eval y + b.lift.eval y = _; rw [iha, ihb]; rfl
+  | mul a b iha ihb => show a.lift.eval y * b.lift.eval y = _; rw [iha, ihb]; rfl
+
+/-- The hole filled with a constant. -/
+def Formula.plug (b : ℤ) : Formula (Option σ) → Formula σ
+  | .var none => .const b 0
+  | .var (some i) => .var i
+  | .const m e => .const m e
+  | .add a c => .add (a.plug b) (c.plug b)
+  | .mul a c => .mul (a.plug b) (c.plug b)
+
+theorem Formula.plug_lv (b : ℤ) (p : Formula (Option σ)) : (p.plug b).lv = p.lv := by
+  induction p with
+  | var i => cases i <;> rfl
+  | const m e => rfl
+  | add a c iha ihc => show (a.plug b).lv + (c.plug b).lv = a.lv + c.lv; rw [iha, ihc]
+  | mul a c iha ihc => show (a.plug b).lv + (c.plug b).lv = a.lv + c.lv; rw [iha, ihc]
+
+theorem Formula.plug_eval {R : Type} [CommRing R] [Invertible (2 : R)] (b : ℤ) (p : Formula (Option σ))
+    (x : σ → R) : (p.plug b).eval x = p.eval (fun o => o.elim (b : R) x) := by
+  induction p with
+  | var i =>
+    cases i
+    · show (b : R) * ⅟2 ^ 0 = (b : R)
+      simp
+    · rfl
+  | const m e => rfl
+  | add a c iha ihc => show (a.plug b).eval x + (c.plug b).eval x = _; rw [iha, ihc]; rfl
+  | mul a c iha ihc => show (a.plug b).eval x * (c.plug b).eval x = _; rw [iha, ihc]; rfl
+
+/-- A subformula with more than `t / 2` and at most `t` leaves, and the rest with a hole in its place. -/
+theorem Formula.split (p : Formula σ) (t : ℕ) (ht : 1 ≤ t) (h : t < p.lv) :
+    ∃ (c : Formula (Option σ)) (g : Formula σ), g.lv ≤ t ∧ t < 2 * g.lv ∧ c.lv + g.lv = p.lv + 1 ∧
+      ∀ (R : Type) [CommRing R] [Invertible (2 : R)] (x : σ → R),
+        p.eval x = c.eval (fun o => o.elim (g.eval x) x) := by
+  induction p with
+  | var i => exact absurd h (by show ¬ t < 1; omega)
+  | const m e => exact absurd h (by show ¬ t < 1; omega)
+  | add a b iha ihb =>
+    have hlv : (Formula.add a b).lv = a.lv + b.lv := rfl
+    rw [hlv] at h ⊢
+    by_cases hab : b.lv ≤ a.lv
+    · by_cases hat : a.lv ≤ t
+      · refine ⟨.add (.var none) b.lift, a, hat, by omega, ?_, fun R _ _ x => ?_⟩
+        · show 1 + b.lift.lv + a.lv = _; rw [Formula.lift_lv]; omega
+        · show a.eval x + b.eval x = a.eval x + b.lift.eval _
+          rw [Formula.lift_eval]; rfl
+      · obtain ⟨c, g, h1, h2, h3, h4⟩ := iha (by omega)
+        refine ⟨.add c b.lift, g, h1, h2, ?_, fun R _ _ x => ?_⟩
+        · show c.lv + b.lift.lv + g.lv = _; rw [Formula.lift_lv]; omega
+        · show a.eval x + b.eval x = c.eval _ + b.lift.eval _
+          rw [Formula.lift_eval, h4 R x]; rfl
+    · by_cases hbt : b.lv ≤ t
+      · refine ⟨.add a.lift (.var none), b, hbt, by omega, ?_, fun R _ _ x => ?_⟩
+        · show a.lift.lv + 1 + b.lv = _; rw [Formula.lift_lv]; omega
+        · show a.eval x + b.eval x = a.lift.eval _ + b.eval x
+          rw [Formula.lift_eval]; rfl
+      · obtain ⟨c, g, h1, h2, h3, h4⟩ := ihb (by omega)
+        refine ⟨.add a.lift c, g, h1, h2, ?_, fun R _ _ x => ?_⟩
+        · show a.lift.lv + c.lv + g.lv = _; rw [Formula.lift_lv]; omega
+        · show a.eval x + b.eval x = a.lift.eval _ + c.eval _
+          rw [Formula.lift_eval, h4 R x]; rfl
+  | mul a b iha ihb =>
+    have hlv : (Formula.mul a b).lv = a.lv + b.lv := rfl
+    rw [hlv] at h ⊢
+    by_cases hab : b.lv ≤ a.lv
+    · by_cases hat : a.lv ≤ t
+      · refine ⟨.mul (.var none) b.lift, a, hat, by omega, ?_, fun R _ _ x => ?_⟩
+        · show 1 + b.lift.lv + a.lv = _; rw [Formula.lift_lv]; omega
+        · show a.eval x * b.eval x = a.eval x * b.lift.eval _
+          rw [Formula.lift_eval]; rfl
+      · obtain ⟨c, g, h1, h2, h3, h4⟩ := iha (by omega)
+        refine ⟨.mul c b.lift, g, h1, h2, ?_, fun R _ _ x => ?_⟩
+        · show c.lv + b.lift.lv + g.lv = _; rw [Formula.lift_lv]; omega
+        · show a.eval x * b.eval x = c.eval _ * b.lift.eval _
+          rw [Formula.lift_eval, h4 R x]; rfl
+    · by_cases hbt : b.lv ≤ t
+      · refine ⟨.mul a.lift (.var none), b, hbt, by omega, ?_, fun R _ _ x => ?_⟩
+        · show a.lift.lv + 1 + b.lv = _; rw [Formula.lift_lv]; omega
+        · show a.eval x * b.eval x = a.lift.eval _ * b.eval x
+          rw [Formula.lift_eval]; rfl
+      · obtain ⟨c, g, h1, h2, h3, h4⟩ := ihb (by omega)
+        refine ⟨.mul a.lift c, g, h1, h2, ?_, fun R _ _ x => ?_⟩
+        · show a.lift.lv + c.lv + g.lv = _; rw [Formula.lift_lv]; omega
+        · show a.eval x * b.eval x = a.lift.eval _ * c.eval _
+          rw [Formula.lift_eval, h4 R x]; rfl
+
+end spira
+
+
+
+
+open PEqualNP.MetaComplexity
+
+section ind
+
+variable {q : ℕ} [Fact q.Prime] [Invertible (2 : ZMod q)] {N : ℕ}
+
+/-- Every indicator `F = a` has a De Morgan formula with at most `s` leaves. -/
+def IndL (F : (Fin N → Bool) → ZMod q) (s : ℕ) : Prop :=
+  ∀ a : ZMod q, HasLeafSize N (fun L => decide (F L = a)) s
+
+omit [Invertible (2 : ZMod q)] in
+theorem IndL.mono {F : (Fin N → Bool) → ZMod q} {s s' : ℕ} (h : IndL F s) (hs : s ≤ s') : IndL F s' :=
+  fun a => hls_mono (h a) hs
+
+omit [Invertible (2 : ZMod q)] in
+theorem ind_const (i0 : Fin N) (c : ZMod q) : IndL (fun _ : Fin N → Bool => c) 2 :=
+  fun a => hls_const i0 (decide (c = a))
+
+omit [Invertible (2 : ZMod q)] in
+theorem ind_addc (b : ZMod q) {G : (Fin N → Bool) → ZMod q} {s : ℕ} (h : IndL G s) :
+    IndL (fun L => b + G L) s := by
+  intro a
+  have e : (fun L => decide (b + G L = a)) = fun L => decide (G L = a - b) := by
+    funext L
+    exact decide_eq_decide.2 eq_sub_iff_add_eq'.symm
+  rw [e]
+  exact h (a - b)
+
+omit [Invertible (2 : ZMod q)] in
+theorem ind_mulc (i0 : Fin N) (b : ZMod q) {G : (Fin N → Bool) → ZMod q} {s : ℕ} (h : IndL G s)
+    (hs : 2 ≤ s) : IndL (fun L => b * G L) s := by
+  intro a
+  by_cases hb : b = 0
+  · have e : (fun L => decide (b * G L = a)) = fun _ => decide ((0 : ZMod q) = a) := by
+      funext L
+      rw [hb, zero_mul]
+    rw [e]
+    exact hls_mono (hls_const i0 _) hs
+  · have e : (fun L => decide (b * G L = a)) = fun L => decide (G L = b⁻¹ * a) := by
+      funext L
+      exact decide_eq_decide.2 (eq_inv_mul_iff_mul_eq₀ hb).symm
+    rw [e]
+    exact h _
+
+omit [Invertible (2 : ZMod q)] in
+/-- Spira's step: `F` is a function of `g` and of the input. -/
+theorem ind_comb (i0 : Fin N) (g : (Fin N → Bool) → ZMod q) (Fb : ZMod q → (Fin N → Bool) → ZMod q)
+    (F : (Fin N → Bool) → ZMod q) (hF : ∀ L, F L = Fb (g L) L) {s1 s2 : ℕ} (hg : IndL g s1)
+    (hb : ∀ b, IndL (Fb b) s2) (hs : 2 ≤ s1 + s2) : IndL F ((q + 1) * (s1 + s2)) := by
+  intro a
+  have e : (fun L => decide (F L = a)) = fun L => (Finset.univ : Finset (ZMod q)).toList.any
+      fun b => decide (g L = b) && decide (Fb b L = a) := by
+    funext L
+    rw [Bool.eq_iff_iff, decide_eq_true_eq, List.any_eq_true]
+    constructor
+    · intro h
+      exact ⟨g L, by simp, by simp [← hF, h]⟩
+    · rintro ⟨b, -, hb'⟩
+      rw [Bool.and_eq_true, decide_eq_true_eq, decide_eq_true_eq] at hb'
+      rw [hF, hb'.1]
+      exact hb'.2
+  rw [e]
+  have hlen : (Finset.univ : Finset (ZMod q)).toList.length = q := by
+    rw [Finset.length_toList, Finset.card_univ, ZMod.card]
+  have := hls_any i0 (Finset.univ : Finset (ZMod q)).toList
+    (fun b L => decide (g L = b) && decide (Fb b L = a)) (s1 + s2) hs
+    (fun b _ => hls_and (hg b) (hb b a))
+  rw [hlen] at this
+  exact this
+
+variable {σ : Type}
+
+/-- Without balancing: at most `(2 (q + 1)) ^ leaves`. -/
+theorem ind_direct (i0 : Fin N) (X : (Fin N → Bool) → σ → ZMod q) (hX : ∀ i, IndL (fun L => X L i) 2) :
+    ∀ p : Formula σ, IndL (fun L => p.eval (X L)) ((2 * (q + 1)) ^ p.lv) := by
+  have hK : 2 ≤ 2 * (q + 1) := by omega
+  have hpow : ∀ j : ℕ, 1 ≤ j → 2 * (q + 1) ≤ (2 * (q + 1)) ^ j := fun j hj => by
+    calc 2 * (q + 1) = (2 * (q + 1)) ^ 1 := (pow_one _).symm
+      _ ≤ (2 * (q + 1)) ^ j := Nat.pow_le_pow_right (by omega) hj
+  have key : ∀ x y : ℕ, 2 * (q + 1) ≤ x → 2 * (q + 1) ≤ y → (q + 1) * (x + y) ≤ x * y := by
+    intro x y hx hy
+    nlinarith [Nat.mul_le_mul_left x hy, Nat.mul_le_mul_right y hx]
+  intro p
+  induction p with
+  | var i => exact (hX i).mono (le_trans hK (hpow 1 le_rfl))
+  | const m e => exact (ind_const i0 _).mono (le_trans hK (hpow 1 le_rfl))
+  | add a b iha ihb =>
+    have h := ind_comb i0 (fun L => a.eval (X L)) (fun c L => c + b.eval (X L))
+      (fun L => (Formula.add a b).eval (X L)) (fun L => rfl) iha (fun c => ind_addc c ihb) (by
+        have := hpow a.lv a.lv_pos; omega)
+    refine h.mono ?_
+    show _ ≤ (2 * (q + 1)) ^ (a.lv + b.lv)
+    rw [pow_add]
+    exact key _ _ (hpow _ a.lv_pos) (hpow _ b.lv_pos)
+  | mul a b iha ihb =>
+    have h := ind_comb i0 (fun L => a.eval (X L)) (fun c L => c * b.eval (X L))
+      (fun L => (Formula.mul a b).eval (X L)) (fun L => rfl) iha
+      (fun c => ind_mulc i0 c ihb (le_trans hK (hpow _ b.lv_pos))) (by
+        have := hpow a.lv a.lv_pos; omega)
+    refine h.mono ?_
+    show _ ≤ (2 * (q + 1)) ^ (a.lv + b.lv)
+    rw [pow_add]
+    exact key _ _ (hpow _ a.lv_pos) (hpow _ b.lv_pos)
+
+/-- The numbers of leaves that depth `d` of balancing can handle. -/
+def Nd : ℕ → ℕ
+  | 0 => 4
+  | d + 1 => (3 * Nd d - 1) / 2
+
+theorem Nd_ge (d : ℕ) : 4 ≤ Nd d := by
+  induction d with
+  | zero => exact le_rfl
+  | succ d ih => show 4 ≤ (3 * Nd d - 1) / 2; omega
+
+theorem Nd_grow (d : ℕ) : 4 * 5 ^ d ≤ 4 ^ d * Nd d := by
+  induction d with
+  | zero => simp [Nd]
+  | succ d ih =>
+    have h4 := Nd_ge d
+    have h2 : 5 * Nd d ≤ 4 * Nd (d + 1) := by
+      show 5 * Nd d ≤ 4 * ((3 * Nd d - 1) / 2)
+      omega
+    calc 4 * 5 ^ (d + 1) = 5 * (4 * 5 ^ d) := by ring
+      _ ≤ 5 * (4 ^ d * Nd d) := Nat.mul_le_mul_left _ ih
+      _ = 4 ^ d * (5 * Nd d) := by ring
+      _ ≤ 4 ^ d * (4 * Nd (d + 1)) := Nat.mul_le_mul_left _ h2
+      _ = 4 ^ (d + 1) * Nd (d + 1) := by ring
+
+/-- **Balancing.** A formula with at most `Nd d` leaves: every indicator has at most
+`(2 (q + 1)) ^ (4 + d)` leaves. -/
+theorem spira (i0 : Fin N) (X : (Fin N → Bool) → σ → ZMod q) (hX : ∀ i, IndL (fun L => X L i) 2) :
+    ∀ d : ℕ, ∀ p : Formula σ, p.lv ≤ Nd d → IndL (fun L => p.eval (X L)) ((2 * (q + 1)) ^ (4 + d)) := by
+  intro d
+  induction d with
+  | zero =>
+    intro p hp
+    exact (ind_direct i0 X hX p).mono (Nat.pow_le_pow_right (by omega) hp)
+  | succ d ih =>
+    intro p hp
+    by_cases hsmall : p.lv ≤ Nd d
+    · exact (ih p hsmall).mono (Nat.pow_le_pow_right (by omega) (by omega))
+    · have h4 := Nd_ge d
+      obtain ⟨c, g, h1, h2, h3, h5⟩ := p.split (Nd d) (by omega) (by omega)
+      have hc : c.lv ≤ Nd d := by
+        have : p.lv ≤ (3 * Nd d - 1) / 2 := hp
+        omega
+      have hF : ∀ L, p.eval (X L) = (c.plug ((g.eval (X L)).val : ℤ)).eval (X L) := by
+        intro L
+        rw [Formula.plug_eval, h5 (ZMod q) (X L)]
+        congr 1
+        funext o
+        cases o
+        · show g.eval (X L) = (((g.eval (X L)).val : ℤ) : ZMod q)
+          simp
+        · rfl
+      have h := ind_comb i0 (fun L => g.eval (X L)) (fun b L => (c.plug (b.val : ℤ)).eval (X L))
+        (fun L => p.eval (X L)) hF (ih g h1)
+        (fun b => ih _ (by rw [Formula.plug_lv]; exact hc)) (by
+          have : 2 ≤ (2 * (q + 1)) ^ (4 + d) := by
+            calc 2 ≤ 2 * (q + 1) := by omega
+              _ = (2 * (q + 1)) ^ 1 := (pow_one _).symm
+              _ ≤ (2 * (q + 1)) ^ (4 + d) := Nat.pow_le_pow_right (by omega) (by omega)
+          omega)
+      refine h.mono (le_of_eq ?_)
+      rw [show 4 + (d + 1) = (4 + d) + 1 by ring, pow_succ]
+      ring
+
+end ind
+
+
+/-!
+# A covering lemma: few points that are good for every element of a set
+-/
+
+
+
+open Finset
+
+section cover
+
+variable {Λ Ω : Type} [Fintype Ω] [DecidableEq Λ] [DecidableEq Ω] (good : Λ → Ω → Prop)
+  [∀ a b, Decidable (good a b)]
+
+/-- If every element has at least a `1 / r` part of the points good, some point is good for a `1 / r`
+part of the elements. -/
+theorem pick (r : ℕ) (A : Finset Λ) (hA : A.Nonempty) [Nonempty Ω]
+    (h : ∀ a ∈ A, Fintype.card Ω ≤ r * (univ.filter (fun b => good a b)).card) :
+    ∃ b : Ω, A.card ≤ r * (A.filter (fun a => good a b)).card := by
+  by_contra hno
+  push_neg at hno
+  have h1 : ∑ b : Ω, (A.filter (fun a => good a b)).card = ∑ a ∈ A, (univ.filter (fun b => good a b)).card := by
+    simp only [Finset.card_filter]
+    exact Finset.sum_comm
+  have h2 : ∑ b : Ω, r * (A.filter (fun a => good a b)).card < ∑ _b : Ω, A.card :=
+    Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty (fun b _ => hno b)
+  have h3 : ∑ _a ∈ A, Fintype.card Ω ≤ ∑ a ∈ A, r * (univ.filter (fun b => good a b)).card :=
+    Finset.sum_le_sum h
+  rw [← Finset.mul_sum, h1, Finset.mul_sum] at h2
+  rw [Finset.sum_const, smul_eq_mul] at h2 h3
+  rw [Finset.card_univ] at h2
+  have : A.card * Fintype.card Ω = Fintype.card Ω * A.card := Nat.mul_comm _ _
+  omega
+
+/-- After `i` points the elements not yet served are at most a `((r - 1) / r) ^ i` part. -/
+theorem shrink (r : ℕ) (hr : 1 ≤ r) [Nonempty Ω] (A : Finset Λ)
+    (h : ∀ a ∈ A, Fintype.card Ω ≤ r * (univ.filter (fun b => good a b)).card) :
+    ∀ i : ℕ, ∃ W : Finset Ω, W.card ≤ i ∧
+      r ^ i * (A.filter (fun a => ∀ b ∈ W, ¬ good a b)).card ≤ (r - 1) ^ i * A.card := by
+  intro i
+  induction i with
+  | zero =>
+    refine ⟨∅, le_rfl, ?_⟩
+    simp
+  | succ i ih =>
+    obtain ⟨W, hW, hle⟩ := ih
+    by_cases hne : (A.filter (fun a => ∀ b ∈ W, ¬ good a b)).Nonempty
+    · obtain ⟨b, hb⟩ := pick good r _ hne (fun a ha => h a (Finset.mem_filter.1 ha).1)
+      refine ⟨insert b W, le_trans (Finset.card_insert_le _ _) (by omega), ?_⟩
+      have hsplit : A.filter (fun a => ∀ b' ∈ insert b W, ¬ good a b') =
+          (A.filter (fun a => ∀ b ∈ W, ¬ good a b)).filter (fun a => ¬ good a b) := by
+        ext a
+        simp only [Finset.mem_filter, Finset.mem_insert, forall_eq_or_imp]
+        tauto
+      have hcard : ((A.filter (fun a => ∀ b ∈ W, ¬ good a b)).filter (fun a => good a b)).card +
+          ((A.filter (fun a => ∀ b ∈ W, ¬ good a b)).filter (fun a => ¬ good a b)).card =
+          (A.filter (fun a => ∀ b ∈ W, ¬ good a b)).card := by
+        rw [← Finset.card_union_of_disjoint]
+        · congr 1
+          ext a
+          simp only [Finset.mem_union, Finset.mem_filter]
+          tauto
+        · rw [Finset.disjoint_left]
+          intro a h1 h2
+          exact (Finset.mem_filter.1 h2).2 (Finset.mem_filter.1 h1).2
+      rw [hsplit]
+      have h5 : r * ((A.filter (fun a => ∀ b ∈ W, ¬ good a b)).filter (fun a => ¬ good a b)).card ≤
+          (r - 1) * (A.filter (fun a => ∀ b ∈ W, ¬ good a b)).card := by
+        have e : r = (r - 1) + 1 := by omega
+        generalize ((A.filter (fun a => ∀ b ∈ W, ¬ good a b)).filter (fun a => ¬ good a b)).card = y at hcard ⊢
+        generalize ((A.filter (fun a => ∀ b ∈ W, ¬ good a b)).filter (fun a => good a b)).card = x at hcard hb
+        generalize (A.filter (fun a => ∀ b ∈ W, ¬ good a b)).card = z at hcard hb ⊢
+        subst hcard
+        nlinarith
+      calc r ^ (i + 1) * ((A.filter (fun a => ∀ b ∈ W, ¬ good a b)).filter (fun a => ¬ good a b)).card
+          = r ^ i * (r * ((A.filter (fun a => ∀ b ∈ W, ¬ good a b)).filter (fun a => ¬ good a b)).card) := by
+            ring
+        _ ≤ r ^ i * ((r - 1) * (A.filter (fun a => ∀ b ∈ W, ¬ good a b)).card) := Nat.mul_le_mul_left _ h5
+        _ = (r - 1) * (r ^ i * (A.filter (fun a => ∀ b ∈ W, ¬ good a b)).card) := by ring
+        _ ≤ (r - 1) * ((r - 1) ^ i * A.card) := Nat.mul_le_mul_left _ hle
+        _ = (r - 1) ^ (i + 1) * A.card := by ring
+    · rw [Finset.not_nonempty_iff_eq_empty] at hne
+      refine ⟨W, by omega, ?_⟩
+      rw [hne]
+      simp
+
+theorem two_pow_self (m : ℕ) : 2 * m ^ (m + 1) ≤ (m + 1) ^ (m + 1) := by
+  have key : ∀ k : ℕ, m ^ (k + 1) + k * m ^ k ≤ m * (m + 1) ^ k := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      calc m ^ (k + 1 + 1) + (k + 1) * m ^ (k + 1) ≤ (m + 1) * (m ^ (k + 1) + k * m ^ k) := by ring_nf; nlinarith [Nat.zero_le (k * m ^ k)]
+        _ ≤ (m + 1) * (m * (m + 1) ^ k) := Nat.mul_le_mul_left _ ih
+        _ = m * (m + 1) ^ (k + 1) := by ring
+  rcases Nat.eq_zero_or_pos m with h | h
+  · subst h; simp
+  · have h1 := key (m + 1)
+    have h2 : m * (2 * m ^ (m + 1)) ≤ m * (m + 1) ^ (m + 1) := by
+      calc m * (2 * m ^ (m + 1)) = m ^ (m + 1 + 1) + m * m ^ (m + 1) := by ring
+        _ ≤ m ^ (m + 1 + 1) + (m + 1) * m ^ (m + 1) := by nlinarith [Nat.zero_le (m ^ (m + 1))]
+        _ ≤ m * (m + 1) ^ (m + 1) := h1
+    exact Nat.le_of_mul_le_mul_left h2 h
+
+/-- **Covering.** Fewer than `2 ^ j` elements, each with a `1 / r` part of the points good: `r j` points
+serve them all. -/
+theorem cover (r : ℕ) (hr : 1 ≤ r) [Nonempty Ω] : ∀ (j : ℕ) (A : Finset Λ), A.card < 2 ^ j →
+    (∀ a ∈ A, Fintype.card Ω ≤ r * (univ.filter (fun b => good a b)).card) →
+    ∃ W : Finset Ω, W.card ≤ r * j ∧ ∀ a ∈ A, ∃ b ∈ W, good a b := by
+  intro j
+  induction j with
+  | zero =>
+    intro A hA _
+    have : A = ∅ := Finset.card_eq_zero.1 (by simpa using hA)
+    exact ⟨∅, by simp, fun a ha => by rw [this] at ha; exact absurd ha (Finset.notMem_empty _)⟩
+  | succ j ih =>
+    intro A hA h
+    obtain ⟨W1, hW1, hle⟩ := shrink good r hr A h r
+    have h2 := two_pow_self (r - 1)
+    have e : r - 1 + 1 = r := by omega
+    rw [e] at h2
+    have hpos : 0 < r ^ r := Nat.pow_pos (by omega)
+    have hhalf : 2 * (A.filter (fun a => ∀ b ∈ W1, ¬ good a b)).card ≤ A.card := by
+      have h3 : r ^ r * (2 * (A.filter (fun a => ∀ b ∈ W1, ¬ good a b)).card) ≤ r ^ r * A.card := by
+        calc r ^ r * (2 * (A.filter (fun a => ∀ b ∈ W1, ¬ good a b)).card)
+            = 2 * (r ^ r * (A.filter (fun a => ∀ b ∈ W1, ¬ good a b)).card) := by ring
+          _ ≤ 2 * ((r - 1) ^ r * A.card) := Nat.mul_le_mul_left _ hle
+          _ = (2 * (r - 1) ^ r) * A.card := by ring
+          _ ≤ r ^ r * A.card := Nat.mul_le_mul_right _ h2
+      exact Nat.le_of_mul_le_mul_left h3 hpos
+    obtain ⟨W2, hW2, hcov⟩ := ih (A.filter (fun a => ∀ b ∈ W1, ¬ good a b)) (by
+      rw [pow_succ] at hA; omega) (fun a ha => h a (Finset.mem_filter.1 ha).1)
+    refine ⟨W1 ∪ W2, le_trans (Finset.card_union_le _ _) (by rw [Nat.mul_succ]; omega), fun a ha => ?_⟩
+    by_cases hc : ∀ b ∈ W1, ¬ good a b
+    · obtain ⟨b, hb, hg⟩ := hcov a (Finset.mem_filter.2 ⟨ha, hc⟩)
+      exact ⟨b, Finset.mem_union_right _ hb, hg⟩
+    · push_neg at hc
+      obtain ⟨b, hb, hg⟩ := hc
+      exact ⟨b, Finset.mem_union_left _ hb, hg⟩
+
+end cover
+
+
+/-!
+# Random weights: a nonzero sum over colourings for most weights
+-/
+
+
+
+open Finset
+
+section weights
+
+variable {F : Type} [Field F] [Fintype F] [DecidableEq F]
+
+/-- A linear form with a nonzero coefficient vanishes on at most a `1 / |F|` part of the points. -/
+theorem lin_zero {ι : Type} [Fintype ι] [DecidableEq ι] (a : ι → F) (c0 : ι) (ha : a c0 ≠ 0) :
+    Fintype.card F * (univ.filter (fun w : ι → F => ∑ c, w c * a c = 0)).card ≤ Fintype.card (ι → F) := by
+  have hform : ∀ (w : ι → F) (t : F), ∑ c, Function.update w c0 (w c0 + t) c * a c =
+      ∑ c, w c * a c + t * a c0 := by
+    intro w t
+    have e : ∀ c, Function.update w c0 (w c0 + t) c * a c = w c * a c + (if c = c0 then t * a c else 0) := by
+      intro c
+      by_cases hc : c = c0
+      · subst hc; simp; ring
+      · simp [Function.update_of_ne hc, hc]
+    simp_rw [e]
+    rw [Finset.sum_add_distrib, Finset.sum_ite_eq' univ c0 (fun c => t * a c)]
+    simp
+  have hdis : ∀ t ∈ (univ : Finset F), ∀ t' ∈ (univ : Finset F), t ≠ t' →
+      Disjoint ((univ.filter (fun w : ι → F => ∑ c, w c * a c = 0)).image
+        (fun w => Function.update w c0 (w c0 + t)))
+      ((univ.filter (fun w : ι → F => ∑ c, w c * a c = 0)).image
+        (fun w => Function.update w c0 (w c0 + t'))) := by
+    intro t _ t' _ htt
+    rw [Finset.disjoint_left]
+    intro u hu hu'
+    obtain ⟨w, hw, rfl⟩ := Finset.mem_image.1 hu
+    obtain ⟨w', hw', he⟩ := Finset.mem_image.1 hu'
+    have h1 := hform w t
+    have h2 := hform w' t'
+    rw [(Finset.mem_filter.1 hw).2, zero_add] at h1
+    rw [(Finset.mem_filter.1 hw').2, zero_add, he, h1] at h2
+    exact htt (mul_right_cancel₀ ha h2)
+  have hcard : ∀ t : F, ((univ.filter (fun w : ι → F => ∑ c, w c * a c = 0)).image
+      (fun w => Function.update w c0 (w c0 + t))).card =
+      (univ.filter (fun w : ι → F => ∑ c, w c * a c = 0)).card := by
+    intro t
+    apply Finset.card_image_of_injective
+    intro w w' h
+    funext c
+    by_cases hc : c = c0
+    · subst hc
+      have := congrFun h c
+      simpa using this
+    · have := congrFun h c
+      simpa [Function.update_of_ne hc] using this
+  have h3 := Finset.card_le_univ ((univ : Finset F).biUnion (fun t =>
+    (univ.filter (fun w : ι → F => ∑ c, w c * a c = 0)).image (fun w => Function.update w c0 (w c0 + t))))
+  rw [Finset.card_biUnion hdis] at h3
+  simp only [hcard, Finset.sum_const, Finset.card_univ, smul_eq_mul] at h3
+  exact h3
+
+theorem lin_good {ι : Type} [Fintype ι] [DecidableEq ι] (a : ι → F) (c0 : ι) (ha : a c0 ≠ 0) :
+    (Fintype.card F - 1) * Fintype.card (ι → F) ≤
+      Fintype.card F * (univ.filter (fun w : ι → F => ∑ c, w c * a c ≠ 0)).card := by
+  have h1 := lin_zero a c0 ha
+  have h2 : (univ.filter (fun w : ι → F => ∑ c, w c * a c = 0)).card +
+      (univ.filter (fun w : ι → F => ∑ c, w c * a c ≠ 0)).card = Fintype.card (ι → F) := by
+    rw [← Finset.card_union_of_disjoint, ← Finset.card_univ]
+    · congr 1
+      ext w
+      simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
+      tauto
+    · rw [Finset.disjoint_left]
+      intro w h h'
+      exact (Finset.mem_filter.1 h').2 (Finset.mem_filter.1 h).2
+  have hq : 1 ≤ Fintype.card F := Fintype.card_pos
+  generalize (univ.filter (fun w : ι → F => ∑ c, w c * a c = 0)).card = z at h1 h2
+  generalize (univ.filter (fun w : ι → F => ∑ c, w c * a c ≠ 0)).card = y at h2 ⊢
+  generalize Fintype.card (ι → F) = T at h1 h2 ⊢
+  generalize Fintype.card F = q at h1 hq ⊢
+  subst h2
+  obtain ⟨q', rfl⟩ : ∃ q', q = q' + 1 := ⟨q - 1, by omega⟩
+  simp only [Nat.add_sub_cancel]
+  nlinarith
+
+/-- The weights of the first vertex and of the others. -/
+def consE (F : Type) (n : ℕ) : (Fin 3 → F) × (Fin n → Fin 3 → F) ≃ (Fin (n + 1) → Fin 3 → F) where
+  toFun z := Fin.cons (α := fun _ => Fin 3 → F) z.1 z.2
+  invFun w := (w 0, fun i => w i.succ)
+  left_inv z := by simp
+  right_inv w := by
+    funext i
+    refine Fin.cases ?_ (fun j => ?_) i <;> simp
+
+/-- **Most weights are good.** If the set of colourings is not empty, the sum over it of the products of
+the weights is nonzero for at least a `((q - 1) / q) ^ n` part of all weights. -/
+theorem good_count : ∀ (n : ℕ) (Fs : Finset (Fin n → Fin 3)), Fs.Nonempty →
+    (Fintype.card F - 1) ^ n * Fintype.card F ^ (3 * n) ≤
+      Fintype.card F ^ n * (univ.filter (fun w : Fin n → Fin 3 → F => ∑ f ∈ Fs, ∏ v, w v (f v) ≠ 0)).card := by
+  intro n
+  induction n with
+  | zero =>
+    intro Fs hne
+    have h1 : ∀ w : Fin 0 → Fin 3 → F, ∑ f ∈ Fs, ∏ v, w v (f v) ≠ 0 := by
+      intro w
+      have hc : Fs.card = 1 := by
+        apply le_antisymm
+        · exact Finset.card_le_one.2 (fun a _ b _ => Subsingleton.elim a b)
+        · exact Finset.card_pos.2 hne
+      simp [hc]
+    have h2 : (univ.filter (fun w : Fin 0 → Fin 3 → F => ∑ f ∈ Fs, ∏ v, w v (f v) ≠ 0)).card = 1 := by
+      rw [Finset.filter_true_of_mem (fun w _ => h1 w)]
+      simp
+    rw [h2]
+    simp
+  | succ n ih =>
+    intro Fs hne
+    obtain ⟨f0, hf0⟩ := hne
+    -- the colourings that start as f0 does, without their first vertex
+    have hFs' : ((Fs.filter (fun f => f 0 = f0 0)).image (fun f => fun v : Fin n => f v.succ)).Nonempty :=
+      ⟨_, Finset.mem_image_of_mem _ (Finset.mem_filter.2 ⟨hf0, rfl⟩)⟩
+    have hih := ih _ hFs'
+    have hinj : Set.InjOn (fun f : Fin (n + 1) → Fin 3 => fun v : Fin n => f v.succ)
+        (Fs.filter (fun f => f 0 = f0 0) : Finset (Fin (n + 1) → Fin 3)) := by
+      intro f hf g hg hfg
+      have h1 := (Finset.mem_filter.1 (Finset.mem_coe.1 hf)).2
+      have h2 := (Finset.mem_filter.1 (Finset.mem_coe.1 hg)).2
+      funext v
+      refine Fin.cases ?_ (fun i => ?_) v
+      · rw [h1, h2]
+      · exact congrFun hfg i
+    -- the sum, by the colour of the first vertex
+    have hpoly : ∀ (w0 : Fin 3 → F) (w' : Fin n → Fin 3 → F),
+        ∑ f ∈ Fs, ∏ v, (Fin.cons w0 w' : Fin (n + 1) → Fin 3 → F) v (f v) =
+        ∑ c : Fin 3, w0 c * ∑ f ∈ Fs.filter (fun f => f 0 = c), ∏ v : Fin n, w' v (f v.succ) := by
+      intro w0 w'
+      rw [← Finset.sum_fiberwise Fs (fun f => f 0)]
+      refine Finset.sum_congr rfl fun c _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun f hf => ?_
+      rw [Fin.prod_univ_succ]
+      simp only [Fin.cons_zero, Fin.cons_succ]
+      rw [(Finset.mem_filter.1 hf).2]
+    -- the count
+    have hcount : (univ.filter (fun w : Fin (n + 1) → Fin 3 → F => ∑ f ∈ Fs, ∏ v, w v (f v) ≠ 0)).card =
+        ∑ w' : Fin n → Fin 3 → F, (univ.filter (fun w0 : Fin 3 → F =>
+          ∑ f ∈ Fs, ∏ v, (Fin.cons w0 w' : Fin (n + 1) → Fin 3 → F) v (f v) ≠ 0)).card := by
+      simp only [Finset.card_filter]
+      rw [← Equiv.sum_comp (consE F n), Fintype.sum_prod_type_right]
+      rfl
+    rw [hcount]
+    have hterm : ∀ w' ∈ univ.filter (fun w' : Fin n → Fin 3 → F =>
+        ∑ f ∈ (Fs.filter (fun f => f 0 = f0 0)).image (fun f => fun v : Fin n => f v.succ),
+          ∏ v, w' v (f v) ≠ 0),
+        (Fintype.card F - 1) * Fintype.card F ^ 3 ≤ Fintype.card F * (univ.filter (fun w0 : Fin 3 → F =>
+          ∑ f ∈ Fs, ∏ v, (Fin.cons w0 w' : Fin (n + 1) → Fin 3 → F) v (f v) ≠ 0)).card := by
+      intro w' hw'
+      have hne' := (Finset.mem_filter.1 hw').2
+      rw [Finset.sum_image hinj] at hne'
+      have := lin_good (fun c : Fin 3 => ∑ f ∈ Fs.filter (fun f => f 0 = c), ∏ v : Fin n, w' v (f v.succ))
+        (f0 0) hne'
+      simp only [Fintype.card_fun, Fintype.card_fin] at this
+      simp_rw [hpoly]
+      exact this
+    have hsum := Finset.sum_le_sum hterm
+    rw [Finset.sum_const, smul_eq_mul, ← Finset.mul_sum] at hsum
+    have hsub : ∑ w' ∈ univ.filter (fun w' : Fin n → Fin 3 → F =>
+        ∑ f ∈ (Fs.filter (fun f => f 0 = f0 0)).image (fun f => fun v : Fin n => f v.succ),
+          ∏ v, w' v (f v) ≠ 0), (univ.filter (fun w0 : Fin 3 → F =>
+          ∑ f ∈ Fs, ∏ v, (Fin.cons w0 w' : Fin (n + 1) → Fin 3 → F) v (f v) ≠ 0)).card ≤
+        ∑ w' : Fin n → Fin 3 → F, (univ.filter (fun w0 : Fin 3 → F =>
+          ∑ f ∈ Fs, ∏ v, (Fin.cons w0 w' : Fin (n + 1) → Fin 3 → F) v (f v) ≠ 0)).card :=
+      Finset.sum_le_sum_of_subset (Finset.subset_univ _)
+    generalize (univ.filter (fun w' : Fin n → Fin 3 → F =>
+        ∑ f ∈ (Fs.filter (fun f => f 0 = f0 0)).image (fun f => fun v : Fin n => f v.succ),
+          ∏ v, w' v (f v) ≠ 0)).card = g' at hih hsum
+    generalize ∑ w' ∈ univ.filter (fun w' : Fin n → Fin 3 → F =>
+        ∑ f ∈ (Fs.filter (fun f => f 0 = f0 0)).image (fun f => fun v : Fin n => f v.succ),
+          ∏ v, w' v (f v) ≠ 0), (univ.filter (fun w0 : Fin 3 → F =>
+          ∑ f ∈ Fs, ∏ v, (Fin.cons w0 w' : Fin (n + 1) → Fin 3 → F) v (f v) ≠ 0)).card = S1 at hsum hsub
+    generalize ∑ w' : Fin n → Fin 3 → F, (univ.filter (fun w0 : Fin 3 → F =>
+          ∑ f ∈ Fs, ∏ v, (Fin.cons w0 w' : Fin (n + 1) → Fin 3 → F) v (f v) ≠ 0)).card = S2 at hsub ⊢
+    generalize Fintype.card F = q at hih hsum ⊢
+    calc (q - 1) ^ (n + 1) * q ^ (3 * (n + 1)) = ((q - 1) ^ n * q ^ (3 * n)) * ((q - 1) * q ^ 3) := by ring
+      _ ≤ (q ^ n * g') * ((q - 1) * q ^ 3) := Nat.mul_le_mul_right _ hih
+      _ = q ^ n * (g' * ((q - 1) * q ^ 3)) := by ring
+      _ ≤ q ^ n * (q * S1) := Nat.mul_le_mul_left _ hsum
+      _ ≤ q ^ n * (q * S2) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ hsub)
+      _ = q ^ (n + 1) * S2 := by ring
+
+end weights
+
+
+
+
+section t4arith
+
+theorem bern4 (E : ℕ) : 4 ^ E * (4 + E) ≤ 4 * 5 ^ E := by
+  induction E with
+  | zero => simp
+  | succ E ih =>
+    have h1 : (4 : ℕ) ^ (E + 1) = 4 * 4 ^ E := pow_succ' 4 E
+    have h2 : (5 : ℕ) ^ (E + 1) = 5 * 5 ^ E := pow_succ' 5 E
+    rw [h1, h2]
+    nlinarith [ih, Nat.zero_le (4 ^ E * E), Nat.zero_le (4 ^ E)]
+
+theorem pow_down (a m : ℕ) : (a + 1) ^ (m + 1) ≤ (a + 1) * a ^ m + m * (a + 1) ^ m := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    have e1 : (a + 1) ^ (m + 1 + 1) = (a + 1) * (a + 1) ^ (m + 1) := pow_succ' _ _
+    have e2 : a ^ (m + 1) = a * a ^ m := pow_succ' _ _
+    have e3 : (a + 1) ^ (m + 1) = (a + 1) * (a + 1) ^ m := pow_succ' _ _
+    rw [e1, e2]
+    rw [e3] at ih ⊢
+    generalize (a + 1) ^ m = P at ih ⊢
+    generalize a ^ m = Q at ih ⊢
+    nlinarith [Nat.mul_le_mul_left a ih, Nat.zero_le (m * P), Nat.zero_le P, Nat.zero_le (a * Q)]
+
+/-- For `q ≥ 8 k`: `(q / (q - 1)) ^ (4 k) ≤ 2`. -/
+theorem two_ge (q k : ℕ) (hq : 8 * k ≤ q) (hq1 : 2 ≤ q) : q ^ (4 * k) ≤ 2 * (q - 1) ^ (4 * k) := by
+  obtain ⟨a, rfl⟩ : ∃ a, q = a + 1 := ⟨q - 1, by omega⟩
+  have h := pow_down a (4 * k)
+  rw [Nat.add_sub_cancel]
+  have e1 : (a + 1) ^ (4 * k + 1) = (a + 1) * (a + 1) ^ (4 * k) := pow_succ' _ _
+  rw [e1] at h
+  have h2 : 2 * (4 * k * (a + 1) ^ (4 * k)) ≤ (a + 1) * (a + 1) ^ (4 * k) := by
+    calc 2 * (4 * k * (a + 1) ^ (4 * k)) = (8 * k) * (a + 1) ^ (4 * k) := by ring
+      _ ≤ (a + 1) * (a + 1) ^ (4 * k) := Nat.mul_le_mul_right _ hq
+  have h3 : (a + 1) * (a + 1) ^ (4 * k) ≤ (a + 1) * (2 * a ^ (4 * k)) := by
+    generalize (a + 1) ^ (4 * k) = P at h h2 ⊢
+    generalize a ^ (4 * k) = Q at h ⊢
+    nlinarith
+  exact Nat.le_of_mul_le_mul_left h3 (by omega)
+
+/-- So `(q / (q - 1)) ^ n ≤ 2 ^ (n / (4 k) + 1)`. -/
+theorem ratio_pow (q k : ℕ) (hk : 1 ≤ k) (hq : 8 * k ≤ q) (hq1 : 2 ≤ q) :
+    ∀ n : ℕ, q ^ n ≤ 2 ^ (n / (4 * k) + 1) * (q - 1) ^ n := by
+  have h2 := two_ge q k hq hq1
+  have hpos : 0 < q - 1 := by omega
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    by_cases hn : n < 4 * k
+    · rw [Nat.div_eq_of_lt hn]
+      have e : 4 * k = n + (4 * k - n) := by omega
+      have h3 : q ^ n * (q - 1) ^ (4 * k - n) ≤ (2 * (q - 1) ^ n) * (q - 1) ^ (4 * k - n) := by
+        calc q ^ n * (q - 1) ^ (4 * k - n) ≤ q ^ n * q ^ (4 * k - n) :=
+              Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) _)
+          _ = q ^ (4 * k) := by rw [← pow_add, ← e]
+          _ ≤ 2 * (q - 1) ^ (4 * k) := h2
+          _ = (2 * (q - 1) ^ n) * (q - 1) ^ (4 * k - n) := by rw [mul_assoc, ← pow_add, ← e]
+      have := Nat.le_of_mul_le_mul_right h3 (Nat.pow_pos hpos)
+      simpa using this
+    · obtain ⟨m, rfl⟩ : ∃ m, n = m + 4 * k := ⟨n - 4 * k, by omega⟩
+      have h3 := ih m (by omega)
+      have e1 : (m + 4 * k) / (4 * k) = m / (4 * k) + 1 := Nat.add_div_right _ (by omega)
+      rw [e1]
+      calc q ^ (m + 4 * k) = q ^ m * q ^ (4 * k) := pow_add _ _ _
+        _ ≤ (2 ^ (m / (4 * k) + 1) * (q - 1) ^ m) * (2 * (q - 1) ^ (4 * k)) := Nat.mul_le_mul h3 h2
+        _ = 2 ^ (m / (4 * k) + 1 + 1) * (q - 1) ^ (m + 4 * k) := by
+            rw [pow_succ 2 (m / (4 * k) + 1), pow_add (q - 1)]; ring
+
+theorem Nd_ge_self (d : ℕ) : d + 4 ≤ Nd d := by
+  induction d with
+  | zero => exact le_rfl
+  | succ d ih => show d + 1 + 4 ≤ (3 * Nd d - 1) / 2; omega
+
+/-- The depth of balancing that `s` leaves need, in the form used: `K ^ (4 + d) ≤ K ^ 5 s ^ E`. -/
+theorem depth_bound (K E s : ℕ) (hK : 4 ^ E * K ≤ 5 ^ E) (hK1 : 1 ≤ K) (hs : 1 ≤ s) :
+    ∃ d : ℕ, s ≤ Nd d ∧ K ^ (4 + d) ≤ K ^ 5 * s ^ E := by
+  classical
+  have hex : ∃ d, s ≤ Nd d := ⟨s, by have := Nd_ge_self s; omega⟩
+  refine ⟨Nat.find hex, Nat.find_spec hex, ?_⟩
+  rcases Nat.eq_zero_or_pos (Nat.find hex) with h0 | hpos
+  · rw [h0]
+    calc K ^ (4 + 0) = K ^ 4 * 1 := by ring
+      _ ≤ K ^ 4 * (K * s ^ E) := Nat.mul_le_mul_left _ (Nat.mul_pos hK1 (Nat.pow_pos hs))
+      _ = K ^ 5 * s ^ E := by ring
+  · obtain ⟨d, hd⟩ : ∃ d, Nat.find hex = d + 1 := ⟨Nat.find hex - 1, by omega⟩
+    have hmin : ¬ s ≤ Nd d := Nat.find_min hex (by omega)
+    have hgrow := Nd_grow d
+    have h1 : 5 ^ d ≤ 4 ^ d * s := by
+      have : 4 ^ d * Nd d ≤ 4 ^ d * s := Nat.mul_le_mul_left _ (by omega)
+      omega
+    have h2 : (4 ^ E * K) ^ d ≤ (5 ^ E) ^ d := Nat.pow_le_pow_left hK d
+    have h3 : (5 ^ d) ^ E ≤ (4 ^ d * s) ^ E := Nat.pow_le_pow_left h1 E
+    have h4 : (4 ^ d) ^ E * K ^ d ≤ (4 ^ d) ^ E * s ^ E := by
+      calc (4 ^ d) ^ E * K ^ d = (4 ^ E * K) ^ d := by rw [mul_pow, ← pow_mul, ← pow_mul, mul_comm d E]
+        _ ≤ (5 ^ E) ^ d := h2
+        _ = (5 ^ d) ^ E := by rw [← pow_mul, ← pow_mul, mul_comm]
+        _ ≤ (4 ^ d * s) ^ E := h3
+        _ = (4 ^ d) ^ E * s ^ E := by rw [mul_pow]
+    have h5 : K ^ d ≤ s ^ E := Nat.le_of_mul_le_mul_left h4 (by positivity)
+    rw [hd]
+    calc K ^ (4 + (d + 1)) = K ^ 5 * K ^ d := by ring
+      _ ≤ K ^ 5 * s ^ E := Nat.mul_le_mul_left _ h5
+
+end t4arith
+
+
+/-!
+# T4: De Morgan formulas for list colouring with `C 2 ^ (n / k)` leaves
+-/
+
+
+
+open Finset PEqualNP.MetaComplexity
+
+section t4
+
+variable {n q : ℕ}
+
+/-- The inputs with weights: the weight of (vertex, colour) if the list allows it, else 0. -/
+def xW (L : Fin (n * 3) → Bool) (w : Fin n → Fin 3 → ZMod q) : Fin n × Fin 3 → ZMod q :=
+  fun i => if L (finProdFinEquiv i) = true then w i.1 i.2 else 0
+
+/-- The proper colourings from the lists. -/
+def okSet (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (L : Fin (n * 3) → Bool) : Finset (Fin n → Fin 3) :=
+  univ.filter (fun f => (∀ u v, G.Adj u v → f u ≠ f v) ∧ ∀ v, L (finProdFinEquiv (v, f v)) = true)
+
+theorem wsum (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (L : Fin (n * 3) → Bool)
+    (w : Fin n → Fin 3 → ZMod q) :
+    (∑ f : Fin n → Fin 3, (if ∀ u v, G.Adj u v → f u ≠ f v then ∏ v, xW L w (v, f v) else 0)) =
+      ∑ f ∈ okSet G L, ∏ v, w v (f v) := by
+  unfold okSet
+  rw [Finset.sum_filter]
+  refine Finset.sum_congr rfl fun f _ => ?_
+  have : ∏ v, xW L w (v, f v) = if ∀ v, L (finProdFinEquiv (v, f v)) = true then ∏ v, w v (f v) else 0 := by
+    unfold xW
+    rw [Finset.prod_ite_zero]
+    simp
+  rw [this]
+  by_cases h1 : ∀ u v, G.Adj u v → f u ≠ f v
+  · by_cases h2 : ∀ v, L (finProdFinEquiv (v, f v)) = true
+    · rw [if_pos h1, if_pos h2, if_pos ⟨h1, h2⟩]
+    · rw [if_pos h1, if_neg h2, if_neg (fun h => h2 h.2)]
+  · rw [if_neg h1, if_neg (fun h => h1 h.1)]
+
+theorem ind_var (w : Fin n → Fin 3 → ZMod q) (i : Fin n × Fin 3) :
+    IndL (fun L : Fin (n * 3) → Bool => xW L w i) 2 := by
+  intro a
+  by_cases h1 : w i.1 i.2 = a
+  · by_cases h0 : (0 : ZMod q) = a
+    · have e : (fun L : Fin (n * 3) → Bool => decide (xW L w i = a)) = fun _ => true := by
+        funext L
+        unfold xW
+        cases L (finProdFinEquiv i) <;> simp [h1, h0]
+      rw [e]; exact hls_const (finProdFinEquiv i) true
+    · have e : (fun L : Fin (n * 3) → Bool => decide (xW L w i = a)) =
+          fun L => if true then L (finProdFinEquiv i) else !L (finProdFinEquiv i) := by
+        funext L
+        unfold xW
+        cases L (finProdFinEquiv i) <;> simp [h1, h0]
+      rw [e]; exact hls_mono (hls_lit _ true) (by norm_num)
+  · by_cases h0 : (0 : ZMod q) = a
+    · have e : (fun L : Fin (n * 3) → Bool => decide (xW L w i = a)) =
+          fun L => if false then L (finProdFinEquiv i) else !L (finProdFinEquiv i) := by
+        funext L
+        unfold xW
+        cases L (finProdFinEquiv i) <;> simp [h1, h0]
+      rw [e]; exact hls_mono (hls_lit _ false) (by norm_num)
+    · have e : (fun L : Fin (n * 3) → Bool => decide (xW L w i = a)) = fun _ => false := by
+        funext L
+        unfold xW
+        cases L (finProdFinEquiv i) <;> simp [h1, h0]
+      rw [e]; exact hls_const (finProdFinEquiv i) false
+
+end t4
+
+
+
+
+open Finset PEqualNP.MetaComplexity
+
+section t4main
+
+/-- Not zero, from the indicators. -/
+theorem ind_ne {q N : ℕ} [Fact q.Prime] (i0 : Fin N) {F : (Fin N → Bool) → ZMod q} {s : ℕ} (h : IndL F s)
+    (hs : 2 ≤ s) : HasLeafSize N (fun L => decide (F L ≠ 0)) ((q + 1) * s) := by
+  have e : (fun L => decide (F L ≠ 0)) = fun L => (Finset.univ : Finset (ZMod q)).toList.any
+      fun a => decide (a ≠ 0) && decide (F L = a) := by
+    funext L
+    rw [Bool.eq_iff_iff, decide_eq_true_eq, List.any_eq_true]
+    constructor
+    · intro hne
+      exact ⟨F L, by simp, by simp [hne]⟩
+    · rintro ⟨a, -, ha⟩
+      rw [Bool.and_eq_true, decide_eq_true_eq, decide_eq_true_eq] at ha
+      rw [ha.2]
+      exact ha.1
+  rw [e]
+  have hlen : (Finset.univ : Finset (ZMod q)).toList.length = q := by
+    rw [Finset.length_toList, Finset.card_univ, ZMod.card]
+  have := hls_any i0 (Finset.univ : Finset (ZMod q)).toList
+    (fun a L => decide (a ≠ 0) && decide (F L = a)) s hs (fun a _ => by
+      by_cases ha : a = 0
+      · have e2 : (fun L => decide (a ≠ 0) && decide (F L = a)) = fun _ => false := by
+          funext L
+          simp [ha]
+        rw [e2]
+        exact hls_mono (hls_const i0 false) hs
+      · have e2 : (fun L => decide (a ≠ 0) && decide (F L = a)) = fun L => decide (F L = a) := by
+          funext L
+          simp [ha]
+        rw [e2]
+        exact h a)
+  rw [hlen] at this
+  exact this
+
+theorem mem_okSet {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (L : Fin (n * 3) → Bool)
+    (f : Fin n → Fin 3) : f ∈ okSet G L ↔
+      (∀ u v, G.Adj u v → f u ≠ f v) ∧ ∀ v, L (finProdFinEquiv (v, f v)) = true := by
+  unfold okSet
+  simp
+
+theorem t4_size (k q E C0 n S c : ℕ) (hk : 1 ≤ k) (hE : 1 ≤ E)
+    (hS : S ≤ (2 * (q + 1)) ^ 5 * (C0 * 2 ^ (n / (4 * k * E))) ^ E)
+    (hc : c ≤ 2 ^ (n / (4 * k) + 1) * (3 * n + 1)) :
+    (c + 1) * ((q + 1) * S) ≤ 1728 * k ^ 2 * (q + 1) * (2 * (q + 1)) ^ 5 * C0 ^ E * 2 ^ (n / k) := by
+  have h4k : 0 < 4 * k := by omega
+  have h1 : n / (4 * k * E) * E ≤ n / (4 * k) := by
+    rw [Nat.le_div_iff_mul_le h4k]
+    calc n / (4 * k * E) * E * (4 * k) = n / (4 * k * E) * (4 * k * E) := by ring
+      _ ≤ n := Nat.div_mul_le_self _ _
+  have h2 : (C0 * 2 ^ (n / (4 * k * E))) ^ E ≤ C0 ^ E * 2 ^ (n / (4 * k)) := by
+    rw [mul_pow, ← pow_mul]
+    exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by norm_num) h1)
+  have h3 : 3 * n + 1 ≤ 432 * k ^ 2 * 2 ^ (n / (4 * k)) := by
+    have hsq := sq_bound n (2 * k) (by omega)
+    have h6 : 2 ^ (n / (3 * (2 * k))) ≤ 2 ^ (n / (4 * k)) :=
+      Nat.pow_le_pow_right (by norm_num) (Nat.div_le_div_left (by omega) h4k)
+    have h7 : 3 * n + 1 ≤ 3 * (n + 1) ^ 2 := by nlinarith
+    calc 3 * n + 1 ≤ 3 * (n + 1) ^ 2 := h7
+      _ ≤ 3 * (36 * (2 * k) ^ 2 * 2 ^ (n / (3 * (2 * k)))) := Nat.mul_le_mul_left _ hsq
+      _ ≤ 3 * (36 * (2 * k) ^ 2 * 2 ^ (n / (4 * k))) :=
+          Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ h6)
+      _ = 432 * k ^ 2 * 2 ^ (n / (4 * k)) := by ring
+  have h4 : 2 ^ (n / (4 * k)) * 2 ^ (n / (4 * k)) * 2 ^ (n / (4 * k)) ≤ 2 ^ (n / k) := by
+    rw [← pow_add, ← pow_add]
+    apply Nat.pow_le_pow_right (by norm_num)
+    rw [Nat.le_div_iff_mul_le (by omega)]
+    have h := Nat.div_mul_le_self n (4 * k)
+    generalize n / (4 * k) = a at h ⊢
+    nlinarith [Nat.zero_le (a * k)]
+  have hp : 1 ≤ 2 ^ (n / (4 * k) + 1) * (3 * n + 1) := Nat.mul_pos (by positivity) (by omega)
+  have h5 : c + 1 ≤ 4 * 2 ^ (n / (4 * k)) * (432 * k ^ 2 * 2 ^ (n / (4 * k))) := by
+    calc c + 1 ≤ 2 * (2 ^ (n / (4 * k) + 1) * (3 * n + 1)) := by omega
+      _ = 4 * 2 ^ (n / (4 * k)) * (3 * n + 1) := by rw [pow_succ]; ring
+      _ ≤ 4 * 2 ^ (n / (4 * k)) * (432 * k ^ 2 * 2 ^ (n / (4 * k))) := Nat.mul_le_mul_left _ h3
+  calc (c + 1) * ((q + 1) * S)
+      ≤ (4 * 2 ^ (n / (4 * k)) * (432 * k ^ 2 * 2 ^ (n / (4 * k)))) *
+        ((q + 1) * ((2 * (q + 1)) ^ 5 * (C0 ^ E * 2 ^ (n / (4 * k))))) :=
+        Nat.mul_le_mul h5 (Nat.mul_le_mul_left _ (le_trans hS (Nat.mul_le_mul_left _ h2)))
+    _ = 1728 * k ^ 2 * (q + 1) * (2 * (q + 1)) ^ 5 * C0 ^ E *
+        (2 ^ (n / (4 * k)) * 2 ^ (n / (4 * k)) * 2 ^ (n / (4 * k))) := by ring
+    _ ≤ _ := Nat.mul_le_mul_left _ h4
+
+/-- **T4.** List 3-colouring of graphs of bounded degree has De Morgan formulas with `C 2 ^ (n / k)`
+leaves, for every `k`. -/
+theorem T4 (D k : ℕ) (hk : 1 ≤ k) : ∃ C : ℕ, ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],
+    1 ≤ n → (∀ v, G.degree v ≤ D) → HasLeafSize (n * 3) (colFn G) (C * 2 ^ (n / k)) := by
+  obtain ⟨q, hq8, hqp⟩ := Nat.exists_infinite_primes (8 * k + 3)
+  haveI : Fact q.Prime := ⟨hqp⟩
+  have h2ne : (2 : ZMod q) ≠ 0 := by
+    intro h
+    have h' : ((2 : ℕ) : ZMod q) = 0 := by exact_mod_cast h
+    have h3 := (ZMod.natCast_eq_zero_iff 2 q).1 h'
+    have := Nat.le_of_dvd (by norm_num) h3
+    omega
+  haveI : Invertible (2 : ZMod q) := invertibleOfNonzero h2ne
+  have hE : 1 ≤ 4 * (2 * (q + 1)) := by omega
+  have hKE : 4 ^ (4 * (2 * (q + 1))) * (2 * (q + 1)) ≤ 5 ^ (4 * (2 * (q + 1))) := by
+    have hb := bern4 (4 * (2 * (q + 1)))
+    have : 4 * (4 ^ (4 * (2 * (q + 1))) * (2 * (q + 1))) ≤ 4 ^ (4 * (2 * (q + 1))) * (4 + 4 * (2 * (q + 1))) := by
+      calc 4 * (4 ^ (4 * (2 * (q + 1))) * (2 * (q + 1)))
+          = 4 ^ (4 * (2 * (q + 1))) * (4 * (2 * (q + 1))) := by ring
+        _ ≤ 4 ^ (4 * (2 * (q + 1))) * (4 + 4 * (2 * (q + 1))) := Nat.mul_le_mul_left _ (by omega)
+    omega
+  obtain ⟨C0, hC0⟩ := T0a D (4 * k * (4 * (2 * (q + 1)))) (Nat.mul_pos (by omega) (by omega))
+  refine ⟨1728 * k ^ 2 * (q + 1) * (2 * (q + 1)) ^ 5 * C0 ^ (4 * (2 * (q + 1))), fun n G _ hn hdeg => ?_⟩
+  obtain ⟨p, hp, hev⟩ := hC0 n G hdeg
+  have i0 : Fin (n * 3) := ⟨0, by omega⟩
+  obtain ⟨d, hd1, hd2⟩ := depth_bound (2 * (q + 1)) (4 * (2 * (q + 1))) p.lv hKE (by omega) p.lv_pos
+  have hS : (2 * (q + 1)) ^ (4 + d) ≤ (2 * (q + 1)) ^ 5 *
+      (C0 * 2 ^ (n / (4 * k * (4 * (2 * (q + 1)))))) ^ (4 * (2 * (q + 1))) :=
+    le_trans hd2 (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (le_trans p.lv_le_size hp) _))
+  have hK2 : 2 ≤ (2 * (q + 1)) ^ (4 + d) := by
+    calc 2 ≤ 2 * (q + 1) := by omega
+      _ = (2 * (q + 1)) ^ 1 := (pow_one _).symm
+      _ ≤ (2 * (q + 1)) ^ (4 + d) := Nat.pow_le_pow_right (by omega) (by omega)
+  have hind : ∀ w : Fin n → Fin 3 → ZMod q,
+      HasLeafSize (n * 3) (fun L => decide (p.eval (xW L w) ≠ 0)) ((q + 1) * (2 * (q + 1)) ^ (4 + d)) :=
+    fun w => ind_ne i0 (spira i0 (fun L => xW L w) (ind_var w) d p hd1) hK2
+  have hA : (univ.filter (fun L : Fin (n * 3) → Bool => (okSet G L).Nonempty)).card < 2 ^ (3 * n + 1) := by
+    calc (univ.filter (fun L : Fin (n * 3) → Bool => (okSet G L).Nonempty)).card
+        ≤ Fintype.card (Fin (n * 3) → Bool) := Finset.card_le_univ _
+      _ = 2 ^ (n * 3) := by simp
+      _ < 2 ^ (3 * n + 1) := Nat.pow_lt_pow_right (by norm_num) (by omega)
+  have hcard : Fintype.card (Fin n → Fin 3 → ZMod q) = q ^ (3 * n) := by
+    simp [ZMod.card, ← pow_mul]
+  have hgood : ∀ L ∈ univ.filter (fun L : Fin (n * 3) → Bool => (okSet G L).Nonempty),
+      Fintype.card (Fin n → Fin 3 → ZMod q) ≤ 2 ^ (n / (4 * k) + 1) *
+        (univ.filter (fun w : Fin n → Fin 3 → ZMod q => ∑ f ∈ okSet G L, ∏ v, w v (f v) ≠ 0)).card := by
+    intro L hL
+    have hc := good_count (F := ZMod q) n (okSet G L) (Finset.mem_filter.1 hL).2
+    rw [ZMod.card] at hc
+    have hr := ratio_pow q k hk (by omega) (by omega) n
+    rw [hcard]
+    generalize (univ.filter (fun w : Fin n → Fin 3 → ZMod q => ∑ f ∈ okSet G L, ∏ v, w v (f v) ≠ 0)).card = g
+      at hc ⊢
+    have h3 : q ^ n * q ^ (3 * n) ≤ q ^ n * (2 ^ (n / (4 * k) + 1) * g) := by
+      calc q ^ n * q ^ (3 * n) ≤ (2 ^ (n / (4 * k) + 1) * (q - 1) ^ n) * q ^ (3 * n) :=
+            Nat.mul_le_mul_right _ hr
+        _ = 2 ^ (n / (4 * k) + 1) * ((q - 1) ^ n * q ^ (3 * n)) := by ring
+        _ ≤ 2 ^ (n / (4 * k) + 1) * (q ^ n * g) := Nat.mul_le_mul_left _ hc
+        _ = q ^ n * (2 ^ (n / (4 * k) + 1) * g) := by ring
+    exact Nat.le_of_mul_le_mul_left h3 (Nat.pow_pos (by omega))
+  obtain ⟨W, hW, hcov⟩ := cover
+    (fun (L : Fin (n * 3) → Bool) (w : Fin n → Fin 3 → ZMod q) => ∑ f ∈ okSet G L, ∏ v, w v (f v) ≠ 0)
+    (2 ^ (n / (4 * k) + 1)) Nat.one_le_two_pow (3 * n + 1) _ hA hgood
+  have hfin := hls_any i0 W.toList (fun w L => decide (p.eval (xW L w) ≠ 0))
+    ((q + 1) * (2 * (q + 1)) ^ (4 + d))
+    (le_trans hK2 (Nat.le_mul_of_pos_left _ (by omega))) (fun w _ => hind w)
+  rw [Finset.length_toList] at hfin
+  have e : colFn G = fun L => W.toList.any fun w => decide (p.eval (xW L w) ≠ 0) := by
+    funext L
+    show decide (∃ f : Fin n → Fin 3, (∀ u v, G.Adj u v → f u ≠ f v) ∧
+      ∀ v, L (finProdFinEquiv (v, f v)) = true) = _
+    rw [Bool.eq_iff_iff, decide_eq_true_eq, List.any_eq_true]
+    constructor
+    · rintro ⟨f, hf⟩
+      obtain ⟨w, hw, hg⟩ := hcov L (Finset.mem_filter.2 ⟨Finset.mem_univ _, ⟨f, (mem_okSet G L f).2 hf⟩⟩)
+      refine ⟨w, Finset.mem_toList.2 hw, ?_⟩
+      rw [decide_eq_true_eq, hev (ZMod q) (xW L w), wsum]
+      exact hg
+    · rintro ⟨w, -, hw⟩
+      rw [decide_eq_true_eq, hev (ZMod q) (xW L w), wsum] at hw
+      have hne : (okSet G L).Nonempty := by
+        rw [Finset.nonempty_iff_ne_empty]
+        intro h0
+        rw [h0] at hw
+        simp at hw
+      obtain ⟨f, hf⟩ := hne
+      exact ⟨f, (mem_okSet G L f).1 hf⟩
+  rw [e]
+  exact hls_mono hfin (t4_size k q _ C0 n _ _ hk hE hS hW)
+
+end t4main
+
+
 end SubexpColouring
 
 #print axioms SubexpColouring.T0a
 #print axioms SubexpColouring.T1
+#print axioms SubexpColouring.T4

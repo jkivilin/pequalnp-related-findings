@@ -1,4 +1,4 @@
-# Three-colouring circuits below every exponential
+# Three-colouring circuits and formulas below every exponential
 
 Fix a degree bound D and a number k. There is a constant C such that for every graph G on n vertices with all degrees at most D:
 
@@ -6,7 +6,9 @@ Fix a degree bound D and a number k. There is a constant C such that for every g
 
 **`T1`.** Give each vertex a list of allowed colours (3n input bits). A circuit of at most C · 2^(n/k) AND, OR and NOT gates, with one or two inputs each, decides whether G has a proper three-colouring from the lists.
 
-So the exponent goes below every ε n. The circuit depends on the graph, and C is astronomically large: this is theory only.
+**`T4`.** The same holds for formulas, where no result is used twice: at most C · 2^(n/k) leaves, for n ≥ 1.
+
+So the exponent goes below every ε n. The circuit or formula depends on the graph, and C is astronomically large: this is theory only.
 
 ## Whose idea it is
 
@@ -16,11 +18,12 @@ What is here is an independent Lean proof of the circuit form for three-colourin
 
 - wires are equality tests throughout, and the exponents are kept in natural numbers;
 - the statement is about formulas and circuits, so no machine or running time appears;
-- `T1` evaluates the formula of `T0a` modulo 2^(2n+2) − 1. That number is odd, so 2 is invertible, and it exceeds 3^n, so a nonzero count stays nonzero.
+- `T1` evaluates the formula of `T0a` modulo 2^(2n+2) − 1. That number is odd, so 2 is invertible, and it exceeds 3^n, so a nonzero count stays nonzero;
+- `T4` evaluates it in a field of constant size with well-chosen weights, after balancing the formula.
 
-## An open question
+## What NOT gates buy here
 
-For a fixed graph, the function in `T1` is monotone in the lists, but the circuits use NOT gates. Do circuits without NOT gates need 2^(cn) gates for some graphs of bounded degree?
+For a fixed graph, the function in `T1` and `T4` is monotone in the lists, yet the formulas use NOT. Without it, formulas need 2^(cn) leaves on some graphs of bounded degree: a reduction from a theorem of Pitassi and Robere, on paper, in [without-not.md](without-not.md). Larger gaps of this kind are known for other functions. For circuits the question is open.
 
 ## Checking it
 
@@ -30,4 +33,4 @@ For a fixed graph, the function in `T1` is monotone in the lists, but the circui
 
 ## Credits
 
-AI agents (Claude Fable 5.2 and Claude Opus 5.5) wrote the Lean proof on 8 December 2026, during work on the [pequalnp.com project](https://github.com/open-goat/pequalnp-proofs), whose circuit definitions it uses (Apache 2.0). No mathematician has reviewed it.
+AI agents (Claude Fable 5.2 and Claude Opus 5.5) wrote the Lean proof on 8 and 9 December 2026, during work on the [pequalnp.com project](https://github.com/open-goat/pequalnp-proofs), whose circuit definitions it uses (Apache 2.0). No mathematician has reviewed it.
