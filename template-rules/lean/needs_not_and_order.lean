@@ -4801,4 +4801,102 @@ theorem needs_not_and_order : ∀ (r : ℕ) (T : List PEqualNP.UniformTemplate.R
     · rw [h n hn m, h n hn m', h1, h2] at e
       cases e
 
+namespace LegalMask
+
+open PEqualNP.UniformTemplate
+
+theorem half_succ (h : ℕ) : (h + 1) * h / 2 = h * (h - 1) / 2 + h := by
+  cases h with
+  | zero => rfl
+  | succ h =>
+    have : (h + 1 + 1) * (h + 1) = (h + 1) * h + (h + 1) * 2 := by ring
+    rw [this, Nat.add_mul_div_right _ _ (by norm_num)]
+    simp
+
+theorem half_mono {a b : ℕ} (h : a ≤ b) : a * (a - 1) / 2 ≤ b * (b - 1) / 2 :=
+  Nat.div_le_div_right (Nat.mul_le_mul h (Nat.sub_le_sub_right h 1))
+
+theorem pairIdx_lt {n u v : ℕ} (hu : u < n) (hv : v < n) (h : u ≠ v) : pairIdx u v < n * (n - 1) / 2 := by
+  show max u v * (max u v - 1) / 2 + min u v < _
+  have h1 : min u v < max u v := by omega
+  have h2 : max u v + 1 ≤ n := by omega
+  have h3 := half_mono h2
+  rw [Nat.add_sub_cancel, half_succ] at h3
+  omega
+
+theorem adj_mod {n m u v : ℕ} (hu : u < n) (hv : v < n) : adj (m % 2 ^ (n * (n - 1) / 2)) u v = adj m u v := by
+  unfold adj
+  by_cases h : u = v
+  · subst h; simp
+  · rw [Nat.testBit_mod_two_pow, decide_eq_true (pairIdx_lt hu hv h), Bool.true_and]
+
+theorem dig_lt {n : ℕ} (hn : 1 ≤ n) (t a : ℕ) : dig n t a < n := Nat.mod_lt _ hn
+
+theorem evalRule_mod {n : ℕ} (hn : 1 ≤ n) (r m : ℕ) (prv cur : List ℕ) (rl : Rule) :
+    evalRule n r (m % 2 ^ (n * (n - 1) / 2)) prv cur rl = evalRule n r m prv cur rl := by
+  cases rl with
+  | E a b =>
+    have e : (fun t => adj (m % 2 ^ (n * (n - 1) / 2)) (dig n t a) (dig n t b)) = fun t => adj m (dig n t a) (dig n t b) := by
+      funext t
+      exact adj_mod (dig_lt hn t a) (dig_lt hn t b)
+    show maskOf (n ^ r) _ = maskOf (n ^ r) _
+    rw [e]
+  | _ => rfl
+
+theorem round_mod {n : ℕ} (hn : 1 ≤ n) (r m : ℕ) (rules : List Rule) (prv : List ℕ) :
+    PEqualNP.UniformTemplate.round n r (m % 2 ^ (n * (n - 1) / 2)) rules prv = PEqualNP.UniformTemplate.round n r m rules prv := by
+  have e : (fun (cur : List ℕ) rl => cur ++ [evalRule n r (m % 2 ^ (n * (n - 1) / 2)) prv cur rl]) = fun cur rl => cur ++ [evalRule n r m prv cur rl] := by
+    funext cur rl
+    rw [evalRule_mod hn]
+  show rules.foldl _ [] = rules.foldl _ []
+  rw [e]
+
+theorem iter_mod {n : ℕ} (hn : 1 ≤ n) (r m : ℕ) (rules : List Rule) (k : ℕ) : ∀ s,
+    iter n r (m % 2 ^ (n * (n - 1) / 2)) rules k s = iter n r m rules k s := by
+  induction k with
+  | zero => intro s; rfl
+  | succ k ih => intro s; unfold iter; rw [round_mod hn, ih]
+
+theorem answer_mod {n : ℕ} (hn : 1 ≤ n) (r m : ℕ) (rules : List Rule) :
+    answer n r (m % 2 ^ (n * (n - 1) / 2)) rules = answer n r m rules := by
+  unfold answer
+  rw [iter_mod hn]
+
+theorem threeCol_mod {n : ℕ} (m : ℕ) :
+    threeCol n (m % 2 ^ (n * (n - 1) / 2)) = threeCol n m := by
+  rw [Bool.eq_iff_iff, MustNegate.threeCol_iff, MustNegate.threeCol_iff]
+  constructor
+  · rintro ⟨χ, h⟩
+    exact ⟨χ, fun u v huv => h u v (by rw [adj_mod u.isLt v.isLt]; exact huv)⟩
+  · rintro ⟨χ, h⟩
+    exact ⟨χ, fun u v huv => h u v (by rw [adj_mod u.isLt v.isLt] at huv; exact huv)⟩
+
+theorem legal (n m : ℕ) : m % 2 ^ (n * (n - 1) / 2) < 2 ^ (n * (n - 1) / 2) := Nat.mod_lt _ (by positivity)
+
+end LegalMask
+
+/-- The same when the list is only known to be right on the masks `m < 2 ^ (n * (n - 1) / 2)`. -/
+theorem needs_not_and_order_legal : ∀ (r : ℕ) (T : List PEqualNP.UniformTemplate.Rule), 1 ≤ r → PEqualNP.UniformTemplate.WellFormed r true T = true → ((∀ n m : ℕ, 1 ≤ n → m < 2 ^ (n * (n - 1) / 2) → PEqualNP.UniformTemplate.answer n r m T = PEqualNP.UniformTemplate.threeCol n m) ∨ (∀ n m : ℕ, 1 ≤ n → m < 2 ^ (n * (n - 1) / 2) → PEqualNP.UniformTemplate.answer n r m T = !PEqualNP.UniformTemplate.threeCol n m)) → (∃ i : ℕ, PEqualNP.UniformTemplate.Rule.not i ∈ T) ∧ ∃ a b : ℕ, PEqualNP.UniformTemplate.Rule.lt a b ∈ T := by
+  intro r T hr hw h
+  refine needs_not_and_order r T hr hw (h.imp ?_ ?_)
+  · intro h n hn m
+    have e := h n _ hn (LegalMask.legal n m)
+    rw [LegalMask.answer_mod hn, LegalMask.threeCol_mod] at e
+    exact e
+  · intro h n hn m
+    have e := h n _ hn (LegalMask.legal n m)
+    rw [LegalMask.answer_mod hn, LegalMask.threeCol_mod] at e
+    exact e
+
+/-- The NOT half for the complement alone. -/
+theorem needs_not_legal : ∀ (r : ℕ) (T : List PEqualNP.UniformTemplate.Rule), 1 ≤ r → PEqualNP.UniformTemplate.WellFormed r true T = true → (∀ n m : ℕ, 1 ≤ n → m < 2 ^ (n * (n - 1) / 2) → PEqualNP.UniformTemplate.answer n r m T = !PEqualNP.UniformTemplate.threeCol n m) → ∃ i : ℕ, PEqualNP.UniformTemplate.Rule.not i ∈ T := by
+  intro r T _ hw h
+  obtain ⟨rl, hm, i, rfl⟩ := MustNegate.template_must_negate r T hw (fun n hn m => by
+    have e := h n _ hn (LegalMask.legal n m)
+    rw [LegalMask.answer_mod hn, LegalMask.threeCol_mod] at e
+    exact e)
+  exact ⟨i, hm⟩
+
 #print axioms needs_not_and_order
+#print axioms needs_not_and_order_legal
+#print axioms needs_not_legal

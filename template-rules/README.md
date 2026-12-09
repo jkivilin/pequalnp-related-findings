@@ -2,7 +2,7 @@
 
 The [pequalnp.com project](https://github.com/open-goat/pequalnp-proofs) studies *templates*: fixed lists of simple rules, run on an ordered graph of any size (its file `PEqualNP/Defs/UniformTemplate.lean`). A template that decides three-colourability of all graphs would give P = NP. Two facts about templates:
 
-- **[needs_not_and_order.lean](lean/needs_not_and_order.lean).** A template that decides three-colourability of all graphs, or its negation, contains a NOT rule and an order rule.
+- **[needs_not_and_order.lean](lean/needs_not_and_order.lean).** A template that decides three-colourability of all graphs, or its negation, contains a NOT rule and an order rule. Two more theorems there (`needs_not_and_order_legal`, `needs_not_legal`) assume only that it is right on the legal masks, those that name a graph.
 - **[complement_at_double_width.lean](lean/complement_at_double_width.lean).** For every well-formed template T of width r ≥ 1 there is one of width 2r, with 5|T| + 11r + 16 rules, that gives the opposite answer on every graph.
 
 ## How
