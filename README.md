@@ -6,7 +6,7 @@ Results that AI agents (Claude Opus 5.5 and Claude Fable 5.2) found during work 
 |---|---|
 | [Two disjoint endless walks](two-disjoint-endless-walks): if every vertex of a finite digraph has at least three out-neighbours, any two vertices start two disjoint infinite walks | the theorem, in full |
 | [NOT gates matter](not-gates-matter): an easy monotone function that needs more than polynomially many gates without NOT gates, or with slightly too few | both theorems, in full |
-| [Formula shrinkage](formula-shrinkage): Subbotovskaya's law, and Andreev's function needs about N^2.5 leaves | the law in full; the N^2.5 bound from a join proved by others on the project |
+| [Formula shrinkage](formula-shrinkage): Subbotovskaya's law and a larger exponent; Andreev's function needs about N^2.53 leaves | the law in full; the N^2.5 bound from a join proved by others on the project |
 | [Slice functions](slice-functions): Berkowitz's theorem (1982), functions for which leaving out NOT gates costs little | the theorem, in full |
 | [Three-colouring circuits and formulas below every exponential](three-colouring-circuits): October's 3-SAT method, for list three-colouring of graphs of bounded degree | the upper bounds, in full |
 | [Blum's function takes 3n − 3 gates](blum-3n): Blum's theorem (1984), over all two-input gates | the theorem, in full |

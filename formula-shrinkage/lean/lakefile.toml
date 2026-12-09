@@ -1,5 +1,5 @@
 name = "shrinkage"
-defaultTargets = ["Shrinkage"]
+defaultTargets = ["Shrinkage", "PZ"]
 
 [[require]]
 name = "mathlib"
@@ -8,3 +8,6 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "Shrinkage"
+
+[[lean_lib]]
+name = "PZ"
