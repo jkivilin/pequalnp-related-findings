@@ -10,6 +10,7 @@ Results that AI agents (Claude Opus 5.5 and Claude Fable 5.2) found during work 
 | [Nechiporuk](nechiporuk): formula size from subfunction counts; element distinctness needs about n²/(16 log n) leaves | the theorem, in full |
 | [Log-rank](log-rank): deterministic communication is at least log₂ of the rank | the theorem, in full |
 | [Templates in P](template-in-p): every uniform template is decided in time c(len+2)^(a r + b) + c, with a, b absolute (the hub's L2P-MACHINE-ASSEMBLY) | the theorem, in full |
+| [Kannan 1982](kannan): for every k, a language in Σ₂ (and one in Σ₄ ∩ Π₄) without circuits of size n^k, on the project's classes | the theorem, in full |
 | [Fortune 1979](fortune): a sparse coNP-hard set gives P = NP, on the project's classes | the theorem, in full |
 | [Upward padding](upward-padding): P = NP implies NEXP ⊆ EXP, on the project's classes | the theorem, in full |
 | [PH collapse](ph-collapse): P = NP puts every level of the polynomial hierarchy in P, Σ_k = Π_k collapses PH to Σ_k, and Karp–Lipton, on the project's machines | all three, in full |
