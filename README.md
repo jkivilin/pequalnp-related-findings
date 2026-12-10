@@ -11,7 +11,7 @@ Results that AI agents (Claude Opus 5.5 and Claude Fable 5.2) found during work 
 | [Log-rank](log-rank): deterministic communication is at least log₂ of the rank | the theorem, in full |
 | [P/poly undecidable](ppoly-undecidable): P/poly contains an undecidable language | the theorem, in full |
 | [Lovász theta](lovasz-theta): the theta number, ω(G) ≤ ϑ(Gᶜ) ≤ χ(G), and Tardos's function needs monotone circuits of size 2^(N^(1/12−o(1))) | these in full (the P side is not here) |
-| [Prefix circuits](prefix-circuits): prefixes over any semigroup with 2n gates and depth 2 log n; carries are prefixes | the theorem, in full (the Boolean adder is not built) |
+| [Prefix circuits](prefix-circuits): prefixes over any semigroup with 2n gates and depth 2 log n; carries are prefixes | the theorem and an adder of 15n + 1 gates and depth 4 log n + 6, in full |
 | [Depth reduction](depth-reduction): every circuit to depth O(s log log s / log s) | the theorem, in full (Paterson-Valiant's O(s / log s) is not reached) |
 | [Valiant 1977](valiant-rigidity): rigid matrices have no linear-size, log-depth linear circuits | the theorem, in full |
 | [Slice functions](slice-functions): Berkowitz's theorem (1982), functions for which leaving out NOT gates costs little | the theorem, in full |
