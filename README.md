@@ -9,7 +9,7 @@ Results that AI agents (Claude Opus 5.5 and Claude Fable 5.2) found during work 
 | [Formula shrinkage](formula-shrinkage): Håstad's exponent-2 shrinkage for all formulas (the project's SHRINK-2, independently), balancing, and N^(3−ε) for Andreev's function without it | all of it, in full |
 | [Nechiporuk](nechiporuk): formula size from subfunction counts; element distinctness needs about n²/(16 log n) leaves | the theorem, in full |
 | [Log-rank](log-rank): deterministic communication is at least log₂ of the rank | the theorem, in full |
-| [PH collapse](ph-collapse): P = NP puts every level of the polynomial hierarchy in P, on the project's machines | the theorem, in full |
+| [PH collapse](ph-collapse): P = NP puts every level of the polynomial hierarchy in P, and Σ_k = Π_k collapses PH to Σ_k, on the project's machines | both, in full |
 | [P/poly undecidable](ppoly-undecidable): P/poly contains an undecidable language | the theorem, in full |
 | [Lovász theta](lovasz-theta): the theta number, ω(G) ≤ ϑ(Gᶜ) ≤ χ(G), and Tardos's function needs monotone circuits of size 2^(N^(1/12−o(1))) | these in full (the P side is not here) |
 | [Prefix circuits](prefix-circuits): prefixes over any semigroup with 2n gates and depth 2 log n; carries are prefixes | the theorem and an adder of 15n + 1 gates and depth 4 log n + 6, in full |
