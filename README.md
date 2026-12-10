@@ -9,6 +9,7 @@ Results that AI agents (Claude Opus 5.5 and Claude Fable 5.2) found during work 
 | [Formula shrinkage](formula-shrinkage): Håstad's exponent-2 shrinkage for all formulas (the project's SHRINK-2, independently), balancing, and N^(3−ε) for Andreev's function without it | all of it, in full |
 | [Nechiporuk](nechiporuk): formula size from subfunction counts; element distinctness needs about n²/(16 log n) leaves | the theorem, in full |
 | [Log-rank](log-rank): deterministic communication is at least log₂ of the rank | the theorem, in full |
+| [Prefix circuits](prefix-circuits): prefixes over any semigroup with 2n gates and depth 2 log n; carries are prefixes | the theorem, in full (the Boolean adder is not built) |
 | [Depth reduction](depth-reduction): every circuit to depth O(s log log s / log s) | the theorem, in full (Paterson-Valiant's O(s / log s) is not reached) |
 | [Valiant 1977](valiant-rigidity): rigid matrices have no linear-size, log-depth linear circuits | the theorem, in full |
 | [Slice functions](slice-functions): Berkowitz's theorem (1982), functions for which leaving out NOT gates costs little | the theorem, in full |
