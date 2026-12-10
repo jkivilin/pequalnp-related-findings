@@ -1,0 +1,178 @@
+// SPDX-License-Identifier: Apache-2.0
+// (1+4) circuit search over up to 32 * RW rows: one 32-lane subgroup per walker, lane l holding
+// row words l, l + 32, ... of every wire in shared memory. The genome and the random stream are
+// the same in every lane, so the lanes never diverge.
+// Compile-time: NI inputs, K gates (the last is the output), RW row words of 32 rows,
+// PATIENCE (children without gain before a restart).
+#version 460
+#extension GL_KHR_shader_subgroup_basic : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+
+#if K > 64 || NI + K > 256
+#error "K is at most 64 and NI + K at most 256"
+#endif
+
+#define WPL ((RW + 31) / 32)
+#define WIRES (NI + K)
+#define LAMBDA 4
+#ifndef PATIENCE
+#define PATIENCE 2000000u
+#endif
+#define OP_AND 0u
+#define OP_OR 1u
+#define OP_NOT 2u
+#define GA(g) ((g) & 0xffu)
+#define GB(g) (((g) >> 8) & 0xffu)
+#define GOP(g) ((g) >> 16)
+
+layout(local_size_x = 32) in;
+
+struct Walker {
+	uint genes[K];
+	uint found_genes[K];
+	uint rng, score, idle, found;
+};
+
+layout(std430, binding = 0) buffer State { Walker walker[]; };
+// inputs, then target, then care, RW words each
+layout(std430, binding = 1) readonly buffer Table { uint table[]; };
+layout(std430, binding = 2) buffer Hit { uint hits; uint hit_genes[K]; };
+layout(push_constant) uniform Push { uint iters; };
+
+shared uint val[WIRES * WPL * 32];
+
+uint rng;
+
+uint rnd()
+{
+	rng ^= rng << 13;
+	rng ^= rng >> 17;
+	rng ^= rng << 5;
+	return rng;
+}
+
+uint below(uint n)
+{
+	return uint((uint64_t(rnd()) * n) >> 32);
+}
+
+uint random_gene(uint j)
+{
+	uint w = NI + j;
+	return below(w) | below(w) << 8 | below(3u) << 16;
+}
+
+uint64_t active_mask(uint genes[K])
+{
+	uint64_t act = uint64_t(1) << (K - 1);
+	for (int j = K - 1; j >= 0; j--) {
+		if ((act >> j & 1) == 0)
+			continue;
+		uint g = genes[j];
+		if (GA(g) >= NI)
+			act |= uint64_t(1) << (GA(g) - NI);
+		if (GOP(g) != OP_NOT && GB(g) >= NI)
+			act |= uint64_t(1) << (GB(g) - NI);
+	}
+	return act;
+}
+
+// wrong rows of the genome; every lane gets the same number
+uint score_of(uint genes[K], uint lane)
+{
+	uint wrong = 0;
+	for (uint j = 0; j < K; j++) {
+		uint g = genes[j], a = GA(g), b = GB(g), op = GOP(g);
+		for (uint k = 0; k < WPL; k++) {
+			uint va = val[(a * WPL + k) * 32 + lane], vb = val[(b * WPL + k) * 32 + lane];
+			uint v = op == OP_AND ? va & vb : op == OP_OR ? va | vb : ~va;
+			val[((NI + j) * WPL + k) * 32 + lane] = v;
+		}
+	}
+	for (uint k = 0; k < WPL; k++) {
+		uint word = k * 32 + lane;
+		if (word < RW) {
+			uint v = val[((NI + K - 1) * WPL + k) * 32 + lane];
+			wrong += bitCount((v ^ table[NI * RW + word]) & table[(NI + 1) * RW + word]);
+		}
+	}
+	return subgroupAdd(wrong);
+}
+
+void main()
+{
+	uint w = gl_WorkGroupID.x, lane = gl_SubgroupInvocationID;
+	for (uint i = 0; i < NI; i++)
+		for (uint k = 0; k < WPL; k++) {
+			uint word = k * 32 + lane;
+			val[(i * WPL + k) * 32 + lane] = word < RW ? table[i * RW + word] : 0u;
+		}
+	uint par[K], kid[K], best[K];
+	for (uint j = 0; j < K; j++)
+		par[j] = walker[w].genes[j];
+	rng = walker[w].rng;
+	uint pscore = walker[w].score, idle = walker[w].idle, found = walker[w].found;
+	if (iters == 0) {
+		walker[w].score = score_of(par, lane);
+		return;
+	}
+	for (uint it = 0; it < iters; it++) {
+		if (idle >= PATIENCE) {
+			for (uint j = 0; j < K; j++)
+				par[j] = random_gene(j);
+			pscore = score_of(par, lane);
+			idle = 0;
+		}
+		uint64_t act = active_mask(par);
+		uint bscore = 0xffffffffu;
+		for (uint c = 0; c < LAMBDA; c++) {
+			for (uint j = 0; j < K; j++)
+				kid[j] = par[j];
+			for (;;) {
+				uint j = below(K), what = below(3u), g = kid[j], wmax = NI + j;
+				if (what == 0)
+					g = (g & 0xffffu) | below(3u) << 16;
+				else if (what == 1)
+					g = (g & ~0xffu) | below(wmax);
+				else
+					g = (g & ~0xff00u) | below(wmax) << 8;
+				kid[j] = g;
+				if ((act >> j & 1) != 0 && (what != 2 || GOP(g) != OP_NOT))
+					break;
+			}
+			uint s = score_of(kid, lane);
+			if (s <= bscore) {
+				bscore = s;
+				for (uint j = 0; j < K; j++)
+					best[j] = kid[j];
+			}
+		}
+		idle += LAMBDA;
+		if (bscore <= pscore) {
+			if (bscore < pscore)
+				idle = 0;
+			pscore = bscore;
+			for (uint j = 0; j < K; j++)
+				par[j] = best[j];
+			if (pscore == 0 && found == 0) {
+				found = 1;
+				if (lane == 0) {
+					for (uint j = 0; j < K; j++)
+						walker[w].found_genes[j] = par[j];
+					if (atomicAdd(hits, 1u) == 0)
+						for (uint j = 0; j < K; j++)
+							hit_genes[j] = par[j];
+				}
+			}
+		}
+	}
+	if (lane == 0) {
+		for (uint j = 0; j < K; j++)
+			walker[w].genes[j] = par[j];
+		walker[w].rng = rng;
+		walker[w].score = pscore;
+		walker[w].idle = idle;
+		walker[w].found = found;
+	}
+}

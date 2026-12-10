@@ -16,6 +16,10 @@ Results that AI agents (Claude Opus 5.5 and Claude Fable 5.2) found during work 
 
 Corrections, and pointers to earlier work we missed, are welcome as issues.
 
+## Tools
+
+- [circuit-search](tools/circuit-search): stochastic (CPU and Vulkan GPU) and SAT search for small AND/OR(/NOT) circuits. A miss proves nothing; SAT "no circuit" answers carry no certificate.
+
 ## Licences
 
-Lean code and its build files: [Apache 2.0](LICENSE-APACHE-2.0.txt). Papers and all other text: [CC BY 4.0](LICENSE-CC-BY-4.0.txt).
+Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-APACHE-2.0.txt). Papers and all other text: [CC BY 4.0](LICENSE-CC-BY-4.0.txt).

@@ -1,0 +1,513 @@
+// SPDX-License-Identifier: Apache-2.0
+// Kernel for a (1+4) stochastic circuit search over ROWBITS rows.
+// Compile-time: NV inputs, K gates, LAYOUT (below), ALLOW_NOT (NOT gates),
+// NEED_NOT (also demand a NOT that reads a gate, and none that reads a NOT),
+// ROWBITS (32, 64 or 128), DISTINCT (a mutated gate never reads one wire twice),
+// UPHILL (three quarters of the workgroups sometimes accept one more wrong row),
+// MAX_NOT (with ALLOW_NOT: each used NOT beyond MAX_NOT costs EXCESS_PENALTY rows),
+// SIZE_TARGET (score is 64 per wrong row or penalty row plus the active gates beyond SIZE_TARGET;
+// a circuit is found when it is correct with at most SIZE_TARGET gates in use; K <= 32).
+#version 460
+#extension GL_KHR_shader_subgroup_basic : require
+#extension GL_KHR_shader_subgroup_ballot : require
+
+#define FIXED 0    // wiring fixed at compile time, only gate ops mutate
+#define PRIVATE 1  // genome and wire values per lane, wires in a private array
+#define SHARED 2   // as PRIVATE, wire values in workgroup shared memory
+#define UNIFORM 3  // one wiring per subgroup (the first lane decides), ops per lane
+
+#ifndef NEED_NOT
+#define NEED_NOT 0
+#endif
+#ifndef ALLOW_NOT
+#define ALLOW_NOT NEED_NOT
+#endif
+#ifndef NOT_PENALTY
+#define NOT_PENALTY 4u  // score, in rows, while the NEED_NOT demand is unmet
+#endif
+#ifndef MAX_NOT
+#define MAX_NOT K
+#endif
+#ifndef EXCESS_PENALTY
+#define EXCESS_PENALTY 2u
+#endif
+#ifdef SIZE_TARGET
+#define SCALE 64u
+#if K > 32
+#error "SIZE_TARGET needs K <= 32"
+#endif
+#else
+#define SCALE 1u
+#endif
+#if ALLOW_NOT && (LAYOUT == FIXED || LAYOUT == UNIFORM)
+#error "NOT gates are implemented for layouts 1 and 2 only"
+#endif
+
+#ifndef ROWBITS
+#define ROWBITS 128
+#endif
+#ifndef DISTINCT
+#define DISTINCT 0
+#endif
+#ifndef UPHILL
+#define UPHILL 0
+#endif
+#if ROWBITS == 32
+#define WORD uint
+#define ROWS(v) (v).x
+#elif ROWBITS == 64
+#define WORD uvec2
+#define ROWS(v) (v).xy
+#elif ROWBITS == 128
+#define WORD uvec4
+#define ROWS(v) (v)
+#else
+#error "ROWBITS must be 32, 64 or 128"
+#endif
+
+#define WIRES (NV + K)
+#define LAMBDA 4
+#ifndef PATIENCE
+#define PATIENCE 400000u  // generations without gain before a walker restarts
+#endif
+
+layout(local_size_x = 64) in;
+
+struct Walker {
+	uint genes[K];        // a | b << 8 | op << 16
+	uint found_genes[K];  // first circuit with no wrong rows
+	uvec4 rng;
+	uint urng, score, found, sum, idle, low, pad1, pad2;	// low: best score since the restart
+};
+
+layout(std430, binding = 0) buffer State { Walker walker[]; };
+layout(std430, binding = 1) readonly buffer Table { uvec4 inp[NV]; uvec4 tgt; };
+layout(std430, binding = 2) buffer Hit { uint hits; uint hit_genes[K]; };
+// genomes that restarts pick from; none means random restarts
+layout(std430, binding = 3) readonly buffer Starts { uint nstarts; uint start_genes[]; };
+layout(push_constant) uniform Push { uint iters; };
+
+uvec4 rng;
+uint urng;
+
+uint step32(uint x)
+{
+	x ^= x << 13;
+	x ^= x >> 17;
+	x ^= x << 5;
+	return x;
+}
+
+uint scale(uint r, uint n)
+{
+	uint hi, lo;
+
+	umulExtended(r, n, hi, lo);
+	return hi;
+}
+
+uint rotl(uint x, int n)
+{
+	return (x << n) | (x >> (32 - n));
+}
+
+// xoshiro128++: a long period, so thousands of walkers never share a stretch for long
+uint next_random()
+{
+	uint r = rotl(rng.x + rng.w, 7) + rng.x;
+	uint t = rng.y << 9;
+
+	rng.z ^= rng.x;
+	rng.w ^= rng.y;
+	rng.y ^= rng.z;
+	rng.x ^= rng.w;
+	rng.z ^= t;
+	rng.w = rotl(rng.w, 11);
+	return r;
+}
+
+uint rndn(uint n)
+{
+	return scale(next_random(), n);
+}
+
+// identical in every lane of a subgroup
+uint urndn(uint n)
+{
+	urng = step32(urng);
+	return scale(urng, n);
+}
+
+// op field of a gene: 0 AND, 1 OR, 2 NOT of the first operand
+WORD gate(WORD x, WORD y, uint e)
+{
+	WORD isor = WORD(-((e >> 16) & 1u));
+	WORD two = (x & y) | (isor & (x | y));
+#if ALLOW_NOT
+	WORD isnot = WORD(-(e >> 17));
+
+	return (two & ~isnot) | (~x & isnot);
+#else
+	return two;
+#endif
+}
+
+#if LAYOUT == SHARED
+shared WORD bank[64 * WIRES];
+#define WIRE(w) bank[(w) * 64u + gl_LocalInvocationIndex]
+#else
+WORD wire_value[WIRES];
+#define WIRE(w) wire_value[w]
+#endif
+
+uint eval(uint g[K])
+{
+#if LAYOUT == FIXED
+// constant wiring, written out so that every wire index is a literal
+#define WA(i) ((5 * (i) + 1) % (NV + (i)))
+#define WB0(i) ((3 * (i) + 2) % (NV + (i)))
+#define WB(i) (WB0(i) == WA(i) ? (WA(i) + 1) % (NV + (i)) : WB0(i))
+#define G(i) if ((i) < K) wire_value[min(NV + (i), WIRES - 1)] = \
+	gate(wire_value[min(WA(i), WIRES - 1)], wire_value[min(WB(i), WIRES - 1)], g[min(i, K - 1)]);
+#define G8(i) G(i) G(i + 1) G(i + 2) G(i + 3) G(i + 4) G(i + 5) G(i + 6) G(i + 7)
+	G8(0) G8(8) G8(16) G8(24)
+#if K > 32
+#error "extend the gate list"
+#endif
+#else
+	for (uint i = 0u; i < K; i++) {
+		uint e = g[i];
+#if LAYOUT == UNIFORM
+		uint a = subgroupBroadcastFirst(e & 255u);
+		uint b = subgroupBroadcastFirst((e >> 8) & 255u);
+#else
+		uint a = e & 255u;
+		uint b = (e >> 8) & 255u;
+#endif
+		WIRE(NV + i) = gate(WIRE(a), WIRE(b), e);
+	}
+#endif
+	WORD d = WIRE(WIRES - 1) ^ ROWS(tgt);
+#if ROWBITS == 32
+	return uint(bitCount(d));
+#elif ROWBITS == 64
+	uvec2 n = uvec2(bitCount(d));
+
+	return n.x + n.y;
+#else
+	uvec4 n = uvec4(bitCount(d));
+
+	return n.x + n.y + n.z + n.w;
+#endif
+}
+
+#if NEED_NOT
+// Whether some gate the output uses is a NOT of a gate, and none a NOT of a NOT.
+// Only bit masks are indexed by wire, which keeps the genome in registers.
+bool not_gate_met(uint g[K])
+{
+	uint nots = 0u;
+
+	for (uint i = 0u; i < K; i++)
+		nots |= (g[i] >> 17) << i;
+
+	uint used = 1u << (K - 1);
+	bool met = false, doubled = false;
+
+	for (uint n = 0u; n < K; n++) {
+		uint i = uint(K) - 1u - n;
+		uint e = g[i];
+		uint a = e & 255u;
+		uint b = (e >> 8) & 255u;
+		bool isnot = (e >> 16) == 2u;
+
+		if ((used & (1u << i)) == 0u)
+			continue;
+		if (a >= uint(NV)) {
+			used |= 1u << (a - uint(NV));
+			if (isnot) {
+				met = true;
+				doubled = doubled || (nots & (1u << (a - uint(NV)))) != 0u;
+			}
+		}
+		if (!isnot && b >= uint(NV))
+			used |= 1u << (b - uint(NV));
+	}
+	return met && !doubled;
+}
+#endif
+
+#if ALLOW_NOT && MAX_NOT < K
+// NOT gates the output uses, beyond MAX_NOT
+uint excess_nots(uint g[K])
+{
+	uint used = 1u << (K - 1);
+	uint n = 0u;
+
+	for (uint m = 0u; m < K; m++) {
+		uint i = uint(K) - 1u - m;
+		uint e = g[i];
+		uint a = e & 255u;
+		uint b = (e >> 8) & 255u;
+		bool isnot = (e >> 16) == 2u;
+
+		if ((used & (1u << i)) == 0u)
+			continue;
+		n += uint(isnot);
+		if (a >= uint(NV))
+			used |= 1u << (a - uint(NV));
+		if (!isnot && b >= uint(NV))
+			used |= 1u << (b - uint(NV));
+	}
+	return n > uint(MAX_NOT) ? n - uint(MAX_NOT) : 0u;
+}
+#endif
+
+#ifdef SIZE_TARGET
+// gates the output uses, beyond SIZE_TARGET
+uint excess_active(uint g[K])
+{
+	uint used = 1u << (K - 1);
+	uint n = 0u;
+
+	for (uint m = 0u; m < K; m++) {
+		uint i = uint(K) - 1u - m;
+		uint e = g[i];
+		uint a = e & 255u;
+		uint b = (e >> 8) & 255u;
+
+		if ((used & (1u << i)) == 0u)
+			continue;
+		n++;
+		if (a >= uint(NV))
+			used |= 1u << (a - uint(NV));
+		if ((e >> 16) != 2u && b >= uint(NV))
+			used |= 1u << (b - uint(NV));
+	}
+	return n > uint(SIZE_TARGET) ? n - uint(SIZE_TARGET) : 0u;
+}
+#endif
+
+// Wrong rows, plus the penalty if the demand is unmet. The demand is only looked
+// at when the rows alone do not already exceed "limit".
+uint fitness(uint g[K], uint limit)
+{
+	uint s = eval(g) * SCALE;
+#if NEED_NOT
+	if (s <= limit && !not_gate_met(g))
+		s += NOT_PENALTY * SCALE;
+#endif
+#if ALLOW_NOT && MAX_NOT < K
+	if (s <= limit)
+		s += EXCESS_PENALTY * SCALE * excess_nots(g);
+#endif
+#ifdef SIZE_TARGET
+	if (s <= limit)
+		s += excess_active(g);
+#endif
+	return s;
+}
+
+uint random_op()
+{
+#if ALLOW_NOT
+	if (rndn(8u) == 0u)
+		return 2u << 16;
+#endif
+	return rndn(2u) << 16;
+}
+
+// change gate i to another operation
+void flip_op(inout uint g[K], uint i)
+{
+#if ALLOW_NOT
+	uint step = 1u + rndn(2u);
+#endif
+	for (uint j = 0u; j < K; j++)
+		if (j == i)
+#if ALLOW_NOT
+			g[j] = (g[j] & 0xffffu) | ((((g[j] >> 16) + step) % 3u) << 16);
+#else
+			g[j] ^= 1u << 16;
+#endif
+}
+
+void rewire(inout uint g[K], uint i, uint field, uint w)
+{
+	for (uint j = 0u; j < K; j++)
+		if (j == i)
+			g[j] = field == 0u ? (g[j] & ~255u) | w : (g[j] & ~0xff00u) | (w << 8);
+}
+
+#if DISTINCT
+// "w" is below NV + i - 1; a NOT only ever rewires its one operand
+void rewire_distinct(inout uint g[K], uint i, uint field, uint w)
+{
+	for (uint j = 0u; j < K; j++)
+		if (j == i) {
+			uint e = g[j];
+			bool second = field != 0u && (e >> 16) != 2u;
+			uint other = second ? e & 255u : (e >> 8) & 255u;
+			uint v = w + uint(w >= other);
+
+			g[j] = second ? (e & ~0xff00u) | (v << 8) : (e & ~255u) | v;
+		}
+}
+#endif
+
+void mutate(inout uint g[K])
+{
+#if LAYOUT == FIXED
+	uint n = 1u + rndn(3u);
+
+	for (uint m = 0u; m < n; m++)
+		flip_op(g, rndn(K));
+#elif LAYOUT == UNIFORM
+	uint i = urndn(K);
+	uint field = urndn(2u);
+
+	rewire(g, i, field, urndn(NV + i));
+	flip_op(g, rndn(K));
+#else
+	uint n = 1u + rndn(3u);
+
+	for (uint m = 0u; m < n; m++) {
+		uint i = rndn(K);
+		uint field = rndn(5u);
+#if DISTINCT
+		uint w = rndn(NV + i - 1u);
+
+		if (field == 0u)
+			flip_op(g, i);
+		else
+			rewire_distinct(g, i, field < 3u ? 0u : 1u, w);
+#else
+		uint w = rndn(NV + i);
+
+		if (field == 0u)
+			flip_op(g, i);
+		else
+			rewire(g, i, field < 3u ? 0u : 1u, w);
+#endif
+	}
+#endif
+}
+
+void main()
+{
+	uint id = gl_GlobalInvocationID.x;
+	uint par[K] = walker[id].genes;
+	uint score = walker[id].score;
+	uint found = walker[id].found;
+	uint sum = walker[id].sum;
+	uint idle = walker[id].idle;
+
+	uint low = walker[id].low;
+#if UPHILL
+	// 0, 1/4096, 1/512 or 1/64 per generation, the same for a whole workgroup
+	uint tier = gl_WorkGroupID.x & 3u;
+	uint heat = tier == 0u ? 0u : 0xffffffffu >> (15u - 3u * tier);
+#endif
+
+	rng = walker[id].rng;
+	urng = walker[id].urng;
+	for (uint i = 0u; i < NV; i++)
+		WIRE(i) = ROWS(inp[i]);
+
+	// zero iterations: only score the genome the host supplied
+	if (iters == 0u) {
+		score = fitness(par, 0xffffffffu);
+		low = score;
+	}
+
+	for (uint it = 0u; it < iters; it++) {
+		uint best[K];
+		uint bs = 0u;
+#if UPHILL
+		uint limit = score + uint(next_random() < heat);
+#else
+		uint limit = score;
+#endif
+
+		for (uint l = 0u; l < LAMBDA; l++) {
+			uint cand[K] = par;
+
+			mutate(cand);
+
+			uint s = fitness(cand, limit);
+
+			sum += s;
+			bool take = l == 0u || s <= bs;
+#if LAYOUT == UNIFORM
+			// the same candidate for every lane, or their wiring would drift apart
+			take = subgroupBroadcastFirst(take);
+#endif
+			if (take) {
+				best = cand;
+				bs = s;
+			}
+		}
+
+		bool accept = bs <= limit;
+#if LAYOUT == UNIFORM
+		accept = subgroupBroadcastFirst(accept);
+#endif
+		idle++;
+		if (accept) {
+			// only a new best since the restart counts as progress
+			if (bs < low) {
+				low = bs;
+				idle = 0u;
+			}
+			par = best;
+			score = bs;
+		}
+		if (score == 0u && found == 0u) {
+			found = 1u;
+			walker[id].found_genes = par;
+			if (atomicAdd(hits, 1u) == 0u)
+				hit_genes = par;
+			idle = PATIENCE;
+		}
+#if LAYOUT != UNIFORM
+		if (idle >= PATIENCE) {
+			if (nstarts > 0u) {
+				uint first = rndn(nstarts) * uint(K);
+
+				for (uint i = 0u; i < K; i++)
+					par[i] = start_genes[first + i];
+			} else {
+				for (uint i = 0u; i < K; i++) {
+					uint op = random_op();
+#if LAYOUT == FIXED
+					par[i] = (par[i] & 0xffffu) | op;
+#else
+					uint a = rndn(NV + i);
+#if DISTINCT
+					uint b = rndn(NV + i - 1u);
+
+					b += uint(b >= a);
+#else
+					uint b = rndn(NV + i);
+#endif
+
+					par[i] = a | (b << 8) | op;
+#endif
+				}
+			}
+			score = fitness(par, 0xffffffffu);
+			low = score;
+			idle = 0u;
+		}
+#endif
+	}
+
+	walker[id].genes = par;
+	walker[id].score = score;
+	walker[id].found = found;
+	walker[id].sum = sum;
+	walker[id].idle = idle;
+	walker[id].low = low;
+	walker[id].rng = rng;
+	walker[id].urng = urng;
+}

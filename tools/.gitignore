@@ -1,0 +1,5 @@
+out/
+*.o
+*.spv
+*.pyc
+__pycache__/
