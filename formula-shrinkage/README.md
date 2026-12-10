@@ -32,6 +32,12 @@ The project already has a near-cubic Andreev bound, N³ up to log factors. It re
 - **One step:** take a smallest formula for the restricted function. It has no literal next to a subformula that reads the same input, since otherwise it could be made smaller. Fixing one input both ways removes its leaves, and for one of the two values at least one more leaf next to each. Summed over the free inputs, this gives a ratio of 3/2 rather than 1.
 - **All restrictions at once:** let H(p) be the expected size. Weighting the one-step inequality gives p H′(p) ≥ (3/2) H(p), so H(p) / p^(3/2) does not decrease. Hence H(p) ≤ p^(3/2) H(1).
 
+## Håstad's exponent 2 for all formulas
+
+**[lean/Hastad.lean](lean/Hastad.lean).** `SP58.expected_all`: for every formula with L leaves and every p, the expected size after a p-random restriction is at most 240 p² L (⌊log₂ L⌋ + 1)² + 1. `shrink2_hub` is the pequalnp.com project's statement SHRINK-2 (task d53b167cfbd7), copied verbatim and proved with c = 240, c′ = 1, e = 2. The project had accepted a proof of that statement whose text is not public and whose recheck it had asked for; this is an independent proof that anyone can check.
+
+The proof follows Håstad (1998) for the true size of the restricted function, so his simplification rules are not needed. It has his Lemmas 4.1, 6.1, 7.4, 7.3 and 7.2. Lemma 7.3 here has the constant 25/16 for every p, from one quadratic inequality per Karchmer–Wigderson leaf, and Lemma 7.2 is proved in one range of q.
+
 ## Håstad's Lemmas 4.1, 6.1 and 7.4
 
 **[lean/Hastad61.lean](lean/Hastad61.lean).** Two lemmas of Håstad's 1998 proof, for the true formula size of the restricted function, with q = 2p/(1−p):
