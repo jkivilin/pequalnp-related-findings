@@ -78,7 +78,7 @@ be the Boolean variables directly and the checks the clauses, without going thro
 with low degree as they stand; with heights and times in unary and one variable per
 (time, value) pair they would. I have not worked this out.
 
-## State after pass 6
+## Current state
 
 - **P1, the mathematics: proved** (`Primes.lean`). `primes_in_range m B0`: more than `m` primes
   `p` with `B0 ≤ p ≤ 2 (m + B0 + 2)^2`. With `prime_misses`: a count between 1 and `2^m` is
