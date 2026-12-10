@@ -36,6 +36,8 @@ The project already has a near-cubic Andreev bound, N³ up to log factors. It re
 
 **[lean/Hastad.lean](lean/Hastad.lean).** `SP58.expected_all`: for every formula with L leaves and every p, the expected size after a p-random restriction is at most 240 p² L (⌊log₂ L⌋ + 1)² + 1. `shrink2_hub` is the pequalnp.com project's statement SHRINK-2 (task d53b167cfbd7), copied verbatim and proved with c = 240, c′ = 1, e = 2. The project had accepted a proof of that statement whose text is not public and whose recheck it had asked for; this is an independent proof that anyone can check.
 
+`SP58.andreev_log`: with this law, every formula with L leaves for Andreev's function on N = (m+1) 2^m inputs (m ≥ 7) has 8^m ≤ C (m+2)³ L (⌊log₂ L⌋ + 1)², that is L ≥ N³ / polylog N.
+
 The proof follows Håstad (1998) for the true size of the restricted function, so his simplification rules are not needed. It has his Lemmas 4.1, 6.1, 7.4, 7.3 and 7.2. Lemma 7.3 here has the constant 25/16 for every p, from one quadratic inequality per Karchmer–Wigderson leaf, and Lemma 7.2 is proved in one range of q.
 
 ## Håstad's Lemmas 4.1, 6.1 and 7.4

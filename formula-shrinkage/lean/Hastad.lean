@@ -4381,6 +4381,645 @@ theorem shrink2_all : ∃ c c' e : ℕ, ∀ (n a b : ℕ) (φ : PEqualNP.MetaCom
   rw [one_mul]
   exact h2
 
+/-! ## A hard function, by counting -/
+
+/-- The tokens of the prefix code of a formula: AND, OR, or a literal. -/
+abbrev Tok (m : ℕ) := Bool ⊕ (Fin m × Bool)
+
+def enc {m : ℕ} : DMFormula m → List (Tok m)
+  | DMFormula.lit i b => [Sum.inr (i, b)]
+  | DMFormula.and a b => Sum.inl false :: (enc a ++ enc b)
+  | DMFormula.or a b => Sum.inl true :: (enc a ++ enc b)
+
+theorem enc_inj {m : ℕ} : ∀ (φ ψ : DMFormula m) (l1 l2 : List (Tok m)),
+    enc φ ++ l1 = enc ψ ++ l2 → φ = ψ ∧ l1 = l2 := by
+  intro φ
+  induction φ with
+  | lit i b =>
+    intro ψ l1 l2 h
+    cases ψ with
+    | lit j c =>
+      simp only [enc, List.singleton_append, List.cons.injEq, Sum.inr.injEq, Prod.mk.injEq] at h
+      obtain ⟨⟨h1, h2⟩, h3⟩ := h
+      subst h1; subst h2
+      exact ⟨rfl, h3⟩
+    | and a c => simp [enc] at h
+    | or a c => simp [enc] at h
+  | and a c iha ihc =>
+    intro ψ l1 l2 h
+    cases ψ with
+    | lit j d => simp [enc] at h
+    | and a' c' =>
+      simp only [enc, List.cons_append, List.append_assoc, List.cons.injEq, true_and] at h
+      obtain ⟨e1, h2⟩ := iha a' _ _ h
+      obtain ⟨e2, h3⟩ := ihc c' _ _ h2
+      subst e1; subst e2
+      exact ⟨rfl, h3⟩
+    | or a' c' => simp [enc] at h
+  | or a c iha ihc =>
+    intro ψ l1 l2 h
+    cases ψ with
+    | lit j d => simp [enc] at h
+    | and a' c' => simp [enc] at h
+    | or a' c' =>
+      simp only [enc, List.cons_append, List.append_assoc, List.cons.injEq, true_and] at h
+      obtain ⟨e1, h2⟩ := iha a' _ _ h
+      obtain ⟨e2, h3⟩ := ihc c' _ _ h2
+      subst e1; subst e2
+      exact ⟨rfl, h3⟩
+
+theorem enc_length {m : ℕ} (φ : DMFormula m) : (enc φ).length + 1 = 2 * φ.leaves := by
+  induction φ with
+  | lit i b => simp [enc, DMFormula.leaves]
+  | and a c iha ihc => simp only [enc, List.length_cons, List.length_append, DMFormula.leaves]; omega
+  | or a c iha ihc => simp only [enc, List.length_cons, List.length_append, DMFormula.leaves]; omega
+
+/-- The code of a constant or a formula, padded to a fixed length. -/
+def code {m : ℕ} (S : ℕ) : Res m → Bool ⊕ (Fin (2 * S) → Option (Tok m))
+  | Sum.inl b => Sum.inl b
+  | Sum.inr φ => Sum.inr (fun i => (enc φ)[i.val]?)
+
+theorem code_inj {m : ℕ} (S : ℕ) (r1 r2 : Res m) (h1 : cost r1 ≤ S) (h2 : cost r2 ≤ S)
+    (h : code S r1 = code S r2) : r1 = r2 := by
+  rcases r1 with b1 | φ1 <;> rcases r2 with b2 | φ2
+  · simp only [code, Sum.inl.injEq] at h; rw [h]
+  · simp [code] at h
+  · simp [code] at h
+  · simp only [code, Sum.inr.injEq] at h
+    have l1 := enc_length φ1
+    have l2 := enc_length φ2
+    simp only [cost] at h1 h2
+    have e : enc φ1 = enc φ2 := by
+      apply List.ext_getElem?
+      intro k
+      by_cases hk : k < 2 * S
+      · exact congrFun h ⟨k, hk⟩
+      · rw [List.getElem?_eq_none (by omega), List.getElem?_eq_none (by omega)]
+    have := enc_inj φ1 φ2 [] [] (by simpa using e)
+    rw [this.1]
+
+/-- The point of `Fin (2 ^ m)` with the binary digits `z`. -/
+def addrZ {m : ℕ} (z : Fin m → Bool) : Fin (2 ^ m) :=
+  finFunctionFinEquiv (fun j => if z j then (1 : Fin 2) else 0)
+
+theorem addrZ_surj {m : ℕ} : Function.Surjective (addrZ (m := m)) := by
+  intro k
+  refine ⟨fun j => decide (finFunctionFinEquiv.symm k j = 1), ?_⟩
+  unfold addrZ
+  have : (fun j => if decide (finFunctionFinEquiv.symm k j = 1) = true then (1 : Fin 2) else 0)
+      = finFunctionFinEquiv.symm k := by
+    funext j
+    have h2 : ∀ a : Fin 2, (if decide (a = 1) = true then (1 : Fin 2) else 0) = a := by decide
+    exact h2 _
+  rw [this, Equiv.apply_symm_apply]
+
+/-- If there are more truth tables than codes, some truth table has no formula with at most `S`
+leaves (and is not constant). -/
+theorem exists_hard (m S : ℕ) (hS : 2 + (2 * m + 3) ^ (2 * S) < 2 ^ (2 ^ m)) :
+    ∃ T : Fin (2 ^ m) → Bool, ∀ r : Res m, cost r ≤ S → ¬ ∀ z, sev r z = T (addrZ z) := by
+  classical
+  by_contra hno
+  push Not at hno
+  choose f hf1 hf2 using hno
+  have inj : Function.Injective (fun T : Fin (2 ^ m) → Bool => code S (f T)) := by
+    intro T1 T2 h
+    have e := code_inj S (f T1) (f T2) (hf1 T1) (hf1 T2) h
+    funext k
+    obtain ⟨z, rfl⟩ := addrZ_surj k
+    rw [← hf2 T1 z, ← hf2 T2 z, e]
+  have c := Fintype.card_le_of_injective _ inj
+  simp only [Fintype.card_pi, Fintype.card_bool, Finset.prod_const, Finset.card_univ,
+    Fintype.card_fin, Fintype.card_sum, Fintype.card_option, Fintype.card_prod] at c
+  have e : 2 + m * 2 + 1 = 2 * m + 3 := by ring
+  rw [e] at c
+  omega
+
+theorem difp {α : Type} {c : Prop} [Decidable c] (h : c) {t : c → α} {e : ¬ c → α} :
+    dite c t e = t h := by simp [h]
+
+/-! ## Substituting literals and constants -/
+
+/-- Replace each input by a constant or by a literal on `m` other inputs. -/
+def subst {n m : ℕ} (σ : Fin n → Bool ⊕ (Fin m × Bool)) : DMFormula n → Res m
+  | DMFormula.lit j c =>
+    match σ j with
+    | Sum.inl b => Sum.inl (if c then b else !b)
+    | Sum.inr (i, d) => Sum.inr (DMFormula.lit i (if c then d else !d))
+  | DMFormula.and a b => sand (subst σ a) (subst σ b)
+  | DMFormula.or a b => sor (subst σ a) (subst σ b)
+
+def valσ {n m : ℕ} (σ : Fin n → Bool ⊕ (Fin m × Bool)) (z : Fin m → Bool) : Fin n → Bool :=
+  fun j => match σ j with
+    | Sum.inl b => b
+    | Sum.inr (i, d) => if d then z i else !z i
+
+theorem sev_subst {n m : ℕ} (σ : Fin n → Bool ⊕ (Fin m × Bool)) (φ : DMFormula n)
+    (z : Fin m → Bool) : sev (subst σ φ) z = φ.eval (valσ σ z) := by
+  induction φ with
+  | lit j c =>
+    simp only [subst, valσ, DMFormula.eval]
+    rcases h : σ j with b | ⟨i, d⟩
+    · cases c <;> simp [sev]
+    · cases c <;> cases d <;> simp [sev, DMFormula.eval]
+  | and a b ih1 ih2 => simp [subst, sev_sand, ih1, ih2, DMFormula.eval]
+  | or a b ih1 ih2 => simp [subst, sev_sor, ih1, ih2, DMFormula.eval]
+
+theorem cost_subst {n m : ℕ} (σ : Fin n → Bool ⊕ (Fin m × Bool)) (φ : DMFormula n) :
+    cost (subst σ φ) ≤ φ.leaves := by
+  induction φ with
+  | lit j c =>
+    simp only [subst, DMFormula.leaves]
+    rcases h : σ j with b | ⟨i, d⟩ <;> simp [cost, DMFormula.leaves]
+  | and a b ih1 ih2 =>
+    have := cost_sand (subst σ a) (subst σ b)
+    simp only [subst, DMFormula.leaves]; omega
+  | or a b ih1 ih2 =>
+    have := cost_sor (subst σ a) (subst σ b)
+    simp only [subst, DMFormula.leaves]; omega
+
+/-- The probability that a random restriction fixes every input of the set `B`. -/
+theorem prob_fixed (p : ℝ) (B : Finset (Fin n)) :
+    ∑ ρ : Fin n → Option Bool, W p ρ * (if ∀ i ∈ B, ρ i ≠ none then (1 : ℝ) else 0)
+      = (1 - p) ^ B.card := by
+  classical
+  set θ : Fin n → Option Bool → ℝ := fun i o =>
+    (match o with | none => p | some _ => (1 - p) / 2)
+      * (if i ∈ B → o ≠ none then (1 : ℝ) else 0) with hθ
+  have term : ∀ ρ : Fin n → Option Bool, ∏ i, θ i (ρ i)
+      = W p ρ * (if ∀ i ∈ B, ρ i ≠ none then (1 : ℝ) else 0) := by
+    intro ρ
+    simp only [hθ]
+    rw [Finset.prod_mul_distrib, prodW, Fintype.prod_boole]
+    congr 1
+    by_cases h : ∀ i ∈ B, ρ i ≠ none
+    · rw [ifp h]; simp only [ite_eq_left_iff]; intro h'; exact absurd h h'
+    · rw [ifn h]; simp only [ite_eq_right_iff]; intro h'; exact absurd h' h
+  have one : ∀ i : Fin n, ∑ o : Option Bool, θ i o = if i ∈ B then (1 - p) else 1 := by
+    intro i
+    simp only [hθ, Fintype.sum_option, Fintype.sum_bool]
+    by_cases h : i ∈ B
+    · simp [h]
+    · simp [h]
+  have h1 := Finset.prod_univ_sum (fun _ : Fin n => (Finset.univ : Finset (Option Bool))) θ
+  rw [Fintype.piFinset_univ] at h1
+  simp_rw [term, one] at h1
+  rw [← h1, Finset.prod_ite_mem, Finset.univ_inter, Finset.prod_const]
+
+/-! ## Andreev's function in the hub's layout -/
+
+/-- Andreev's function on `(m + 1) * 2 ^ m` inputs, in the hub's words: the first `2 ^ m` inputs
+are a truth table, the other `m` blocks of `2 ^ m` inputs give by their parities an address. -/
+def andr (m : ℕ) (x : Fin ((m + 1) * 2 ^ m) → Bool) : Bool :=
+  let addr : ℕ := ∑ j : Fin m, if (Finset.univ.filter (fun k : Fin (2 ^ m) => (if h : (j.val + 1) * 2 ^ m + k.val < (m + 1) * 2 ^ m then x ⟨(j.val + 1) * 2 ^ m + k.val, h⟩ else false) = true)).card % 2 = 1 then 2 ^ j.val else 0; if h : addr < (m + 1) * 2 ^ m then x ⟨addr, h⟩ else false
+
+theorem idx_lt (m : ℕ) (j : Fin m) (k : Fin (2 ^ m)) :
+    (j.val + 1) * 2 ^ m + k.val < (m + 1) * 2 ^ m := by
+  have h1 : (j.val + 1 + 1) * 2 ^ m ≤ (m + 1) * 2 ^ m := Nat.mul_le_mul_right _ (by omega)
+  have h2 := k.isLt
+  nlinarith
+
+/-- The input number `k` of the block `j`. -/
+def idx (m : ℕ) (j : Fin m) (k : Fin (2 ^ m)) : Fin ((m + 1) * 2 ^ m) :=
+  ⟨(j.val + 1) * 2 ^ m + k.val, idx_lt m j k⟩
+
+theorem tab_lt (m : ℕ) (i : Fin (2 ^ m)) : i.val < (m + 1) * 2 ^ m := by
+  have := i.isLt
+  nlinarith [Nat.zero_le (m * 2 ^ m)]
+
+/-- The entry `i` of the truth table. -/
+def tab (m : ℕ) (i : Fin (2 ^ m)) : Fin ((m + 1) * 2 ^ m) := ⟨i.val, tab_lt m i⟩
+
+theorem idx_inj (m : ℕ) (j j' : Fin m) (k k' : Fin (2 ^ m)) (h : idx m j k = idx m j' k') :
+    j = j' ∧ k = k' := by
+  have hv : (j.val + 1) * 2 ^ m + k.val = (j'.val + 1) * 2 ^ m + k'.val := congrArg Fin.val h
+  have hk := k.isLt
+  have hk' := k'.isLt
+  have hj : j.val = j'.val := by
+    rcases Nat.lt_trichotomy j.val j'.val with c | c | c
+    · have := Nat.mul_le_mul_right (2 ^ m) (by omega : j.val + 1 + 1 ≤ j'.val + 1)
+      nlinarith
+    · exact c
+    · have := Nat.mul_le_mul_right (2 ^ m) (by omega : j'.val + 1 + 1 ≤ j.val + 1)
+      nlinarith
+  refine ⟨Fin.ext hj, Fin.ext ?_⟩
+  rw [hj] at hv
+  omega
+
+theorem idx_ge (m : ℕ) (j : Fin m) (k : Fin (2 ^ m)) : 2 ^ m ≤ (idx m j k).val := by
+  show 2 ^ m ≤ (j.val + 1) * 2 ^ m + k.val
+  nlinarith [Nat.zero_le (j.val * 2 ^ m)]
+
+/-- The parity of the block `j`. -/
+def par (m : ℕ) (x : Fin ((m + 1) * 2 ^ m) → Bool) (j : Fin m) : Bool :=
+  decide ((Finset.univ.filter (fun k : Fin (2 ^ m) => x (idx m j k) = true)).card % 2 = 1)
+
+theorem addrZ_val {m : ℕ} (z : Fin m → Bool) :
+    (addrZ z).val = ∑ j : Fin m, if z j then 2 ^ j.val else 0 := by
+  unfold addrZ
+  rw [finFunctionFinEquiv_apply_val]
+  refine Finset.sum_congr rfl (fun j _ => ?_)
+  by_cases h : z j <;> simp [h]
+
+theorem andr_eq (m : ℕ) (x : Fin ((m + 1) * 2 ^ m) → Bool) :
+    andr m x = x (tab m (addrZ (par m x))) := by
+  have e : (∑ j : Fin m, if (Finset.univ.filter (fun k : Fin (2 ^ m) => (if h : (j.val + 1) * 2 ^ m + k.val < (m + 1) * 2 ^ m then x ⟨(j.val + 1) * 2 ^ m + k.val, h⟩ else false) = true)).card % 2 = 1 then 2 ^ j.val else 0)
+      = (addrZ (par m x)).val := by
+    rw [addrZ_val]
+    refine Finset.sum_congr rfl (fun j _ => ?_)
+    have e2 : (Finset.univ.filter (fun k : Fin (2 ^ m) => (if h : (j.val + 1) * 2 ^ m + k.val < (m + 1) * 2 ^ m then x ⟨(j.val + 1) * 2 ^ m + k.val, h⟩ else false) = true))
+        = Finset.univ.filter (fun k : Fin (2 ^ m) => x (idx m j k) = true) := by
+      ext k
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, difp (idx_lt m j k)]
+      rfl
+    rw [e2]
+    simp [par]
+  unfold andr
+  simp only [e]
+  rw [difp (tab_lt m _)]
+  rfl
+
+theorem difn {α : Type} {c : Prop} [Decidable c] (h : ¬ c) {t : c → α} {e : ¬ c → α} :
+    dite c t e = e h := by simp [h]
+
+def substR {n m : ℕ} (σ : Fin n → Bool ⊕ (Fin m × Bool)) : Res n → Res m
+  | Sum.inl b => Sum.inl b
+  | Sum.inr ψ => subst σ ψ
+
+theorem sev_substR {n m : ℕ} (σ : Fin n → Bool ⊕ (Fin m × Bool)) (r : Res n) (z : Fin m → Bool) :
+    sev (substR σ r) z = sev r (valσ σ z) := by
+  rcases r with b | ψ
+  · rfl
+  · exact sev_subst σ ψ z
+
+theorem cost_substR {n m : ℕ} (σ : Fin n → Bool ⊕ (Fin m × Bool)) (r : Res n) :
+    cost (substR σ r) ≤ cost r := by
+  rcases r with b | ψ
+  · exact le_rfl
+  · exact cost_subst σ ψ
+
+/-- The restriction that writes the truth table `T` into the first block. -/
+def rhoT (m : ℕ) (T : Fin (2 ^ m) → Bool) : Fin ((m + 1) * 2 ^ m) → Option Bool :=
+  fun i => if h : i.val < 2 ^ m then some (T ⟨i.val, h⟩) else none
+
+/-- Andreev's function with the truth table `T` written in. -/
+def gT (m : ℕ) (T : Fin (2 ^ m) → Bool) (x : Fin ((m + 1) * 2 ^ m) → Bool) : Bool :=
+  andr m (fun i => (rhoT m T i).getD (x i))
+
+theorem gT_eq (m : ℕ) (T : Fin (2 ^ m) → Bool) (x : Fin ((m + 1) * 2 ^ m) → Bool) :
+    gT m T x = T (addrZ (par m x)) := by
+  unfold gT
+  rw [andr_eq]
+  have hp : par m (fun i => (rhoT m T i).getD (x i)) = par m x := by
+    funext j
+    unfold par
+    have : ∀ k : Fin (2 ^ m), (rhoT m T (idx m j k)).getD (x (idx m j k)) = x (idx m j k) := by
+      intro k
+      have hge := idx_ge m j k
+      unfold rhoT
+      rw [difn (by omega)]
+      rfl
+    simp only [this]
+  rw [hp]
+  have hk := (addrZ (par m x)).isLt
+  show (rhoT m T (tab m (addrZ (par m x)))).getD _ = _
+  unfold rhoT
+  rw [difp (show (tab m (addrZ (par m x))).val < 2 ^ m from hk)]
+  rfl
+
+/-- If the restriction leaves a free input in every block, what is left of Andreev's function
+with a hard truth table still needs more than `S` leaves. -/
+theorem hardStar (m S : ℕ) (T : Fin (2 ^ m) → Bool)
+    (hT : ∀ r : Res m, cost r ≤ S → ¬ ∀ z, sev r z = T (addrZ z))
+    (ρ : Fin ((m + 1) * 2 ^ m) → Option Bool) (kst : Fin m → Fin (2 ^ m))
+    (hst : ∀ j, ρ (idx m j (kst j)) = none) (r : Res ((m + 1) * 2 ^ m))
+    (hr : ∀ x, sev r x = gT m T (fun i => (ρ i).getD (x i))) : S < cost r := by
+  classical
+  by_contra hle
+  have hle' : cost r ≤ S := by omega
+  set c : Fin m → Bool := fun j => decide ((Finset.univ.filter (fun k : Fin (2 ^ m) =>
+    k ≠ kst j ∧ (ρ (idx m j k)).getD false = true)).card % 2 = 1) with hc
+  set σ : Fin ((m + 1) * 2 ^ m) → Bool ⊕ (Fin m × Bool) := fun i =>
+    if h : ∃ j, i = idx m j (kst j) then Sum.inr (h.choose, !c h.choose) else Sum.inl false with hσ
+  have σ_star : ∀ j, σ (idx m j (kst j)) = Sum.inr (j, !c j) := by
+    intro j
+    have hex : ∃ j', idx m j (kst j) = idx m j' (kst j') := ⟨j, rfl⟩
+    simp only [hσ]
+    rw [difp hex]
+    have := (idx_inj m _ _ _ _ hex.choose_spec).1
+    rw [← this]
+  have σ_other : ∀ j k, k ≠ kst j → σ (idx m j k) = Sum.inl false := by
+    intro j k hk
+    simp only [hσ]
+    rw [difn]
+    rintro ⟨j', hj'⟩
+    obtain ⟨e1, e2⟩ := idx_inj m _ _ _ _ hj'
+    subst e1
+    exact hk e2
+  have hpar : ∀ z : Fin m → Bool, par m (fun i => (ρ i).getD (valσ σ z i)) = z := by
+    intro z
+    funext j
+    unfold par
+    have y_other : ∀ k, k ≠ kst j → ((ρ (idx m j k)).getD (valσ σ z (idx m j k)) = true
+        ↔ (ρ (idx m j k)).getD false = true) := by
+      intro k hk
+      simp only [valσ, σ_other j k hk]
+    have y_star : (ρ (idx m j (kst j))).getD (valσ σ z (idx m j (kst j)))
+        = (if !c j then z j else !z j) := by
+      rw [hst j]
+      simp only [Option.getD_none, valσ, σ_star j]
+    have split := Finset.card_filter_add_card_filter_not (s := Finset.univ.filter
+      (fun k : Fin (2 ^ m) => (ρ (idx m j k)).getD (valσ σ z (idx m j k)) = true))
+      (fun k => k = kst j)
+    have e1 : ((Finset.univ.filter (fun k : Fin (2 ^ m) =>
+        (ρ (idx m j k)).getD (valσ σ z (idx m j k)) = true)).filter (fun k => k = kst j)).card
+        = if (if !c j then z j else !z j) = true then 1 else 0 := by
+      by_cases hv : (if !c j then z j else !z j) = true
+      · rw [ifp hv, Finset.card_eq_one]
+        refine ⟨kst j, ?_⟩
+        ext k
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+        constructor
+        · exact fun h => h.2
+        · rintro rfl
+          exact ⟨by rw [y_star]; exact hv, rfl⟩
+      · rw [ifn hv, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+        intro k hk hk2
+        have h1 := (Finset.mem_filter.mp hk).2
+        rw [hk2, y_star] at h1
+        exact hv h1
+    have e2 : ((Finset.univ.filter (fun k : Fin (2 ^ m) =>
+        (ρ (idx m j k)).getD (valσ σ z (idx m j k)) = true)).filter (fun k => ¬ k = kst j))
+        = Finset.univ.filter (fun k : Fin (2 ^ m) =>
+          k ≠ kst j ∧ (ρ (idx m j k)).getD false = true) := by
+      ext k
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      constructor
+      · rintro ⟨h1, h2⟩; exact ⟨h2, (y_other k h2).mp h1⟩
+      · rintro ⟨h1, h2⟩; exact ⟨(y_other k h1).mpr h2, h1⟩
+    rw [e1, e2] at split
+    have hcj : c j = decide ((Finset.univ.filter (fun k : Fin (2 ^ m) =>
+        k ≠ kst j ∧ (ρ (idx m j k)).getD false = true)).card % 2 = 1) := rfl
+    rw [← split]
+    generalize (Finset.univ.filter (fun k : Fin (2 ^ m) =>
+        k ≠ kst j ∧ (ρ (idx m j k)).getD false = true)).card = A at hcj ⊢
+    by_cases hA : A % 2 = 1
+    · have : c j = true := by rw [hcj]; simp [hA]
+      rw [this]
+      cases hz : z j <;> simp <;> omega
+    · have : c j = false := by rw [hcj]; simp [hA]
+      rw [this]
+      cases hz : z j <;> simp <;> omega
+  have key : ∀ z, sev (substR σ r) z = T (addrZ z) := by
+    intro z
+    rw [sev_substR, hr, gT_eq, hpar z]
+  exact hT _ (le_trans (cost_substR σ r) hle') key
+
+/-- A random restriction leaves a free input in every block with probability at least
+`1 - m (1 - p) ^ (2 ^ m)`. -/
+theorem probStar (m : ℕ) (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
+    1 - (m : ℝ) * (1 - p) ^ (2 ^ m)
+      ≤ ∑ ρ : Fin ((m + 1) * 2 ^ m) → Option Bool,
+          W p ρ * (if ∀ j : Fin m, ∃ k, ρ (idx m j k) = none then (1 : ℝ) else 0) := by
+  classical
+  set B : Fin m → Finset (Fin ((m + 1) * 2 ^ m)) := fun j => Finset.univ.image (idx m j) with hB
+  have cB : ∀ j, (B j).card = 2 ^ m := by
+    intro j
+    rw [hB, Finset.card_image_of_injective _ (fun k k' h => (idx_inj m j j k k' h).2)]
+    simp
+  have pw : ∀ ρ : Fin ((m + 1) * 2 ^ m) → Option Bool, (1 : ℝ)
+      ≤ (if ∀ j : Fin m, ∃ k, ρ (idx m j k) = none then (1 : ℝ) else 0)
+        + ∑ j : Fin m, (if ∀ i ∈ B j, ρ i ≠ none then (1 : ℝ) else 0) := by
+    intro ρ
+    have nn : ∀ j ∈ (Finset.univ : Finset (Fin m)),
+        (0 : ℝ) ≤ (if ∀ i ∈ B j, ρ i ≠ none then (1 : ℝ) else 0) := fun j _ => by
+      split_ifs <;> norm_num
+    by_cases h : ∀ j : Fin m, ∃ k, ρ (idx m j k) = none
+    · rw [ifp h]
+      linarith [Finset.sum_nonneg nn]
+    · rw [ifn h, zero_add]
+      push Not at h
+      obtain ⟨j, hj⟩ := h
+      have hj' : ∀ i ∈ B j, ρ i ≠ none := by
+        intro i hi
+        obtain ⟨k, _, rfl⟩ := Finset.mem_image.mp hi
+        exact hj k
+      have := Finset.single_le_sum nn (Finset.mem_univ j)
+      rw [ifp hj'] at this
+      exact this
+  have s := Finset.sum_le_sum (fun ρ (_ : ρ ∈ (Finset.univ :
+    Finset (Fin ((m + 1) * 2 ^ m) → Option Bool))) =>
+    mul_le_mul_of_nonneg_left (pw ρ) (W_nonneg p hp0 hp1 ρ))
+  simp only [mul_one, mul_add, Finset.sum_add_distrib, Finset.mul_sum] at s
+  rw [sumW, Finset.sum_comm] at s
+  have e : ∀ j : Fin m, ∑ ρ : Fin ((m + 1) * 2 ^ m) → Option Bool,
+      W p ρ * (if ∀ i ∈ B j, ρ i ≠ none then (1 : ℝ) else 0) = (1 - p) ^ (2 ^ m) := by
+    intro j
+    rw [prob_fixed, cB]
+  simp only [e, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at s
+  linarith
+
+/-- The core inequality: for a formula computing Andreev's function and a size `S` below the
+counting bound, `(S + 1) · P[every block keeps a free input]` is at most the shrinkage bound. -/
+theorem andreev_core_log : ∃ C : ℕ, ∀ (m S : ℕ),
+    2 + (2 * m + 3) ^ (2 * S) < 2 ^ (2 ^ m) →
+    ∀ φ : DMFormula ((m + 1) * 2 ^ m), (∀ x, φ.eval x = andr m x) → ∀ p : ℝ, 0 ≤ p → p ≤ 1 →
+      ((S : ℝ) + 1) * (1 - (m : ℝ) * (1 - p) ^ (2 ^ m))
+        ≤ C * p ^ 2 * (φ.leaves : ℝ) * ((Nat.log 2 φ.leaves : ℝ) + 1) ^ 2 + 1 := by
+  refine ⟨240, fun m S hS φ hφ p hp0 hp1 => ?_⟩
+  push_cast
+  classical
+  obtain ⟨T, hT⟩ := exists_hard m S hS
+  have r0e : ∀ x, sev (rs (rhoT m T) φ) x = gT m T x := by
+    intro x
+    rw [sev_rs]
+    show φ.eval _ = _
+    rw [hφ]
+    rfl
+  have pos : 0 < 2 ^ m := by positivity
+  have h0 := hardStar m S T hT (fun _ => none) (fun _ => ⟨0, pos⟩) (fun _ => rfl)
+    (rs (rhoT m T) φ) (fun x => by rw [r0e]; rfl)
+  have hcl := cost_rs_le (rhoT m T) φ
+  rcases hr0 : rs (rhoT m T) φ with b | φ'
+  · rw [hr0] at h0; simp [cost] at h0
+  · rw [hr0] at r0e hcl
+    have hl : φ'.leaves ≤ φ.leaves := hcl
+    have law := expected_all p hp0 hp1 φ'
+    have efun : φ'.eval = gT m T := funext r0e
+    have low : ∀ ρ : Fin ((m + 1) * 2 ^ m) → Option Bool,
+        ((S : ℝ) + 1) * (if ∀ j : Fin m, ∃ k, ρ (idx m j k) = none then (1 : ℝ) else 0)
+          ≤ (Lc (rf φ'.eval ρ) : ℝ) := by
+      intro ρ
+      by_cases h : ∀ j : Fin m, ∃ k, ρ (idx m j k) = none
+      · rw [ifp h, mul_one]
+        choose kst hk using h
+        have : S + 1 ≤ Lc (rf φ'.eval ρ) := by
+          rcases Lc_mem (rf φ'.eval ρ) (rs ρ φ') (sev_rs ρ φ') with ⟨_, b, hb⟩ | ⟨ψ, hl', he⟩
+          · have := hardStar m S T hT ρ kst hk (Sum.inl b) (fun x => by
+              show b = _
+              rw [← hb x]
+              show φ'.eval _ = _
+              rw [efun])
+            simp [cost] at this
+          · have := hardStar m S T hT ρ kst hk (Sum.inr ψ) (fun x => by
+              show ψ.eval x = _
+              rw [he]
+              show φ'.eval _ = _
+              rw [efun])
+            simp only [cost] at this
+            omega
+        exact_mod_cast this
+      · rw [ifn h, mul_zero]; exact Nat.cast_nonneg _
+    have ps := probStar m p hp0 hp1
+    have nS : (0 : ℝ) ≤ (S : ℝ) + 1 := by positivity
+    have s1 := Finset.sum_le_sum (fun ρ (_ : ρ ∈ (Finset.univ :
+      Finset (Fin ((m + 1) * 2 ^ m) → Option Bool))) =>
+      mul_le_mul_of_nonneg_left (low ρ) (W_nonneg p hp0 hp1 ρ))
+    have e : ∑ ρ : Fin ((m + 1) * 2 ^ m) → Option Bool, W p ρ * (((S : ℝ) + 1)
+        * (if ∀ j : Fin m, ∃ k, ρ (idx m j k) = none then (1 : ℝ) else 0))
+        = ((S : ℝ) + 1) * ∑ ρ : Fin ((m + 1) * 2 ^ m) → Option Bool,
+          W p ρ * (if ∀ j : Fin m, ∃ k, ρ (idx m j k) = none then (1 : ℝ) else 0) := by
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl (fun ρ _ => by ring)
+    rw [e] at s1
+    have m1 := mul_le_mul_of_nonneg_left ps nS
+    have mono : (240 : ℝ) * p ^ 2 * (φ'.leaves : ℝ) * ((Nat.log 2 φ'.leaves : ℝ) + 1) ^ 2
+        ≤ 240 * p ^ 2 * (φ.leaves : ℝ) * ((Nat.log 2 φ.leaves : ℝ) + 1) ^ 2 := by
+      have a1 : (φ'.leaves : ℝ) ≤ (φ.leaves : ℝ) := by exact_mod_cast hl
+      have a2 : (Nat.log 2 φ'.leaves : ℝ) + 1 ≤ (Nat.log 2 φ.leaves : ℝ) + 1 := by
+        have : Nat.log 2 φ'.leaves ≤ Nat.log 2 φ.leaves := Nat.log_mono_right hl
+        have : (Nat.log 2 φ'.leaves : ℝ) ≤ (Nat.log 2 φ.leaves : ℝ) := by exact_mod_cast this
+        linarith
+      have a3 : ((Nat.log 2 φ'.leaves : ℝ) + 1) ^ 2 ≤ ((Nat.log 2 φ.leaves : ℝ) + 1) ^ 2 :=
+        pow_le_pow_left₀ (by positivity) a2 2
+      have nC : (0 : ℝ) ≤ 240 * p ^ 2 := by positivity
+      have a4 := mul_le_mul a1 a3 (by positivity) (Nat.cast_nonneg _)
+      have := mul_le_mul_of_nonneg_left a4 nC
+      linarith
+    linarith
+
+theorem pow7 (m : ℕ) (hm : 7 ≤ m) : 8 * m + 20 ≤ 2 ^ m := by
+  induction m, hm using Nat.le_induction with
+  | base => norm_num
+  | succ k hk ih => rw [pow_succ]; omega
+
+/-- The cubic bound for Andreev's function up to logarithms, from the shrinkage law for all
+formulas: `8^m ≤ C (m+2)³ L (log2 L + 1)²` for every formula with `L` leaves computing it on
+`N = (m+1) 2^m` inputs, `m ≥ 7`. Since `8^m = N³ / (m+1)³`, this is `L (log L)² ≥ N³ / polylog`. -/
+theorem andreev_log : ∃ C : ℕ, ∀ (m : ℕ), 7 ≤ m → ∀ (φ : PEqualNP.MetaComplexity.DMFormula ((m + 1) * 2 ^ m)), (∀ x : Fin ((m + 1) * 2 ^ m) → Bool, φ.eval x = let addr : ℕ := ∑ j : Fin m, if (Finset.univ.filter (fun k : Fin (2 ^ m) => (if h : (j.val + 1) * 2 ^ m + k.val < (m + 1) * 2 ^ m then x ⟨(j.val + 1) * 2 ^ m + k.val, h⟩ else false) = true)).card % 2 = 1 then 2 ^ j.val else 0; if h : addr < (m + 1) * 2 ^ m then x ⟨addr, h⟩ else false) → (8 : ℝ) ^ m ≤ C * ((m : ℝ) + 2) ^ 3 * (φ.leaves : ℝ) * ((Nat.log 2 φ.leaves : ℝ) + 1) ^ 2 := by
+  obtain ⟨C0, hC0⟩ := andreev_core_log
+  refine ⟨32 * C0, fun m hm φ hφ => ?_⟩
+  have h7 := pow7 m hm
+  set S : ℕ := (2 ^ m - 2) / (2 * (m + 2)) with hSdef
+  have hS : 2 + (2 * m + 3) ^ (2 * S) < 2 ^ (2 ^ m) := by
+    have b1 : 2 * m + 3 ≤ 2 ^ (m + 2) := by rw [pow_add]; omega
+    have b2 : (2 * m + 3) ^ (2 * S) ≤ 2 ^ ((m + 2) * (2 * S)) := by
+      calc (2 * m + 3) ^ (2 * S) ≤ (2 ^ (m + 2)) ^ (2 * S) := Nat.pow_le_pow_left b1 _
+        _ = 2 ^ ((m + 2) * (2 * S)) := by rw [← pow_mul]
+    have b3 : (m + 2) * (2 * S) ≤ 2 ^ m - 2 := by
+      have := Nat.mul_div_le (2 ^ m - 2) (2 * (m + 2))
+      calc (m + 2) * (2 * S) = 2 * (m + 2) * S := by ring
+        _ ≤ 2 ^ m - 2 := this
+    have b4 : (2 : ℕ) ^ ((m + 2) * (2 * S)) ≤ 2 ^ (2 ^ m - 2) :=
+      Nat.pow_le_pow_right (by norm_num) b3
+    obtain ⟨E, hE⟩ : ∃ E, 2 ^ m = E + 2 := ⟨2 ^ m - 2, by omega⟩
+    have hE1 : 1 ≤ E := by omega
+    have b5 : 2 ≤ 2 ^ E := by
+      calc 2 = 2 ^ 1 := by norm_num
+        _ ≤ 2 ^ E := Nat.pow_le_pow_right (by norm_num) hE1
+    have e6 : 2 ^ m - 2 = E := by omega
+    rw [e6] at b4
+    rw [hE, pow_add]
+    omega
+  have Mpos : (0 : ℝ) < (2 : ℝ) ^ m := by positivity
+  have h2m : (2 * (m : ℝ)) ≤ (2 : ℝ) ^ m := by
+    have : 2 * m ≤ 2 ^ m := by omega
+    exact_mod_cast this
+  set p : ℝ := 2 * (m : ℝ) / (2 : ℝ) ^ m with hp
+  have hp0 : 0 ≤ p := by positivity
+  have hp1 : p ≤ 1 := by rw [hp, div_le_one Mpos]; exact h2m
+  have hpM : p * (2 : ℝ) ^ m = 2 * m := by rw [hp]; field_simp
+  have core := hC0 m S hS φ (fun x => hφ x) p hp0 hp1
+  have mpos : (0 : ℝ) < m := by exact_mod_cast (by omega : 0 < m)
+  have pr : (m : ℝ) * (1 - p) ^ (2 ^ m) ≤ 1 / 2 := by
+    have a1 : 1 - p ≤ Real.exp (-p) := by have := Real.add_one_le_exp (-p); linarith
+    have a2 : (1 - p) ^ (2 ^ m) ≤ Real.exp (-p) ^ (2 ^ m) :=
+      pow_le_pow_left₀ (by linarith) a1 _
+    have a3 : Real.exp (-p) ^ (2 ^ m) = Real.exp (-(2 * (m : ℝ))) := by
+      rw [← Real.exp_nat_mul]
+      congr 1
+      push_cast
+      linarith
+    have a4 : Real.exp (2 * (m : ℝ)) ≥ 2 * m + 1 := by
+      have := Real.add_one_le_exp (2 * (m : ℝ)); linarith
+    have a5 : Real.exp (-(2 * (m : ℝ))) ≤ 1 / (2 * m + 1) := by
+      rw [Real.exp_neg, inv_eq_one_div]
+      exact one_div_le_one_div_of_le (by positivity) a4
+    have a6 : (m : ℝ) * (1 / (2 * m + 1)) ≤ 1 / 2 := by
+      rw [mul_one_div, div_le_div_iff₀ (by positivity) (by norm_num)]
+      linarith
+    calc (m : ℝ) * (1 - p) ^ (2 ^ m) ≤ m * (1 / (2 * m + 1)) :=
+          mul_le_mul_of_nonneg_left (by rw [a3] at a2; exact le_trans a2 a5) mpos.le
+      _ ≤ 1 / 2 := a6
+  set Λ : ℝ := (φ.leaves : ℝ) * ((Nat.log 2 φ.leaves : ℝ) + 1) ^ 2 with hΛ
+  have nΛ : 0 ≤ Λ := by
+    rw [hΛ]
+    exact mul_nonneg (Nat.cast_nonneg _) (sq_nonneg _)
+  have core' : ((S : ℝ) + 1) / 2 ≤ C0 * p ^ 2 * Λ + 1 := by
+    have nS : (0 : ℝ) ≤ (S : ℝ) + 1 := by positivity
+    have : ((S : ℝ) + 1) * (1 / 2) ≤ ((S : ℝ) + 1) * (1 - (m : ℝ) * (1 - p) ^ (2 ^ m)) :=
+      mul_le_mul_of_nonneg_left (by linarith) nS
+    have e : (C0 : ℝ) * p ^ 2 * (φ.leaves : ℝ) * ((Nat.log 2 φ.leaves : ℝ) + 1) ^ 2
+        = C0 * p ^ 2 * Λ := by rw [hΛ]; ring
+    rw [e] at core
+    linarith
+  have hM : (2 : ℝ) ^ m ≤ 2 * ((m : ℝ) + 2) * ((S : ℝ) + 1) + 2 := by
+    have d : 2 * (m + 2) * S + (2 ^ m - 2) % (2 * (m + 2)) = 2 ^ m - 2 :=
+      Nat.div_add_mod (2 ^ m - 2) (2 * (m + 2))
+    have r := Nat.mod_lt (2 ^ m - 2) (show 0 < 2 * (m + 2) by omega)
+    have : 2 ^ m ≤ 2 * (m + 2) * (S + 1) + 2 := by
+      have e : 2 * (m + 2) * (S + 1) = 2 * (m + 2) * S + 2 * (m + 2) := by ring
+      rw [e]
+      generalize 2 * (m + 2) * S = X at d ⊢
+      omega
+    have : ((2 ^ m : ℕ) : ℝ) ≤ ((2 * (m + 2) * (S + 1) + 2 : ℕ) : ℝ) := by exact_mod_cast this
+    push_cast at this
+    exact this
+  have h7r : 4 * (m : ℝ) + 10 ≤ (2 : ℝ) ^ m / 2 := by
+    have : ((8 * m + 20 : ℕ) : ℝ) ≤ ((2 ^ m : ℕ) : ℝ) := by exact_mod_cast h7
+    push_cast at this
+    linarith
+  have nC0 : (0 : ℝ) ≤ C0 := Nat.cast_nonneg _
+  have nm2 : (0 : ℝ) < (m : ℝ) + 2 := by positivity
+  -- 2^m ≤ 4 (m+2) C0 p² Λ + 4m + 10
+  have s1 : (2 : ℝ) ^ m ≤ 4 * ((m : ℝ) + 2) * (C0 * p ^ 2 * Λ) + (4 * m + 10) := by
+    have := mul_le_mul_of_nonneg_left core' (show (0 : ℝ) ≤ 4 * ((m : ℝ) + 2) by positivity)
+    nlinarith
+  -- multiply by (2^m)²
+  have s2 : (2 : ℝ) ^ m * ((2 : ℝ) ^ m) ^ 2
+      ≤ 4 * ((m : ℝ) + 2) * (C0 * (2 * m) ^ 2 * Λ) + (4 * m + 10) * ((2 : ℝ) ^ m) ^ 2 := by
+    have := mul_le_mul_of_nonneg_right s1 (sq_nonneg ((2 : ℝ) ^ m))
+    have e : 4 * ((m : ℝ) + 2) * (C0 * p ^ 2 * Λ) * ((2 : ℝ) ^ m) ^ 2
+        = 4 * ((m : ℝ) + 2) * (C0 * (p * (2 : ℝ) ^ m) ^ 2 * Λ) := by ring
+    rw [add_mul, e, hpM] at this
+    exact this
+  have s3 : (4 * (m : ℝ) + 10) * ((2 : ℝ) ^ m) ^ 2 ≤ (2 : ℝ) ^ m / 2 * ((2 : ℝ) ^ m) ^ 2 :=
+    mul_le_mul_of_nonneg_right h7r (sq_nonneg _)
+  have s4 : (m : ℝ) ^ 2 ≤ ((m : ℝ) + 2) ^ 2 := by nlinarith
+  have s5 : 4 * ((m : ℝ) + 2) * (C0 * (2 * m) ^ 2 * Λ) ≤ 16 * C0 * ((m : ℝ) + 2) ^ 3 * Λ := by
+    have : (C0 : ℝ) * Λ * ((m : ℝ) + 2) * (m : ℝ) ^ 2 ≤ C0 * Λ * ((m : ℝ) + 2) * ((m : ℝ) + 2) ^ 2 :=
+      mul_le_mul_of_nonneg_left s4 (by positivity)
+    nlinarith
+  have e8 : (8 : ℝ) ^ m = (2 : ℝ) ^ m * ((2 : ℝ) ^ m) ^ 2 := by
+    rw [← pow_succ', ← pow_mul, show (8 : ℝ) = 2 ^ 3 by norm_num, ← pow_mul]
+    congr 1
+    ring
+  rw [e8]
+  have fin : (2 : ℝ) ^ m * ((2 : ℝ) ^ m) ^ 2 ≤ 32 * C0 * ((m : ℝ) + 2) ^ 3 * Λ := by nlinarith
+  calc (2 : ℝ) ^ m * ((2 : ℝ) ^ m) ^ 2 ≤ 32 * C0 * ((m : ℝ) + 2) ^ 3 * Λ := fin
+    _ = ((32 * C0 : ℕ) : ℝ) * ((m : ℝ) + 2) ^ 3 * (φ.leaves : ℝ)
+          * ((Nat.log 2 φ.leaves : ℝ) + 1) ^ 2 := by
+        rw [hΛ]; push_cast; ring
+
 end SP58
 
 /-- The hub's statement d53b167cfbd7, copied verbatim. -/
@@ -4393,6 +5032,8 @@ theorem shrink2_hub : ∃ c c' e : ℕ, ∀ (n a b : ℕ) (φ : PEqualNP.MetaCom
 #print axioms SP58.lemma74
 #print axioms SP58.lemma61
 #print axioms SP58.expected_all
+#print axioms SP58.andreev_log
 
 #print axioms shrink2_hub
 #print axioms SP58.expected_all
+#print axioms SP58.andreev_log
