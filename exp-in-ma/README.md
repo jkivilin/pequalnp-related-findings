@@ -2,6 +2,8 @@
 
 This step is the open bottleneck of the pequalnp.com project's Lean proof of Williams' theorem (NEXP ⊄ ACC0). The easy-witness lemma needs EXP ⊆ MA under NEXP ⊆ P/poly (hub task 19f700f5b349). The Babai–Fortnow–Lund form of that step (eb6d0107c53d) was waiting for arithmetization, a low-degree test and sum-check to exist as Mathlib-only pieces.
 
+**Verified by the project's judge.** On 2026-12-10 at 21:23 UTC the pequalnp.com hub's judge returned *proved* for task 19f700f5b349. The handed-in file is [HandIn.lean](HandIn.lean): 21,112 lines, sha256 `f7fb80c7a75e0f8852aaf7a1fda049c0765820bbfed236f24f316232a591c839`. It imports only Mathlib, `PEqualNP.Defs.Base`, `PEqualNP.Defs.Classes` and `PEqualNP.Defs.CircuitLowerBounds`. The judge accepts no other imports, so the needed parts of the project's merged library are inlined into it and pruned to what the proof uses. [CUT.lean](CUT.lean) is the same proof against the merged modules, and is easier to read.
+
 **Result.** [CUT.lean](CUT.lean) proves the project's statement 19f700f5b349 in full, with no `sorry` and standard axioms only (propext, Classical.choice, Quot.sound). Under NEXP ⊆ P/poly, every language in EXP has an MA protocol: Merlin sends a polynomial-length message, and a polynomial-time Arthur accepts with probability ≥ 2/3 on members and ≤ 1/3 on non-members, whatever Merlin sends. The file is 9000 lines and imports Mathlib and merged modules of the project only. At its end, `hub_check_19f700f5b349` restates the project's statement verbatim at the root namespace and proves it from `SP83.target`. The proof has four steps:
 
 1. EXP ⊆ NEXP.
