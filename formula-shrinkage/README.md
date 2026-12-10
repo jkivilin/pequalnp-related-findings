@@ -18,6 +18,15 @@ The method is Paterson and Zwick's (1993): weigh a formula by its leaves plus a 
 
 **[lean/Depth2.lean](lean/Depth2.lean).** `SP48.shrink_depth_hub`: for a formula of depth d, the expected size after a p-random restriction is at most 17 p² L (d+1)² + 1, in the form of the project's SHRINK-2 statement with (d+1)² in place of its (log₂ L + 1)^e. `SP48.shrink2_balanced`: SHRINK-2 itself for formulas of depth O(log L). This is Håstad's (1998) balanced case, for every p. Proved for the true size of the restricted function, so no simplification rules are needed. Håstad's analysis of unbalanced formulas (his Lemma 6.1 and Lemmas 7.2 to 7.4) is not here.
 
+## Balancing, and N^(3−ε) for Andreev's function without SHRINK-2
+
+**[lean/Balance.lean](lean/Balance.lean).**
+- `SP49.balance`: for every ε > 0 there is c such that every formula with L leaves has an equivalent one with at most L^(1+ε) leaves and depth at most c (log₂ L + 1). The proof cuts at a heavy subformula G and writes F = (G ∧ F[G:=1]) ∨ F[G:=0], which is valid because a De Morgan formula is monotone in each subformula position. This is a size-depth tradeoff of the kind of Bonet and Buss (1994).
+- `SP49.shrink_all`: with the balanced case above, the expected size after a p-restriction is at most C p² L^(1+ε) (log₂ L + 1)² + 1 for every formula.
+- `SP49.andreev_floor`: for every ε′ > 0, from some m on, every formula for Andreev's function on N = (m+1) 2^m inputs has at least N^(3−ε′) leaves.
+
+The project already has a near-cubic Andreev bound, N³ up to log factors. It rests on its SHRINK-2 proof, which its checker has flagged for a recheck and whose text is not public. The bound here is slightly weaker, N^(3−ε) for every ε, but its whole proof is public and independent of SHRINK-2 and of the project's join.
+
 ## How
 
 - **One step:** take a smallest formula for the restricted function. It has no literal next to a subformula that reads the same input, since otherwise it could be made smaller. Fixing one input both ways removes its leaves, and for one of the two values at least one more leaf next to each. Summed over the free inputs, this gives a ratio of 3/2 rather than 1.
