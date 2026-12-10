@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """The GPU searcher must find circuits at known minima, none below, and write correct ones.
 
-Usage: selftest.py   (needs the GPU)
+Usage: selftest.py   (needs the GPU; GPU_DEVICE=NAME picks one by name)
 """
 import json
 import os
@@ -28,7 +28,8 @@ def run(target, n, rows, k, nots, secs, extra=()):
     with tempfile.TemporaryDirectory() as d:
         w = os.path.join(d, "w.json")
         r = subprocess.run([f"{out}/host", "-t", target, "-w", "32", "-g", "64", "-r", "1", "-s", str(secs),
-                            "-o", w, "-l", "2", f"{out}/layout2.spv"], capture_output=True, text=True)
+                            "-o", w, "-l", "2", *(["-d", os.environ["GPU_DEVICE"]] if os.environ.get("GPU_DEVICE") else []),
+                            f"{out}/layout2.spv"], capture_output=True, text=True)
         assert "check=ok" in r.stdout and r.returncode in (0, 1), (target, k, nots, r.stdout, r.stderr)
         if r.returncode:
             return None

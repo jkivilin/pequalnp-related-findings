@@ -16,7 +16,7 @@
  *   -s  GPU seconds to measure, or with -o wall clock seconds to search (default 3)
  *   -o  write the first circuit found here (layouts 1-3); exit status 1 if none
  *   -r  seed for the walkers (default 1; with -o the default is the clock)
- *   -d  device name substring (default 9070)
+ *   -d  device name substring (default: the first discrete GPU, else any GPU)
  *   -w  wave size (default 64)      -g  workgroups of 64 walkers (default 256)
  *   -v  print the driver's shader statistics
  *   -l  must match the LAYOUT the shader was compiled with
@@ -519,7 +519,7 @@ static void print_stats(VkPipeline pipe)
 
 int main(int argc, char **argv)
 {
-	const char *want_name = "9070";
+	const char *want_name = NULL;
 	uint32_t wave = 64, groups = 256;
 	double seconds = 3;
 	int layout = -1, verbose = 0, opt;
@@ -565,11 +565,15 @@ int main(int argc, char **argv)
 	CHECK(vkCreateInstance(&ici, NULL, &inst));
 	if (vkEnumeratePhysicalDevices(inst, &count, list) < 0)
 		die("cannot list devices");
-	for (uint32_t i = 0; i < count && !phys; i++) {
-		vkGetPhysicalDeviceProperties(list[i], &props);
-		if (strstr(props.deviceName, want_name))
-			phys = list[i];
-	}
+	/* with -d the first name match; otherwise a discrete GPU, then any GPU, never a CPU device */
+	for (int pass = 0; pass < 3 && !phys; pass++)
+		for (uint32_t i = 0; i < count && !phys; i++) {
+			vkGetPhysicalDeviceProperties(list[i], &props);
+			if (want_name ? pass == 0 && strstr(props.deviceName, want_name) :
+			    pass == 1 ? props.deviceType == VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU :
+			    pass == 2 && props.deviceType != VK_PHYSICAL_DEVICE_TYPE_CPU)
+				phys = list[i];
+		}
 	if (!phys)
 		die("no device matches -d");
 

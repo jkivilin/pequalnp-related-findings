@@ -193,7 +193,7 @@ static uint64_t splitmix(uint64_t *s)
 
 int main(int argc, char **argv)
 {
-	const char *want_name = "9070", *out = NULL;
+	const char *want_name = NULL, *out = NULL;
 	uint32_t walkers = 16384;
 	double seconds = 60;
 	uint64_t seed = (uint64_t)time(NULL) * 1000003u + getpid();
@@ -224,11 +224,15 @@ int main(int argc, char **argv)
 	CHECK(vkCreateInstance(&ici, NULL, &inst));
 	if (vkEnumeratePhysicalDevices(inst, &count, list) < 0)
 		die("cannot list devices");
-	for (uint32_t i = 0; i < count && !phys; i++) {
-		vkGetPhysicalDeviceProperties(list[i], &props);
-		if (strstr(props.deviceName, want_name))
-			phys = list[i];
-	}
+	/* with -d the first name match; otherwise a discrete GPU, then any GPU, never a CPU device */
+	for (int pass = 0; pass < 3 && !phys; pass++)
+		for (uint32_t i = 0; i < count && !phys; i++) {
+			vkGetPhysicalDeviceProperties(list[i], &props);
+			if (want_name ? pass == 0 && strstr(props.deviceName, want_name) :
+			    pass == 1 ? props.deviceType == VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU :
+			    pass == 2 && props.deviceType != VK_PHYSICAL_DEVICE_TYPE_CPU)
+				phys = list[i];
+		}
 	if (!phys)
 		die("no device matches -d");
 

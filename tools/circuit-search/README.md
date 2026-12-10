@@ -116,7 +116,7 @@ $O/host -t thr:7:4 -w 32 -g 512 -s 3 -v -l 2 $O/layout2.spv                 # th
 $O/host -t thr:7:4 -w 32 -g 512 -s 600 -o found.json -l 2 $O/layout2.spv seeds/*.json
 ```
 
-- `-t` target (N must match the build), `-s` seconds, `-o` output (search mode), `-r` walker seed, `-d` device name substring (default `9070`; pass your GPU's name), `-w` wave size, `-g` workgroups of 64 walkers, `-l` layout, `-v` driver statistics. Seed files (at most 256) follow the SPIR-V file, layouts 1 and 2.
+- `-t` target (N must match the build), `-s` seconds, `-o` output (search mode), `-r` walker seed, `-d` device name substring (default: the first discrete GPU, else any GPU; use it when several are present), `-w` wave size, `-g` workgroups of 64 walkers, `-l` layout, `-v` driver statistics. Seed files (at most 256) follow the SPIR-V file, layouts 1 and 2.
 - Use layout 2 with `-w 32` for searching. Layouts: 0 wiring fixed at build time (a throughput ceiling, not a search); 1 genome per lane, wire values in scratch memory; 2 genome per lane, wire values in workgroup shared memory; 3 one wiring per subgroup (throughput only).
 - `ROWS=32` or `ROWS=64` (build) scores only that many rows, for targets with at most that many.
 - `DISTINCT=1` and `UPHILL=1` are search switches that measured worse than the default.
@@ -144,7 +144,7 @@ python3 gpu/selftest.py             # GPU searcher
 
 ## Measurements
 
-CPU: AMD Ryzen 9 9950X3D. GPU: Radeon RX 9070 XT, RADV (Mesa 26.3.1). These show what the tools did on these tasks; they are not proofs of anything.
+CPU: AMD Ryzen 9 9950X3D. GPU: Radeon RX 9070 XT, RADV (Mesa 26.3.1). Also tested on an NVIDIA GeForce RTX 4070 Ti SUPER (driver 620.73): the GPU self-test passes, and majority of 7 at 19 gates, layout 2, 32768 walkers, runs at 5.2e9 candidates per second against 6.3e9 on the RX 9070 XT. These show what the tools did on these tasks; they are not proofs of anything.
 
 ### CPU speed of `cgp`: majority of 7
 
