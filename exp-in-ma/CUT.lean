@@ -4418,15 +4418,296 @@ theorem cut1 : EXP ⊆ NEXP := exp_sub_nexp
 theorem cut2 : EXP ⊆ PPoly → ∀ L : Language Bool, L ∈ EXP → Sigma2Form L :=
   fun h L hL => meyer h L hL
 
+/-! ## Towards cut 4 -/
+
+theorem dropN_len (s : Word) : (dropN s).length ≤ s.length := by
+  unfold dropN
+  rw [List.length_tail]
+  have : (s.dropWhile id).length ≤ s.length := (List.dropWhile_sublist id).length_le
+  omega
+
+/-- EXP is closed under stripping a padding in front. -/
+theorem exp_dropN (O : Language Bool) (hO : O ∈ EXP) :
+    ({z | dropN z ∈ O} : Language Bool) ∈ EXP := by
+  obtain ⟨k, f, hf, hcomp⟩ := hO
+  obtain ⟨p, hp⟩ := PEqualNP.Library.Machines.time_of_polyTime cpt_dropN
+  obtain ⟨j, hj⟩ := PEqualNP.Library.Helpers.polynomial_le_pow_add p
+  obtain ⟨K, hK⟩ := final_bound (j + k + 6) (j + k + 1)
+  have h := PEqualNP.Library.Machines.comp_time (fun x : List Bool => x) (fun x : List Bool => x)
+    Computability.encodeBool dropN f (fun n => p.eval n) (fun n => 2 ^ (n ^ k) + k) (fun n => n)
+    hp hcomp (fun a b hab => by
+      show 2 ^ (a ^ k) + k ≤ 2 ^ (b ^ k) + k
+      have := Nat.pow_le_pow_right (show 0 < 2 by norm_num) (Nat.pow_le_pow_left hab k)
+      omega) dropN_len
+  refine ⟨K, fun z => f (dropN z), fun z => hf (dropN z),
+    PEqualNP.Library.Machines.time_mono h (fun n => le_trans ?_ (hK n))⟩
+  have hP1 : n + 1 ≤ (n + 1) ^ (j + k + 1) := by
+    calc n + 1 = (n + 1) ^ 1 := (pow_one _).symm
+      _ ≤ (n + 1) ^ (j + k + 1) := Nat.pow_le_pow_right (by omega) (by omega)
+  have h1 : n ^ j ≤ (n + 1) ^ (j + k + 1) :=
+    (Nat.pow_le_pow_left (by omega) j).trans (Nat.pow_le_pow_right (by omega) (by omega))
+  have h2 : 2 ^ (n ^ k) ≤ 2 ^ ((n + 1) ^ (j + k + 1)) :=
+    Nat.pow_le_pow_right (by norm_num)
+      ((Nat.pow_le_pow_left (by omega) k).trans (Nat.pow_le_pow_right (by omega) (by omega)))
+  have hPE : (n + 1) ^ (j + k + 1) ≤ 2 ^ ((n + 1) ^ (j + k + 1)) := (Nat.lt_two_pow_self).le
+  have hpn := hj n
+  generalize (n + 1) ^ (j + k + 1) = P at hP1 h1 h2 hPE ⊢
+  have hE1 : 1 ≤ 2 ^ P := Nat.one_le_two_pow
+  have hs : p.eval n + (2 * n + 2) + (2 ^ (n ^ k) + k) ≤ (j + k + 4) * 2 ^ P := by
+    have e : (j + k + 4) * 2 ^ P = j * 2 ^ P + k * 2 ^ P + 4 * 2 ^ P := by ring
+    have a1 : j ≤ j * 2 ^ P := Nat.le_mul_of_pos_right _ hE1
+    have a2 : k ≤ k * 2 ^ P := Nat.le_mul_of_pos_right _ hE1
+    rw [e]
+    generalize 2 ^ P = E at *
+    generalize j * E = jE at *
+    generalize k * E = kE at *
+    omega
+  show p.eval n + (2 * n + 2) + (2 ^ (n ^ k) + k) ≤ 2 ^ ((j + k + 6) * P)
+  calc p.eval n + (2 * n + 2) + (2 ^ (n ^ k) + k) ≤ (j + k + 4) * 2 ^ P := hs
+    _ ≤ 2 ^ (j + k + 4) * 2 ^ P := Nat.mul_le_mul_right _ (Nat.lt_two_pow_self).le
+    _ = 2 ^ (j + k + 4 + P) := (pow_add 2 _ _).symm
+    _ ≤ 2 ^ ((j + k + 6) * P) := by
+        apply Nat.pow_le_pow_right (by norm_num)
+        have e : (j + k + 6) * P = (j + k + 5) * P + P := by ring
+        have : j + k + 5 ≤ (j + k + 5) * P := Nat.le_mul_of_pos_right _ (by omega)
+        rw [e]
+        omega
+
+/-- The first `a` coordinates of a longer random string. -/
+def preF {a b : ℕ} (h : a ≤ b) (r : Fin b → Bool) : Fin a → Bool :=
+  fun i => r ⟨i.1, lt_of_lt_of_le i.2 h⟩
+
+theorem ofFn_pre {a b : ℕ} (h : a ≤ b) (r : Fin b → Bool) :
+    (List.ofFn r).take a = List.ofFn (preF h r) := by
+  apply List.ext_getElem
+  · simp [h]
+  · intro i h1 h2
+    simp [preF]
+
+/-- A set of long strings is at most `2^(b-a)` times the set of its prefixes. -/
+theorem card_pre_le {a b : ℕ} (h : a ≤ b) (S' : Finset (Fin b → Bool)) :
+    S'.card ≤ (S'.image (preF h)).card * 2 ^ (b - a) := by
+  have hinj := Finset.card_le_card_of_injOn (s := S')
+    (t := (S'.image (preF h)) ×ˢ (Finset.univ : Finset (Fin (b - a) → Bool)))
+    (fun r => (preF h r, fun i : Fin (b - a) => r ⟨a + i.1, by omega⟩))
+    (fun r hr => Finset.mem_product.mpr
+      ⟨Finset.mem_image_of_mem _ (Finset.mem_coe.mp hr), Finset.mem_univ _⟩)
+    (fun r1 _ r2 _ he => by
+      have he1 := congrArg Prod.fst he
+      have he2 := congrArg Prod.snd he
+      funext i
+      by_cases hi : i.1 < a
+      · have := congrFun he1 ⟨i.1, hi⟩
+        exact this
+      · have := congrFun he2 ⟨i.1 - a, by omega⟩
+        simp only [] at this
+        have e : (⟨a + (i.1 - a), by omega⟩ : Fin b) = i := Fin.ext (by simp; omega)
+        rw [e] at this
+        exact this)
+  rw [Finset.card_product, Finset.card_univ, Fintype.card_fun, Fintype.card_bool,
+    Fintype.card_fin] at hinj
+  exact hinj
+
+/-- Extend a short string by a tail. -/
+def extF {a b : ℕ} (p : (Fin a → Bool) × (Fin (b - a) → Bool)) : Fin b → Bool :=
+  fun i => if hi : i.1 < a then p.1 ⟨i.1, hi⟩ else p.2 ⟨i.1 - a, by omega⟩
+
+theorem pre_ext {a b : ℕ} (h : a ≤ b) (p : (Fin a → Bool) × (Fin (b - a) → Bool)) :
+    preF h (extF p) = p.1 := by
+  funext i
+  unfold preF extF
+  simp [i.2]
+
+theorem ext_inj {a b : ℕ} (h : a ≤ b) :
+    Function.Injective (extF : (Fin a → Bool) × (Fin (b - a) → Bool) → Fin b → Bool) := by
+  intro p1 p2 he
+  apply Prod.ext
+  · rw [← pre_ext h p1, ← pre_ext h p2, he]
+  · funext i
+    have := congrFun he ⟨a + i.1, by omega⟩
+    unfold extF at this
+    simp only [Nat.not_lt.mpr (Nat.le_add_right a i.1), dite_false, Nat.add_sub_cancel_left] at this
+    exact this
+
+theorem ofFn_getD (l : List Bool) (b : ℕ) (hl : l.length = b) :
+    List.ofFn (fun i : Fin b => l.getD i.1 false) = l := by
+  apply List.ext_getElem
+  · simp [hl]
+  · intro i h1 h2
+    rw [List.getElem_ofFn]
+    exact List.getD_eq_getElem _ _ h2
+
+theorem wPadq {n : α → ℕ} {w : α → Word} (hn : N e n) (hw : W e w) :
+    W e (fun y => padq (n y) (w y)) :=
+  wEq (wApp (nSub (nSub hn (nK 1)) (wLen hw)) (wApp (wK [false]) hw)) (fun _ => rfl)
+
+theorem wQf {Qf : List Bool × List Bool → List Bool}
+    (hQ : ComputableInPolyTime encodePair (fun x : List Bool => x) Qf) {f g : α → Word}
+    (hf : W e f) (hg : W e g) : W e (fun y => Qf (f y, g y)) := by
+  obtain ⟨u, hu, eu⟩ := hf
+  obtain ⟨v, hv, ev⟩ := hg
+  exact ⟨fun s => Qf (u s, v s), cpt_comp (cpt_pair hu hv) hQ, fun x => by
+    show Qf (u (e x), v (e x)) = Qf (f x, g x)
+    rw [eu, ev]⟩
+
 /-- Cut 3 (Shamir; Lund, Fortnow, Karloff, Nisan): a second-level language has a public-coin
 proof system whose honest prover is in EXP. -/
 theorem cut3 : ∀ L : Language Bool, Sigma2Form L → HasProtocol L := by
   sorry
 
-/-- Cut 4 (the Merlin guess): with polynomial-size circuits for EXP, Merlin sends circuits for
-the honest prover and Arthur runs the proof system against them. -/
+/-- Cut 4 (the Merlin guess): with polynomial-size circuits for EXP, Merlin sends a circuit
+code for the honest prover (padded to one query length) and Arthur runs the proof system
+against it. -/
 theorem cut4 : EXP ⊆ PPoly → ∀ L : Language Bool, HasProtocol L → InMA L := by
-  sorry
+  rintro hE L ⟨Qf, V0, q, O, hQ, ⟨v0, hv0, hcv0⟩, hO, hprot⟩
+  obtain ⟨sp, hsp⟩ := hE (exp_dropN O hO)
+  have hQw : WordTime (fun s => Qf ((unpairB s).1, (unpairB s).2)) :=
+    cpt_comp (cpt_pair cpt_unpairB1 cpt_unpairB2) hQ
+  obtain ⟨qo, hqo⟩ := output_length_poly _ hQw
+  have hql : ∀ u v : Word, (Qf (u, v)).length ≤ qo.eval (2 * u.length + v.length + 1) := by
+    intro u v
+    have := hqo (pairB u v)
+    rw [unpairB_pairB, pairB_length] at this
+    exact this
+  let pNq : Polynomial ℕ := qo.comp (Polynomial.C 2 * Polynomial.X + Polynomial.C 2 * q
+    + Polynomial.C 2) + Polynomial.C 1
+  let sp1 : Polynomial ℕ := sp.comp pNq
+  let cp : Polynomial ℕ := sp1 * (Polynomial.C 4 * (pNq + sp1) + Polynomial.C 8)
+    + Polynomial.C 2 * (pNq + sp1) + Polynomial.C 3
+  let q' : Polynomial ℕ := Polynomial.C 2 * cp + Polynomial.C 1 + q
+  have hpNq (n : ℕ) : pNq.eval n = qo.eval (2 * n + 2 * q.eval n + 2) + 1 := by
+    simp only [pNq, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X,
+      Polynomial.eval_comp]
+  have hcp (n : ℕ) : cp.eval n = cb (pNq.eval n) (sp.eval (pNq.eval n)) := by
+    simp only [cp, sp1, cb, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C,
+      Polynomial.eval_comp]
+  have hq' (n : ℕ) : q'.eval n = 2 * cp.eval n + 1 + q.eval n := by
+    simp only [q', Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C]
+  let chi : Word × Word → Bool := fun p =>
+    v0 (p.1, (p.2.drop (q'.eval p.1.length)).take (q.eval p.1.length) ++
+      (List.range (q.eval p.1.length)).map (fun i =>
+        evq ((unpairB (p.2.take (q'.eval p.1.length))).1, padq (pNq.eval p.1.length)
+          (Qf (p.1, un i ++ false :: (p.2.drop (q'.eval p.1.length)).take (q.eval p.1.length))))))
+  have hchi : B ePair chi := by
+    have hx : W ePair (fun p : Word × Word => p.1) := pFst
+    have hb := nPoly q' hx
+    have ha := nPoly q hx
+    have hN := nPoly pNq hx
+    have hcode := wFst (wTake hb pSnd)
+    have hr := wTake ha (wDrop hb pSnd)
+    have hq1 := wQf hQ (wLift hx) (wApp (wIndex (e := ePair))
+      (wApp (wK (e := extended ePair) [false]) (wLift hr)))
+    have hN' : N (extended ePair) (fun z : ℕ × (Word × Word) => pNq.eval z.2.1.length) :=
+      wLift hN
+    have hpad := wPadq hN' hq1
+    have hans := bMap (n := fun p : Word × Word => q.eval p.1.length)
+      (f := fun i p => evq ((unpairB (p.2.take (q'.eval p.1.length))).1, padq (pNq.eval p.1.length)
+        (Qf (p.1, un i ++ false :: (p.2.drop (q'.eval p.1.length)).take (q.eval p.1.length)))))
+      ha (wEq (bRel cpt_evq (wLift hcode) hpad) (fun _ => rfl))
+    exact bRel hcv0 hx (wApp hr hans)
+  refine ⟨{p | chi p = true}, q', relOfB _ chi (fun _ => Iff.rfl) hchi, fun x => ?_⟩
+  have hab : q.eval x.length ≤ q'.eval x.length := by rw [hq']; omega
+  -- what the verifier computes on a pair of blocks
+  have key : ∀ (w r' : Fin (q'.eval x.length) → Bool),
+      chi (x, List.ofFn w ++ List.ofFn r') = v0 (x, List.ofFn (preF hab r') ++
+        answers ({z | evq ((unpairB (List.ofFn w)).1, padq (pNq.eval x.length) z) = true} :
+          Language Bool) Qf x (List.ofFn (preF hab r')) (q.eval x.length)) := by
+    intro w r'
+    classical
+    show v0 (x, ((List.ofFn w ++ List.ofFn r').drop (q'.eval x.length)).take (q.eval x.length) ++
+      (List.range (q.eval x.length)).map (fun i =>
+        evq ((unpairB ((List.ofFn w ++ List.ofFn r').take (q'.eval x.length))).1,
+          padq (pNq.eval x.length) (Qf (x, un i ++ false ::
+            ((List.ofFn w ++ List.ofFn r').drop (q'.eval x.length)).take (q.eval x.length)))))) = _
+    rw [List.take_left' (List.length_ofFn), List.drop_left' (List.length_ofFn), ofFn_pre hab]
+    unfold answers
+    refine congrArg (fun l => v0 (x, List.ofFn (preF hab r') ++ l)) ?_
+    apply List.map_congr_left
+    intro i _
+    cases hb : evq ((unpairB (List.ofFn w)).1, padq (pNq.eval x.length)
+      (Qf (x, un i ++ false :: List.ofFn (preF hab r')))) with
+    | false =>
+      symm
+      rw [decide_eq_false_iff_not]
+      intro hm
+      have hm' : evq ((unpairB (List.ofFn w)).1, padq (pNq.eval x.length)
+          (Qf (x, List.replicate i true ++ false :: List.ofFn (preF hab r')))) = true := hm
+      rw [hb] at hm'
+      exact absurd hm' (by decide)
+    | true =>
+      symm
+      rw [decide_eq_true_eq]
+      exact hb
+  obtain ⟨hcomp, hsound⟩ := hprot x
+  constructor
+  · intro hx
+    obtain ⟨S, hS, hcard⟩ := hcomp hx
+    obtain ⟨C, hfan, hsize, hdec⟩ := hsp (pNq.eval x.length)
+    obtain ⟨c0, hc0, hev⟩ := code_exists C hfan (pNq.eval x.length) (sp.eval (pNq.eval x.length)) hsize
+    have hc2 : 2 * c0.length + 1 ≤ q'.eval x.length := by rw [hq', hcp]; omega
+    have hwl : (pairB c0 (List.replicate (q'.eval x.length - (2 * c0.length + 1)) false)).length
+        = q'.eval x.length := by rw [pairB_length, List.length_replicate]; omega
+    have how := ofFn_getD _ _ hwl
+    refine ⟨fun i => (pairB c0 (List.replicate (q'.eval x.length - (2 * c0.length + 1)) false)).getD
+      i.1 false, (S ×ˢ (Finset.univ : Finset (Fin (q'.eval x.length - q.eval x.length) → Bool))).image
+        extF, ?_, ?_⟩
+    · intro r' hr'
+      obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hr'
+      show chi (x, _ ++ List.ofFn (extF p)) = true
+      rw [key, pre_ext, how, unpairB_pairB]
+      have hacc := (hv0 _).mp (hS p.1 (Finset.mem_product.mp hp).1)
+      have hans : answers ({z | evq (c0, padq (pNq.eval x.length) z) = true} : Language Bool) Qf x
+          (List.ofFn p.1) (q.eval x.length)
+          = answers O Qf x (List.ofFn p.1) (q.eval x.length) := by
+        unfold answers
+        apply List.map_congr_left
+        intro i hi
+        have hi' := List.mem_range.mp hi
+        apply decide_eq_decide.mpr
+        have hzl : (Qf (x, List.replicate i true ++ false :: List.ofFn p.1)).length + 1
+            ≤ pNq.eval x.length := by
+          have := hql x (List.replicate i true ++ false :: List.ofFn p.1)
+          rw [List.length_append, List.length_replicate, List.length_cons, List.length_ofFn] at this
+          have h2 := eval_mono qo (show 2 * x.length + (i + (q.eval x.length + 1)) + 1
+            ≤ 2 * x.length + 2 * q.eval x.length + 2 by omega)
+          rw [hpNq]
+          omega
+        have hlen := padq_length (pNq.eval x.length) _ hzl
+        show evq (c0, padq (pNq.eval x.length) _) = true ↔ _
+        rw [hev _ hlen, hdec _ hlen]
+        show dropN (padq (pNq.eval x.length) _) ∈ O ↔ _
+        rw [dropN_padq]
+      rw [hans]
+      exact hacc
+    · rw [Finset.card_image_of_injective _ (ext_inj hab), Finset.card_product, Finset.card_univ,
+        Fintype.card_fun, Fintype.card_bool, Fintype.card_fin]
+      have e : 2 ^ q'.eval x.length
+          = 2 ^ q.eval x.length * 2 ^ (q'.eval x.length - q.eval x.length) := by
+        rw [← pow_add]; congr 1; omega
+      rw [e]
+      calc 2 * (2 ^ q.eval x.length * 2 ^ (q'.eval x.length - q.eval x.length))
+          = 2 * 2 ^ q.eval x.length * 2 ^ (q'.eval x.length - q.eval x.length) := by ring
+        _ ≤ 3 * S.card * 2 ^ (q'.eval x.length - q.eval x.length) := Nat.mul_le_mul_right _ hcard
+        _ = 3 * (S.card * 2 ^ (q'.eval x.length - q.eval x.length)) := by ring
+  · intro hx w S' hS'
+    have h1 := hsound hx
+      ({z | evq ((unpairB (List.ofFn w)).1, padq (pNq.eval x.length) z) = true} : Language Bool)
+      (S'.image (preF hab)) (by
+        intro r hr
+        obtain ⟨r', hr', rfl⟩ := Finset.mem_image.mp hr
+        have h2 : chi (x, List.ofFn w ++ List.ofFn r') = true := hS' r' hr'
+        rw [key] at h2
+        exact (hv0 _).mpr h2)
+    have hc := card_pre_le hab S'
+    have e : 2 ^ q'.eval x.length
+        = 2 ^ q.eval x.length * 2 ^ (q'.eval x.length - q.eval x.length) := by
+      rw [← pow_add]; congr 1; omega
+    rw [e]
+    calc 3 * S'.card ≤ 3 * ((S'.image (preF hab)).card * 2 ^ (q'.eval x.length - q.eval x.length)) :=
+          Nat.mul_le_mul_left 3 hc
+      _ = 3 * (S'.image (preF hab)).card * 2 ^ (q'.eval x.length - q.eval x.length) := by ring
+      _ ≤ 2 ^ q.eval x.length * 2 ^ (q'.eval x.length - q.eval x.length) :=
+          Nat.mul_le_mul_right _ h1
 
 /-- The hub's statement 19f700f5b349, from the four cuts. -/
 theorem target : PEqualNP.Library.NEXP ⊆ PEqualNP.CircuitLowerBounds.PPoly → ∀ (R : Set (List Bool × List Bool)) (k : ℕ), PEqualNP.Library.DecidableInPolyTime PEqualNP.Library.encodePair R → ∀ L : Language Bool, L ∈ PEqualNP.Library.EXP → (∃ (V : Set (List Bool × List Bool)) (q : Polynomial ℕ), PEqualNP.Library.DecidableInPolyTime PEqualNP.Library.encodePair V ∧ ∀ x : List Bool, (x ∈ L → ∃ w : Fin (q.eval x.length) → Bool, ∃ S : Finset (Fin (q.eval x.length) → Bool), (∀ r ∈ S, (x, List.ofFn w ++ List.ofFn r) ∈ V) ∧ 2 * 2 ^ q.eval x.length ≤ 3 * S.card) ∧ (x ∉ L → ∀ w : Fin (q.eval x.length) → Bool, ∀ S : Finset (Fin (q.eval x.length) → Bool), (∀ r ∈ S, (x, List.ofFn w ++ List.ofFn r) ∈ V) → 3 * S.card ≤ 2 ^ q.eval x.length)) := by
@@ -4440,4 +4721,5 @@ end SP83
 
 #print axioms SP83.cut1
 #print axioms SP83.cut2
+#print axioms SP83.cut4
 #print axioms SP83.target

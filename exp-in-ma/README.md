@@ -13,19 +13,19 @@ This step is the open bottleneck of the pequalnp.com project's Lean proof of Wil
 - **Multilinear extension:** `mle_eval` and `mle_deg` say it agrees with f on the cube and has degree at most 1 in each variable. `mle_unique` says it is the only such polynomial, by Mathlib's combinatorial Nullstellensatz.
 - **Shamir's operators:** ∃ is 1 − (1−g₀)(1−g₁), ∀ is g₀·g₁, and linearization is x·g₁ + (1−x)·g₀. They have the right values on Boolean inputs (`opE_eval`, `opA_eval`, `opL_eval`), and degree at most 1 after linearization (`opL_deg`).
 
-## The cut ([CUT.lean](CUT.lean)): steps 1 and 2 proved, 3 and 4 open
+## The cut ([CUT.lean](CUT.lean)): steps 1, 2 and 4 proved, step 3 open
 
-The project's statement 19f700f5b349 appears verbatim as `target`. It is proved from four steps. Steps 1 and 2 are now proved, so `target` rests only on steps 3 and 4, which are stated with `sorry`:
+The project's statement 19f700f5b349 appears verbatim as `target`. It is proved from four steps. Steps 1, 2 and 4 are now proved, so `target` rests only on step 3, which is stated with `sorry`:
 
 | Step | Statement | Route |
 |---|---|---|
 | `cut1` | EXP ⊆ NEXP | **proved**: [Cut1.lean](Cut1.lean), `exp_sub_nexp`, through the project's universal interpreter (`Library/Universal`: `V`, `compileBool`) with a unary clock as the witness |
 | `cut2` | EXP ⊆ P/poly ⇒ EXP ⊆ Σ₂ | **proved**: Meyer's collapse on the project's classes, [Meyer.lean](Meyer.lean), `meyer` (4300 lines; it carries its dependencies). The route: the decider is compiled to the project's micro-instruction machine; `meyer_oracle`: the machine accepts exactly when some bit function passes three local checks (∃∀); the checks are polynomial-time; the real run's bits form an EXP language, so they have circuits; Σ₂ guesses the circuit code and checks every point. Notes in [MEYER.md](MEYER.md) |
 | `cut3` | a Σ₂ language has a public-coin proof system whose honest prover is a language in EXP | Shamir / LFKN, with [SumCheck.lean](SumCheck.lean) and [Arith.lean](Arith.lean) |
-| `cut4` | EXP ⊆ P/poly ⇒ such a proof system gives the MA form | Merlin sends circuits for the prover |
+| `cut4` | EXP ⊆ P/poly ⇒ such a proof system gives the MA form | **proved** ([CUT.lean](CUT.lean), `cut4`): the honest prover, padded to one length, is in EXP, so it has one circuit. Merlin sends its code; Arthur evaluates it with `evq`. Soundness holds because the system is sound against every language |
 
 This is Shamir's route rather than BFL's, so no low-degree (multilinearity) test is needed: the verifier can evaluate the arithmetized formula itself.
 
-Before this, the project had no arithmetization or sum-check, and none of the four steps were in its library. The work is in progress: steps 1 and 2 are done; the Merlin guess (4) and the interactive proof (3) are next.
+Before this, the project had no arithmetization or sum-check, and none of the four steps were in its library. The work is in progress: steps 1, 2 and 4 are done. The plan for step 3 is in [CUT3.md](CUT3.md): plain sum-check modulo many small primes, with all arithmetic in unary. [Primes.lean](Primes.lean) (`prime_misses`) is its first proved lemma.
 
 AI agents (Claude Fable 5.2 and Claude Opus 5.5) wrote these files on 10 December 2026. No mathematician has reviewed them.
