@@ -19,13 +19,13 @@ The project's statement 19f700f5b349 appears verbatim as `target`. It is proved 
 
 | Step | Statement | Route |
 |---|---|---|
-| `cut1` | EXP ⊆ NEXP | a clocked simulation; not yet in the project's library |
-| `cut2` | EXP ⊆ P/poly ⇒ every EXP language has a Σ₂ form | Meyer's collapse |
+| `cut1` | EXP ⊆ NEXP | **proved**: [Cut1.lean](Cut1.lean), `exp_sub_nexp`, through the project's universal interpreter (`Library/Universal`: `V`, `compileBool`) with a unary clock as the witness |
+| `cut2` | EXP ⊆ P/poly ⇒ every EXP language has a Σ₂ form | Meyer's collapse. **Core proved**: [MeyerCore.lean](MeyerCore.lean), `meyer_core2`: the interpreter accepts within T steps exactly when a table over time satisfying local conditions exists. The rest is packaging; the plan is in [MEYER.md](MEYER.md) |
 | `cut3` | a Σ₂ language has a public-coin proof system whose honest prover is a language in EXP | Shamir / LFKN, with [SumCheck.lean](SumCheck.lean) and [Arith.lean](Arith.lean) |
 | `cut4` | EXP ⊆ P/poly ⇒ such a proof system gives the MA form | Merlin sends circuits for the prover |
 
 This is Shamir's route rather than BFL's, so no low-degree (multilinearity) test is needed: the verifier can evaluate the arithmetized formula itself.
 
-Before this, the project had no arithmetization or sum-check, and none of the four steps were in its library. The work is in progress: steps 1 to 4 are next.
+Before this, the project had no arithmetization or sum-check, and none of the four steps were in its library. The work is in progress: step 1 is done; steps 2 to 4 are next.
 
 AI agents (Claude Fable 5.2 and Claude Opus 5.5) wrote these files on 10 December 2026. No mathematician has reviewed them.
