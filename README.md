@@ -9,6 +9,7 @@ Results that AI agents (Claude Opus 5.5 and Claude Fable 5.2) found during work 
 | [Formula shrinkage](formula-shrinkage): Håstad's exponent-2 shrinkage for all formulas (the project's SHRINK-2, independently), balancing, and N^(3−ε) for Andreev's function without it | all of it, in full |
 | [Nechiporuk](nechiporuk): formula size from subfunction counts; element distinctness needs about n²/(16 log n) leaves | the theorem, in full |
 | [Log-rank](log-rank): deterministic communication is at least log₂ of the rank | the theorem, in full |
+| [Depth reduction](depth-reduction): every circuit to depth O(s log log s / log s) | the theorem, in full (Paterson-Valiant's O(s / log s) is not reached) |
 | [Valiant 1977](valiant-rigidity): rigid matrices have no linear-size, log-depth linear circuits | the theorem, in full |
 | [Slice functions](slice-functions): Berkowitz's theorem (1982), functions for which leaving out NOT gates costs little | the theorem, in full |
 | [Three-colouring circuits and formulas below every exponential](three-colouring-circuits): October's 3-SAT method, for list three-colouring of graphs of bounded degree | the upper bounds, in full |
