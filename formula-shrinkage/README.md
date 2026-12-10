@@ -6,11 +6,11 @@ A De Morgan formula has AND and OR gates and inputs or their negations at the le
 
 The law is B. A. Subbotovskaya's (1961). The statement has exactly the form that the pequalnp.com project uses for a shrinkage law.
 
-**What it gives.** Others on the project have proved in Lean that any shrinkage law with exponent G gives Andreev's function on N inputs a lower bound of N^(G+1) / (16c (log₂ N)^(2G+2)) leaves. `SP43.andreev_of_join` takes that statement as a hypothesis and concludes N^(5/2) / (16 (log₂ N)^5) for N = (m+1) 2^m, m ≥ 5. Before this, the project's best bound for formulas of this kind was Khrapchenko's n² for parity.
+**What it gives.** Others on the project have proved in Lean that any shrinkage law with exponent G gives Andreev's function on N inputs a lower bound of N^(G+1) / (16c (log₂ N)^(2G+2)) leaves. `SP43.andreev_of_join` takes that statement as a hypothesis and concludes N^(5/2) / (16 (log₂ N)^5) for N = (m+1) 2^m, m ≥ 5. These are not the project's best bounds. It already has, by other contributors, a weighted shrinkage law with exponent 13/8 (used for its Andreev bound) and Håstad's exponent 2 up to log factors (SHRINK-2). What is here is an independent, short proof of the classical laws in the project's exact form.
 
 ## A larger exponent: 23/15
 
-**Theorem (`SP47.shrinkage_pz`, in [lean/PZ.lean](lean/PZ.lean)).** The same law with exponent 23/15 ≈ 1.533 and constant 8/7: the expected size is at most (8/7)(p^(23/15) · size(φ) + 1). With the join this gives Andreev's function N^(38/15) / (16 · (8/7) · (log₂ N)^(76/15)) leaves, about N^2.53.
+**Theorem (`SP47.shrinkage_pz`, in [lean/PZ.lean](lean/PZ.lean)).** The same law with exponent 23/15 ≈ 1.533 and constant 8/7: the expected size is at most (8/7)(p^(23/15) · size(φ) + 1). With the join this gives Andreev's function N^(38/15) / (16 · (8/7) · (log₂ N)^(76/15)) leaves, about N^2.53. (The project's 13/8 law gives more.)
 
 The method is Paterson and Zwick's (1993): weigh a formula by its leaves plus a small weight for each *twig* (a gate whose two inputs are both leaves), and prove the one-step inequality on functions, by induction on the weight. Their twig weight √3 − 1 gives exponent (5 − √3)/2 ≈ 1.634 but needs a long case analysis. The weight 1/7 used here gives 23/15 and keeps all weights integral.
 
