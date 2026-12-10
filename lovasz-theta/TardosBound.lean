@@ -4,7 +4,7 @@ import PEqualNP.Outside.L_clb_470
 /-!
 # Tardos's function needs large monotone circuits
 
-`tardos k G := k ≤ ϑ(Gᶜ)` (side project 61, repeated here) is true on graphs with a `k`-clique and
+`tardos k G := k ≤ ϑ(Gᶜ)` (as in lean/Theta.lean, repeated here) is true on graphs with a `k`-clique and
 false on graphs colourable with fewer than `k` colours. The merged
 `PEqualNP.Outside.L_clb_470_aux.MonotoneBound` is a floor for monotone circuits that separate
 these two kinds of inputs. Together: `tardos_floor`.
