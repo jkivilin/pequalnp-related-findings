@@ -2386,11 +2386,502 @@ theorem lemma61_all (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (φ : DMFormula n)
   rw [mu_univ, mul_one] at this
   exact this
 
+/-! ## Håstad's Lemma 7.4 -/
+
+/-- The leaf reached by the Karchmer-Wigderson game on `φ`, for `x` with value 0 and `y` with
+value 1; the leaves are numbered from the left. -/
+def kw : DMFormula n → (Fin n → Bool) → (Fin n → Bool) → ℕ
+  | DMFormula.lit _ _, _, _ => 0
+  | DMFormula.and a c, x, y => if a.eval x = false then kw a x y else a.leaves + kw c x y
+  | DMFormula.or a c, x, y => if a.eval y = true then kw a x y else a.leaves + kw c x y
+
+/-- The literal at leaf `j`: its input and its sign. -/
+def ll : DMFormula n → ℕ → Fin n × Bool
+  | DMFormula.lit i s, _ => (i, s)
+  | DMFormula.and a c, j => if j < a.leaves then ll a j else ll c (j - a.leaves)
+  | DMFormula.or a c, j => if j < a.leaves then ll a j else ll c (j - a.leaves)
+
+theorem kw_lt (φ : DMFormula n) (x y : Fin n → Bool) : kw φ x y < φ.leaves := by
+  induction φ with
+  | lit i s => simp [kw, DMFormula.leaves]
+  | and a c iha ihc =>
+    simp only [kw, DMFormula.leaves]
+    split_ifs <;> omega
+  | or a c iha ihc =>
+    simp only [kw, DMFormula.leaves]
+    split_ifs <;> omega
+
+/-- The literal at the leaf reached is 0 on `x` and 1 on `y`. -/
+theorem kw_lit (φ : DMFormula n) (x y : Fin n → Bool) (hx : φ.eval x = false)
+    (hy : φ.eval y = true) :
+    x (ll φ (kw φ x y)).1 = !(ll φ (kw φ x y)).2 ∧ y (ll φ (kw φ x y)).1 = (ll φ (kw φ x y)).2 := by
+  induction φ with
+  | lit i s =>
+    simp only [DMFormula.eval] at hx hy
+    simp only [ll]
+    cases s <;> simp_all
+  | and a c iha ihc =>
+    simp only [DMFormula.eval, Bool.and_eq_true] at hy
+    simp only [DMFormula.eval] at hx
+    by_cases h : a.eval x = false
+    · have e : kw (DMFormula.and a c) x y = kw a x y := by simp only [kw]; rw [ifp h]
+      have e2 : ll (DMFormula.and a c) (kw a x y) = ll a (kw a x y) := by
+        simp only [ll]; rw [ifp (kw_lt a x y)]
+      rw [e, e2]
+      exact iha h hy.1
+    · have hax : a.eval x = true := by simpa using h
+      have hc : c.eval x = false := by rw [hax] at hx; simpa using hx
+      have e : kw (DMFormula.and a c) x y = a.leaves + kw c x y := by simp only [kw]; rw [ifn h]
+      have e2 : ll (DMFormula.and a c) (a.leaves + kw c x y) = ll c (kw c x y) := by
+        simp only [ll]; rw [ifn (by omega), Nat.add_sub_cancel_left]
+      rw [e, e2]
+      exact ihc hc hy.2
+  | or a c iha ihc =>
+    simp only [DMFormula.eval, Bool.or_eq_false_iff] at hx
+    simp only [DMFormula.eval] at hy
+    by_cases h : a.eval y = true
+    · have e : kw (DMFormula.or a c) x y = kw a x y := by simp only [kw]; rw [ifp h]
+      have e2 : ll (DMFormula.or a c) (kw a x y) = ll a (kw a x y) := by
+        simp only [ll]; rw [ifp (kw_lt a x y)]
+      rw [e, e2]
+      exact iha hx.1 h
+    · have hay : a.eval y = false := by simpa using h
+      have hc : c.eval y = true := by rw [hay] at hy; simpa using hy
+      have e : kw (DMFormula.or a c) x y = a.leaves + kw c x y := by simp only [kw]; rw [ifn h]
+      have e2 : ll (DMFormula.or a c) (a.leaves + kw c x y) = ll c (kw c x y) := by
+        simp only [ll]; rw [ifn (by omega), Nat.add_sub_cancel_left]
+      rw [e, e2]
+      exact ihc hx.2 hc
+
+/-- The pairs that reach a given leaf form a rectangle. -/
+theorem kw_rect (φ : DMFormula n) : ∀ (x x' y y' : Fin n → Bool) (j : ℕ), φ.eval x = false →
+    φ.eval x' = false → φ.eval y = true → φ.eval y' = true → kw φ x y = j → kw φ x' y' = j →
+    kw φ x y' = j := by
+  induction φ with
+  | lit i s =>
+    intro x x' y y' j _ _ _ _ h1 _
+    simp only [kw] at h1 ⊢
+    exact h1
+  | and a c iha ihc =>
+    intro x x' y y' j hx hx' hy hy' h1 h2
+    simp only [DMFormula.eval, Bool.and_eq_true] at hy hy'
+    simp only [DMFormula.eval] at hx hx'
+    simp only [kw] at h1 h2 ⊢
+    by_cases e : a.eval x = false <;> by_cases e' : a.eval x' = false
+    · rw [ifp e] at h1 ⊢
+      rw [ifp e'] at h2
+      exact iha x x' y y' j e e' hy.1 hy'.1 h1 h2
+    · rw [ifp e] at h1
+      rw [ifn e'] at h2
+      have := kw_lt a x y
+      omega
+    · rw [ifn e] at h1
+      rw [ifp e'] at h2
+      have := kw_lt a x' y'
+      omega
+    · rw [ifn e] at h1 ⊢
+      rw [ifn e'] at h2
+      have hax : a.eval x = true := by simpa using e
+      have hax' : a.eval x' = true := by simpa using e'
+      have hc : c.eval x = false := by rw [hax] at hx; simpa using hx
+      have hc' : c.eval x' = false := by rw [hax'] at hx'; simpa using hx'
+      have := ihc x x' y y' (kw c x y) hc hc' hy.2 hy'.2 rfl (by omega)
+      omega
+  | or a c iha ihc =>
+    intro x x' y y' j hx hx' hy hy' h1 h2
+    simp only [DMFormula.eval, Bool.or_eq_false_iff] at hx hx'
+    simp only [DMFormula.eval] at hy hy'
+    simp only [kw] at h1 h2 ⊢
+    by_cases e : a.eval y = true <;> by_cases e' : a.eval y' = true
+    · rw [ifp e] at h1
+      rw [ifp e'] at h2 ⊢
+      exact iha x x' y y' j hx.1 hx'.1 e e' h1 h2
+    · rw [ifp e] at h1
+      rw [ifn e'] at h2
+      have := kw_lt a x y
+      omega
+    · rw [ifn e] at h1
+      rw [ifp e'] at h2
+      have := kw_lt a x' y'
+      omega
+    · rw [ifn e] at h1
+      rw [ifn e'] at h2 ⊢
+      have hay : a.eval y = false := by simpa using e
+      have hay' : a.eval y' = false := by simpa using e'
+      have hc : c.eval y = true := by rw [hay] at hy; simpa using hy
+      have hc' : c.eval y' = true := by rw [hay'] at hy'; simpa using hy'
+      have := ihc x x' y y' (kw c x y) hx.2 hx'.2 hc hc' rfl (by omega)
+      omega
+
+theorem fill_update (ρ : Fin n → Option Bool) (d : Fin n) (v : Bool) :
+    fill (Function.update ρ d (some v)) = Function.update (fill ρ) d v := by
+  funext j
+  by_cases h : j = d
+  · subst h; simp [fill]
+  · simp [fill, Function.update_of_ne h]
+
+theorem upd_inj (i : Fin n) (v : Bool) (ρ1 ρ2 : Fin n → Option Bool) (n1 : ρ1 i = none)
+    (n2 : ρ2 i = none) (h : Function.update ρ1 i (some v) = Function.update ρ2 i (some v)) :
+    ρ1 = ρ2 := by
+  have e1 : Function.update (Function.update ρ1 i (some v)) i none = ρ1 := by
+    rw [Function.update_idem, ← n1, Function.update_eq_self]
+  have e2 : Function.update (Function.update ρ2 i (some v)) i none = ρ2 := by
+    rw [Function.update_idem, ← n2, Function.update_eq_self]
+  rw [← e1, ← e2, h]
+
+theorem W_upd_eq (p : ℝ) (ρ : Fin n → Option Bool) (i : Fin n) (v w : Bool) (h : ρ i = none) :
+    W p (Function.update ρ i (some v)) = W p (Function.update ρ i (some w)) := by
+  have e1 := st_update ρ i v h
+  have e2 := st_update ρ i w h
+  unfold W
+  rw [show st (Function.update ρ i (some v)) = st (Function.update ρ i (some w)) by omega]
+
+/-- The counting step of Lemmas 7.3 and 7.4. Pieces `T j` of restrictions, each mapped
+injectively to a good restriction `κ` and to a partner `ν` of the same weight; whenever two
+pieces share a good restriction their partner sets are disjoint. Then the pieces weigh at most
+`q²` each beyond the weight of the good set, `q = 2p / (1 - p)`. -/
+theorem spill (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (J : Finset ℕ)
+    (T : ℕ → Finset (Fin n → Option Bool))
+    (κ ν : ℕ → (Fin n → Option Bool) → (Fin n → Option Bool))
+    (hκ : ∀ j ∈ J, Set.InjOn (κ j) (T j : Set (Fin n → Option Bool)))
+    (hν : ∀ j ∈ J, Set.InjOn (ν j) (T j : Set (Fin n → Option Bool)))
+    (hW : ∀ j ∈ J, ∀ ρ ∈ T j, W p ρ * ((1 - p) / 2) = p * W p (κ j ρ))
+    (hWν : ∀ j ∈ J, ∀ ρ ∈ T j, W p (ν j ρ) = W p (κ j ρ))
+    (G : Finset (Fin n → Option Bool)) (hG : ∀ j ∈ J, ∀ ρ ∈ T j, κ j ρ ∈ G)
+    (hrect : ∀ j ∈ J, ∀ j' ∈ J, j ≠ j' → ∀ ρ ∈ T j, ∀ ρ' ∈ T j', κ j ρ = κ j' ρ' →
+      Disjoint ((T j).image (ν j)) ((T j').image (ν j'))) :
+    ((1 - p) / 2) ^ 2 * ∑ j ∈ J, mu p (T j) ≤ p ^ 2 * J.card + ((1 - p) / 2) ^ 2 * mu p G := by
+  classical
+  set u : ℝ := (1 - p) / 2 with hu
+  have nu : 0 ≤ u := by rw [hu]; linarith
+  have gk : ∀ j ∈ J, mu p ((T j).image (κ j)) = ∑ ρ ∈ T j, W p (κ j ρ) := fun j hj => by
+    unfold mu
+    rw [Finset.sum_image (hκ j hj)]
+  have gn : ∀ j ∈ J, mu p ((T j).image (ν j)) = ∑ ρ ∈ T j, W p (κ j ρ) := fun j hj => by
+    unfold mu
+    rw [Finset.sum_image (hν j hj)]
+    exact Finset.sum_congr rfl (fun ρ hρ => hWν j hj ρ hρ)
+  have pg : ∀ j ∈ J, p * mu p ((T j).image (κ j)) = u * mu p (T j) := fun j hj => by
+    rw [gk j hj]
+    unfold mu
+    rw [Finset.mul_sum, Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun ρ hρ => by rw [← hW j hj ρ hρ]; ring)
+  have sub : ∀ j ∈ J, (T j).image (κ j) ⊆ G := by
+    intro j hj σ hσ
+    obtain ⟨ρ, hρ, rfl⟩ := Finset.mem_image.mp hσ
+    exact hG j hj ρ hρ
+  have key : ∑ j ∈ J, mu p ((T j).image (ν j)) * mu p ((T j).image (κ j)) ≤ mu p G := by
+    have h1 : ∀ j ∈ J, mu p ((T j).image (κ j))
+        = ∑ σ ∈ G, (if σ ∈ (T j).image (κ j) then W p σ else 0) := by
+      intro j hj
+      rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr (sub j hj)]
+      rfl
+    calc ∑ j ∈ J, mu p ((T j).image (ν j)) * mu p ((T j).image (κ j))
+        = ∑ j ∈ J, ∑ σ ∈ G, (if σ ∈ (T j).image (κ j)
+            then mu p ((T j).image (ν j)) * W p σ else 0) := by
+          refine Finset.sum_congr rfl (fun j hj => ?_)
+          rw [h1 j hj, Finset.mul_sum]
+          refine Finset.sum_congr rfl (fun σ _ => ?_)
+          split_ifs <;> simp
+      _ = ∑ σ ∈ G, ∑ j ∈ J, (if σ ∈ (T j).image (κ j)
+            then mu p ((T j).image (ν j)) * W p σ else 0) := Finset.sum_comm
+      _ ≤ ∑ σ ∈ G, W p σ := by
+          refine Finset.sum_le_sum (fun σ _ => ?_)
+          have e : ∑ j ∈ J, (if σ ∈ (T j).image (κ j)
+              then mu p ((T j).image (ν j)) * W p σ else 0)
+              = (∑ j ∈ J.filter (fun j => σ ∈ (T j).image (κ j)), mu p ((T j).image (ν j)))
+                * W p σ := by
+            rw [Finset.sum_filter, Finset.sum_mul]
+            refine Finset.sum_congr rfl (fun j _ => ?_)
+            split_ifs <;> simp
+          have hd : ((J.filter (fun j => σ ∈ (T j).image (κ j)) : Finset ℕ) : Set ℕ).PairwiseDisjoint
+              (fun j => (T j).image (ν j)) := by
+            intro j hj j' hj' hne
+            obtain ⟨hjJ, hjK⟩ := Finset.mem_filter.mp (Finset.mem_coe.mp hj)
+            obtain ⟨hj'J, hj'K⟩ := Finset.mem_filter.mp (Finset.mem_coe.mp hj')
+            obtain ⟨ρ, hρ, e1⟩ := Finset.mem_image.mp hjK
+            obtain ⟨ρ', hρ', e2⟩ := Finset.mem_image.mp hj'K
+            exact hrect j hjJ j' hj'J hne ρ hρ ρ' hρ' (e1.trans e2.symm)
+          have hs : ∑ j ∈ J.filter (fun j => σ ∈ (T j).image (κ j)), mu p ((T j).image (ν j))
+              = mu p ((J.filter (fun j => σ ∈ (T j).image (κ j))).biUnion
+                (fun j => (T j).image (ν j))) := by
+            unfold mu
+            rw [Finset.sum_biUnion hd]
+          have hle : mu p ((J.filter (fun j => σ ∈ (T j).image (κ j))).biUnion
+                (fun j => (T j).image (ν j))) ≤ 1 := by
+            rw [← mu_univ p]
+            exact mu_mono p hp0 hp1 (Finset.subset_univ _)
+          rw [e, hs]
+          calc _ ≤ 1 * W p σ := mul_le_mul_of_nonneg_right hle (W_nonneg p hp0 hp1 σ)
+            _ = W p σ := one_mul _
+      _ = mu p G := rfl
+  have per : ∀ j ∈ J, u ^ 2 * mu p (T j)
+      ≤ p ^ 2 + u ^ 2 * (mu p ((T j).image (ν j)) * mu p ((T j).image (κ j))) := by
+    intro j hj
+    have e1 := pg j hj
+    have e2 : mu p ((T j).image (ν j)) = mu p ((T j).image (κ j)) := by rw [gn j hj, gk j hj]
+    have ng : 0 ≤ mu p ((T j).image (κ j)) := mu_nonneg p hp0 hp1 _
+    rw [e2]
+    have e3 : u ^ 2 * mu p (T j) = u * p * mu p ((T j).image (κ j)) := by
+      rw [sq, mul_assoc, ← e1]; ring
+    rw [e3]
+    nlinarith [sq_nonneg (p - u * mu p ((T j).image (κ j))), mul_nonneg (mul_nonneg nu hp0) ng]
+  calc u ^ 2 * ∑ j ∈ J, mu p (T j) = ∑ j ∈ J, u ^ 2 * mu p (T j) := Finset.mul_sum _ _ _
+    _ ≤ ∑ j ∈ J, (p ^ 2 + u ^ 2 * (mu p ((T j).image (ν j)) * mu p ((T j).image (κ j)))) :=
+        Finset.sum_le_sum per
+    _ = p ^ 2 * J.card + u ^ 2 * ∑ j ∈ J, mu p ((T j).image (ν j)) * mu p ((T j).image (κ j)) := by
+        rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum]; ring
+    _ ≤ p ^ 2 * J.card + u ^ 2 * mu p G := by
+        have := mul_le_mul_of_nonneg_left key (sq_nonneg u)
+        linarith
+
+/-- `ρ` leaves in `a` a literal on the free input `d`, and giving `d` the value `v` turns `a`
+into the constant `b`. -/
+def LitAt (b : Bool) (a : DMFormula n) (d : Fin n) (v : Bool) (ρ : Fin n → Option Bool) : Prop :=
+  ρ d = none ∧ ∀ x, rf a.eval ρ x = (if x d = v then b else !b)
+
+theorem litAt_eval {b : Bool} {a : DMFormula n} {d : Fin n} {v : Bool} {ρ : Fin n → Option Bool}
+    (h : LitAt b a d v ρ) (w : Bool) :
+    a.eval (fill (Function.update ρ d (some w))) = (if w = v then b else !b) := by
+  have e : a.eval (fill (Function.update ρ d (some w)))
+      = rf a.eval (Function.update ρ d (some w)) (fun _ => true) := rfl
+  rw [e, rf_update _ _ _ _ h.1]
+  show rf a.eval ρ _ = _
+  rw [h.2]
+  simp
+
+theorem litAt_const {b : Bool} {a : DMFormula n} {d : Fin n} {v : Bool} {ρ : Fin n → Option Bool}
+    (h : LitAt b a d v ρ) (x : Fin n → Bool) :
+    rf a.eval (Function.update ρ d (some v)) x = b := by
+  rw [rf_update _ _ _ _ h.1]
+  show rf a.eval ρ _ = b
+  rw [h.2]
+  simp
+
+/-- The value of the input at leaf `j` that turns `a` into the constant `b`. -/
+def kv (b : Bool) (a : DMFormula n) (j : ℕ) : Bool := bif b then (ll a j).2 else !(ll a j).2
+
+/-- Fix the input of leaf `j` so that `a` becomes the constant `b`. -/
+def kap (b : Bool) (a : DMFormula n) (j : ℕ) (ρ : Fin n → Option Bool) : Fin n → Option Bool :=
+  Function.update ρ (ll a j).1 (some (kv b a j))
+
+/-- Fix the input of leaf `j` the other way. -/
+def nup (b : Bool) (a : DMFormula n) (j : ℕ) (ρ : Fin n → Option Bool) : Fin n → Option Bool :=
+  Function.update ρ (ll a j).1 (some (!kv b a j))
+
+open Classical in
+/-- The restrictions of case 4 whose two neighbours reach leaf `j` of `a`. -/
+noncomputable def Tj (b : Bool) (a c : DMFormula n) (j : ℕ) : Finset (Fin n → Option Bool) :=
+  Finset.univ.filter (fun ρ => LitAt b a (ll a j).1 (kv b a j) ρ ∧
+    2 ≤ Lc (rf c.eval (kap b a j ρ)) ∧
+    kw a (fill (bif b then nup b a j ρ else kap b a j ρ))
+      (fill (bif b then kap b a j ρ else nup b a j ρ)) = j)
+
+theorem mem_Tj (b : Bool) (a c : DMFormula n) (j : ℕ) (ρ : Fin n → Option Bool) :
+    ρ ∈ Tj b a c j ↔ LitAt b a (ll a j).1 (kv b a j) ρ ∧
+      2 ≤ Lc (rf c.eval (kap b a j ρ)) ∧
+      kw a (fill (bif b then nup b a j ρ else kap b a j ρ))
+        (fill (bif b then kap b a j ρ else nup b a j ρ)) = j := by
+  unfold Tj
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+
+open Classical in
+/-- Case 4: `a` is left a literal, and fixing its input so that `a` becomes the constant `b`
+(which decides the gate) leaves `c` of size at least 2. -/
+noncomputable def Case4 (b : Bool) (a c : DMFormula n) : Finset (Fin n → Option Bool) :=
+  Finset.univ.filter (fun ρ => ∃ d v, LitAt b a d v ρ ∧
+    2 ≤ Lc (rf c.eval (Function.update ρ d (some v))))
+
+theorem mem_Case4 (b : Bool) (a c : DMFormula n) (ρ : Fin n → Option Bool) :
+    ρ ∈ Case4 b a c ↔ ∃ d v, LitAt b a d v ρ ∧
+      2 ≤ Lc (rf c.eval (Function.update ρ d (some v))) := by
+  unfold Case4
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+
+open Classical in
+/-- Case 6: `a` is the constant `b` and `c` has size at least 2 (erased by the gate). -/
+noncomputable def Case6 (b : Bool) (a c : DMFormula n) : Finset (Fin n → Option Bool) :=
+  Finset.univ.filter (fun σ => (∀ x, rf a.eval σ x = b) ∧ 2 ≤ Lc (rf c.eval σ))
+
+theorem mem_Case6 (b : Bool) (a c : DMFormula n) (σ : Fin n → Option Bool) :
+    σ ∈ Case6 b a c ↔ (∀ x, rf a.eval σ x = b) ∧ 2 ≤ Lc (rf c.eval σ) := by
+  unfold Case6
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+
+theorem case4_cover (b : Bool) (a c : DMFormula n) (ρ : Fin n → Option Bool)
+    (hρ : ρ ∈ Case4 b a c) : ∃ j, j < a.leaves ∧ ρ ∈ Tj b a c j := by
+  obtain ⟨d, v, hL, hc⟩ := (mem_Case4 b a c ρ).mp hρ
+  have agree : ∀ i, i ≠ d → ∀ w w' : Bool,
+      fill (Function.update ρ d (some w)) i = fill (Function.update ρ d (some w')) i := by
+    intro i hi w w'
+    rw [fill_update, fill_update, Function.update_of_ne hi, Function.update_of_ne hi]
+  have atd : ∀ w : Bool, fill (Function.update ρ d (some w)) d = w := by
+    intro w
+    rw [fill_update, Function.update_self]
+  cases b with
+  | false =>
+    have ex : a.eval (fill (Function.update ρ d (some v))) = false := by
+      rw [litAt_eval hL]; simp
+    have ey : a.eval (fill (Function.update ρ d (some (!v)))) = true := by
+      rw [litAt_eval hL]; simp
+    obtain ⟨j, hj⟩ : ∃ j, j = kw a (fill (Function.update ρ d (some v)))
+        (fill (Function.update ρ d (some (!v)))) := ⟨_, rfl⟩
+    have hl := kw_lit a _ _ ex ey
+    rw [← hj] at hl
+    have hd : (ll a j).1 = d := by
+      by_contra hne
+      have := agree _ hne v (!v)
+      rw [hl.1, hl.2] at this
+      cases h : (ll a j).2 <;> simp [h] at this
+    have hv : kv false a j = v := by
+      have h1 := hl.1
+      rw [hd, atd] at h1
+      show (!(ll a j).2) = v
+      rw [h1]
+    refine ⟨j, by rw [hj]; exact kw_lt a _ _, (mem_Tj false a c j ρ).mpr ⟨?_, ?_, ?_⟩⟩
+    · rw [hd, hv]; exact hL
+    · show 2 ≤ Lc (rf c.eval (Function.update ρ (ll a j).1 (some (kv false a j))))
+      rw [hd, hv]; exact hc
+    · show kw a (fill (Function.update ρ (ll a j).1 (some (kv false a j))))
+        (fill (Function.update ρ (ll a j).1 (some (!kv false a j)))) = j
+      rw [hd, hv]; exact hj.symm
+  | true =>
+    have ex : a.eval (fill (Function.update ρ d (some (!v)))) = false := by
+      rw [litAt_eval hL]; simp
+    have ey : a.eval (fill (Function.update ρ d (some v))) = true := by
+      rw [litAt_eval hL]; simp
+    obtain ⟨j, hj⟩ : ∃ j, j = kw a (fill (Function.update ρ d (some (!v))))
+        (fill (Function.update ρ d (some v))) := ⟨_, rfl⟩
+    have hl := kw_lit a _ _ ex ey
+    rw [← hj] at hl
+    have hd : (ll a j).1 = d := by
+      by_contra hne
+      have := agree _ hne (!v) v
+      rw [hl.1, hl.2] at this
+      cases h : (ll a j).2 <;> simp [h] at this
+    have hv : kv true a j = v := by
+      have h1 := hl.2
+      rw [hd, atd] at h1
+      show (ll a j).2 = v
+      rw [h1]
+    refine ⟨j, by rw [hj]; exact kw_lt a _ _, (mem_Tj true a c j ρ).mpr ⟨?_, ?_, ?_⟩⟩
+    · rw [hd, hv]; exact hL
+    · show 2 ≤ Lc (rf c.eval (Function.update ρ (ll a j).1 (some (kv true a j))))
+      rw [hd, hv]; exact hc
+    · show kw a (fill (Function.update ρ (ll a j).1 (some (!kv true a j))))
+        (fill (Function.update ρ (ll a j).1 (some (kv true a j)))) = j
+      rw [hd, hv]; exact hj.symm
+
+/-- Håstad's Lemma 7.4, for the true size: `P[case 4] ≤ q² L(a) + P[case 6]`, with
+`q = 2p / (1 - p)`. -/
+theorem lemma74 (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (b : Bool) (a c : DMFormula n) :
+    ((1 - p) / 2) ^ 2 * mu p (Case4 b a c)
+      ≤ p ^ 2 * a.leaves + ((1 - p) / 2) ^ 2 * mu p (Case6 b a c) := by
+  classical
+  have hκ : ∀ j ∈ Finset.range a.leaves,
+      Set.InjOn (kap b a j) (Tj b a c j : Set (Fin n → Option Bool)) := by
+    intro j _ ρ1 h1 ρ2 h2 h
+    exact upd_inj _ _ ρ1 ρ2 ((mem_Tj b a c j ρ1).mp (Finset.mem_coe.mp h1)).1.1
+      ((mem_Tj b a c j ρ2).mp (Finset.mem_coe.mp h2)).1.1 h
+  have hν : ∀ j ∈ Finset.range a.leaves,
+      Set.InjOn (nup b a j) (Tj b a c j : Set (Fin n → Option Bool)) := by
+    intro j _ ρ1 h1 ρ2 h2 h
+    exact upd_inj _ _ ρ1 ρ2 ((mem_Tj b a c j ρ1).mp (Finset.mem_coe.mp h1)).1.1
+      ((mem_Tj b a c j ρ2).mp (Finset.mem_coe.mp h2)).1.1 h
+  have hW : ∀ j ∈ Finset.range a.leaves, ∀ ρ ∈ Tj b a c j,
+      W p ρ * ((1 - p) / 2) = p * W p (kap b a j ρ) := by
+    intro j _ ρ hρ
+    exact W_update p ρ _ _ ((mem_Tj b a c j ρ).mp hρ).1.1
+  have hWν : ∀ j ∈ Finset.range a.leaves, ∀ ρ ∈ Tj b a c j,
+      W p (nup b a j ρ) = W p (kap b a j ρ) := by
+    intro j _ ρ hρ
+    exact W_upd_eq p ρ _ _ _ ((mem_Tj b a c j ρ).mp hρ).1.1
+  have hG : ∀ j ∈ Finset.range a.leaves, ∀ ρ ∈ Tj b a c j, kap b a j ρ ∈ Case6 b a c := by
+    intro j _ ρ hρ
+    obtain ⟨hL, hc, _⟩ := (mem_Tj b a c j ρ).mp hρ
+    exact (mem_Case6 b a c _).mpr ⟨fun x => litAt_const hL x, hc⟩
+  have evk : ∀ j ρ, ρ ∈ Tj b a c j → a.eval (fill (kap b a j ρ)) = b := by
+    intro j ρ hρ
+    have := litAt_eval ((mem_Tj b a c j ρ).mp hρ).1 (kv b a j)
+    rw [ifp rfl] at this
+    exact this
+  have evn : ∀ j ρ, ρ ∈ Tj b a c j → a.eval (fill (nup b a j ρ)) = !b := by
+    intro j ρ hρ
+    have := litAt_eval ((mem_Tj b a c j ρ).mp hρ).1 (!kv b a j)
+    have hneq : ¬ ((!kv b a j) = kv b a j) := by cases kv b a j <;> simp
+    rw [ifn hneq] at this
+    exact this
+  have hrect : ∀ j ∈ Finset.range a.leaves, ∀ j' ∈ Finset.range a.leaves, j ≠ j' →
+      ∀ ρ ∈ Tj b a c j, ∀ ρ' ∈ Tj b a c j', kap b a j ρ = kap b a j' ρ' →
+      Disjoint ((Tj b a c j).image (nup b a j)) ((Tj b a c j').image (nup b a j')) := by
+    intro j _ j' _ hne ρ hρ ρ' hρ' hκeq
+    rw [Finset.disjoint_left]
+    intro τ h1 h2
+    obtain ⟨ρ1, hρ1, e1⟩ := Finset.mem_image.mp h1
+    obtain ⟨ρ2, hρ2, e2⟩ := Finset.mem_image.mp h2
+    have k0 := ((mem_Tj b a c j ρ).mp hρ).2.2
+    have k1 := ((mem_Tj b a c j ρ1).mp hρ1).2.2
+    have k0' := ((mem_Tj b a c j' ρ').mp hρ').2.2
+    have k2 := ((mem_Tj b a c j' ρ2).mp hρ2).2.2
+    have a0 := evk j ρ hρ
+    have a1 := evk j ρ1 hρ1
+    have a0' := evk j' ρ' hρ'
+    have a2 := evk j' ρ2 hρ2
+    have n0 := evn j ρ hρ
+    have n1 := evn j ρ1 hρ1
+    have n0' := evn j' ρ' hρ'
+    have n2 := evn j' ρ2 hρ2
+    cases b with
+    | false =>
+      have r1 : kw a (fill (kap false a j ρ)) (fill (nup false a j ρ1)) = j :=
+        kw_rect a _ _ _ _ j a0 a1 n0 n1 k0 k1
+      have r2 : kw a (fill (kap false a j' ρ')) (fill (nup false a j' ρ2)) = j' :=
+        kw_rect a _ _ _ _ j' a0' a2 n0' n2 k0' k2
+      rw [hκeq, e1, ← e2, r2] at r1
+      exact hne r1.symm
+    | true =>
+      have r1 : kw a (fill (nup true a j ρ1)) (fill (kap true a j ρ)) = j :=
+        kw_rect a _ _ _ _ j n1 n0 a1 a0 k1 k0
+      have r2 : kw a (fill (nup true a j' ρ2)) (fill (kap true a j' ρ')) = j' :=
+        kw_rect a _ _ _ _ j' n2 n0' a2 a0' k2 k0'
+      rw [hκeq, e1, ← e2, r2] at r1
+      exact hne r1.symm
+  have S := spill p hp0 hp1 (Finset.range a.leaves) (Tj b a c) (kap b a) (nup b a) hκ hν hW hWν
+    (Case6 b a c) hG hrect
+  rw [Finset.card_range] at S
+  have cov : mu p (Case4 b a c) ≤ ∑ j ∈ Finset.range a.leaves, mu p (Tj b a c j) := by
+    unfold mu
+    calc ∑ ρ ∈ Case4 b a c, W p ρ
+        ≤ ∑ ρ ∈ Case4 b a c, ∑ j ∈ Finset.range a.leaves,
+            (if ρ ∈ Tj b a c j then W p ρ else 0) := by
+          refine Finset.sum_le_sum (fun ρ hρ => ?_)
+          obtain ⟨j, hj, hm⟩ := case4_cover b a c ρ hρ
+          have nn : ∀ j ∈ Finset.range a.leaves, 0 ≤ (if ρ ∈ Tj b a c j then W p ρ else 0) := by
+            intro j _
+            split_ifs
+            · exact W_nonneg p hp0 hp1 ρ
+            · exact le_rfl
+          have := Finset.single_le_sum nn (Finset.mem_range.mpr hj)
+          rw [ifp hm] at this
+          exact this
+      _ = ∑ j ∈ Finset.range a.leaves, ∑ ρ ∈ Case4 b a c,
+            (if ρ ∈ Tj b a c j then W p ρ else 0) := Finset.sum_comm
+      _ ≤ ∑ j ∈ Finset.range a.leaves, ∑ ρ ∈ Tj b a c j, W p ρ := by
+          refine Finset.sum_le_sum (fun j _ => ?_)
+          rw [Finset.sum_ite_mem]
+          exact Finset.sum_le_sum_of_subset_of_nonneg Finset.inter_subset_right
+            (fun ρ _ _ => W_nonneg p hp0 hp1 ρ)
+  have := mul_le_mul_of_nonneg_left cov (sq_nonneg ((1 - p) / 2))
+  linarith
+
 end SP57
 
 #print axioms SP57.lemma61
 #print axioms SP57.litProbS
 #print axioms SP57.sideGen
+#print axioms SP57.lemma74
+#print axioms SP57.spill
 
 #print axioms SP57.litProbS
 #print axioms SP57.lemma61_all
+#print axioms SP57.lemma74
