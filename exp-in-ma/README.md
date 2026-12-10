@@ -26,6 +26,6 @@ The project's statement 19f700f5b349 appears verbatim as `target`. It is proved 
 
 This is Shamir's route rather than BFL's, so no low-degree (multilinearity) test is needed: the verifier can evaluate the arithmetized formula itself.
 
-Before this, the project had no arithmetization or sum-check, and none of the four steps were in its library. The work is in progress: steps 1, 2 and 4 are done. The plan for step 3 is in [CUT3.md](CUT3.md): plain sum-check modulo many small primes, with all arithmetic in unary. [Primes.lean](Primes.lean) (`prime_misses`) is its first proved lemma.
+Before this, the project had no arithmetization or sum-check, and none of the four steps were in its library. The work is in progress: steps 1, 2 and 4 are done. The plan for step 3 is in [CUT3.md](CUT3.md): plain sum-check modulo many small primes, with all arithmetic in unary. Proved so far for it (Mathlib only): [Primes.lean](Primes.lean) (`prime_misses`, `primes_in_range`: more than m primes in [B0, 2(m+B0+2)²]) and [Sample.lean](Sample.lean) (reading random bits modulo p at most doubles the accepting fraction).
 
 AI agents (Claude Fable 5.2 and Claude Opus 5.5) wrote these files on 10 December 2026. No mathematician has reviewed them.

@@ -77,3 +77,69 @@ be the Boolean variables directly and the checks the clauses, without going thro
 `encodeCNF`. The checks compare whole words (heights in binary), which do not arithmetize
 with low degree as they stand; with heights and times in unary and one variable per
 (time, value) pair they would. I have not worked this out.
+
+## State after pass 6
+
+- **P1, the mathematics: proved** (`Primes.lean`). `primes_in_range m B0`: more than `m` primes
+  `p` with `B0 ≤ p ≤ 2 (m + B0 + 2)^2`. With `prime_misses`: a count between 1 and `2^m` is
+  not divisible by some prime of that range. Trial division in the calculus is not written.
+- **P2: proved** (`Sample.lean`). `pre_card` (tuples whose images lie in a set: at most the set
+  times the largest fiber to the tuple length), `mod_fiber` (a residue class below `N` has at
+  most `N / p + 1` members), `succ_pow_le` (`(q+1)^m ≤ 2 q^m` for `q ≥ 2m`). Together: with
+  `2^k ≥ 2 m p`, the accepting bit strings are at most `2 |Acc| (2^k / p)^m`.
+- **P3: not started.** Its exact form depends on P4, see below.
+
+## The P4 question: my answer is the table checks, not the merged formula
+
+I looked at what the merged Cook-Levin theorem gives: `npHard_SAT` states a reduction `f` with
+`x ∈ L ↔ f x ∈ SAT`. It does not say that `f x` is the code of a formula when `x ∉ L`, nor
+bound the variable numbers of that formula; both would have to be taken from the internals of
+`L_lib_896`, and the house code writes variable numbers in binary, so a formula with few
+clauses can name huge variables. The verifier needs a dense variable numbering to sum over.
+
+The table checks of `Meyer.lean` avoid this and reuse what is proved:
+
+1. For the fixed relation, take the code `c` of the machine deciding its complement
+   (`compile` for pair inputs), running `T = n^k` steps. Take `W` with `2^W - 1 ≥ T`: now
+   `W = O(log n)`, so time words, position words and heights have logarithmically many bits.
+2. The Boolean variables of the sum are: the bits of `y2`, and the bits `β f t k j i` of the
+   certificate on the domain of `chk_complete'` (polynomially many: `2^W` times, `2^W2`
+   positions, `nstk` stacks, a constant or `W2` bits each). A dense numbering is a mixed-radix
+   index of `(f, t, k, j, i)`.
+3. The polynomial is the product, over all `(t, j, u)`, of the multilinear extension of the
+   Boolean check `chkInitB ∧ chkStepB ∧ chkFinalB` in the variables that check reads. Its sum
+   over the cube counts the pairs (`y2`, certificate passing all checks); by `meyer_oracle`
+   that is 0 exactly when no `y2` makes the complement accept. Certificates are not unique
+   (bits the checks do not constrain), which is harmless: the count is still 0 or not, and
+   still at most `2^m`.
+4. One change to the checks is needed: `chkStepB` reads the stack entry at the position
+   `pred0 (height)`, a position that depends on other variables, so the set of variables a
+   check reads is not fixed. Add the top index as a certificate field of its own (as in the
+   first certificate form `Cert` of `MeyerCore.lean`) with the extra check
+   `j = pred0 (height) → entry at j + 1 = top index`. Then every check reads a fixed set of
+   `O(W2)` variables, and its multilinear extension is a sum over `2^(O(log n))` assignments,
+   which the verifier can compute.
+5. The input symbols of the `y2` part enter only `chkInitB` (`el input u`), one variable per
+   check.
+
+So P3's content becomes: (a) the multilinear extension of a Boolean function of `w` named
+variables, evaluated at a point modulo `p` by a sum over `2^w` assignments in unary
+arithmetic, and its agreement with `mle` of `Arith.lean` over `ZMod p`; (b) products modulo
+`p`; (c) interpolation of the prover's values.
+
+## Revised parts
+
+| Part | Content | Status |
+|---|---|---|
+| P1 | primes in a range | mathematics proved; trial division in the calculus open |
+| P2 | bits to field elements | proved |
+| P3 | unary arithmetic modulo `p` against `ZMod p`; multilinear extension by enumeration; interpolation | open |
+| P4a | the checks with a top-index field: soundness and completeness again (`chk_sound`, `chk_complete'` adapted) | open |
+| P4b | variable numbering; the product polynomial; its cube sum is 0 exactly when the universal statement holds | open |
+| P5 | the verifier and the queries in the calculus | open |
+| P6 | the honest prover in EXP | open |
+| P7 | assembly into `HasProtocol` | open |
+
+P4a is a rework of about 400 lines of `Meyer.lean`; P4b is new and is where the design can
+still fail (the degree of the product in one variable is the number of checks reading it, a
+polynomial, so the primes must start above `9 m d` with that `d`).
