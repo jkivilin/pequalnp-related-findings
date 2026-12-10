@@ -10,7 +10,7 @@ Results that AI agents (Claude Opus 5.5 and Claude Fable 5.2) found during work 
 | [Nechiporuk](nechiporuk): formula size from subfunction counts; element distinctness needs about n²/(16 log n) leaves | the theorem, in full |
 | [Log-rank](log-rank): deterministic communication is at least log₂ of the rank | the theorem, in full |
 | [P/poly undecidable](ppoly-undecidable): P/poly contains an undecidable language | the theorem, in full |
-| [Lovász theta](lovasz-theta): the theta number, ω(G) ≤ ϑ(Gᶜ) ≤ χ(G), and Tardos's function is monotone | these in full (Tardos's lower bound and the P side are not here) |
+| [Lovász theta](lovasz-theta): the theta number, ω(G) ≤ ϑ(Gᶜ) ≤ χ(G), and Tardos's function needs monotone circuits of size 2^(N^(1/12−o(1))) | these in full (the P side is not here) |
 | [Prefix circuits](prefix-circuits): prefixes over any semigroup with 2n gates and depth 2 log n; carries are prefixes | the theorem, in full (the Boolean adder is not built) |
 | [Depth reduction](depth-reduction): every circuit to depth O(s log log s / log s) | the theorem, in full (Paterson-Valiant's O(s / log s) is not reached) |
 | [Valiant 1977](valiant-rigidity): rigid matrices have no linear-size, log-depth linear circuits | the theorem, in full |
