@@ -55,7 +55,7 @@ program as data (as in ../template-in-p/TemplateInP.lean); writing it for a fixe
 on the program list in Lean (as the merged `wRule` does for rule lists) is shorter and gives a
 polynomial-time relation for each code, which is all cut2 needs.
 
-## State after pass 3
+## Current state
 
 `Meyer.lean` (it contains `MeyerCore.lean` and continues it) now proves steps 4 and 5 at the
 level of bit oracles:
