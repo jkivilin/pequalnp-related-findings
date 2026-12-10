@@ -54,3 +54,41 @@ code make `astep` a finite case split. Writing the verifier for an arbitrary `Co
 program as data (as in ../template-in-p/TemplateInP.lean); writing it for a fixed code by recursion
 on the program list in Lean (as the merged `wRule` does for rule lists) is shorter and gives a
 polynomial-time relation for each code, which is all cut2 needs.
+
+## State after pass 3
+
+`Meyer.lean` (it contains `MeyerCore.lean` and continues it) now proves steps 4 and 5 at the
+level of bit oracles:
+
+`meyer_oracle (c) (input) (hin : every input symbol ≤ 1) (W)`:
+`c.outputsWithin input (2^W - 1) [1] ↔ ∃ β, ∀ t j u, |t| = W → |j| = W + |input| + 2 → ChkInit ∧ ChkStep ∧ ChkFinal`.
+
+- `β f t k j i` is bit `i` of field `f` (0 program counter, 1 state, 2 height, 3 stack entry)
+  at the time word `t`, stack `k`, position word `j`. Times and positions are binary words
+  (`num`, `binW`, `succW`, `pred0`); program counter, state and symbols are small numbers read
+  as the count of true bits among the first `bnd c + 1` (`sv`); heights are words (`wv`).
+- `ChkInit`, `ChkStep`, `ChkFinal` are the conditions of `Valid2` on words. They use only:
+  equality of words, `succW`, `pred0`, the test `num w = 0`, and `astep` on small numbers.
+- `chk_sound`: if all checks pass, `certOf β` is a valid certificate. Nothing is assumed of `β`.
+- `chk_complete`: the oracle `βof (realC2 c input)` of the real run passes all checks
+  (`run_bound`: small values are at most `bnd c`; `height_bound`: heights are at most
+  `|input| + t`).
+
+## What is left for cut2 (machines only)
+
+- **M1, the check is polynomial-time.** With `β f t k j i := evq (code, Q x f t k j i)` for a
+  query word `Q`, the conjunction `ChkInit ∧ ChkStep ∧ ChkFinal` is a polynomial-time relation
+  of `(x, code ++ t ++ j ++ u)`, for the fixed code `c`. In the Words calculus: `sv` is a
+  count over a range (`wRange`), `wv` a `bMap`, `succW` and `pred0` from the number of leading
+  ones or zeros, `astep` by recursion on the program list as the merged `wRule` does.
+- **M2, the real oracle has circuits.** The language of queries `Q x f t k j i` whose bit in
+  `βof (realC2 c x)` is true is in EXP: pad exponentially, then a polynomial-time function that
+  runs a simulator of the fixed code for `num t` steps and reads the field. I suggest a
+  simulator written in the Words calculus on its own encoding (stacks as lists of unary
+  numbers), not the merged `sstep`, whose string encodings I have not read in detail. Then
+  `EXP ⊆ PPoly`, 76's `code_exists`, and padding of the queries to one length.
+- **M3, assembly.** `x ∈ L ↔ c.outputsWithin (x as numbers) (2^W - 1) [1]` for `W` a
+  polynomial in `|x|` (as in `Cut1.lean`, with `Code.outputsWithin_mono`), then
+  `meyer_oracle`, then the two blocks in the `Alt 2` form (76's `alt2`).
+
+My estimates: M1 about 450 lines, M2 about 550, M3 about 200.

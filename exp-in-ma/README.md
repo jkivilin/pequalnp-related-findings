@@ -20,7 +20,7 @@ The project's statement 19f700f5b349 appears verbatim as `target`. It is proved 
 | Step | Statement | Route |
 |---|---|---|
 | `cut1` | EXP ⊆ NEXP | **proved**: [Cut1.lean](Cut1.lean), `exp_sub_nexp`, through the project's universal interpreter (`Library/Universal`: `V`, `compileBool`) with a unary clock as the witness |
-| `cut2` | EXP ⊆ P/poly ⇒ every EXP language has a Σ₂ form | Meyer's collapse. **Core proved**: [MeyerCore.lean](MeyerCore.lean), `meyer_core2`: the interpreter accepts within T steps exactly when a table over time satisfying local conditions exists. The rest is packaging; the plan is in [MEYER.md](MEYER.md) |
+| `cut2` | EXP ⊆ P/poly ⇒ every EXP language has a Σ₂ form | Meyer's collapse. **Proved for an arbitrary bit function in place of the circuit**: [Meyer.lean](Meyer.lean), `meyer_oracle`. The interpreter accepts within 2^W − 1 steps exactly when some function β satisfies three local checks at every time word and position word (the ∃∀ shape). Still to build: the check as a polynomial-time relation, and the real β as an EXP language with circuits ([MEYER.md](MEYER.md)) |
 | `cut3` | a Σ₂ language has a public-coin proof system whose honest prover is a language in EXP | Shamir / LFKN, with [SumCheck.lean](SumCheck.lean) and [Arith.lean](Arith.lean) |
 | `cut4` | EXP ⊆ P/poly ⇒ such a proof system gives the MA form | Merlin sends circuits for the prover |
 
