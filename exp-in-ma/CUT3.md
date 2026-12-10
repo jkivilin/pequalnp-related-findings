@@ -143,3 +143,55 @@ arithmetic, and its agreement with `mle` of `Arith.lean` over `ZMod p`; (b) prod
 P4a is a rework of about 400 lines of `Meyer.lean`; P4b is new and is where the design can
 still fail (the degree of the product in one variable is the number of checks reading it, a
 polynomial, so the primes must start above `9 m d` with that `d`).
+
+## Current state
+
+Proved, all in `Cut3Core.lean` (it contains `Meyer.lean`, the top-index checks and `PolyCount.lean`;
+`PolyCount.lean` alone is Mathlib-only):
+
+- **P4a.** `nchkB`: the check with the top index as certificate field 4 (`tauF`) and the
+  consistency check `consB`. `nchk_old`: if it passes everywhere, the old three checks pass.
+  `nchk_complete`: an oracle that is right about the real run on the domain passes. The old
+  soundness and completeness proofs are reused unchanged (the step check is the old one with
+  the top indices as a parameter, `chkStepB_eq`).
+- **P4b.**
+  - `nchk_dep`: the check at `(t, j, u)` depends only on the variables in `depS` (an explicit
+    list of blocks of oracle bits and at most one input variable).
+  - The numbering `idx` (mixed radix; the stack number is cut at `nstk`) is one-to-one on the
+    domain (`idx_inj`) and below `mTot` (`idx_lt`).
+  - `good_sound`, `good_complete`, and for the concrete input (the pair of `x` and `y1`
+    followed by the free variables) `Good_sound`, `Good_complete`, `Good_dep`.
+  - `count_iff`: the number of assignments of the first `mTot` variables that pass all checks
+    is not 0 exactly when some `y2` makes the code accept `pairB x (y1 ++ y2)` within
+    `2^Wt - 1` steps.
+- **P3, the algebra.** `mleL` (multilinear extension of a Boolean function of listed variables
+  as a sum over assignments), `mleL_eval`, `mleL_deg`; `gprod`, `gprod_eval`, `gprod_deg`;
+  `cnt`, `cnt_le`, `cnt_pos`, `sum_cnt`. For cut 3: `gPoly` (the product over all check
+  instances), `gPoly_sum` (its cube sum is the count, in any field), `gPoly_deg`.
+
+So the statement the protocol has to verify is now: the cube sum of `gPoly` is 0. With
+`prime_misses` and `primes_in_range` it is equivalent to: the sum is 0 modulo every prime of a
+polynomial range. `sumcheck_sound` applies to `gPoly` over `ZMod p` as it stands.
+
+## What is left
+
+- **P3, the verifier's arithmetic.** Unary arithmetic modulo `p` in the Words calculus and its
+  agreement with evaluation in `ZMod p`: the value of `mleL` at a point (a sum over `2^|S|`
+  assignments of a product over `|S|` factors), the product over the check instances, and
+  Lagrange interpolation of the prover's `d + 1` values at the challenge. Needs a product
+  combinator in the calculus (an iteration with a running product modulo `p`).
+- **P1, rest.** Recognizing primes by trial division in the calculus.
+- **P5.** The queries and the decision as polynomial-time functions. Layout decided: the same
+  random bits serve every prime (only one prime's soundness is used); the prover's first
+  answers are `y1`; a query carries `x`, the prime, the round, the challenges reduced modulo
+  the prime, the index of the value and of the bit, and a padding.
+- **P6.** The honest prover: `y1` the first block with `∀ y2`, the values of the partial sums
+  by brute force on the exponentially padded query; its language in EXP as `oracle_exp`.
+- **P7.** Completeness (the honest values are the values of `hg`, of degree at most `d`, so
+  interpolation returns them) and soundness (`prime_misses`, `sumcheck_sound`, `pre_card`,
+  `succ_pow_le`), and the assembly into `HasProtocol` with the machine of the complement
+  relation (`compileBool` on the language of pairs the relation rejects) and a logarithmic
+  clock `Wt`.
+
+The parameters for P7: `Wt` with `2^Wt - 1` at least the running time and `2^Wt` polynomial;
+`W2` with `2^W2 > |input| + 2^Wt + 2`; `Bc = bnd c + 1`; `I = Bc + W2`; `s0 = |y2|`.
