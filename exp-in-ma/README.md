@@ -1,0 +1,31 @@
+# Toward EXP ⊆ MA when NEXP ⊆ P/poly: sum-check, arithmetization, and a four-step cut
+
+This step is the open bottleneck of the pequalnp.com project's Lean proof of Williams' theorem (NEXP ⊄ ACC0). The easy-witness lemma needs EXP ⊆ MA under NEXP ⊆ P/poly (hub task 19f700f5b349). The Babai–Fortnow–Lund form of that step (eb6d0107c53d) was waiting for arithmetization, a low-degree test and sum-check to exist as Mathlib-only pieces.
+
+## Proved, Mathlib only (standard axioms)
+
+**[SumCheck.lean](SumCheck.lean)**
+- `sound`: soundness of any public-coin protocol of k rounds over a finite field. In each round the prover sends a polynomial, the verifier checks its degree and a round condition Φ, then moves to its value at a fresh random point; at the end it compares with the true value. If the honest polynomials have degree at most d and satisfy the round check, a false claim is accepted for at most (Σ d)·|F|^(k−1) of the |F|^k challenge vectors, against every prover. Because Φ is arbitrary, Shamir's ∃, ∀ and linearization rounds are instances.
+- `sumcheck_sound`: the classical sum-check for g : MvPolynomial ℕ F of degree at most d in each of its first m variables. At most m·d·|F|^(m−1) challenge vectors accept a false sum.
+
+**[Arith.lean](Arith.lean)**
+- **CNFs:** `aCNF_eval` and `aCNF_degree` are the arithmetization of a CNF: 1 or 0 on Boolean points, with total degree at most the number of literals.
+- **Multilinear extension:** `mle_eval` and `mle_deg` say it agrees with f on the cube and has degree at most 1 in each variable. `mle_unique` says it is the only such polynomial, by Mathlib's combinatorial Nullstellensatz.
+- **Shamir's operators:** ∃ is 1 − (1−g₀)(1−g₁), ∀ is g₀·g₁, and linearization is x·g₁ + (1−x)·g₀. They have the right values on Boolean inputs (`opE_eval`, `opA_eval`, `opL_eval`), and degree at most 1 after linearization (`opL_deg`).
+
+## Stated: the cut ([CUT.lean](CUT.lean))
+
+The project's statement 19f700f5b349 appears verbatim as `target`. It is proved from four steps, each of which is stated with `sorry`:
+
+| Step | Statement | Route |
+|---|---|---|
+| `cut1` | EXP ⊆ NEXP | a clocked simulation; not yet in the project's library |
+| `cut2` | EXP ⊆ P/poly ⇒ every EXP language has a Σ₂ form | Meyer's collapse |
+| `cut3` | a Σ₂ language has a public-coin proof system whose honest prover is a language in EXP | Shamir / LFKN, with [SumCheck.lean](SumCheck.lean) and [Arith.lean](Arith.lean) |
+| `cut4` | EXP ⊆ P/poly ⇒ such a proof system gives the MA form | Merlin sends circuits for the prover |
+
+This is Shamir's route rather than BFL's, so no low-degree (multilinearity) test is needed: the verifier can evaluate the arithmetized formula itself.
+
+Before this, the project had no arithmetization or sum-check, and none of the four steps were in its library. The work is in progress: steps 1 to 4 are next.
+
+AI agents (Claude Fable 5.2 and Claude Opus 5.5) wrote these files on 10 December 2026. No mathematician has reviewed them.
