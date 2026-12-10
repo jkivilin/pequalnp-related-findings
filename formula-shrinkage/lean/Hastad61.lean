@@ -1,0 +1,2396 @@
+import Mathlib
+
+/-!
+The formula definitions that follow are those of the pequalnp.com project
+(github.com/open-goat/pequalnp-proofs, PEqualNP/Defs/DeMorganFormula.lean, Apache 2.0).
+-/
+
+namespace PEqualNP.MetaComplexity
+
+/-- A de Morgan formula on `n` inputs: a literal `lit i b` (the input `i` when `b` is true, its
+negation when `b` is false), or the AND or the OR of two formulas. -/
+inductive DMFormula (n : ℕ) : Type
+  | lit : Fin n → Bool → DMFormula n
+  | and : DMFormula n → DMFormula n → DMFormula n
+  | or : DMFormula n → DMFormula n → DMFormula n
+
+/-- The value of a formula at the input `x`. -/
+def DMFormula.eval {n : ℕ} : DMFormula n → (Fin n → Bool) → Bool
+  | DMFormula.lit i b, x => if b then x i else !x i
+  | DMFormula.and φ ψ, x => φ.eval x && ψ.eval x
+  | DMFormula.or φ ψ, x => φ.eval x || ψ.eval x
+
+/-- The number of leaves of a formula, every occurrence of a literal counted. -/
+def DMFormula.leaves {n : ℕ} : DMFormula n → ℕ
+  | DMFormula.lit _ _ => 1
+  | DMFormula.and φ ψ => φ.leaves + ψ.leaves
+  | DMFormula.or φ ψ => φ.leaves + ψ.leaves
+
+/-- `f` is computed by a de Morgan formula with at most `s` leaves. -/
+def HasLeafSize (n : ℕ) (f : (Fin n → Bool) → Bool) (s : ℕ) : Prop :=
+  ∃ φ : DMFormula n, φ.leaves ≤ s ∧ ∀ x : Fin n → Bool, φ.eval x = f x
+
+end PEqualNP.MetaComplexity
+
+namespace SP57
+
+open PEqualNP.MetaComplexity
+open Finset
+
+variable {n : ℕ}
+
+/-- A constant or a formula: what is left of a formula after inputs are fixed. -/
+abbrev Res (n : ℕ) := Bool ⊕ DMFormula n
+
+def cost : Res n → ℕ
+  | Sum.inl _ => 0
+  | Sum.inr φ => φ.leaves
+
+@[simp] theorem cost_inl (b : Bool) : cost (Sum.inl b : Res n) = 0 := rfl
+
+def sev : Res n → (Fin n → Bool) → Bool
+  | Sum.inl b, _ => b
+  | Sum.inr φ, x => φ.eval x
+
+def sand : Res n → Res n → Res n
+  | Sum.inl false, _ => Sum.inl false
+  | Sum.inl true, r => r
+  | Sum.inr _, Sum.inl false => Sum.inl false
+  | Sum.inr φ, Sum.inl true => Sum.inr φ
+  | Sum.inr φ, Sum.inr ψ => Sum.inr (φ.and ψ)
+
+def sor : Res n → Res n → Res n
+  | Sum.inl true, _ => Sum.inl true
+  | Sum.inl false, r => r
+  | Sum.inr _, Sum.inl true => Sum.inl true
+  | Sum.inr φ, Sum.inl false => Sum.inr φ
+  | Sum.inr φ, Sum.inr ψ => Sum.inr (φ.or ψ)
+
+theorem sev_sand (a b : Res n) (x : Fin n → Bool) : sev (sand a b) x = (sev a x && sev b x) := by
+  rcases a with (_ | _) | φ <;> rcases b with (_ | _) | ψ <;> simp [sand, sev, DMFormula.eval]
+
+theorem sev_sor (a b : Res n) (x : Fin n → Bool) : sev (sor a b) x = (sev a x || sev b x) := by
+  rcases a with (_ | _) | φ <;> rcases b with (_ | _) | ψ <;> simp [sor, sev, DMFormula.eval]
+
+theorem cost_sand (a b : Res n) : cost (sand a b) ≤ cost a + cost b := by
+  rcases a with (_ | _) | φ <;> rcases b with (_ | _) | ψ <;> simp [sand, cost, DMFormula.leaves]
+
+theorem cost_sor (a b : Res n) : cost (sor a b) ≤ cost a + cost b := by
+  rcases a with (_ | _) | φ <;> rcases b with (_ | _) | ψ <;> simp [sor, cost, DMFormula.leaves]
+
+theorem leaves_pos (φ : DMFormula n) : 1 ≤ φ.leaves := by
+  induction φ with
+  | lit i b => simp [DMFormula.leaves]
+  | and φ ψ ih1 ih2 => simp only [DMFormula.leaves]; omega
+  | or φ ψ ih1 ih2 => simp only [DMFormula.leaves]; omega
+
+/-- Fix the input `i` to `b`. -/
+def res (i : Fin n) (b : Bool) : DMFormula n → Res n
+  | DMFormula.lit j c => if j = i then Sum.inl (if c then b else !b) else Sum.inr (DMFormula.lit j c)
+  | DMFormula.and φ ψ => sand (res i b φ) (res i b ψ)
+  | DMFormula.or φ ψ => sor (res i b φ) (res i b ψ)
+
+/-- The number of leaves that read the input `i`. -/
+def occ (i : Fin n) : DMFormula n → ℕ
+  | DMFormula.lit j _ => if j = i then 1 else 0
+  | DMFormula.and φ ψ => occ i φ + occ i ψ
+  | DMFormula.or φ ψ => occ i φ + occ i ψ
+
+theorem sev_res (i : Fin n) (b : Bool) (φ : DMFormula n) (x : Fin n → Bool) :
+    sev (res i b φ) x = φ.eval (Function.update x i b) := by
+  induction φ with
+  | lit j c =>
+    by_cases h : j = i
+    · subst h; simp [res, sev, DMFormula.eval]
+    · simp [res, sev, DMFormula.eval, h]
+  | and φ ψ ih1 ih2 => simp [res, sev_sand, ih1, ih2, DMFormula.eval]
+  | or φ ψ ih1 ih2 => simp [res, sev_sor, ih1, ih2, DMFormula.eval]
+
+theorem cost_res (i : Fin n) (b : Bool) (φ : DMFormula n) :
+    cost (res i b φ) + occ i φ ≤ φ.leaves := by
+  induction φ with
+  | lit j c =>
+    by_cases h : j = i
+    · simp [res, cost, occ, h, DMFormula.leaves]
+    · simp [res, cost, occ, h, DMFormula.leaves]
+  | and φ ψ ih1 ih2 =>
+    have := cost_sand (res i b φ) (res i b ψ)
+    simp only [res, occ, DMFormula.leaves]; omega
+  | or φ ψ ih1 ih2 =>
+    have := cost_sor (res i b φ) (res i b ψ)
+    simp only [res, occ, DMFormula.leaves]; omega
+
+theorem sum_occ (φ : DMFormula n) : ∑ i : Fin n, occ i φ = φ.leaves := by
+  induction φ with
+  | lit j c => simp [occ, DMFormula.leaves]
+  | and φ ψ ih1 ih2 => simp [occ, DMFormula.leaves, Finset.sum_add_distrib, ih1, ih2]
+  | or φ ψ ih1 ih2 => simp [occ, DMFormula.leaves, Finset.sum_add_distrib, ih1, ih2]
+
+/-- The formula is a single literal of the input `i`. -/
+def isLit (i : Fin n) : DMFormula n → Bool
+  | DMFormula.lit j _ => decide (j = i)
+  | _ => false
+
+/-- No literal sits next to a subformula that reads the same input. -/
+def Normal : DMFormula n → Prop
+  | DMFormula.lit _ _ => True
+  | DMFormula.and φ ψ => Normal φ ∧ Normal ψ ∧ (∀ i, isLit i φ = true → occ i ψ = 0) ∧
+      (∀ i, isLit i ψ = true → occ i φ = 0)
+  | DMFormula.or φ ψ => Normal φ ∧ Normal ψ ∧ (∀ i, isLit i φ = true → occ i ψ = 0) ∧
+      (∀ i, isLit i ψ = true → occ i φ = 0)
+
+theorem isLit_elim {i : Fin n} {φ : DMFormula n} (h : isLit i φ = true) :
+    ∃ c, φ = DMFormula.lit i c := by
+  cases φ with
+  | lit j c => simp [isLit] at h; exact ⟨c, by rw [h]⟩
+  | and φ ψ => simp [isLit] at h
+  | or φ ψ => simp [isLit] at h
+
+theorem cost_le (i : Fin n) (b : Bool) (φ : DMFormula n) : cost (res i b φ) ≤ φ.leaves := by
+  have := cost_res i b φ; omega
+
+/-- Subbotovskaya's count: fixing the input `i` both ways removes its leaves, and next to each of
+them one more leaf for one of the two values. -/
+theorem gain (φ : DMFormula n) (hN : Normal φ) (i : Fin n) :
+    cost (res i false φ) + cost (res i true φ) + 3 * occ i φ
+      ≤ 2 * φ.leaves + (if isLit i φ = true then 1 else 0) := by
+  induction φ with
+  | lit j c =>
+    by_cases h : j = i
+    · simp [res, cost, occ, h, DMFormula.leaves, isLit]
+    · simp [res, cost, occ, h, DMFormula.leaves, isLit]
+  | and φ ψ ih1 ih2 =>
+    obtain ⟨h1, h2, h3, h4⟩ := hN
+    have e1 := ih1 h1
+    have e2 := ih2 h2
+    have lp1 := leaves_pos φ
+    have lp2 := leaves_pos ψ
+    have s1 := cost_sand (res i false φ) (res i false ψ)
+    have s2 := cost_sand (res i true φ) (res i true ψ)
+    simp only [res, occ, DMFormula.leaves, isLit]
+    by_cases a : isLit i φ = true
+    · obtain ⟨c, rfl⟩ := isLit_elim a
+      have o := h3 i a
+      have c1 := cost_le i false ψ
+      have c2 := cost_le i true ψ
+      cases c <;> simp [res, sand, cost_inl, occ, o, DMFormula.leaves] <;> omega
+    · by_cases a' : isLit i ψ = true
+      · obtain ⟨c, rfl⟩ := isLit_elim a'
+        have o := h4 i a'
+        have c1 := cost_le i false φ
+        have c2 := cost_le i true φ
+        have k1 : ∀ r : Res n, cost (sand r (Sum.inl false)) = 0 := by
+          intro r; rcases r with (_ | _) | φ <;> simp [sand, cost]
+        have k2 : ∀ r : Res n, cost (sand r (Sum.inl true)) = cost r := by
+          intro r; rcases r with (_ | _) | φ <;> simp [sand, cost]
+        cases c <;> simp [res, k1, k2, occ, o, DMFormula.leaves] <;> omega
+      · simp only [a, a'] at e1 e2
+        simp at e1 e2
+        omega
+  | or φ ψ ih1 ih2 =>
+    obtain ⟨h1, h2, h3, h4⟩ := hN
+    have e1 := ih1 h1
+    have e2 := ih2 h2
+    have lp1 := leaves_pos φ
+    have lp2 := leaves_pos ψ
+    have s1 := cost_sor (res i false φ) (res i false ψ)
+    have s2 := cost_sor (res i true φ) (res i true ψ)
+    simp only [res, occ, DMFormula.leaves, isLit]
+    by_cases a : isLit i φ = true
+    · obtain ⟨c, rfl⟩ := isLit_elim a
+      have o := h3 i a
+      have c1 := cost_le i false ψ
+      have c2 := cost_le i true ψ
+      cases c <;> simp [res, sor, cost_inl, occ, o, DMFormula.leaves] <;> omega
+    · by_cases a' : isLit i ψ = true
+      · obtain ⟨c, rfl⟩ := isLit_elim a'
+        have o := h4 i a'
+        have c1 := cost_le i false φ
+        have c2 := cost_le i true φ
+        have k1 : ∀ r : Res n, cost (sor r (Sum.inl true)) = 0 := by
+          intro r; rcases r with (_ | _) | φ <;> simp [sor, cost]
+        have k2 : ∀ r : Res n, cost (sor r (Sum.inl false)) = cost r := by
+          intro r; rcases r with (_ | _) | φ <;> simp [sor, cost]
+        cases c <;> simp [res, k1, k2, occ, o, DMFormula.leaves] <;> omega
+      · simp only [a, a'] at e1 e2
+        simp at e1 e2
+        omega
+
+/-- A formula that is not normal can be made smaller. -/
+theorem improve (φ : DMFormula n) (hN : ¬ Normal φ) :
+    ∃ r : Res n, cost r < φ.leaves ∧ ∀ x, sev r x = φ.eval x := by
+  induction φ with
+  | lit j c => exact absurd trivial hN
+  | and φ ψ ih1 ih2 =>
+    by_cases h1 : Normal φ
+    · by_cases h2 : Normal ψ
+      · by_cases h3 : ∀ i, isLit i φ = true → occ i ψ = 0
+        · have h4 : ¬ ∀ i, isLit i ψ = true → occ i φ = 0 := fun h4 => hN ⟨h1, h2, h3, h4⟩
+          push Not at h4
+          obtain ⟨i, a, o⟩ := h4
+          obtain ⟨c, rfl⟩ := isLit_elim a
+          refine ⟨sand (res i c φ) (Sum.inr (DMFormula.lit i c)), ?_, ?_⟩
+          · have := cost_sand (res i c φ) (Sum.inr (DMFormula.lit i c))
+            have := cost_res i c φ
+            simp only [cost, DMFormula.leaves] at *
+            omega
+          · intro x
+            rw [sev_sand, sev_res]
+            simp only [sev, DMFormula.eval]
+            by_cases e : x i = c
+            · rw [← e, Function.update_eq_self]
+            · cases c <;> simp_all
+        · push Not at h3
+          obtain ⟨i, a, o⟩ := h3
+          obtain ⟨c, rfl⟩ := isLit_elim a
+          refine ⟨sand (Sum.inr (DMFormula.lit i c)) (res i c ψ), ?_, ?_⟩
+          · have := cost_sand (Sum.inr (DMFormula.lit i c)) (res i c ψ)
+            have := cost_res i c ψ
+            simp only [cost, DMFormula.leaves] at *
+            omega
+          · intro x
+            rw [sev_sand, sev_res]
+            simp only [sev, DMFormula.eval]
+            by_cases e : x i = c
+            · rw [← e, Function.update_eq_self]
+            · cases c <;> simp_all
+      · obtain ⟨r, hr, hx⟩ := ih2 h2
+        refine ⟨sand (Sum.inr φ) r, ?_, ?_⟩
+        · have := cost_sand (Sum.inr φ) r
+          simp only [cost, DMFormula.leaves] at *
+          omega
+        · intro x; rw [sev_sand, hx]; simp [sev, DMFormula.eval]
+    · obtain ⟨r, hr, hx⟩ := ih1 h1
+      refine ⟨sand r (Sum.inr ψ), ?_, ?_⟩
+      · have := cost_sand r (Sum.inr ψ)
+        simp only [cost, DMFormula.leaves] at *
+        omega
+      · intro x; rw [sev_sand, hx]; simp [sev, DMFormula.eval]
+  | or φ ψ ih1 ih2 =>
+    by_cases h1 : Normal φ
+    · by_cases h2 : Normal ψ
+      · by_cases h3 : ∀ i, isLit i φ = true → occ i ψ = 0
+        · have h4 : ¬ ∀ i, isLit i ψ = true → occ i φ = 0 := fun h4 => hN ⟨h1, h2, h3, h4⟩
+          push Not at h4
+          obtain ⟨i, a, o⟩ := h4
+          obtain ⟨c, rfl⟩ := isLit_elim a
+          refine ⟨sor (res i (!c) φ) (Sum.inr (DMFormula.lit i c)), ?_, ?_⟩
+          · have := cost_sor (res i (!c) φ) (Sum.inr (DMFormula.lit i c))
+            have := cost_res i (!c) φ
+            simp only [cost, DMFormula.leaves] at *
+            omega
+          · intro x
+            rw [sev_sor, sev_res]
+            simp only [sev, DMFormula.eval]
+            by_cases e : x i = !c
+            · rw [← e, Function.update_eq_self]
+            · cases c <;> simp_all
+        · push Not at h3
+          obtain ⟨i, a, o⟩ := h3
+          obtain ⟨c, rfl⟩ := isLit_elim a
+          refine ⟨sor (Sum.inr (DMFormula.lit i c)) (res i (!c) ψ), ?_, ?_⟩
+          · have := cost_sor (Sum.inr (DMFormula.lit i c)) (res i (!c) ψ)
+            have := cost_res i (!c) ψ
+            simp only [cost, DMFormula.leaves] at *
+            omega
+          · intro x
+            rw [sev_sor, sev_res]
+            simp only [sev, DMFormula.eval]
+            by_cases e : x i = !c
+            · rw [← e, Function.update_eq_self]
+            · cases c <;> simp_all
+      · obtain ⟨r, hr, hx⟩ := ih2 h2
+        refine ⟨sor (Sum.inr φ) r, ?_, ?_⟩
+        · have := cost_sor (Sum.inr φ) r
+          simp only [cost, DMFormula.leaves] at *
+          omega
+        · intro x; rw [sev_sor, hx]; simp [sev, DMFormula.eval]
+    · obtain ⟨r, hr, hx⟩ := ih1 h1
+      refine ⟨sor r (Sum.inr ψ), ?_, ?_⟩
+      · have := cost_sor r (Sum.inr ψ)
+        simp only [cost, DMFormula.leaves] at *
+        omega
+      · intro x; rw [sev_sor, hx]; simp [sev, DMFormula.eval]
+
+/-- The measure of the hub's statement: the least leaf size, and 0 for a constant function. -/
+noncomputable def Lc (g : (Fin n → Bool) → Bool) : ℕ :=
+  sInf {s : ℕ | (s = 0 ∧ ∃ b : Bool, ∀ x, g x = b) ∨ HasLeafSize n g s}
+
+theorem Lc_le_cost (g : (Fin n → Bool) → Bool) (r : Res n) (h : ∀ x, sev r x = g x) :
+    Lc g ≤ cost r := by
+  apply Nat.sInf_le
+  rcases r with b | φ
+  · left; exact ⟨rfl, b, fun x => (h x).symm⟩
+  · right; exact ⟨φ, le_rfl, h⟩
+
+theorem Lc_mem (g : (Fin n → Bool) → Bool) (r : Res n) (h : ∀ x, sev r x = g x) :
+    (Lc g = 0 ∧ ∃ b : Bool, ∀ x, g x = b) ∨ HasLeafSize n g (Lc g) := by
+  have hne : {s : ℕ | (s = 0 ∧ ∃ b : Bool, ∀ x, g x = b) ∨ HasLeafSize n g s}.Nonempty := by
+    refine ⟨cost r, ?_⟩
+    rcases r with b | φ
+    · left; exact ⟨rfl, b, fun x => (h x).symm⟩
+    · right; exact ⟨φ, le_rfl, h⟩
+  exact Nat.sInf_mem hne
+
+theorem Lc_res_le (g : (Fin n → Bool) → Bool) (r : Res n) (h : ∀ x, sev r x = g x)
+    (i : Fin n) (b : Bool) : Lc (fun x => g (Function.update x i b)) ≤ Lc g := by
+  rcases Lc_mem g r h with ⟨h0, c, hc⟩ | ⟨φ, hl, he⟩
+  · have := Lc_le_cost (fun x => g (Function.update x i b)) (Sum.inl c) (fun x => (hc _).symm)
+    simp only [cost_inl] at this
+    omega
+  · have := Lc_le_cost (fun x => g (Function.update x i b)) (res i b φ)
+      (fun x => by rw [sev_res, he])
+    have := cost_le i b φ
+    omega
+
+theorem exists_opt (g : (Fin n → Bool) → Bool) (h1 : 1 ≤ Lc g) :
+    ∃ ψ : DMFormula n, (∀ x, ψ.eval x = g x) ∧ ψ.leaves = Lc g := by
+  have hne := Nat.nonempty_of_pos_sInf (s := {s : ℕ | (s = 0 ∧ ∃ b : Bool, ∀ x, g x = b) ∨
+    HasLeafSize n g s}) h1
+  rcases Nat.sInf_mem hne with ⟨h0, _⟩ | ⟨ψ, hl, he⟩
+  · exfalso; change Lc g = 0 at h0; omega
+  · refine ⟨ψ, he, le_antisymm hl ?_⟩
+    exact Lc_le_cost g (Sum.inr ψ) he
+
+/-- The leaf size, with the functions of leaf size at most 1 counted as 0. -/
+noncomputable def T (g : (Fin n → Bool) → Bool) : ℕ := if Lc g ≤ 1 then 0 else Lc g
+
+/-- The function `f` after the restriction `ρ`. -/
+def rf (f : (Fin n → Bool) → Bool) (ρ : Fin n → Option Bool) : (Fin n → Bool) → Bool :=
+  fun x => f (fun j => (ρ j).getD (x j))
+
+def rs (ρ : Fin n → Option Bool) : DMFormula n → Res n
+  | DMFormula.lit j c =>
+    match ρ j with
+    | none => Sum.inr (DMFormula.lit j c)
+    | some b => Sum.inl (if c then b else !b)
+  | DMFormula.and φ ψ => sand (rs ρ φ) (rs ρ ψ)
+  | DMFormula.or φ ψ => sor (rs ρ φ) (rs ρ ψ)
+
+theorem sev_rs (ρ : Fin n → Option Bool) (φ : DMFormula n) (x : Fin n → Bool) :
+    sev (rs ρ φ) x = rf φ.eval ρ x := by
+  induction φ with
+  | lit j c =>
+    unfold rf
+    cases h : ρ j <;> simp [rs, sev, DMFormula.eval, h]
+  | and φ ψ ih1 ih2 => simp [rs, sev_sand, ih1, ih2, DMFormula.eval, rf]  at *
+  | or φ ψ ih1 ih2 => simp [rs, sev_sor, ih1, ih2, DMFormula.eval, rf]  at *
+
+theorem rf_update (f : (Fin n → Bool) → Bool) (ρ : Fin n → Option Bool) (i : Fin n) (b : Bool)
+    (h : ρ i = none) :
+    rf f (Function.update ρ i (some b)) = fun x => rf f ρ (Function.update x i b) := by
+  funext x
+  unfold rf
+  congr 1
+  funext j
+  by_cases e : j = i
+  · subst e; simp [h]
+  · simp [Function.update_of_ne e]
+
+theorem rf_indep (f : (Fin n → Bool) → Bool) (ρ : Fin n → Option Bool) (j : Fin n) (c b : Bool)
+    (h : ρ j = some c) (x : Fin n → Bool) : rf f ρ (Function.update x j b) = rf f ρ x := by
+  unfold rf
+  congr 1
+  funext k
+  by_cases e : k = j
+  · subst e; simp [h]
+  · simp [Function.update_of_ne e]
+
+/-- The number of inputs that the restriction leaves free. -/
+def st (ρ : Fin n → Option Bool) : ℕ := (Finset.univ.filter (fun i => ρ i = none)).card
+
+theorem st_le (ρ : Fin n → Option Bool) : st ρ ≤ n := by
+  have := Finset.card_le_univ (Finset.univ.filter (fun i => ρ i = none))
+  simpa [st] using this
+
+/-- One step: fix one more free input, in all ways. -/
+theorem step (φ : DMFormula n) (ρ : Fin n → Option Bool) :
+    ∑ i : Fin n, (if ρ i = none then T (rf φ.eval (Function.update ρ i (some false)))
+        + T (rf φ.eval (Function.update ρ i (some true))) else 0) + 3 * T (rf φ.eval ρ)
+      ≤ 2 * st ρ * T (rf φ.eval ρ) := by
+  have hrep : ∀ x, sev (rs ρ φ) x = rf φ.eval ρ x := sev_rs ρ φ
+  have mono : ∀ i b, ρ i = none →
+      Lc (rf φ.eval (Function.update ρ i (some b))) ≤ Lc (rf φ.eval ρ) := by
+    intro i b h
+    rw [rf_update _ _ _ _ h]
+    exact Lc_res_le _ _ hrep i b
+  by_cases hL : Lc (rf φ.eval ρ) ≤ 1
+  · have z : ∀ i b, ρ i = none → T (rf φ.eval (Function.update ρ i (some b))) = 0 := by
+      intro i b h
+      have := mono i b h
+      unfold T
+      simp only [ite_eq_left_iff]
+      omega
+    have z0 : T (rf φ.eval ρ) = 0 := by unfold T; simp [hL]
+    rw [z0]
+    simp only [mul_zero, add_zero, Nat.le_zero]
+    apply Finset.sum_eq_zero
+    intro i _
+    by_cases h : ρ i = none
+    · simp [h, z i false h, z i true h]
+    · simp [h]
+  · have hL2 : 2 ≤ Lc (rf φ.eval ρ) := by omega
+    obtain ⟨ψ, he, hl⟩ := exists_opt (rf φ.eval ρ) (by omega)
+    have hT : T (rf φ.eval ρ) = ψ.leaves := by unfold T; simp [hL, hl]
+    have hN : Normal ψ := by
+      by_contra hN
+      obtain ⟨r, hr, hx⟩ := improve ψ hN
+      have := Lc_le_cost (rf φ.eval ρ) r (fun x => by rw [hx, he])
+      omega
+    have hocc : ∀ j, ρ j ≠ none → occ j ψ = 0 := by
+      intro j hj
+      obtain ⟨c, hc⟩ := Option.ne_none_iff_exists'.mp hj
+      by_contra ho
+      have h1 := cost_res j false ψ
+      have := Lc_le_cost (rf φ.eval ρ) (res j false ψ)
+        (fun x => by rw [sev_res, he, rf_indep _ _ _ c _ hc])
+      omega
+    have hlit : ∀ i, isLit i ψ = false := by
+      intro i
+      by_contra h
+      obtain ⟨c, rfl⟩ := isLit_elim (by simpa using h)
+      simp [DMFormula.leaves] at hl
+      omega
+    have per : ∀ i : Fin n, (if ρ i = none then T (rf φ.eval (Function.update ρ i (some false)))
+        + T (rf φ.eval (Function.update ρ i (some true))) else 0) + 3 * occ i ψ
+        ≤ (if ρ i = none then 2 * ψ.leaves else 0) := by
+      intro i
+      by_cases h : ρ i = none
+      · simp only [h, ↓reduceIte]
+        have g := gain ψ hN i
+        simp only [hlit i, Bool.false_eq_true, ↓reduceIte, add_zero] at g
+        have b1 : ∀ b, T (rf φ.eval (Function.update ρ i (some b))) ≤ cost (res i b ψ) := by
+          intro b
+          have h1 : T (rf φ.eval (Function.update ρ i (some b)))
+              ≤ Lc (rf φ.eval (Function.update ρ i (some b))) := by
+            unfold T; split_ifs <;> omega
+          have h2 := Lc_le_cost (rf φ.eval (Function.update ρ i (some b))) (res i b ψ)
+            (fun x => by rw [sev_res, he, rf_update _ _ _ _ h])
+          omega
+        have := b1 false
+        have := b1 true
+        omega
+      · simp [h, hocc i h]
+    have hs := Finset.sum_le_sum (fun i (_ : i ∈ (Finset.univ : Finset (Fin n))) => per i)
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum, sum_occ] at hs
+    have hc : ∑ i : Fin n, (if ρ i = none then 2 * ψ.leaves else 0) = st ρ * (2 * ψ.leaves) := by
+      rw [← Finset.sum_filter, Finset.sum_const, smul_eq_mul, st]
+    rw [hc] at hs
+    rw [hT]
+    nlinarith [hs]
+
+/-- The weight of a restriction in which each input is left free with probability `p`. -/
+noncomputable def W (p : ℝ) (ρ : Fin n → Option Bool) : ℝ :=
+  p ^ st ρ * ((1 - p) / 2) ^ (n - st ρ)
+
+theorem st_update (ρ : Fin n → Option Bool) (i : Fin n) (b : Bool) (h : ρ i = none) :
+    st (Function.update ρ i (some b)) + 1 = st ρ := by
+  unfold st
+  have e : (Finset.univ.filter (fun j => Function.update ρ i (some b) j = none))
+      = (Finset.univ.filter (fun j => ρ j = none)).erase i := by
+    ext j
+    by_cases c : j = i
+    · subst c; simp
+    · simp [c]
+  rw [e, Finset.card_erase_of_mem (by simp [h])]
+  have : 0 < (Finset.univ.filter (fun j => ρ j = none)).card :=
+    Finset.card_pos.mpr ⟨i, by simp [h]⟩
+  omega
+
+theorem W_update (p : ℝ) (ρ : Fin n → Option Bool) (i : Fin n) (b : Bool) (h : ρ i = none) :
+    W p ρ * ((1 - p) / 2) = p * W p (Function.update ρ i (some b)) := by
+  have e := st_update ρ i b h
+  have l := st_le ρ
+  unfold W
+  rw [← e]
+  obtain ⟨k, hk⟩ : ∃ k, n = st (Function.update ρ i (some b)) + 1 + k := ⟨n - st ρ, by omega⟩
+  have a1 : n - (st (Function.update ρ i (some b)) + 1) = k := by omega
+  have a2 : n - st (Function.update ρ i (some b)) = k + 1 := by omega
+  rw [a1, a2]
+  ring
+
+theorem reindex (i : Fin n) (F : (Fin n → Option Bool) → ℝ) :
+    ∑ ρ : Fin n → Option Bool, (if ρ i = none then F (Function.update ρ i (some false))
+        + F (Function.update ρ i (some true)) else 0)
+      = ∑ ρ : Fin n → Option Bool, (if ρ i = none then 0 else F ρ) := by
+  have l : ∑ ρ : Fin n → Option Bool, (if ρ i = none then F (Function.update ρ i (some false))
+        + F (Function.update ρ i (some true)) else 0)
+      = ∑ x ∈ (Finset.univ.filter (fun ρ : Fin n → Option Bool => ρ i = none)) ×ˢ
+          (Finset.univ : Finset Bool), F (Function.update x.1 i (some x.2)) := by
+    rw [Finset.sum_product, Finset.sum_filter]
+    refine Finset.sum_congr rfl (fun ρ _ => ?_)
+    by_cases h : ρ i = none
+    · simp [h, add_comm]
+    · simp [h]
+  have r : ∑ ρ : Fin n → Option Bool, (if ρ i = none then 0 else F ρ)
+      = ∑ ρ ∈ Finset.univ.filter (fun ρ : Fin n → Option Bool => ¬ ρ i = none), F ρ := by
+    rw [Finset.sum_filter]
+    refine Finset.sum_congr rfl (fun ρ _ => ?_)
+    by_cases h : ρ i = none
+    · simp [h]
+    · simp [h]
+  rw [l, r]
+  refine Finset.sum_nbij' (fun x => Function.update x.1 i (some x.2))
+    (fun ρ => (Function.update ρ i none, (ρ i).getD false)) ?_ ?_ ?_ ?_ ?_
+  · intro x hx; simp
+  · intro ρ hρ; simp
+  · intro x hx
+    simp only [Finset.mem_product, Finset.mem_filter, Finset.mem_univ, true_and, and_true] at hx
+    refine Prod.ext ?_ ?_
+    · funext j
+      by_cases c : j = i
+      · subst c; simp [hx]
+      · simp [Function.update_of_ne c]
+    · simp
+  · intro ρ hρ
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hρ
+    obtain ⟨b, hb⟩ := Option.ne_none_iff_exists'.mp hρ
+    funext j
+    by_cases c : j = i
+    · subst c; simp [hb]
+    · simp [Function.update_of_ne c]
+  · intro x hx; rfl
+
+/-- The expected value of `T` after a random restriction. -/
+noncomputable def Hf (φ : DMFormula n) (p : ℝ) : ℝ :=
+  ∑ ρ : Fin n → Option Bool, W p ρ * (T (rf φ.eval ρ) : ℝ)
+
+theorem W_nonneg (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (ρ : Fin n → Option Bool) : 0 ≤ W p ρ := by
+  unfold W
+  have : 0 ≤ (1 - p) / 2 := by linarith
+  positivity
+
+theorem key (φ : DMFormula n) (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
+    3 / 2 * (1 - p) * Hf φ p
+      ≤ ∑ ρ : Fin n → Option Bool, W p ρ * ((st ρ : ℝ) - n * p) * (T (rf φ.eval ρ) : ℝ) := by
+  set G : (Fin n → Option Bool) → ℝ := fun ρ => W p ρ * (T (rf φ.eval ρ) : ℝ) with hG
+  set a : (Fin n → Option Bool) → Fin n → ℝ := fun ρ i =>
+    if ρ i = none then (T (rf φ.eval (Function.update ρ i (some false))) : ℝ)
+      + (T (rf φ.eval (Function.update ρ i (some true))) : ℝ) else 0 with ha
+  have A : ∀ ρ, W p ρ * (∑ i, a ρ i) + 3 * G ρ ≤ 2 * (st ρ : ℝ) * G ρ := by
+    intro ρ
+    have c : (∑ i, a ρ i) + 3 * (T (rf φ.eval ρ) : ℝ) ≤ 2 * (st ρ : ℝ) * (T (rf φ.eval ρ) : ℝ) := by
+      have := step φ ρ
+      have h2 : ((∑ i : Fin n, (if ρ i = none then T (rf φ.eval (Function.update ρ i (some false)))
+        + T (rf φ.eval (Function.update ρ i (some true))) else 0) + 3 * T (rf φ.eval ρ) : ℕ) : ℝ)
+        ≤ ((2 * st ρ * T (rf φ.eval ρ) : ℕ) : ℝ) := by exact_mod_cast this
+      push_cast at h2
+      simpa [ha] using h2
+    have := mul_le_mul_of_nonneg_left c (W_nonneg p hp0 hp1 ρ)
+    simp only [hG]
+    linarith
+  have B : (1 - p) / 2 * ∑ ρ, W p ρ * (∑ i, a ρ i) = p * ∑ ρ, ((n : ℝ) - st ρ) * G ρ := by
+    calc (1 - p) / 2 * ∑ ρ, W p ρ * (∑ i, a ρ i)
+        = ∑ i, ∑ ρ, (1 - p) / 2 * (W p ρ * a ρ i) := by
+          simp_rw [Finset.mul_sum]; exact Finset.sum_comm
+      _ = ∑ i, ∑ ρ : Fin n → Option Bool, (if ρ i = none then
+            p * G (Function.update ρ i (some false)) + p * G (Function.update ρ i (some true))
+            else 0) := by
+          refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun ρ _ => ?_))
+          by_cases h : ρ i = none
+          · simp only [ha, hG, h, ↓reduceIte]
+            linear_combination
+              (T (rf φ.eval (Function.update ρ i (some false))) : ℝ) * W_update p ρ i false h
+              + (T (rf φ.eval (Function.update ρ i (some true))) : ℝ) * W_update p ρ i true h
+          · simp [ha, h]
+      _ = ∑ i, ∑ ρ : Fin n → Option Bool, (if ρ i = none then 0 else p * G ρ) :=
+          Finset.sum_congr rfl (fun i _ => reindex i (fun ρ => p * G ρ))
+      _ = ∑ ρ : Fin n → Option Bool, ∑ i, (if ρ i = none then 0 else p * G ρ) := Finset.sum_comm
+      _ = p * ∑ ρ, ((n : ℝ) - st ρ) * G ρ := by
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl (fun ρ _ => ?_)
+          have : ∀ i, (if ρ i = none then 0 else p * G ρ)
+              = p * G ρ - (if ρ i = none then p * G ρ else 0) := by
+            intro i; split_ifs <;> ring
+          simp_rw [this]
+          rw [Finset.sum_sub_distrib, Finset.sum_const, ← Finset.sum_filter, Finset.sum_const]
+          simp [st]
+          ring
+  have As := Finset.sum_le_sum (fun ρ (_ : ρ ∈ (Finset.univ : Finset (Fin n → Option Bool))) => A ρ)
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum] at As
+  have hq : 0 ≤ (1 - p) / 2 := by linarith
+  have Am := mul_le_mul_of_nonneg_left As hq
+  rw [mul_add, B] at Am
+  have e1 : ∑ ρ, ((n : ℝ) - st ρ) * G ρ = n * ∑ ρ, G ρ - ∑ ρ, (st ρ : ℝ) * G ρ := by
+    rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl (fun ρ _ => by ring)
+  have e2 : ∑ ρ : Fin n → Option Bool, W p ρ * ((st ρ : ℝ) - n * p) * (T (rf φ.eval ρ) : ℝ)
+      = ∑ ρ, (st ρ : ℝ) * G ρ - n * p * ∑ ρ, G ρ := by
+    rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl (fun ρ _ => by simp only [hG]; ring)
+  have e3 : ∑ ρ, 2 * (st ρ : ℝ) * G ρ = 2 * ∑ ρ, (st ρ : ℝ) * G ρ := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun ρ _ => by ring)
+  have e4 : Hf φ p = ∑ ρ, G ρ := rfl
+  rw [e1, e3] at Am
+  rw [e2, e4]
+  linarith
+
+/-- The derivative of the weight in `p`. -/
+noncomputable def Dw (p : ℝ) (ρ : Fin n → Option Bool) : ℝ :=
+  (st ρ : ℝ) * p ^ (st ρ - 1) * ((1 - p) / 2) ^ (n - st ρ)
+    + p ^ st ρ * (((n - st ρ : ℕ) : ℝ) * ((1 - p) / 2) ^ (n - st ρ - 1) * (-1 / 2))
+
+theorem hasDeriv_W (ρ : Fin n → Option Bool) (p : ℝ) :
+    HasDerivAt (fun y : ℝ => W y ρ) (Dw p ρ) p := by
+  have h1 : HasDerivAt (fun y : ℝ => y ^ st ρ) ((st ρ : ℝ) * p ^ (st ρ - 1)) p :=
+    hasDerivAt_pow (st ρ) p
+  have h3 : HasDerivAt (fun y : ℝ => (1 - y) / 2) (-1 / 2) p := by
+    have := ((hasDerivAt_id p).const_sub 1).div_const 2
+    simpa using this
+  have h2 := h3.pow (n - st ρ)
+  exact h1.mul h2
+
+theorem Dw_mul (ρ : Fin n → Option Bool) (p : ℝ) :
+    p * (1 - p) * Dw p ρ = W p ρ * ((st ρ : ℝ) - n * p) := by
+  have l := st_le ρ
+  unfold Dw W
+  obtain ⟨m, hm⟩ : ∃ m, n = st ρ + m := ⟨n - st ρ, by omega⟩
+  have a1 : n - st ρ = m := by omega
+  have a2 : (n : ℝ) = (st ρ : ℝ) + m := by exact_mod_cast hm
+  rw [a1, a2]
+  generalize st ρ = s
+  cases s <;> cases m <;> simp [pow_succ] <;> ring
+
+theorem Hf_le (φ : DMFormula n) (p : ℝ) (hp0 : 0 < p) (hp1 : p ≤ 1) :
+    Hf φ p ≤ p ^ (3 / 2 : ℝ) * Hf φ 1 := by
+  set h : ℝ → ℝ := fun x => Hf φ x * x ^ (-(3 / 2) : ℝ) with hh
+  have hcH : Continuous (Hf φ) := by
+    unfold Hf W
+    fun_prop
+  have hder : ∀ x ∈ Set.Ioo (0 : ℝ) 1, HasDerivAt h
+      ((∑ ρ : Fin n → Option Bool, Dw x ρ * (T (rf φ.eval ρ) : ℝ)) * x ^ (-(3 / 2) : ℝ)
+        + Hf φ x * (-(3 / 2) * x ^ (-(3 / 2) - 1 : ℝ))) x := by
+    intro x hx
+    have hH : HasDerivAt (Hf φ) (∑ ρ : Fin n → Option Bool, Dw x ρ * (T (rf φ.eval ρ) : ℝ)) x := by
+      have := HasDerivAt.fun_sum (u := (Finset.univ : Finset (Fin n → Option Bool)))
+        (A := fun ρ y => W y ρ * (T (rf φ.eval ρ) : ℝ))
+        (A' := fun ρ => Dw x ρ * (T (rf φ.eval ρ) : ℝ)) (x := x)
+        (fun ρ _ => (hasDeriv_W ρ x).mul_const _)
+      exact this
+    have hr : HasDerivAt (fun y : ℝ => y ^ (-(3 / 2) : ℝ)) (-(3 / 2) * x ^ (-(3 / 2) - 1 : ℝ)) x :=
+      Real.hasDerivAt_rpow_const (Or.inl hx.1.ne')
+    exact hH.mul hr
+  have mono : MonotoneOn h (Set.Ioc 0 1) := by
+    refine monotoneOn_of_deriv_nonneg (convex_Ioc 0 1) ?_ ?_ ?_
+    · intro x hx
+      exact (hcH.continuousAt.mul (Real.continuousAt_rpow_const _ _ (Or.inl hx.1.ne'))).continuousWithinAt
+    · rw [interior_Ioc]
+      intro x hx
+      exact (hder x hx).differentiableAt.differentiableWithinAt
+    · rw [interior_Ioc]
+      intro x hx
+      rw [(hder x hx).deriv]
+      have e := Real.rpow_add_one hx.1.ne' (-(3 / 2) - 1)
+      have e' : x ^ (-(3 / 2) : ℝ) = x ^ (-(3 / 2) - 1 : ℝ) * x := by
+        rw [← e]; congr 1; ring
+      have rpos : 0 < x ^ (-(3 / 2) - 1 : ℝ) := Real.rpow_pos_of_pos hx.1 _
+      have k := key φ x hx.1.le hx.2.le
+      have d : x * (1 - x) * ∑ ρ : Fin n → Option Bool, Dw x ρ * (T (rf φ.eval ρ) : ℝ)
+          = ∑ ρ : Fin n → Option Bool, W x ρ * ((st ρ : ℝ) - n * x) * (T (rf φ.eval ρ) : ℝ) := by
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl (fun ρ _ => ?_)
+        rw [← Dw_mul]; ring
+      have h1x : 0 < 1 - x := by linarith [hx.2]
+      have q : 0 ≤ x * (∑ ρ : Fin n → Option Bool, Dw x ρ * (T (rf φ.eval ρ) : ℝ))
+          - 3 / 2 * Hf φ x := by
+        have : 0 ≤ (1 - x) * (x * (∑ ρ : Fin n → Option Bool, Dw x ρ * (T (rf φ.eval ρ) : ℝ))
+          - 3 / 2 * Hf φ x) := by linarith
+        exact (mul_nonneg_iff_of_pos_left h1x).mp this
+      rw [e']
+      have := mul_nonneg rpos.le q
+      linarith
+  have hm := mono ⟨hp0, hp1⟩ ⟨zero_lt_one, le_rfl⟩ hp1
+  simp only [hh, Real.one_rpow, mul_one] at hm
+  have pp : 0 < p ^ (3 / 2 : ℝ) := Real.rpow_pos_of_pos hp0 _
+  have e : p ^ (-(3 / 2) : ℝ) * p ^ (3 / 2 : ℝ) = 1 := by
+    rw [← Real.rpow_add hp0]; norm_num
+  have := mul_le_mul_of_nonneg_left hm pp.le
+  calc Hf φ p = p ^ (3 / 2 : ℝ) * (Hf φ p * p ^ (-(3 / 2) : ℝ)) := by
+        rw [mul_comm (Hf φ p), ← mul_assoc, mul_comm (p ^ (3 / 2 : ℝ)), e, one_mul]
+    _ ≤ p ^ (3 / 2 : ℝ) * Hf φ 1 := this
+
+theorem Hf_one (φ : DMFormula n) : Hf φ 1 ≤ (φ.leaves : ℝ) := by
+  unfold Hf
+  rw [Finset.sum_eq_single (fun _ => none)]
+  · have s : st (fun _ : Fin n => (none : Option Bool)) = n := by simp [st]
+    have w : W 1 (fun _ : Fin n => (none : Option Bool)) = 1 := by simp [W, s]
+    have r : rf φ.eval (fun _ => none) = φ.eval := by funext x; simp [rf]
+    rw [w, r, one_mul]
+    have h1 : T φ.eval ≤ Lc φ.eval := by unfold T; split_ifs <;> omega
+    have h2 := Lc_le_cost φ.eval (Sum.inr φ) (fun x => rfl)
+    exact_mod_cast le_trans h1 h2
+  · intro ρ _ hρ
+    have l := st_le ρ
+    have : st ρ ≠ n := by
+      intro e
+      apply hρ
+      have u := Finset.eq_univ_of_card _ (by simpa [st] using e :
+        (Finset.univ.filter (fun i => ρ i = none)).card = Fintype.card (Fin n))
+      funext j
+      have : j ∈ Finset.univ.filter (fun i => ρ i = none) := by rw [u]; exact Finset.mem_univ j
+      simpa using this
+    have : n - st ρ ≠ 0 := by omega
+    simp [W, this]
+  · intro h; exact absurd (Finset.mem_univ _) h
+
+theorem prodW (p : ℝ) (ρ : Fin n → Option Bool) :
+    (∏ i : Fin n, (match ρ i with | none => p | some _ => (1 - p) / 2)) = W p ρ := by
+  have m : ∀ o : Option Bool, (match o with | none => p | some _ => (1 - p) / 2)
+      = if o = none then p else (1 - p) / 2 := by
+    intro o; cases o <;> simp
+  simp_rw [m]
+  rw [Finset.prod_ite, Finset.prod_const, Finset.prod_const, Finset.filter_not,
+    Finset.card_sdiff_of_subset (Finset.filter_subset _ _)]
+  simp [W, st]
+
+theorem sumW (p : ℝ) : ∑ ρ : Fin n → Option Bool, W p ρ = 1 := by
+  have := Finset.prod_univ_sum (fun _ : Fin n => (Finset.univ : Finset (Option Bool)))
+    (fun _ o => match o with | none => p | some _ => (1 - p) / 2)
+  rw [Fintype.piFinset_univ] at this
+  simp_rw [prodW] at this
+  rw [← this]
+  have s : ∑ o : Option Bool, (match o with | none => p | some _ => (1 - p) / 2) = 1 := by
+    rw [Fintype.sum_option, Fintype.sum_bool]; ring
+  simp [s]
+
+/-- Subbotovskaya's shrinkage with exponent 3/2 and constant 1, in the hub's form. -/
+theorem subbotovskaya : ∀ (n : ℕ) (φ : PEqualNP.MetaComplexity.DMFormula n) (p : ℝ), 0 < p → p ≤ 1 → ∑ ρ : Fin n → Option Bool, (∏ i : Fin n, (match ρ i with | none => p | some _ => (1 - p) / 2)) * ((sInf {s : ℕ | (s = 0 ∧ ∃ b : Bool, ∀ x : Fin n → Bool, φ.eval (fun i => (ρ i).getD (x i)) = b) ∨ PEqualNP.MetaComplexity.HasLeafSize n (fun x => φ.eval (fun i => (ρ i).getD (x i))) s} : ℕ) : ℝ) ≤ (1 : ℝ) * (p ^ (3 / 2 : ℝ) * (φ.leaves : ℝ) + 1) := by
+  intro n φ p hp0 hp1
+  have c1 : ∀ ρ : Fin n → Option Bool,
+      (∏ i : Fin n, (match ρ i with | none => p | some _ => (1 - p) / 2)) * ((sInf {s : ℕ | (s = 0 ∧ ∃ b : Bool, ∀ x : Fin n → Bool, φ.eval (fun i => (ρ i).getD (x i)) = b) ∨ PEqualNP.MetaComplexity.HasLeafSize n (fun x => φ.eval (fun i => (ρ i).getD (x i))) s} : ℕ) : ℝ)
+        ≤ W p ρ * (T (rf φ.eval ρ) : ℝ) + W p ρ := by
+    intro ρ
+    rw [prodW]
+    change W p ρ * ((Lc (rf φ.eval ρ) : ℕ) : ℝ) ≤ _
+    have h : (Lc (rf φ.eval ρ) : ℝ) ≤ (T (rf φ.eval ρ) : ℝ) + 1 := by
+      have : Lc (rf φ.eval ρ) ≤ T (rf φ.eval ρ) + 1 := by unfold T; split_ifs <;> omega
+      exact_mod_cast this
+    have := mul_le_mul_of_nonneg_left h (W_nonneg p hp0.le hp1 ρ)
+    linarith
+  have c2 := Finset.sum_le_sum (fun ρ (_ : ρ ∈ (Finset.univ : Finset (Fin n → Option Bool))) => c1 ρ)
+  rw [Finset.sum_add_distrib, sumW] at c2
+  have c3 := Hf_le φ p hp0 hp1
+  have c4 := Hf_one φ
+  have pp : 0 ≤ p ^ (3 / 2 : ℝ) := (Real.rpow_pos_of_pos hp0 _).le
+  have c5 := mul_le_mul_of_nonneg_left c4 pp
+  have c6 : Hf φ p = ∑ ρ : Fin n → Option Bool, W p ρ * (T (rf φ.eval ρ) : ℝ) := rfl
+  linarith
+
+/-- The input `x` with the bit `i` flipped. -/
+def flip (x : Fin n → Bool) (i : Fin n) : Fin n → Bool := Function.update x i (!x i)
+
+theorem flip_flip (x : Fin n → Bool) (i : Fin n) : flip (flip x i) i = x := by
+  funext j
+  by_cases c : j = i
+  · subst c; simp [flip]
+  · simp [flip, Function.update_of_ne c]
+
+/-- The number of pairs `(a, i)` with `a` in `A` and the flip of `a` at `i` in `B`. -/
+def Sn (A B : Finset (Fin n → Bool)) : ℕ := ∑ i : Fin n, (A.filter (fun a => flip a i ∈ B)).card
+
+theorem comb (e1 e2 l1 l2 a1 a2 b : ℕ) (h1 : e1 ^ 2 ≤ l1 * (a1 * b)) (h2 : e2 ^ 2 ≤ l2 * (a2 * b)) :
+    (e1 + e2) ^ 2 ≤ (l1 + l2) * ((a1 + a2) * b) := by
+  have key : 2 * (e1 * e2) ≤ l1 * (a2 * b) + l2 * (a1 * b) := by
+    by_contra h
+    have h' : l1 * (a2 * b) + l2 * (a1 * b) < 2 * (e1 * e2) := Nat.lt_of_not_le h
+    have h3 : (l1 * (a2 * b) + l2 * (a1 * b)) ^ 2 < (2 * (e1 * e2)) ^ 2 :=
+      Nat.pow_lt_pow_left h' (by norm_num)
+    have h4 : (e1 ^ 2) * (e2 ^ 2) ≤ (l1 * (a1 * b)) * (l2 * (a2 * b)) := Nat.mul_le_mul h1 h2
+    have h5 : 4 * ((l1 * (a1 * b)) * (l2 * (a2 * b))) ≤ (l1 * (a2 * b) + l2 * (a1 * b)) ^ 2 := by
+      have : (l1 * (a1 * b)) * (l2 * (a2 * b)) = (l1 * (a2 * b)) * (l2 * (a1 * b)) := by ring
+      rw [this]
+      calc 4 * (l1 * (a2 * b) * (l2 * (a1 * b))) = 4 * (l1 * (a2 * b)) * (l2 * (a1 * b)) := by ring
+        _ ≤ (l1 * (a2 * b) + l2 * (a1 * b)) ^ 2 := four_mul_le_sq_add _ _
+    have h6 : (2 * (e1 * e2)) ^ 2 = 4 * ((e1 ^ 2) * (e2 ^ 2)) := by ring
+    omega
+  nlinarith [key]
+
+/-- Khrapchenko's bound, by induction on the formula. -/
+theorem khr (φ : DMFormula n) : ∀ A B : Finset (Fin n → Bool), (∀ a ∈ A, φ.eval a = false) →
+    (∀ b ∈ B, φ.eval b = true) → Sn A B ^ 2 ≤ φ.leaves * (A.card * B.card) := by
+  induction φ with
+  | lit j c =>
+    intro A B hA hB
+    have z : ∀ i, i ≠ j → (A.filter (fun a => flip a i ∈ B)).card = 0 := by
+      intro i hi
+      rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+      intro a ha hb
+      have e1 := hA a ha
+      have e2 := hB _ hb
+      have fj : flip a i j = a j := by simp [flip, Function.update_of_ne (Ne.symm hi)]
+      simp only [DMFormula.eval, fj] at e1 e2
+      rw [e1] at e2
+      exact absurd e2 (by simp)
+    have s : Sn A B = (A.filter (fun a => flip a j ∈ B)).card := by
+      unfold Sn
+      rw [Finset.sum_eq_single j (fun i _ hi => z i hi) (fun h => absurd (Finset.mem_univ j) h)]
+    have c1 : (A.filter (fun a => flip a j ∈ B)).card ≤ A.card := Finset.card_filter_le _ _
+    have c2 : (A.filter (fun a => flip a j ∈ B)).card ≤ B.card := by
+      apply Finset.card_le_card_of_injOn (fun a => flip a j)
+      · intro a ha
+        exact (Finset.mem_filter.mp (Finset.mem_coe.mp ha)).2
+      · intro a _ a' _ h
+        have := congrArg (fun y => flip y j) h
+        simpa [flip_flip] using this
+    rw [s]
+    simp only [DMFormula.leaves, one_mul, sq]
+    exact Nat.mul_le_mul c1 c2
+  | and φ ψ ih1 ih2 =>
+    intro A B hA hB
+    have i1 := ih1 (A.filter (fun a => φ.eval a = false)) B
+      (fun a ha => (Finset.mem_filter.mp ha).2)
+      (fun b hb => by have := hB b hb; simp [DMFormula.eval] at this; exact this.1)
+    have i2 := ih2 (A.filter (fun a => ¬ φ.eval a = false)) B
+      (fun a ha => by
+        have h := Finset.mem_filter.mp ha
+        have := hA a h.1
+        simp [DMFormula.eval] at this
+        have h2 := h.2
+        simp at h2
+        exact this h2)
+      (fun b hb => by have := hB b hb; simp [DMFormula.eval] at this; exact this.2)
+    have sp : Sn A B = Sn (A.filter (fun a => φ.eval a = false)) B
+        + Sn (A.filter (fun a => ¬ φ.eval a = false)) B := by
+      unfold Sn
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      rw [← Finset.card_filter_add_card_filter_not (s := A.filter (fun a => flip a i ∈ B))
+        (fun a => φ.eval a = false)]
+      congr 2 <;> (ext a; simp only [Finset.mem_filter]; tauto)
+    have ca := Finset.card_filter_add_card_filter_not (s := A) (fun a => φ.eval a = false)
+    rw [sp, ← ca]
+    simp only [DMFormula.leaves]
+    exact comb _ _ _ _ _ _ _ i1 i2
+  | or φ ψ ih1 ih2 =>
+    intro A B hA hB
+    have i1 := ih1 A (B.filter (fun b => φ.eval b = true))
+      (fun a ha => by have := hA a ha; simp [DMFormula.eval] at this; exact this.1)
+      (fun b hb => (Finset.mem_filter.mp hb).2)
+    have i2 := ih2 A (B.filter (fun b => ¬ φ.eval b = true))
+      (fun a ha => by have := hA a ha; simp [DMFormula.eval] at this; exact this.2)
+      (fun b hb => by
+        have h := Finset.mem_filter.mp hb
+        have := hB b h.1
+        simp [DMFormula.eval] at this
+        have h2 := h.2
+        simp at h2
+        rcases this with t | t
+        · rw [t] at h2; exact absurd h2 (by simp)
+        · exact t)
+    have sp : Sn A B = Sn A (B.filter (fun b => φ.eval b = true))
+        + Sn A (B.filter (fun b => ¬ φ.eval b = true)) := by
+      unfold Sn
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      rw [← Finset.card_filter_add_card_filter_not (s := A.filter (fun a => flip a i ∈ B))
+        (fun a => φ.eval (flip a i) = true)]
+      congr 2 <;> (ext a; simp only [Finset.mem_filter]; tauto)
+    have cb := Finset.card_filter_add_card_filter_not (s := B) (fun b => φ.eval b = true)
+    rw [sp, ← cb]
+    simp only [DMFormula.leaves]
+    have i1' : Sn A (B.filter (fun b => φ.eval b = true)) ^ 2
+        ≤ φ.leaves * ((B.filter (fun b => φ.eval b = true)).card * A.card) := by
+      rw [Nat.mul_comm _ A.card]; exact i1
+    have i2' : Sn A (B.filter (fun b => ¬ φ.eval b = true)) ^ 2
+        ≤ ψ.leaves * ((B.filter (fun b => ¬ φ.eval b = true)).card * A.card) := by
+      rw [Nat.mul_comm _ A.card]; exact i2
+    have := comb _ _ _ _ _ _ _ i1' i2'
+    rw [Nat.mul_comm A.card]
+    exact this
+
+/-- The number of pairs `(x, i)` such that flipping the bit `i` of `x` changes the value of `g`:
+`2 ^ n` times the average sensitivity. -/
+def sens (g : (Fin n → Bool) → Bool) : ℕ :=
+  ∑ i : Fin n, (Finset.univ.filter (fun x => g x ≠ g (flip x i))).card
+
+/-- The average sensitivity of a formula with `L` leaves is at most `sqrt L`. -/
+theorem sens_sq (φ : DMFormula n) : sens φ.eval ^ 2 ≤ φ.leaves * 4 ^ n := by
+  set A : Finset (Fin n → Bool) := Finset.univ.filter (fun a => φ.eval a = false) with hA
+  set B : Finset (Fin n → Bool) := Finset.univ.filter (fun a => φ.eval a = true) with hB
+  have k := khr φ A B (fun a ha => (Finset.mem_filter.mp ha).2) (fun b hb => (Finset.mem_filter.mp hb).2)
+  have per : ∀ i : Fin n, (Finset.univ.filter (fun x => φ.eval x ≠ φ.eval (flip x i))).card
+      = 2 * (A.filter (fun a => flip a i ∈ B)).card := by
+    intro i
+    rw [← Finset.card_filter_add_card_filter_not
+      (s := Finset.univ.filter (fun x => φ.eval x ≠ φ.eval (flip x i))) (fun x => φ.eval x = false)]
+    have e1 : (Finset.univ.filter (fun x => φ.eval x ≠ φ.eval (flip x i))).filter
+        (fun x => φ.eval x = false) = A.filter (fun a => flip a i ∈ B) := by
+      ext x
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, hA, hB]
+      constructor
+      · rintro ⟨h1, h2⟩
+        refine ⟨h2, ?_⟩
+        rw [h2] at h1
+        cases h : φ.eval (flip x i)
+        · exact absurd h.symm h1
+        · rfl
+      · rintro ⟨h1, h2⟩
+        exact ⟨by rw [h1, h2]; simp, h1⟩
+    have e2 : ((Finset.univ.filter (fun x => φ.eval x ≠ φ.eval (flip x i))).filter
+        (fun x => ¬ φ.eval x = false)).card = (A.filter (fun a => flip a i ∈ B)).card := by
+      refine Finset.card_nbij' (fun x => flip x i) (fun x => flip x i) ?_ ?_ ?_ ?_
+      · intro x hx
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, hA, hB, Finset.mem_coe] at hx ⊢
+        obtain ⟨h1, h2⟩ := hx
+        have h3 : φ.eval x = true := by simpa using h2
+        rw [flip_flip]
+        refine ⟨?_, h3⟩
+        rw [h3] at h1
+        cases h : φ.eval (flip x i)
+        · rfl
+        · exact absurd h.symm h1
+      · intro x hx
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, hA, hB, Finset.mem_coe] at hx ⊢
+        obtain ⟨h1, h2⟩ := hx
+        rw [flip_flip, h1, h2]
+        simp
+      · intro x _; exact flip_flip x i
+      · intro x _; exact flip_flip x i
+    rw [e1, e2]; ring
+  have s2 : sens φ.eval = 2 * Sn A B := by
+    unfold sens Sn
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun i _ => per i)
+  have cab : A.card + B.card = 2 ^ n := by
+    have := Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset (Fin n → Bool)))
+      (fun a => φ.eval a = false)
+    have eB : (Finset.univ.filter (fun a : Fin n → Bool => ¬ φ.eval a = false)) = B := by
+      ext x; simp [hB]
+    rw [eB] at this
+    rw [this]
+    simp
+  have h4 : 4 * (A.card * B.card) ≤ (A.card + B.card) ^ 2 := by
+    have := four_mul_le_sq_add A.card B.card
+    calc 4 * (A.card * B.card) = 4 * A.card * B.card := by ring
+      _ ≤ _ := this
+  rw [cab] at h4
+  have h5 : (2 ^ n) ^ 2 = 4 ^ n := by rw [← pow_mul, mul_comm, pow_mul]; norm_num
+  rw [s2]
+  calc (2 * Sn A B) ^ 2 = 4 * Sn A B ^ 2 := by ring
+    _ ≤ 4 * (φ.leaves * (A.card * B.card)) := Nat.mul_le_mul_left 4 k
+    _ = φ.leaves * (4 * (A.card * B.card)) := by ring
+    _ ≤ φ.leaves * (2 ^ n) ^ 2 := Nat.mul_le_mul_left _ h4
+    _ = φ.leaves * 4 ^ n := by rw [h5]
+
+/-- A random restriction followed by a uniform filling of the free inputs is a uniform input,
+also when one input is asked to be free. -/
+theorem avgR (p : ℝ) (i : Fin n) (F : (Fin n → Bool) → ℝ) :
+    ∑ ρ : Fin n → Option Bool, W p ρ * (if ρ i = none then
+        ∑ x : Fin n → Bool, F (fun j => (ρ j).getD (x j)) else 0) = p * ∑ y, F y := by
+  set θ : (Fin n → Bool) → Fin n → Option Bool → Bool → ℝ := fun y j o b =>
+    (match o with | none => p | some _ => (1 - p) / 2)
+      * (if j = i then (if o = none then 1 else 0) else 1) * (if o.getD b = y j then 1 else 0) with hθ
+  have term : ∀ (y : Fin n → Bool) (ρ : Fin n → Option Bool) (x : Fin n → Bool),
+      ∏ j, θ y j (ρ j) (x j)
+        = W p ρ * (if ρ i = none then 1 else 0) * (if (fun j => (ρ j).getD (x j)) = y then 1 else 0) := by
+    intro y ρ x
+    simp only [hθ]
+    rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib, prodW, Finset.prod_ite_eq',
+      Fintype.prod_boole]
+    simp [funext_iff]
+  have one : ∀ (y : Fin n → Bool) (j : Fin n),
+      ∑ o : Option Bool, ∑ b : Bool, θ y j o b = if j = i then p else 1 := by
+    intro y j
+    simp only [hθ, Fintype.sum_option, Fintype.sum_bool]
+    by_cases c : j = i
+    · cases y j <;> simp [c]
+    · cases y j <;> simp [c]
+  have key : ∀ y : Fin n → Bool, ∑ ρ : Fin n → Option Bool, ∑ x : Fin n → Bool,
+      W p ρ * (if ρ i = none then 1 else 0) * (if (fun j => (ρ j).getD (x j)) = y then 1 else 0)
+        = p := by
+    intro y
+    have h1 := Finset.prod_univ_sum (fun _ : Fin n => (Finset.univ : Finset (Option Bool)))
+      (fun j o => ∑ b : Bool, θ y j o b)
+    rw [Fintype.piFinset_univ] at h1
+    have h2 : ∀ ρ : Fin n → Option Bool,
+        ∏ j, ∑ b : Bool, θ y j (ρ j) b = ∑ x : Fin n → Bool, ∏ j, θ y j (ρ j) (x j) := by
+      intro ρ
+      have := Finset.prod_univ_sum (fun _ : Fin n => (Finset.univ : Finset Bool))
+        (fun j b => θ y j (ρ j) b)
+      rw [Fintype.piFinset_univ] at this
+      exact this
+    simp_rw [h2, term, one] at h1
+    rw [← h1, Finset.prod_ite_eq']
+    simp
+  calc ∑ ρ : Fin n → Option Bool, W p ρ * (if ρ i = none then
+        ∑ x : Fin n → Bool, F (fun j => (ρ j).getD (x j)) else 0)
+      = ∑ ρ : Fin n → Option Bool, ∑ x : Fin n → Bool, ∑ y : Fin n → Bool,
+          F y * (W p ρ * (if ρ i = none then 1 else 0)
+            * (if (fun j => (ρ j).getD (x j)) = y then 1 else 0)) := by
+        refine Finset.sum_congr rfl (fun ρ _ => ?_)
+        by_cases h : ρ i = none
+        · simp only [h, ↓reduceIte, mul_one]
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl (fun x _ => ?_)
+          rw [Finset.sum_eq_single (fun j => (ρ j).getD (x j))]
+          · simp; ring
+          · intro y _ hy; simp [Ne.symm hy]
+          · intro h'; exact absurd (Finset.mem_univ _) h'
+        · simp [h]
+    _ = ∑ y : Fin n → Bool, F y * ∑ ρ : Fin n → Option Bool, ∑ x : Fin n → Bool,
+          W p ρ * (if ρ i = none then 1 else 0)
+            * (if (fun j => (ρ j).getD (x j)) = y then 1 else 0) := by
+        simp_rw [Finset.mul_sum]
+        exact (Finset.sum_congr rfl (fun ρ _ => Finset.sum_comm)).trans Finset.sum_comm
+    _ = p * ∑ y, F y := by
+        simp_rw [key]
+        rw [Finset.mul_sum]
+        exact Finset.sum_congr rfl (fun y _ => by ring)
+
+theorem lit_struct (g : (Fin n → Bool) → Bool) (h : Lc g = 1) :
+    ∃ i c, ∀ x, g x = (DMFormula.lit i c).eval x := by
+  obtain ⟨ψ, he, hl⟩ := exists_opt g (by omega)
+  cases ψ with
+  | lit i c => exact ⟨i, c, fun x => (he x).symm⟩
+  | and a b =>
+    have := leaves_pos a; have := leaves_pos b
+    simp only [DMFormula.leaves] at hl; omega
+  | or a b =>
+    have := leaves_pos a; have := leaves_pos b
+    simp only [DMFormula.leaves] at hl; omega
+
+theorem lit_free (f : (Fin n → Bool) → Bool) (ρ : Fin n → Option Bool) (h : Lc (rf f ρ) = 1) :
+    ∃ i, ρ i = none ∧ ∀ x, rf f ρ x ≠ rf f ρ (flip x i) := by
+  obtain ⟨i, c, hg⟩ := lit_struct _ h
+  have hne : ∀ x, rf f ρ x ≠ rf f ρ (flip x i) := by
+    intro x
+    rw [hg, hg]
+    simp only [DMFormula.eval, flip, Function.update_self]
+    cases c <;> cases x i <;> simp
+  refine ⟨i, ?_, hne⟩
+  by_contra hn
+  obtain ⟨b, hb⟩ := Option.ne_none_iff_exists'.mp hn
+  exact hne (fun _ => false) (rf_indep f ρ i b _ hb _).symm
+
+theorem rf_flip (f : (Fin n → Bool) → Bool) (ρ : Fin n → Option Bool) (i : Fin n)
+    (h : ρ i = none) (x : Fin n → Bool) :
+    rf f ρ (flip x i) = f (flip (fun j => (ρ j).getD (x j)) i) := by
+  unfold rf
+  congr 1
+  funext j
+  by_cases c : j = i
+  · subst c; simp [flip, h]
+  · simp [flip, Function.update_of_ne c]
+
+/-- Hastad's first lemma: a random restriction leaves a formula with `L` leaves equal to a single
+literal with probability at most `p * sqrt L`. -/
+theorem literal_prob (φ : DMFormula n) (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
+    ∑ ρ : Fin n → Option Bool, W p ρ * (if Lc (rf φ.eval ρ) = 1 then (1 : ℝ) else 0)
+      ≤ p * Real.sqrt φ.leaves := by
+  set F : Fin n → (Fin n → Bool) → ℝ := fun i y =>
+    if φ.eval y ≠ φ.eval (flip y i) then 1 else 0 with hF
+  have ind : ∀ ρ : Fin n → Option Bool,
+      (if Lc (rf φ.eval ρ) = 1 then (1 : ℝ) else 0) * 2 ^ n
+        ≤ ∑ i, (if ρ i = none then ∑ x : Fin n → Bool, F i (fun j => (ρ j).getD (x j)) else 0) := by
+    intro ρ
+    have nn : ∀ i ∈ (Finset.univ : Finset (Fin n)),
+        0 ≤ (if ρ i = none then ∑ x : Fin n → Bool, F i (fun j => (ρ j).getD (x j)) else 0) := by
+      intro i _
+      split_ifs
+      · exact Finset.sum_nonneg (fun x _ => by simp only [hF]; split_ifs <;> norm_num)
+      · exact le_rfl
+    by_cases h : Lc (rf φ.eval ρ) = 1
+    · obtain ⟨i, hi, hne⟩ := lit_free _ ρ h
+      have t : (if ρ i = none then ∑ x : Fin n → Bool, F i (fun j => (ρ j).getD (x j)) else 0)
+          = 2 ^ n := by
+        simp only [hi, ↓reduceIte, hF]
+        have : ∀ x : Fin n → Bool, φ.eval (fun j => (ρ j).getD (x j))
+            ≠ φ.eval (flip (fun j => (ρ j).getD (x j)) i) := by
+          intro x
+          have := hne x
+          rw [rf_flip _ _ _ hi] at this
+          exact this
+        simp [this]
+      have := Finset.single_le_sum nn (Finset.mem_univ i)
+      rw [t] at this
+      simpa [h] using this
+    · simp only [h, ↓reduceIte, zero_mul]
+      exact Finset.sum_nonneg nn
+  have tot : (∑ ρ : Fin n → Option Bool, W p ρ * (if Lc (rf φ.eval ρ) = 1 then (1 : ℝ) else 0)) * 2 ^ n
+      ≤ p * (sens φ.eval : ℝ) := by
+    calc (∑ ρ : Fin n → Option Bool, W p ρ * (if Lc (rf φ.eval ρ) = 1 then (1 : ℝ) else 0)) * 2 ^ n
+        = ∑ ρ : Fin n → Option Bool, W p ρ * ((if Lc (rf φ.eval ρ) = 1 then (1 : ℝ) else 0) * 2 ^ n) := by
+          rw [Finset.sum_mul]; exact Finset.sum_congr rfl (fun ρ _ => by ring)
+      _ ≤ ∑ ρ : Fin n → Option Bool, W p ρ * ∑ i, (if ρ i = none then
+            ∑ x : Fin n → Bool, F i (fun j => (ρ j).getD (x j)) else 0) :=
+          Finset.sum_le_sum (fun ρ _ => mul_le_mul_of_nonneg_left (ind ρ) (W_nonneg p hp0 hp1 ρ))
+      _ = ∑ i, ∑ ρ : Fin n → Option Bool, W p ρ * (if ρ i = none then
+            ∑ x : Fin n → Bool, F i (fun j => (ρ j).getD (x j)) else 0) := by
+          simp_rw [Finset.mul_sum]; exact Finset.sum_comm
+      _ = ∑ i, p * ∑ y, F i y := Finset.sum_congr rfl (fun i _ => avgR p i (F i))
+      _ = p * (sens φ.eval : ℝ) := by
+          have e : ∀ i : Fin n, ∑ y, F i y
+              = ((Finset.univ.filter (fun x => φ.eval x ≠ φ.eval (flip x i))).card : ℝ) := by
+            intro i
+            simp only [hF]
+            rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul, mul_one]
+          rw [← Finset.mul_sum]
+          congr 1
+          unfold sens
+          rw [Nat.cast_sum]
+          exact Finset.sum_congr rfl (fun i _ => e i)
+  have hs : (sens φ.eval : ℝ) ≤ Real.sqrt φ.leaves * 2 ^ n := by
+    have h1 : ((sens φ.eval : ℕ) : ℝ) ^ 2 ≤ (Real.sqrt φ.leaves * 2 ^ n) ^ 2 := by
+      rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg _)]
+      have h5 : ((2 : ℝ) ^ n) ^ 2 = 4 ^ n := by rw [← pow_mul, mul_comm, pow_mul]; norm_num
+      rw [h5]
+      exact_mod_cast sens_sq φ
+    exact (pow_le_pow_iff_left₀ (Nat.cast_nonneg _) (by positivity) (by norm_num)).mp h1
+  have pos : (0 : ℝ) < 2 ^ n := by positivity
+  have := le_trans tot (mul_le_mul_of_nonneg_left hs hp0)
+  rw [← mul_assoc] at this
+  exact le_of_mul_le_mul_right this pos
+
+/-- The same statement with the weights and the measure written as in the hub's shrinkage
+statements. -/
+theorem literal_prob_hub : ∀ (n : ℕ) (φ : PEqualNP.MetaComplexity.DMFormula n) (p : ℝ), 0 < p → p ≤ 1 → ∑ ρ : Fin n → Option Bool, (∏ i : Fin n, (match ρ i with | none => p | some _ => (1 - p) / 2)) * (if sInf {s : ℕ | (s = 0 ∧ ∃ b : Bool, ∀ x : Fin n → Bool, φ.eval (fun i => (ρ i).getD (x i)) = b) ∨ PEqualNP.MetaComplexity.HasLeafSize n (fun x => φ.eval (fun i => (ρ i).getD (x i))) s} = 1 then (1 : ℝ) else 0) ≤ p * Real.sqrt (φ.leaves : ℝ) := by
+  intro n φ p hp0 hp1
+  have := literal_prob φ p hp0.le hp1
+  simp_rw [← prodW] at this
+  exact this
+
+/-- Exponent 3/2 without the additive constant: the expected size after a random restriction is
+at most `p ^ (3/2) * L + p * sqrt L`. -/
+theorem shrink_sharp : ∀ (n : ℕ) (φ : PEqualNP.MetaComplexity.DMFormula n) (p : ℝ), 0 < p → p ≤ 1 → ∑ ρ : Fin n → Option Bool, (∏ i : Fin n, (match ρ i with | none => p | some _ => (1 - p) / 2)) * ((sInf {s : ℕ | (s = 0 ∧ ∃ b : Bool, ∀ x : Fin n → Bool, φ.eval (fun i => (ρ i).getD (x i)) = b) ∨ PEqualNP.MetaComplexity.HasLeafSize n (fun x => φ.eval (fun i => (ρ i).getD (x i))) s} : ℕ) : ℝ) ≤ p ^ (3 / 2 : ℝ) * (φ.leaves : ℝ) + p * Real.sqrt (φ.leaves : ℝ) := by
+  intro n φ p hp0 hp1
+  have c1 : ∀ ρ : Fin n → Option Bool,
+      (∏ i : Fin n, (match ρ i with | none => p | some _ => (1 - p) / 2)) * ((sInf {s : ℕ | (s = 0 ∧ ∃ b : Bool, ∀ x : Fin n → Bool, φ.eval (fun i => (ρ i).getD (x i)) = b) ∨ PEqualNP.MetaComplexity.HasLeafSize n (fun x => φ.eval (fun i => (ρ i).getD (x i))) s} : ℕ) : ℝ)
+        ≤ W p ρ * (T (rf φ.eval ρ) : ℝ)
+          + W p ρ * (if Lc (rf φ.eval ρ) = 1 then (1 : ℝ) else 0) := by
+    intro ρ
+    rw [prodW]
+    change W p ρ * ((Lc (rf φ.eval ρ) : ℕ) : ℝ) ≤ _
+    have h : (Lc (rf φ.eval ρ) : ℝ)
+        ≤ (T (rf φ.eval ρ) : ℝ) + (if Lc (rf φ.eval ρ) = 1 then (1 : ℝ) else 0) := by
+      by_cases e : Lc (rf φ.eval ρ) = 1
+      · simp [e, T]
+      · have : Lc (rf φ.eval ρ) ≤ T (rf φ.eval ρ) := by unfold T; split_ifs <;> omega
+        simp only [e, ↓reduceIte, add_zero]
+        exact_mod_cast this
+    have := mul_le_mul_of_nonneg_left h (W_nonneg p hp0.le hp1 ρ)
+    linarith
+  have c2 := Finset.sum_le_sum (fun ρ (_ : ρ ∈ (Finset.univ : Finset (Fin n → Option Bool))) => c1 ρ)
+  rw [Finset.sum_add_distrib] at c2
+  have c3 := Hf_le φ p hp0 hp1
+  have c4 := Hf_one φ
+  have pp : 0 ≤ p ^ (3 / 2 : ℝ) := (Real.rpow_pos_of_pos hp0 _).le
+  have c5 := mul_le_mul_of_nonneg_left c4 pp
+  have c6 : Hf φ p = ∑ ρ : Fin n → Option Bool, W p ρ * (T (rf φ.eval ρ) : ℝ) := rfl
+  have c7 := literal_prob φ p hp0.le hp1
+  linarith
+
+/-! ## Restrictions with weights: Khrapchenko's bound and the literal lemma under a filter -/
+
+theorem ifp {α : Type} {c : Prop} [Decidable c] (h : c) {a b : α} : (if c then a else b) = a := by
+  simp [h]
+
+theorem ifn {α : Type} {c : Prop} [Decidable c] (h : ¬ c) {a b : α} : (if c then a else b) = b := by
+  simp [h]
+
+/-- Fill the free inputs with `true`. -/
+def fill (ρ : Fin n → Option Bool) : Fin n → Bool := fun j => (ρ j).getD true
+
+/-- Change the value of a fixed input (a free input stays free). -/
+def flipR (a : Fin n → Option Bool) (i : Fin n) : Fin n → Option Bool :=
+  Function.update a i ((a i).map not)
+
+theorem flipR_flipR (a : Fin n → Option Bool) (i : Fin n) : flipR (flipR a i) i = a := by
+  funext j
+  by_cases c : j = i
+  · subst c; cases h : a j <;> simp [flipR, h]
+  · simp [flipR, Function.update_of_ne c]
+
+theorem flipR_none (a : Fin n → Option Bool) (i j : Fin n) : flipR a i j = none ↔ a j = none := by
+  by_cases c : j = i
+  · subst c; cases h : a j <;> simp [flipR, h]
+  · simp [flipR, Function.update_of_ne c]
+
+theorem st_flipR (a : Fin n → Option Bool) (i : Fin n) : st (flipR a i) = st a := by
+  unfold st
+  congr 1
+  ext j
+  simp [flipR_none]
+
+theorem W_flipR (p : ℝ) (a : Fin n → Option Bool) (i : Fin n) : W p (flipR a i) = W p a := by
+  unfold W
+  rw [st_flipR]
+
+theorem fill_flipR_ne (a : Fin n → Option Bool) (i j : Fin n) (h : j ≠ i) :
+    fill (flipR a i) j = fill a j := by
+  simp [fill, flipR, Function.update_of_ne h]
+
+/-- The total weight of a set of restrictions. -/
+noncomputable def mu (p : ℝ) (A : Finset (Fin n → Option Bool)) : ℝ := ∑ a ∈ A, W p a
+
+theorem mu_nonneg (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (A : Finset (Fin n → Option Bool)) :
+    0 ≤ mu p A := Finset.sum_nonneg (fun a _ => W_nonneg p hp0 hp1 a)
+
+theorem mu_ind (p : ℝ) (A : Finset (Fin n → Option Bool)) :
+    ∑ ρ : Fin n → Option Bool, (if ρ ∈ A then W p ρ else 0) = mu p A := by
+  unfold mu
+  rw [Finset.sum_ite_mem, Finset.univ_inter]
+
+/-- The weight of the pairs `(a, i)` with `a` in `A`, the input `i` fixed in `a`, and `a` with
+that value changed in `B`. -/
+noncomputable def SnW (p : ℝ) (A B : Finset (Fin n → Option Bool)) : ℝ :=
+  ∑ i : Fin n, ∑ ρ : Fin n → Option Bool,
+    (if ρ ∈ A ∧ ρ i ≠ none ∧ flipR ρ i ∈ B then W p ρ else 0)
+
+theorem SnW_nonneg (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (A B : Finset (Fin n → Option Bool)) :
+    0 ≤ SnW p A B :=
+  Finset.sum_nonneg (fun i _ => Finset.sum_nonneg (fun ρ _ => by
+    split_ifs
+    · exact W_nonneg p hp0 hp1 ρ
+    · exact le_rfl))
+
+theorem combR (e1 e2 l1 l2 a1 a2 b : ℝ) (he1 : 0 ≤ e1) (he2 : 0 ≤ e2) (hl1 : 0 ≤ l1)
+    (hl2 : 0 ≤ l2) (ha1 : 0 ≤ a1) (ha2 : 0 ≤ a2) (hb : 0 ≤ b)
+    (h1 : e1 ^ 2 ≤ l1 * (a1 * b)) (h2 : e2 ^ 2 ≤ l2 * (a2 * b)) :
+    (e1 + e2) ^ 2 ≤ (l1 + l2) * ((a1 + a2) * b) := by
+  have hu : 0 ≤ l1 * (a2 * b) := by positivity
+  have hv : 0 ≤ l2 * (a1 * b) := by positivity
+  have h3 : (e1 * e2) ^ 2 ≤ (l1 * (a2 * b)) * (l2 * (a1 * b)) := by
+    have : (e1 * e2) ^ 2 = e1 ^ 2 * e2 ^ 2 := by ring
+    rw [this]
+    calc e1 ^ 2 * e2 ^ 2 ≤ (l1 * (a1 * b)) * (l2 * (a2 * b)) :=
+          mul_le_mul h1 h2 (by positivity) (by positivity)
+      _ = (l1 * (a2 * b)) * (l2 * (a1 * b)) := by ring
+  have h4 : (2 * (e1 * e2)) ^ 2 ≤ (l1 * (a2 * b) + l2 * (a1 * b)) ^ 2 := by
+    nlinarith [sq_nonneg (l1 * (a2 * b) - l2 * (a1 * b))]
+  have h5 : 2 * (e1 * e2) ≤ l1 * (a2 * b) + l2 * (a1 * b) :=
+    (pow_le_pow_iff_left₀ (by positivity) (by positivity) (by norm_num)).mp h4
+  nlinarith [h5]
+
+/-- Khrapchenko's bound for restrictions, with weights. -/
+theorem khrW (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (φ : DMFormula n) :
+    ∀ A B : Finset (Fin n → Option Bool), (∀ a ∈ A, φ.eval (fill a) = false) →
+      (∀ b ∈ B, φ.eval (fill b) = true) →
+      SnW p A B ^ 2 ≤ (φ.leaves : ℝ) * (mu p A * mu p B) := by
+  induction φ with
+  | lit j c =>
+    intro A B hA hB
+    have z : ∀ i, i ≠ j → ∑ ρ : Fin n → Option Bool,
+        (if ρ ∈ A ∧ ρ i ≠ none ∧ flipR ρ i ∈ B then W p ρ else 0) = 0 := by
+      intro i hi
+      apply Finset.sum_eq_zero
+      intro ρ _
+      rw [ifn]
+      rintro ⟨h1, _, h3⟩
+      have e1 := hA ρ h1
+      have e2 := hB _ h3
+      simp only [DMFormula.eval, fill_flipR_ne ρ i j (Ne.symm hi)] at e1 e2
+      rw [e1] at e2
+      exact absurd e2 (by simp)
+    have s : SnW p A B = ∑ ρ : Fin n → Option Bool,
+        (if ρ ∈ A ∧ ρ j ≠ none ∧ flipR ρ j ∈ B then W p ρ else 0) := by
+      unfold SnW
+      rw [Finset.sum_eq_single j (fun i _ hi => z i hi) (fun h => absurd (Finset.mem_univ j) h)]
+    have c1 : SnW p A B ≤ mu p A := by
+      rw [s, ← mu_ind]
+      refine Finset.sum_le_sum (fun ρ _ => ?_)
+      by_cases h : ρ ∈ A
+      · rw [ifp h]; split_ifs
+        · exact le_rfl
+        · exact W_nonneg p hp0 hp1 ρ
+      · rw [ifn (fun h' => h h'.1), ifn h]
+    have c2 : SnW p A B ≤ mu p B := by
+      rw [s, ← mu_ind]
+      have inv : Function.Involutive (fun ρ : Fin n → Option Bool => flipR ρ j) :=
+        fun ρ => flipR_flipR ρ j
+      rw [← Equiv.sum_comp inv.toPerm (fun ρ => if ρ ∈ B then W p ρ else 0)]
+      refine Finset.sum_le_sum (fun ρ _ => ?_)
+      show _ ≤ (if flipR ρ j ∈ B then W p (flipR ρ j) else 0)
+      by_cases h : flipR ρ j ∈ B
+      · rw [ifp h, W_flipR]; split_ifs
+        · exact le_rfl
+        · exact W_nonneg p hp0 hp1 ρ
+      · rw [ifn (fun h' => h h'.2.2), ifn h]
+    have n0 := SnW_nonneg p hp0 hp1 A B
+    simp only [DMFormula.leaves, Nat.cast_one, one_mul, sq]
+    exact mul_le_mul c1 c2 n0 (mu_nonneg p hp0 hp1 A)
+  | and φ ψ ih1 ih2 =>
+    intro A B hA hB
+    have i1 := ih1 (A.filter (fun a => φ.eval (fill a) = false)) B
+      (fun a ha => (Finset.mem_filter.mp ha).2)
+      (fun b hb => by have := hB b hb; simp [DMFormula.eval] at this; exact this.1)
+    have i2 := ih2 (A.filter (fun a => ¬ φ.eval (fill a) = false)) B
+      (fun a ha => by
+        have h := Finset.mem_filter.mp ha
+        have := hA a h.1
+        simp [DMFormula.eval] at this
+        have h2 := h.2
+        simp at h2
+        exact this h2)
+      (fun b hb => by have := hB b hb; simp [DMFormula.eval] at this; exact this.2)
+    have sp : SnW p A B = SnW p (A.filter (fun a => φ.eval (fill a) = false)) B
+        + SnW p (A.filter (fun a => ¬ φ.eval (fill a) = false)) B := by
+      unfold SnW
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl (fun ρ _ => ?_)
+      by_cases h : φ.eval (fill ρ) = false <;> by_cases h2 : ρ ∈ A ∧ ρ i ≠ none ∧ flipR ρ i ∈ B <;>
+        simp [Finset.mem_filter, h, h2]
+    have ca : mu p A = mu p (A.filter (fun a => φ.eval (fill a) = false))
+        + mu p (A.filter (fun a => ¬ φ.eval (fill a) = false)) := by
+      unfold mu
+      rw [Finset.sum_filter_add_sum_filter_not]
+    rw [sp, ca]
+    simp only [DMFormula.leaves, Nat.cast_add]
+    exact combR _ _ _ _ _ _ _ (SnW_nonneg p hp0 hp1 _ _) (SnW_nonneg p hp0 hp1 _ _)
+      (Nat.cast_nonneg _) (Nat.cast_nonneg _) (mu_nonneg p hp0 hp1 _) (mu_nonneg p hp0 hp1 _)
+      (mu_nonneg p hp0 hp1 _) i1 i2
+  | or φ ψ ih1 ih2 =>
+    intro A B hA hB
+    have i1 := ih1 A (B.filter (fun b => φ.eval (fill b) = true))
+      (fun a ha => by have := hA a ha; simp [DMFormula.eval] at this; exact this.1)
+      (fun b hb => (Finset.mem_filter.mp hb).2)
+    have i2 := ih2 A (B.filter (fun b => ¬ φ.eval (fill b) = true))
+      (fun a ha => by have := hA a ha; simp [DMFormula.eval] at this; exact this.2)
+      (fun b hb => by
+        have h := Finset.mem_filter.mp hb
+        have := hB b h.1
+        simp [DMFormula.eval] at this
+        have h2 := h.2
+        simp at h2
+        rcases this with t | t
+        · rw [t] at h2; exact absurd h2 (by simp)
+        · exact t)
+    have sp : SnW p A B = SnW p A (B.filter (fun b => φ.eval (fill b) = true))
+        + SnW p A (B.filter (fun b => ¬ φ.eval (fill b) = true)) := by
+      unfold SnW
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl (fun ρ _ => ?_)
+      by_cases h : φ.eval (fill (flipR ρ i)) = true <;>
+        by_cases h2 : ρ ∈ A <;> by_cases h3 : ρ i = none <;> by_cases h4 : flipR ρ i ∈ B <;>
+        simp [Finset.mem_filter, h, h2, h3, h4]
+    have cb : mu p B = mu p (B.filter (fun b => φ.eval (fill b) = true))
+        + mu p (B.filter (fun b => ¬ φ.eval (fill b) = true)) := by
+      unfold mu
+      rw [Finset.sum_filter_add_sum_filter_not]
+    rw [sp, cb]
+    simp only [DMFormula.leaves, Nat.cast_add]
+    have i1' : SnW p A (B.filter (fun b => φ.eval (fill b) = true)) ^ 2
+        ≤ (φ.leaves : ℝ) * (mu p (B.filter (fun b => φ.eval (fill b) = true)) * mu p A) := by
+      rw [mul_comm (mu p _) (mu p A)]; exact i1
+    have i2' : SnW p A (B.filter (fun b => ¬ φ.eval (fill b) = true)) ^ 2
+        ≤ (ψ.leaves : ℝ) * (mu p (B.filter (fun b => ¬ φ.eval (fill b) = true)) * mu p A) := by
+      rw [mul_comm (mu p _) (mu p A)]; exact i2
+    have := combR _ _ _ _ _ _ _ (SnW_nonneg p hp0 hp1 _ _) (SnW_nonneg p hp0 hp1 _ _)
+      (Nat.cast_nonneg _) (Nat.cast_nonneg _) (mu_nonneg p hp0 hp1 _) (mu_nonneg p hp0 hp1 _)
+      (mu_nonneg p hp0 hp1 A) i1' i2'
+    rw [mul_comm (mu p A)]
+    exact this
+
+/-- A set of restrictions that is closed under fixing one more input (Håstad's filter). -/
+def IsFilter (Δ : Finset (Fin n → Option Bool)) : Prop :=
+  ∀ ρ ∈ Δ, ∀ i, ρ i = none → ∀ u : Bool, Function.update ρ i (some u) ∈ Δ
+
+theorem lit_data (f : (Fin n → Bool) → Bool) (ρ : Fin n → Option Bool) (h : Lc (rf f ρ) = 1) :
+    ∃ i c, ρ i = none ∧ ∀ x, rf f ρ x = (DMFormula.lit i c).eval x := by
+  obtain ⟨i, c, hg⟩ := lit_struct _ h
+  refine ⟨i, c, ?_, hg⟩
+  by_contra hn
+  obtain ⟨b, hb⟩ := Option.ne_none_iff_exists'.mp hn
+  have e := rf_indep f ρ i b true hb (fun _ => false)
+  rw [hg, hg] at e
+  cases c <;> simp [DMFormula.eval] at e
+
+/-- The weight of the restrictions in `Δ` that leave a single literal. -/
+noncomputable def P1 (p : ℝ) (φ : DMFormula n) (Δ : Finset (Fin n → Option Bool)) : ℝ :=
+  ∑ ρ ∈ Δ, W p ρ * (if Lc (rf φ.eval ρ) = 1 then (1 : ℝ) else 0)
+
+/-- Håstad's Lemma 4.1 in its simple form: inside any filter, the restrictions that leave a single
+literal have weight at most `q/2 * sqrt L` times the weight of the filter, `q = 2p/(1-p)`. -/
+theorem litProb (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (φ : DMFormula n)
+    (Δ : Finset (Fin n → Option Bool)) (hΔ : IsFilter Δ) :
+    (1 - p) * P1 p φ Δ ≤ p * Real.sqrt φ.leaves * mu p Δ := by
+  classical
+  set A : Finset (Fin n → Option Bool) := Δ.filter (fun σ => ∀ x, rf φ.eval σ x = false) with hA
+  set B : Finset (Fin n → Option Bool) := Δ.filter (fun σ => ∀ x, rf φ.eval σ x = true) with hB
+  have K := khrW p hp0 hp1 φ A B
+    (fun a ha => (Finset.mem_filter.mp ha).2 (fun _ => true))
+    (fun b hb => (Finset.mem_filter.mp hb).2 (fun _ => true))
+  set G : Fin n → (Fin n → Option Bool) → ℝ := fun i ρ =>
+    if ρ ∈ A ∧ ρ i ≠ none ∧ flipR ρ i ∈ B then W p ρ else 0 with hG
+  have Gnn : ∀ i ρ, 0 ≤ G i ρ := by
+    intro i ρ
+    simp only [hG]
+    split_ifs
+    · exact W_nonneg p hp0 hp1 ρ
+    · exact le_rfl
+  have per : ∀ ρ : Fin n → Option Bool,
+      (1 - p) / 2 * (if ρ ∈ Δ then W p ρ * (if Lc (rf φ.eval ρ) = 1 then (1 : ℝ) else 0) else 0)
+        ≤ p * ∑ i, (if ρ i = none then G i (Function.update ρ i (some false))
+          + G i (Function.update ρ i (some true)) else 0) := by
+    intro ρ
+    have nn : ∀ i ∈ (Finset.univ : Finset (Fin n)), 0 ≤ (if ρ i = none then
+        G i (Function.update ρ i (some false)) + G i (Function.update ρ i (some true)) else 0) := by
+      intro i _
+      split_ifs
+      · exact add_nonneg (Gnn _ _) (Gnn _ _)
+      · exact le_rfl
+    by_cases h : ρ ∈ Δ ∧ Lc (rf φ.eval ρ) = 1
+    · obtain ⟨hρ, hl⟩ := h
+      obtain ⟨i, c, hi, hg⟩ := lit_data φ.eval ρ hl
+      have ea : Function.update ρ i (some (!c)) ∈ A := by
+        refine Finset.mem_filter.mpr ⟨hΔ ρ hρ i hi _, fun x => ?_⟩
+        rw [rf_update _ _ _ _ hi]
+        show rf φ.eval ρ _ = false
+        rw [hg]; cases c <;> simp [DMFormula.eval]
+      have eb : flipR (Function.update ρ i (some (!c))) i ∈ B := by
+        have e : flipR (Function.update ρ i (some (!c))) i = Function.update ρ i (some c) := by
+          simp [flipR]
+        rw [e]
+        refine Finset.mem_filter.mpr ⟨hΔ ρ hρ i hi _, fun x => ?_⟩
+        rw [rf_update _ _ _ _ hi]
+        show rf φ.eval ρ _ = true
+        rw [hg]; cases c <;> simp [DMFormula.eval]
+      have gv : G i (Function.update ρ i (some (!c))) = W p (Function.update ρ i (some (!c))) := by
+        simp only [hG]
+        rw [ifp ⟨ea, by simp, eb⟩]
+      have t1 : W p (Function.update ρ i (some (!c)))
+          ≤ G i (Function.update ρ i (some false)) + G i (Function.update ρ i (some true)) := by
+        rw [← gv]
+        cases c
+        · simp only [Bool.not_false]; linarith [Gnn i (Function.update ρ i (some false))]
+        · simp only [Bool.not_true]; linarith [Gnn i (Function.update ρ i (some true))]
+      have t2 := Finset.single_le_sum nn (Finset.mem_univ i)
+      simp only [hi, ↓reduceIte] at t2
+      have t3 := W_update p ρ i (!c) hi
+      simp only [hρ, hl, ↓reduceIte, mul_one]
+      have : p * W p (Function.update ρ i (some (!c)))
+          ≤ p * ∑ i, (if ρ i = none then G i (Function.update ρ i (some false))
+            + G i (Function.update ρ i (some true)) else 0) :=
+        mul_le_mul_of_nonneg_left (le_trans t1 t2) hp0
+      linarith
+    · have z : (if ρ ∈ Δ then W p ρ * (if Lc (rf φ.eval ρ) = 1 then (1 : ℝ) else 0) else 0) = 0 := by
+        by_cases h1 : ρ ∈ Δ
+        · have h2 : ¬ Lc (rf φ.eval ρ) = 1 := fun h2 => h ⟨h1, h2⟩
+          simp [h1, h2]
+        · simp [h1]
+      rw [z, mul_zero]
+      exact mul_nonneg hp0 (Finset.sum_nonneg nn)
+  have s := Finset.sum_le_sum (fun ρ (_ : ρ ∈ (Finset.univ : Finset (Fin n → Option Bool))) => per ρ)
+  rw [← Finset.mul_sum, ← Finset.mul_sum, Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_comm] at s
+  have r : ∑ i : Fin n, ∑ ρ : Fin n → Option Bool, (if ρ i = none then
+      G i (Function.update ρ i (some false)) + G i (Function.update ρ i (some true)) else 0)
+      ≤ SnW p A B := by
+    unfold SnW
+    refine Finset.sum_le_sum (fun i _ => ?_)
+    rw [reindex i (G i)]
+    refine Finset.sum_le_sum (fun ρ _ => ?_)
+    show (if ρ i = none then 0 else G i ρ) ≤ G i ρ
+    by_cases h : ρ i = none
+    · rw [ifp h]; exact Gnn i ρ
+    · rw [ifn h]
+  have mAB : mu p A + mu p B ≤ mu p Δ := by
+    unfold mu
+    rw [hA, hB, Finset.sum_filter, Finset.sum_filter, ← Finset.sum_add_distrib]
+    refine Finset.sum_le_sum (fun ρ _ => ?_)
+    have w := W_nonneg p hp0 hp1 ρ
+    by_cases h1 : ∀ x, rf φ.eval ρ x = false
+    · have h2 : ¬ ∀ x, rf φ.eval ρ x = true := fun h2 => by
+        have := h1 (fun _ => true); rw [h2] at this; exact absurd this (by simp)
+      rw [ifp h1, ifn h2]; linarith
+    · rw [ifn h1]; split_ifs <;> linarith
+  have nA := mu_nonneg p hp0 hp1 A
+  have nB := mu_nonneg p hp0 hp1 B
+  have nS := SnW_nonneg p hp0 hp1 A B
+  have nL : (0 : ℝ) ≤ φ.leaves := Nat.cast_nonneg _
+  have sq : SnW p A B ≤ Real.sqrt φ.leaves * (mu p Δ / 2) := by
+    have h1 : SnW p A B ^ 2 ≤ (Real.sqrt φ.leaves * (mu p Δ / 2)) ^ 2 := by
+      rw [mul_pow, Real.sq_sqrt nL]
+      have h2 : mu p A * mu p B ≤ (mu p Δ / 2) ^ 2 := by nlinarith [sq_nonneg (mu p A - mu p B)]
+      calc SnW p A B ^ 2 ≤ (φ.leaves : ℝ) * (mu p A * mu p B) := K
+        _ ≤ (φ.leaves : ℝ) * (mu p Δ / 2) ^ 2 := mul_le_mul_of_nonneg_left h2 nL
+    have nD : 0 ≤ mu p Δ := by linarith
+    exact (pow_le_pow_iff_left₀ nS (by positivity) (by norm_num)).mp h1
+  have fin := le_trans s (mul_le_mul_of_nonneg_left (le_trans r sq) hp0)
+  unfold P1
+  linarith
+
+/-! ## Exponent 2 with the depth in place of the logarithm -/
+
+def depth : DMFormula n → ℕ
+  | DMFormula.lit _ _ => 0
+  | DMFormula.and a b => max (depth a) (depth b) + 1
+  | DMFormula.or a b => max (depth a) (depth b) + 1
+
+/-- OR when `b` is true, AND when `b` is false. -/
+def bop (b u v : Bool) : Bool := if b then (u || v) else (u && v)
+
+theorem bop_comm (b u v : Bool) : bop b u v = bop b v u := by
+  cases b <;> cases u <;> cases v <;> rfl
+
+theorem Lc_congr (g g' : (Fin n → Bool) → Bool) (h : ∀ x, g x = g' x) : Lc g = Lc g' := by
+  have : g = g' := funext h
+  rw [this]
+
+theorem Lc_const (g : (Fin n → Bool) → Bool) (b : Bool) (h : ∀ x, g x = b) : Lc g = 0 := by
+  have := Lc_le_cost g (Sum.inl b) (fun x => (h x).symm)
+  simpa using this
+
+theorem Lc_zero_const (g : (Fin n → Bool) → Bool) (r : Res n) (hr : ∀ x, sev r x = g x)
+    (h0 : Lc g = 0) : ∃ b : Bool, ∀ x, g x = b := by
+  rcases Lc_mem g r hr with ⟨_, hc⟩ | ⟨φ, hl, _⟩
+  · exact hc
+  · have := leaves_pos φ; omega
+
+theorem Lc_unary (g : (Fin n → Bool) → Bool) (j : Fin n) (h : Bool → Bool)
+    (hg : ∀ x, g x = h (x j)) : Lc g ≤ 1 := by
+  cases ht : h true <;> cases hf : h false
+  · rw [Lc_const g false (fun x => by rw [hg]; cases e : x j <;> simp [ht, hf])]; omega
+  · have := Lc_le_cost g (Sum.inr (DMFormula.lit j false)) (fun x => by
+      rw [hg]; cases e : x j <;> simp [sev, DMFormula.eval, e, ht, hf])
+    simpa [cost, DMFormula.leaves] using this
+  · have := Lc_le_cost g (Sum.inr (DMFormula.lit j true)) (fun x => by
+      rw [hg]; cases e : x j <;> simp [sev, DMFormula.eval, e, ht, hf])
+    simpa [cost, DMFormula.leaves] using this
+  · rw [Lc_const g true (fun x => by rw [hg]; cases e : x j <;> simp [ht, hf])]; omega
+
+theorem Lc_bop (b : Bool) (f f1 f2 : (Fin n → Bool) → Bool) (r1 r2 : Res n)
+    (h1 : ∀ x, sev r1 x = f1 x) (h2 : ∀ x, sev r2 x = f2 x)
+    (hf : ∀ x, f x = bop b (f1 x) (f2 x)) :
+    Lc f ≤ Lc f1 + Lc f2 ∧ (Lc f1 = 0 → Lc f ≤ Lc f2) ∧ (Lc f2 = 0 → Lc f ≤ Lc f1) := by
+  rcases Lc_mem f1 r1 h1 with ⟨_, b1, hb1⟩ | ⟨φ1, hl1, he1⟩
+  · by_cases e : b1 = b
+    · have : Lc f = 0 := Lc_const f b (fun x => by rw [hf, hb1, e]; cases b <;> simp [bop])
+      omega
+    · have : Lc f = Lc f2 := Lc_congr f f2 (fun x => by
+        rw [hf, hb1]; cases b <;> cases b1 <;> simp_all [bop])
+      omega
+  · have p1 := leaves_pos φ1
+    rcases Lc_mem f2 r2 h2 with ⟨_, b2, hb2⟩ | ⟨φ2, hl2, he2⟩
+    · by_cases e : b2 = b
+      · have : Lc f = 0 := Lc_const f b (fun x => by rw [hf, hb2, e]; cases b <;> simp [bop])
+        omega
+      · have : Lc f = Lc f1 := Lc_congr f f1 (fun x => by
+          rw [hf, hb2]; cases b <;> cases b2 <;> simp_all [bop])
+        omega
+    · have p2 := leaves_pos φ2
+      have h := Lc_le_cost f (Sum.inr (if b then DMFormula.or φ1 φ2 else DMFormula.and φ1 φ2))
+        (fun x => by rw [hf, ← he1, ← he2]; cases b <;> simp [bop, sev, DMFormula.eval])
+      have hw : cost (Sum.inr (if b then DMFormula.or φ1 φ2 else DMFormula.and φ1 φ2) : Res n)
+          = φ1.leaves + φ2.leaves := by
+        cases b <;> simp [cost, DMFormula.leaves]
+      rw [hw] at h
+      omega
+
+set_option linter.unusedVariables false in
+theorem pointwise (L L1 L2 : ℕ) (h : L ≤ L1 + L2) (h1 : L1 = 0 → L ≤ L2) (h2 : L2 = 0 → L ≤ L1) :
+    (if 2 ≤ L then (L : ℝ) else 0) ≤ (if 2 ≤ L1 then (L1 : ℝ) else 0) + (if 2 ≤ L2 then (L2 : ℝ) else 0)
+      + 2 * (if L1 = 1 ∧ 2 ≤ L then (1 : ℝ) else 0) + 2 * (if L2 = 1 ∧ 2 ≤ L then (1 : ℝ) else 0) := by
+  have key : (if 2 ≤ L then L else 0) ≤ (if 2 ≤ L1 then L1 else 0) + (if 2 ≤ L2 then L2 else 0)
+      + 2 * (if L1 = 1 ∧ 2 ≤ L then 1 else 0) + 2 * (if L2 = 1 ∧ 2 ≤ L then 1 else 0) := by
+    split_ifs <;> omega
+  have := (Nat.cast_le (α := ℝ)).mpr key
+  push_cast at this
+  exact this
+
+/-- The weight in `Δ` of the restrictions after which a formula of size at least 2 is left, each
+counted with that size. -/
+noncomputable def M2 (p : ℝ) (φ : DMFormula n) (Δ : Finset (Fin n → Option Bool)) : ℝ :=
+  ∑ ρ ∈ Δ, W p ρ * (if 2 ≤ Lc (rf φ.eval ρ) then (Lc (rf φ.eval ρ) : ℝ) else 0)
+
+theorem swap3 (Δ : Finset (Fin n → Option Bool)) (F : (Fin n → Option Bool) → Fin n → Bool → ℝ) :
+    ∑ ρ ∈ Δ, ∑ i : Fin n, ∑ v : Bool, F ρ i v = ∑ i : Fin n, ∑ v : Bool, ∑ ρ ∈ Δ, F ρ i v := by
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl (fun i _ => Finset.sum_comm)
+
+theorem cost_rs_le (ρ : Fin n → Option Bool) (φ : DMFormula n) : cost (rs ρ φ) ≤ φ.leaves := by
+  induction φ with
+  | lit j c => cases h : ρ j <;> simp [rs, h, cost, DMFormula.leaves]
+  | and a b ih1 ih2 =>
+    have := cost_sand (rs ρ a) (rs ρ b)
+    simp only [rs, DMFormula.leaves]; omega
+  | or a b ih1 ih2 =>
+    have := cost_sor (rs ρ a) (rs ρ b)
+    simp only [rs, DMFormula.leaves]; omega
+
+theorem Lc_rf_le (ρ : Fin n → Option Bool) (φ : DMFormula n) : Lc (rf φ.eval ρ) ≤ φ.leaves :=
+  le_trans (Lc_le_cost _ (rs ρ φ) (sev_rs ρ φ)) (cost_rs_le ρ φ)
+
+/-! ## Håstad's Lemma 6.1: the probability that size at least 2 is left -/
+
+open Classical in
+/-- The restrictions in `Δ` that make `φ` the constant `k`. -/
+noncomputable def Zc (φ : DMFormula n) (Δ : Finset (Fin n → Option Bool)) (k : Bool) :
+    Finset (Fin n → Option Bool) := Δ.filter (fun σ => ∀ x, rf φ.eval σ x = k)
+
+theorem mem_Zc (φ : DMFormula n) (Δ : Finset (Fin n → Option Bool)) (k : Bool)
+    (σ : Fin n → Option Bool) : σ ∈ Zc φ Δ k ↔ σ ∈ Δ ∧ ∀ x, rf φ.eval σ x = k := by
+  unfold Zc
+  exact Finset.mem_filter
+
+theorem Zc_sub (φ : DMFormula n) (Δ : Finset (Fin n → Option Bool)) (k : Bool) : Zc φ Δ k ⊆ Δ :=
+  fun σ h => ((mem_Zc φ Δ k σ).mp h).1
+
+theorem Zc_filter (φ : DMFormula n) (Δ : Finset (Fin n → Option Bool)) (hΔ : IsFilter Δ)
+    (k : Bool) : IsFilter (Zc φ Δ k) := by
+  intro σ hσ i hi u
+  obtain ⟨h1, h2⟩ := (mem_Zc φ Δ k σ).mp hσ
+  refine (mem_Zc φ Δ k _).mpr ⟨hΔ σ h1 i hi u, fun x => ?_⟩
+  rw [rf_update _ _ _ _ hi]
+  exact h2 _
+
+theorem mu_mono (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) {A B : Finset (Fin n → Option Bool)}
+    (h : A ⊆ B) : mu p A ≤ mu p B :=
+  Finset.sum_le_sum_of_subset_of_nonneg h (fun a _ _ => W_nonneg p hp0 hp1 a)
+
+theorem Zc_mass (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (φ : DMFormula n)
+    (Δ : Finset (Fin n → Option Bool)) :
+    mu p (Zc φ Δ false) + mu p (Zc φ Δ true) ≤ mu p Δ := by
+  classical
+  have hd : Disjoint (Zc φ Δ false) (Zc φ Δ true) := by
+    rw [Finset.disjoint_left]
+    intro σ h1 h2
+    have a := ((mem_Zc φ Δ false σ).mp h1).2 (fun _ => true)
+    have b := ((mem_Zc φ Δ true σ).mp h2).2 (fun _ => true)
+    rw [a] at b
+    exact absurd b (by simp)
+  have hu : Zc φ Δ false ∪ Zc φ Δ true ⊆ Δ := Finset.union_subset (Zc_sub φ Δ false) (Zc_sub φ Δ true)
+  have := mu_mono p hp0 hp1 hu
+  unfold mu at this ⊢
+  rw [Finset.sum_union hd] at this
+  exact this
+
+theorem P1_nonneg (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (φ : DMFormula n)
+    (Δ : Finset (Fin n → Option Bool)) : 0 ≤ P1 p φ Δ :=
+  Finset.sum_nonneg (fun ρ _ => mul_nonneg (W_nonneg p hp0 hp1 ρ) (by split_ifs <;> norm_num))
+
+/-- Håstad's Lemma 4.1 in full: the weight of the restrictions in a filter that leave a single
+literal, against the weights of those that leave the constant 0 and the constant 1. -/
+theorem litProbS (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (φ : DMFormula n)
+    (Δ : Finset (Fin n → Option Bool)) (hΔ : IsFilter Δ) :
+    ((1 - p) * P1 p φ Δ) ^ 2 ≤
+      4 * p ^ 2 * φ.leaves * (mu p (Zc φ Δ false) * mu p (Zc φ Δ true)) := by
+  classical
+  set A : Finset (Fin n → Option Bool) := Zc φ Δ false with hA
+  set B : Finset (Fin n → Option Bool) := Zc φ Δ true with hB
+  have K := khrW p hp0 hp1 φ A B
+    (fun a ha => ((mem_Zc φ Δ false a).mp ha).2 (fun _ => true))
+    (fun b hb => ((mem_Zc φ Δ true b).mp hb).2 (fun _ => true))
+  set G : Fin n → (Fin n → Option Bool) → ℝ := fun i ρ =>
+    if ρ ∈ A ∧ ρ i ≠ none ∧ flipR ρ i ∈ B then W p ρ else 0 with hG
+  have Gnn : ∀ i ρ, 0 ≤ G i ρ := by
+    intro i ρ
+    simp only [hG]
+    split_ifs
+    · exact W_nonneg p hp0 hp1 ρ
+    · exact le_rfl
+  have per : ∀ ρ : Fin n → Option Bool,
+      (1 - p) / 2 * (if ρ ∈ Δ then W p ρ * (if Lc (rf φ.eval ρ) = 1 then (1 : ℝ) else 0) else 0)
+        ≤ p * ∑ i, (if ρ i = none then G i (Function.update ρ i (some false))
+          + G i (Function.update ρ i (some true)) else 0) := by
+    intro ρ
+    have nn : ∀ i ∈ (Finset.univ : Finset (Fin n)), 0 ≤ (if ρ i = none then
+        G i (Function.update ρ i (some false)) + G i (Function.update ρ i (some true)) else 0) := by
+      intro i _
+      split_ifs
+      · exact add_nonneg (Gnn _ _) (Gnn _ _)
+      · exact le_rfl
+    by_cases h : ρ ∈ Δ ∧ Lc (rf φ.eval ρ) = 1
+    · obtain ⟨hρ, hl⟩ := h
+      obtain ⟨i, c, hi, hg⟩ := lit_data φ.eval ρ hl
+      have ea : Function.update ρ i (some (!c)) ∈ A := by
+        refine (mem_Zc φ Δ false _).mpr ⟨hΔ ρ hρ i hi _, fun x => ?_⟩
+        rw [rf_update _ _ _ _ hi]
+        show rf φ.eval ρ _ = false
+        rw [hg]; cases c <;> simp [DMFormula.eval]
+      have eb : flipR (Function.update ρ i (some (!c))) i ∈ B := by
+        have e : flipR (Function.update ρ i (some (!c))) i = Function.update ρ i (some c) := by
+          simp [flipR]
+        rw [e]
+        refine (mem_Zc φ Δ true _).mpr ⟨hΔ ρ hρ i hi _, fun x => ?_⟩
+        rw [rf_update _ _ _ _ hi]
+        show rf φ.eval ρ _ = true
+        rw [hg]; cases c <;> simp [DMFormula.eval]
+      have gv : G i (Function.update ρ i (some (!c))) = W p (Function.update ρ i (some (!c))) := by
+        simp only [hG]
+        rw [ifp ⟨ea, by simp, eb⟩]
+      have t1 : W p (Function.update ρ i (some (!c)))
+          ≤ G i (Function.update ρ i (some false)) + G i (Function.update ρ i (some true)) := by
+        rw [← gv]
+        cases c
+        · simp only [Bool.not_false]; linarith [Gnn i (Function.update ρ i (some false))]
+        · simp only [Bool.not_true]; linarith [Gnn i (Function.update ρ i (some true))]
+      have t2 := Finset.single_le_sum nn (Finset.mem_univ i)
+      simp only [hi, ↓reduceIte] at t2
+      have t3 := W_update p ρ i (!c) hi
+      simp only [hρ, hl, ↓reduceIte, mul_one]
+      have : p * W p (Function.update ρ i (some (!c)))
+          ≤ p * ∑ i, (if ρ i = none then G i (Function.update ρ i (some false))
+            + G i (Function.update ρ i (some true)) else 0) :=
+        mul_le_mul_of_nonneg_left (le_trans t1 t2) hp0
+      linarith
+    · have z : (if ρ ∈ Δ then W p ρ * (if Lc (rf φ.eval ρ) = 1 then (1 : ℝ) else 0) else 0) = 0 := by
+        by_cases h1 : ρ ∈ Δ
+        · have h2 : ¬ Lc (rf φ.eval ρ) = 1 := fun h2 => h ⟨h1, h2⟩
+          simp [h1, h2]
+        · simp [h1]
+      rw [z, mul_zero]
+      exact mul_nonneg hp0 (Finset.sum_nonneg nn)
+  have s := Finset.sum_le_sum (fun ρ (_ : ρ ∈ (Finset.univ : Finset (Fin n → Option Bool))) => per ρ)
+  rw [← Finset.mul_sum, ← Finset.mul_sum, Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_comm] at s
+  have r : ∑ i : Fin n, ∑ ρ : Fin n → Option Bool, (if ρ i = none then
+      G i (Function.update ρ i (some false)) + G i (Function.update ρ i (some true)) else 0)
+      ≤ SnW p A B := by
+    unfold SnW
+    refine Finset.sum_le_sum (fun i _ => ?_)
+    rw [reindex i (G i)]
+    refine Finset.sum_le_sum (fun ρ _ => ?_)
+    show (if ρ i = none then 0 else G i ρ) ≤ G i ρ
+    by_cases h : ρ i = none
+    · rw [ifp h]; exact Gnn i ρ
+    · rw [ifn h]
+  have fin := le_trans s (mul_le_mul_of_nonneg_left r hp0)
+  have h1 : (1 - p) * P1 p φ Δ ≤ 2 * p * SnW p A B := by
+    unfold P1
+    linarith
+  have h0 : 0 ≤ (1 - p) * P1 p φ Δ := mul_nonneg (by linarith) (P1_nonneg p hp0 hp1 φ Δ)
+  calc ((1 - p) * P1 p φ Δ) ^ 2 ≤ (2 * p * SnW p A B) ^ 2 := pow_le_pow_left₀ h0 h1 2
+    _ = 4 * p ^ 2 * SnW p A B ^ 2 := by ring
+    _ ≤ 4 * p ^ 2 * ((φ.leaves : ℝ) * (mu p A * mu p B)) :=
+        mul_le_mul_of_nonneg_left K (by positivity)
+    _ = 4 * p ^ 2 * φ.leaves * (mu p A * mu p B) := by ring
+
+set_option linter.unusedSimpArgs false in
+/-- The side estimate, in general form: if inside every filter the part `c` stays non-constant
+with weight at most `t / (1 - p)`, then the restrictions that turn the part `a` into a literal
+while the whole keeps size at least 2 weigh at most `t / (1 - p)` times the weight of those that
+turn `a` into a literal. -/
+theorem sideGen (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hp : p < 1) (b : Bool) (a c : DMFormula n)
+    (t : ℝ) (ht : 0 ≤ t)
+    (Hc : ∀ Δ' : Finset (Fin n → Option Bool), IsFilter Δ' →
+      (1 - p) * ∑ σ ∈ Δ', W p σ * (if 1 ≤ Lc (rf c.eval σ) then (1 : ℝ) else 0) ≤ t * mu p Δ')
+    (Δ : Finset (Fin n → Option Bool)) (hΔ : IsFilter Δ) :
+    (1 - p) * ∑ ρ ∈ Δ, W p ρ * (if Lc (rf a.eval ρ) = 1 ∧
+        2 ≤ Lc (fun x => bop b (rf a.eval ρ x) (rf c.eval ρ x)) then (1 : ℝ) else 0)
+      ≤ t * P1 p a Δ := by
+  classical
+  have t0 : 0 < 1 - p := by linarith
+  set ind2 : (Fin n → Option Bool) → ℝ := fun ρ => if Lc (rf a.eval ρ) = 1 ∧
+      2 ≤ Lc (fun x => bop b (rf a.eval ρ x) (rf c.eval ρ x)) then (1 : ℝ) else 0 with hind2
+  set ind1 : (Fin n → Option Bool) → ℝ := fun σ => if 1 ≤ Lc (rf c.eval σ) then (1 : ℝ) else 0
+    with hind1
+  have i2le : ∀ ρ, ind2 ρ ≤ 1 := fun ρ => by simp only [hind2]; split_ifs <;> norm_num
+  have i2nn : ∀ ρ, 0 ≤ ind2 ρ := fun ρ => by simp only [hind2]; split_ifs <;> norm_num
+  have i1le : ∀ ρ, ind1 ρ ≤ 1 := fun ρ => by simp only [hind1]; split_ifs <;> norm_num
+  have i1nn : ∀ ρ, 0 ≤ ind1 ρ := fun ρ => by simp only [hind1]; split_ifs <;> norm_num
+  set Pr : Fin n → Bool → (Fin n → Option Bool) → Prop := fun i v ρ =>
+    ρ i = none ∧ ∀ x, rf a.eval ρ x = (if x i = v then !b else b) with hPr
+  set Γ : Fin n → Bool → Finset (Fin n → Option Bool) := fun i v => Δ.filter (Pr i v) with hΓ
+  set Δ' : Fin n → Bool → Finset (Fin n → Option Bool) := fun i v =>
+    (Γ i v).image (fun ρ => Function.update ρ i (some v)) with hΔ'
+  have memΓ : ∀ i v ρ, ρ ∈ Γ i v → ρ ∈ Δ ∧ ρ i = none ∧
+      ∀ x, rf a.eval ρ x = (if x i = v then !b else b) := by
+    intro i v ρ h
+    have := Finset.mem_filter.mp h
+    exact ⟨this.1, this.2.1, this.2.2⟩
+  have filt : ∀ i v, IsFilter (Δ' i v) := by
+    intro i v σ hσ j hj u
+    obtain ⟨ρ, hρ, rfl⟩ := Finset.mem_image.mp hσ
+    obtain ⟨hρΔ, hi, hfun⟩ := memΓ i v ρ hρ
+    have hji : j ≠ i := by
+      intro e; subst e; simp at hj
+    have hjn : ρ j = none := by simpa [Function.update_of_ne hji] using hj
+    refine Finset.mem_image.mpr ⟨Function.update ρ j (some u), ?_, ?_⟩
+    · refine Finset.mem_filter.mpr ⟨hΔ ρ hρΔ j hjn u, ?_, fun x => ?_⟩
+      · rw [Function.update_of_ne (Ne.symm hji)]; exact hi
+      · rw [rf_update _ _ _ _ hjn]
+        show rf a.eval ρ _ = _
+        rw [hfun, Function.update_of_ne (Ne.symm hji)]
+    · exact Function.update_comm hji _ _ _
+  have inj : ∀ i v, Set.InjOn (fun ρ : Fin n → Option Bool => Function.update ρ i (some v))
+      (Γ i v : Set (Fin n → Option Bool)) := by
+    intro i v ρ1 h1 ρ2 h2 h
+    have n1 := (memΓ i v ρ1 (Finset.mem_coe.mp h1)).2.1
+    have n2 := (memΓ i v ρ2 (Finset.mem_coe.mp h2)).2.1
+    have e1 : Function.update (Function.update ρ1 i (some v)) i none = ρ1 := by
+      rw [Function.update_idem, ← n1, Function.update_eq_self]
+    have e2 : Function.update (Function.update ρ2 i (some v)) i none = ρ2 := by
+      rw [Function.update_idem, ← n2, Function.update_eq_self]
+    have h' : Function.update ρ1 i (some v) = Function.update ρ2 i (some v) := h
+    rw [← e1, ← e2, h']
+  have N2 : ∀ i v ρ, ρ ∈ Γ i v → ind2 ρ ≤ ind1 (Function.update ρ i (some v)) := by
+    intro i v ρ hρ
+    obtain ⟨hρΔ, hi, hfun⟩ := memΓ i v ρ hρ
+    by_cases h1 : 1 ≤ Lc (rf c.eval (Function.update ρ i (some v)))
+    · simp only [hind1, h1, ↓reduceIte]; exact i2le ρ
+    · have h0 : Lc (rf c.eval (Function.update ρ i (some v))) = 0 := by omega
+      obtain ⟨k, hk⟩ := Lc_zero_const _ (rs _ c) (sev_rs _ c) h0
+      have un := Lc_unary (fun x => bop b (rf a.eval ρ x) (rf c.eval ρ x)) i
+        (fun w => if w = v then bop b (!b) k else b) (fun x => by
+          show bop b (rf a.eval ρ x) (rf c.eval ρ x) = _
+          by_cases hx : x i = v
+          · have e : rf c.eval ρ x = k := by
+              have := hk x
+              rw [rf_update _ _ _ _ hi] at this
+              have this' : rf c.eval ρ (Function.update x i v) = k := this
+              have e2 : Function.update x i v = x := by rw [← hx, Function.update_eq_self]
+              rw [e2] at this'
+              exact this'
+            rw [hfun, e]; simp [hx]
+          · rw [hfun]; simp only [hx, ↓reduceIte]; cases b <;> simp [bop])
+      have : ind2 ρ = 0 := by
+        simp only [hind2]
+        rw [ifn]
+        rintro ⟨_, h2⟩
+        omega
+      rw [this]; exact i1nn _
+  have S3 : ∀ i v, (1 - p) / 2 * ∑ ρ ∈ Γ i v, W p ρ * ind2 ρ
+      ≤ p * ∑ σ ∈ Δ' i v, W p σ * ind1 σ := by
+    intro i v
+    rw [Finset.sum_image (inj i v), Finset.mul_sum, Finset.mul_sum]
+    refine Finset.sum_le_sum (fun ρ hρ => ?_)
+    obtain ⟨hρΔ, hi, hfun⟩ := memΓ i v ρ hρ
+    have wu := W_update p ρ i v hi
+    have i12 := N2 i v ρ hρ
+    have w0 := W_nonneg p hp0 hp1 (Function.update ρ i (some v))
+    calc (1 - p) / 2 * (W p ρ * ind2 ρ)
+        = p * W p (Function.update ρ i (some v)) * ind2 ρ := by rw [← wu]; ring
+      _ ≤ p * W p (Function.update ρ i (some v)) * ind1 (Function.update ρ i (some v)) :=
+          mul_le_mul_of_nonneg_left i12 (mul_nonneg hp0 w0)
+      _ = p * (W p (Function.update ρ i (some v)) * ind1 (Function.update ρ i (some v))) := by
+          ring
+  have Smu : ∀ i v, (1 - p) / 2 * mu p (Γ i v) = p * mu p (Δ' i v) := by
+    intro i v
+    unfold mu
+    rw [Finset.sum_image (inj i v), Finset.mul_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl (fun ρ hρ => ?_)
+    have wu := W_update p ρ i v (memΓ i v ρ hρ).2.1
+    rw [← wu]; ring
+  have N1 : ∀ i v, (1 - p) * ∑ σ ∈ Δ' i v, W p σ * ind1 σ ≤ t * mu p (Δ' i v) :=
+    fun i v => Hc (Δ' i v) (filt i v)
+  have N5 : ∀ i v, (1 - p) * ∑ ρ ∈ Γ i v, W p ρ * ind2 ρ ≤ t * mu p (Γ i v) := by
+    intro i v
+    have a1 := S3 i v
+    have a2 := N1 i v
+    have a3 := Smu i v
+    have h2 : 0 < (1 - p) / 2 := by linarith
+    have e : (1 - p) / 2 * ((1 - p) * ∑ ρ ∈ Γ i v, W p ρ * ind2 ρ)
+        ≤ (1 - p) / 2 * (t * mu p (Γ i v)) := by
+      calc (1 - p) / 2 * ((1 - p) * ∑ ρ ∈ Γ i v, W p ρ * ind2 ρ)
+          = (1 - p) * ((1 - p) / 2 * ∑ ρ ∈ Γ i v, W p ρ * ind2 ρ) := by ring
+        _ ≤ (1 - p) * (p * ∑ σ ∈ Δ' i v, W p σ * ind1 σ) :=
+            mul_le_mul_of_nonneg_left a1 t0.le
+        _ = p * ((1 - p) * ∑ σ ∈ Δ' i v, W p σ * ind1 σ) := by ring
+        _ ≤ p * (t * mu p (Δ' i v)) := mul_le_mul_of_nonneg_left a2 hp0
+        _ = t * (p * mu p (Δ' i v)) := by ring
+        _ = (1 - p) / 2 * (t * mu p (Γ i v)) := by rw [← a3]; ring
+    exact le_of_mul_le_mul_left e h2
+  have cov1 : ∀ ρ, ind2 ρ ≤ ∑ i : Fin n, ∑ v : Bool, (if Pr i v ρ then ind2 ρ else 0) := by
+    intro ρ
+    have nn : ∀ i ∈ (Finset.univ : Finset (Fin n)),
+        0 ≤ ∑ v : Bool, (if Pr i v ρ then ind2 ρ else 0) := fun i _ =>
+      Finset.sum_nonneg (fun v _ => by split_ifs; exact i2nn ρ; exact le_rfl)
+    by_cases h : Lc (rf a.eval ρ) = 1 ∧ 2 ≤ Lc (fun x => bop b (rf a.eval ρ x) (rf c.eval ρ x))
+    · obtain ⟨i, cc, hi, hg⟩ := lit_data a.eval ρ h.1
+      have hP : Pr i (if cc then !b else b) ρ := by
+        refine ⟨hi, fun x => ?_⟩
+        rw [hg]
+        cases cc <;> cases b <;> cases hx : x i <;> simp [DMFormula.eval, hx]
+      have t1 := Finset.single_le_sum nn (Finset.mem_univ i)
+      have nn2 : ∀ v ∈ (Finset.univ : Finset Bool), 0 ≤ (if Pr i v ρ then ind2 ρ else 0) :=
+        fun v _ => by split_ifs; exact i2nn ρ; exact le_rfl
+      have t2 := Finset.single_le_sum nn2 (Finset.mem_univ (if cc then !b else b))
+      rw [ifp hP] at t2
+      exact le_trans t2 t1
+    · have : ind2 ρ = 0 := by simp only [hind2]; rw [ifn h]
+      rw [this]
+      exact Finset.sum_nonneg (fun i _ => Finset.sum_nonneg (fun v _ => by split_ifs <;> exact le_rfl))
+  have cov2 : ∀ ρ, ∑ i : Fin n, ∑ v : Bool, (if Pr i v ρ then (1 : ℝ) else 0)
+      ≤ (if Lc (rf a.eval ρ) = 1 then (1 : ℝ) else 0) := by
+    intro ρ
+    by_cases hex : ∃ i v, Pr i v ρ
+    · obtain ⟨i0, v0, h0⟩ := hex
+      have uniq : ∀ i v, Pr i v ρ → i = i0 ∧ v = v0 := by
+        intro i v h
+        have e : ∀ x : Fin n → Bool, (if x i = v then !b else b) = (if x i0 = v0 then !b else b) :=
+          fun x => by rw [← h.2 x, ← h0.2 x]
+        have hi : i = i0 := by
+          by_contra hne
+          have := e (Function.update (fun _ => v) i0 (!v0))
+          simp [Function.update_of_ne hne] at this
+        subst hi
+        refine ⟨rfl, ?_⟩
+        have := e (fun _ => v)
+        simp only [↓reduceIte] at this
+        by_contra hv
+        rw [ifn hv] at this
+        cases b <;> simp at this
+      have hL : Lc (rf a.eval ρ) = 1 := by
+        have u1 := Lc_unary (rf a.eval ρ) i0 (fun w => if w = v0 then !b else b) h0.2
+        have u2 : Lc (rf a.eval ρ) ≠ 0 := by
+          intro hz
+          obtain ⟨k, hk⟩ := Lc_zero_const _ (rs ρ a) (sev_rs ρ a) hz
+          have x1 := h0.2 (fun _ => v0)
+          have x2 := h0.2 (fun _ => !v0)
+          rw [hk] at x1 x2
+          simp at x1 x2
+          rw [x1] at x2
+          cases b <;> cases v0 <;> simp at x2
+        omega
+      rw [ifp hL]
+      have le1 : ∀ i v, (if Pr i v ρ then (1 : ℝ) else 0)
+          ≤ (if i = i0 then (if v = v0 then (1 : ℝ) else 0) else 0) := by
+        intro i v
+        by_cases h : Pr i v ρ
+        · obtain ⟨e1, e2⟩ := uniq i v h
+          rw [ifp h, ifp e1, ifp e2]
+        · rw [ifn h]; split_ifs <;> norm_num
+      calc ∑ i : Fin n, ∑ v : Bool, (if Pr i v ρ then (1 : ℝ) else 0)
+          ≤ ∑ i : Fin n, ∑ v : Bool, (if i = i0 then (if v = v0 then (1 : ℝ) else 0) else 0) :=
+            Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun v _ => le1 i v))
+        _ = 1 := by simp
+    · push Not at hex
+      have : ∑ i : Fin n, ∑ v : Bool, (if Pr i v ρ then (1 : ℝ) else 0) = 0 :=
+        Finset.sum_eq_zero (fun i _ => Finset.sum_eq_zero (fun v _ => ifn (hex i v)))
+      rw [this]; split_ifs <;> norm_num
+  have X1 : ∑ ρ ∈ Δ, W p ρ * ind2 ρ ≤ ∑ i : Fin n, ∑ v : Bool, ∑ ρ ∈ Γ i v, W p ρ * ind2 ρ := by
+    calc ∑ ρ ∈ Δ, W p ρ * ind2 ρ
+        ≤ ∑ ρ ∈ Δ, ∑ i : Fin n, ∑ v : Bool, (if Pr i v ρ then W p ρ * ind2 ρ else 0) := by
+          refine Finset.sum_le_sum (fun ρ _ => ?_)
+          have := mul_le_mul_of_nonneg_left (cov1 ρ) (W_nonneg p hp0 hp1 ρ)
+          rw [Finset.mul_sum] at this
+          refine le_trans this (le_of_eq ?_)
+          refine Finset.sum_congr rfl (fun i _ => ?_)
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl (fun v _ => ?_)
+          split_ifs <;> simp
+      _ = ∑ i : Fin n, ∑ v : Bool, ∑ ρ ∈ Γ i v, W p ρ * ind2 ρ := by
+          rw [swap3]
+          refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun v _ => ?_))
+          rw [hΓ, Finset.sum_filter]
+  have X2 : ∑ i : Fin n, ∑ v : Bool, mu p (Γ i v) ≤ P1 p a Δ := by
+    unfold P1
+    have e : ∑ i : Fin n, ∑ v : Bool, mu p (Γ i v)
+        = ∑ ρ ∈ Δ, ∑ i : Fin n, ∑ v : Bool, (if Pr i v ρ then W p ρ else 0) := by
+      rw [swap3]
+      refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun v _ => ?_))
+      unfold mu
+      rw [hΓ, Finset.sum_filter]
+    rw [e]
+    refine Finset.sum_le_sum (fun ρ _ => ?_)
+    have := mul_le_mul_of_nonneg_left (cov2 ρ) (W_nonneg p hp0 hp1 ρ)
+    rw [Finset.mul_sum] at this
+    refine le_trans (le_of_eq ?_) this
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl (fun v _ => ?_)
+    split_ifs <;> simp
+  calc (1 - p) * ∑ ρ ∈ Δ, W p ρ * ind2 ρ
+      ≤ (1 - p) * ∑ i : Fin n, ∑ v : Bool, ∑ ρ ∈ Γ i v, W p ρ * ind2 ρ :=
+        mul_le_mul_of_nonneg_left X1 t0.le
+    _ = ∑ i : Fin n, ∑ v : Bool, (1 - p) * ∑ ρ ∈ Γ i v, W p ρ * ind2 ρ := by
+        rw [Finset.mul_sum]
+        exact Finset.sum_congr rfl (fun i _ => by rw [Finset.mul_sum])
+    _ ≤ ∑ i : Fin n, ∑ v : Bool, t * mu p (Γ i v) :=
+        Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun v _ => N5 i v))
+    _ = t * ∑ i : Fin n, ∑ v : Bool, mu p (Γ i v) := by
+        rw [Finset.mul_sum]
+        exact Finset.sum_congr rfl (fun i _ => by rw [Finset.mul_sum])
+    _ ≤ t * P1 p a Δ := mul_le_mul_of_nonneg_left X2 ht
+
+/-- The weight of the restrictions in `Δ` that leave a function of size at least 2. -/
+noncomputable def N2 (p : ℝ) (φ : DMFormula n) (Δ : Finset (Fin n → Option Bool)) : ℝ :=
+  ∑ ρ ∈ Δ, W p ρ * (if 2 ≤ Lc (rf φ.eval ρ) then (1 : ℝ) else 0)
+
+theorem N2_nonneg (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (φ : DMFormula n)
+    (Δ : Finset (Fin n → Option Bool)) : 0 ≤ N2 p φ Δ :=
+  Finset.sum_nonneg (fun ρ _ => mul_nonneg (W_nonneg p hp0 hp1 ρ) (by split_ifs <;> norm_num))
+
+/-- Inside any filter, a part that obeys the bound of Lemma 6.1 stays non-constant with weight
+at most `q sqrt L`, `q = 2p / (1 - p)`. -/
+theorem nc_bound (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hp : p < 1) (c : DMFormula n) (s2 : ℝ)
+    (hq : 4 * p * (Real.sqrt c.leaves * s2) ≤ 1 - p)
+    (IH : ∀ Δ' : Finset (Fin n → Option Bool), IsFilter Δ' →
+      (1 - p) ^ 2 * N2 p c Δ' ≤ 4 * p ^ 2 * c.leaves * s2 * mu p Δ')
+    (Δ' : Finset (Fin n → Option Bool)) (hΔ' : IsFilter Δ') :
+    (1 - p) * ∑ σ ∈ Δ', W p σ * (if 1 ≤ Lc (rf c.eval σ) then (1 : ℝ) else 0)
+      ≤ 2 * p * Real.sqrt c.leaves * mu p Δ' := by
+  have t0 : 0 < 1 - p := by linarith
+  have nμ := mu_nonneg p hp0 hp1 Δ'
+  have hP := litProb p hp0 hp1 c Δ' hΔ'
+  have hM := IH Δ' hΔ'
+  have split : ∑ σ ∈ Δ', W p σ * (if 1 ≤ Lc (rf c.eval σ) then (1 : ℝ) else 0)
+      = P1 p c Δ' + N2 p c Δ' := by
+    unfold P1 N2
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl (fun σ _ => ?_)
+    by_cases h2 : 2 ≤ Lc (rf c.eval σ)
+    · have h1 : 1 ≤ Lc (rf c.eval σ) := by omega
+      have hne : ¬ Lc (rf c.eval σ) = 1 := by omega
+      rw [ifp h1, ifp h2, ifn hne]; ring
+    · by_cases h1 : Lc (rf c.eval σ) = 1
+      · have : 1 ≤ Lc (rf c.eval σ) := by omega
+        rw [ifp this, ifn h2, ifp h1]; ring
+      · have : ¬ 1 ≤ Lc (rf c.eval σ) := by omega
+        rw [ifn this, ifn h2, ifn h1]; ring
+  rw [split]
+  set Y : ℝ := Real.sqrt c.leaves with hY
+  have nY : 0 ≤ Y := Real.sqrt_nonneg _
+  have Ysq : (c.leaves : ℝ) = Y * Y := by
+    rw [hY, Real.mul_self_sqrt (Nat.cast_nonneg _)]
+  have a1 : (1 - p) * ((1 - p) * P1 p c Δ') ≤ (1 - p) * (p * Y * mu p Δ') :=
+    mul_le_mul_of_nonneg_left hP t0.le
+  have a2 : 4 * p ^ 2 * (c.leaves : ℝ) * s2 * mu p Δ' ≤ (1 - p) * (p * Y * mu p Δ') := by
+    have h3 : 4 * p * (Y * s2) * (p * Y * mu p Δ') ≤ (1 - p) * (p * Y * mu p Δ') :=
+      mul_le_mul_of_nonneg_right hq (by positivity)
+    have e : 4 * p ^ 2 * (c.leaves : ℝ) * s2 * mu p Δ' = 4 * p * (Y * s2) * (p * Y * mu p Δ') := by
+      rw [Ysq]; ring
+    rw [e]; exact h3
+  have e1 : (1 - p) * ((1 - p) * (P1 p c Δ' + N2 p c Δ'))
+      ≤ (1 - p) * (2 * p * Y * mu p Δ') := by
+    have e2 : (1 - p) * ((1 - p) * (P1 p c Δ' + N2 p c Δ'))
+        = (1 - p) * ((1 - p) * P1 p c Δ') + (1 - p) ^ 2 * N2 p c Δ' := by ring
+    rw [e2]
+    linarith
+  exact le_of_mul_le_mul_left e1 t0
+
+/-- The arithmetic of the induction step. -/
+theorem combine (L1 L2 s s1 s2 M mb mn E : ℝ) (hL1 : 0 ≤ L1) (hL2 : 0 ≤ L2) (hs1 : 0 ≤ s1)
+    (hs2 : 0 ≤ s2) (h1s : s1 ≤ s) (h2s : s2 ≤ s) (hmb : 0 ≤ mb) (hmn : 0 ≤ mn)
+    (hsum : mb + mn ≤ M) (hE0 : 0 ≤ E) (hE : E ^ 2 ≤ L1 * L2 * (mb * mn))
+    (hcase : (L1 = 1 ∧ L2 = 1 ∧ s1 = 0 ∧ s2 = 0 ∧ 1 ≤ s) ∨ 1 ≤ 4 * s2 * (s - s1)) :
+    L1 * s1 * M + E + L2 * s2 * mn ≤ (L1 + L2) * s * M := by
+  have hM : 0 ≤ M := by linarith
+  rcases hcase with ⟨e1, e2, e3, e4, hs⟩ | h4
+  · subst e1 e2 e3 e4
+    have h1 : E ^ 2 ≤ (M / 2) ^ 2 := by nlinarith [sq_nonneg (mb - mn)]
+    have h2 : E ≤ M / 2 := (pow_le_pow_iff_left₀ hE0 (by positivity) (by norm_num)).mp h1
+    have h3 : M ≤ s * M := by nlinarith
+    linarith
+  · have hθ : 0 ≤ s - s1 := by linarith
+    have hu : 0 ≤ M - mn := by linarith
+    have hX : 0 ≤ L2 * s2 * (M - mn) := by positivity
+    have hY : 0 ≤ L1 * (s - s1) * M := by positivity
+    have ha : mb * mn ≤ (M - mn) * M := mul_le_mul (by linarith) (by linarith) hmn hu
+    have hb : L1 * L2 * (mb * mn) ≤ L1 * L2 * ((M - mn) * M) :=
+      mul_le_mul_of_nonneg_left ha (mul_nonneg hL1 hL2)
+    have hc : L1 * L2 * ((M - mn) * M) ≤ (4 * s2 * (s - s1)) * (L1 * L2 * ((M - mn) * M)) :=
+      le_mul_of_one_le_left (by positivity) h4
+    have hd : (4 * s2 * (s - s1)) * (L1 * L2 * ((M - mn) * M))
+        = 4 * (L2 * s2 * (M - mn)) * (L1 * (s - s1) * M) := by ring
+    have he : 4 * (L2 * s2 * (M - mn)) * (L1 * (s - s1) * M)
+        ≤ (L2 * s2 * (M - mn) + L1 * (s - s1) * M) ^ 2 := by
+      nlinarith [sq_nonneg (L2 * s2 * (M - mn) - L1 * (s - s1) * M)]
+    have hE2 : E ^ 2 ≤ (L2 * s2 * (M - mn) + L1 * (s - s1) * M) ^ 2 := by linarith
+    have hE3 : E ≤ L2 * s2 * (M - mn) + L1 * (s - s1) * M :=
+      (pow_le_pow_iff_left₀ hE0 (by positivity) (by norm_num)).mp hE2
+    have hf : L2 * s2 * M ≤ L2 * s * M :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h2s hL2) hM
+    linarith
+
+/-- The induction step of Lemma 6.1 for a gate, the first part being the smaller one. -/
+theorem step61 (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hp : p < 1) (b : Bool) (φ a c : DMFormula n)
+    (hφ : ∀ x, φ.eval x = bop b (a.eval x) (c.eval x))
+    (s s1 s2 : ℝ) (hs1 : 0 ≤ s1) (hs2 : 0 ≤ s2) (h1s : s1 ≤ s) (h2s : s2 ≤ s)
+    (hcase : (a.leaves = 1 ∧ c.leaves = 1 ∧ s1 = 0 ∧ s2 = 0 ∧ 1 ≤ s) ∨ 1 ≤ 4 * s2 * (s - s1))
+    (hq : 4 * p * (Real.sqrt c.leaves * s2) ≤ 1 - p)
+    (IHa : ∀ Δ' : Finset (Fin n → Option Bool), IsFilter Δ' →
+      (1 - p) ^ 2 * N2 p a Δ' ≤ 4 * p ^ 2 * a.leaves * s1 * mu p Δ')
+    (IHc : ∀ Δ' : Finset (Fin n → Option Bool), IsFilter Δ' →
+      (1 - p) ^ 2 * N2 p c Δ' ≤ 4 * p ^ 2 * c.leaves * s2 * mu p Δ')
+    (Δ : Finset (Fin n → Option Bool)) (hΔ : IsFilter Δ) :
+    (1 - p) ^ 2 * N2 p φ Δ ≤ 4 * p ^ 2 * ((a.leaves : ℝ) + c.leaves) * s * mu p Δ := by
+  classical
+  have t0 : 0 < 1 - p := by linarith
+  have nμ := mu_nonneg p hp0 hp1 Δ
+  set Z : Finset (Fin n → Option Bool) := Zc a Δ (!b) with hZ
+  set side : ℝ := ∑ ρ ∈ Δ, W p ρ * (if Lc (rf a.eval ρ) = 1 ∧
+        2 ≤ Lc (fun x => bop b (rf a.eval ρ x) (rf c.eval ρ x)) then (1 : ℝ) else 0) with hside
+  have eL : ∀ ρ, Lc (rf φ.eval ρ) = Lc (fun x => bop b (rf a.eval ρ x) (rf c.eval ρ x)) :=
+    fun ρ => Lc_congr _ _ (fun x => hφ _)
+  have per : ∀ ρ ∈ Δ, W p ρ * (if 2 ≤ Lc (rf φ.eval ρ) then (1 : ℝ) else 0)
+      ≤ W p ρ * (if 2 ≤ Lc (rf a.eval ρ) then (1 : ℝ) else 0)
+        + W p ρ * (if Lc (rf a.eval ρ) = 1 ∧
+          2 ≤ Lc (fun x => bop b (rf a.eval ρ x) (rf c.eval ρ x)) then (1 : ℝ) else 0)
+        + (if ρ ∈ Z then W p ρ * (if 2 ≤ Lc (rf c.eval ρ) then (1 : ℝ) else 0) else 0) := by
+    intro ρ hρ
+    have w := W_nonneg p hp0 hp1 ρ
+    have n1 : 0 ≤ W p ρ * (if 2 ≤ Lc (rf a.eval ρ) then (1 : ℝ) else 0) :=
+      mul_nonneg w (by split_ifs <;> norm_num)
+    have n2 : 0 ≤ W p ρ * (if Lc (rf a.eval ρ) = 1 ∧
+          2 ≤ Lc (fun x => bop b (rf a.eval ρ x) (rf c.eval ρ x)) then (1 : ℝ) else 0) :=
+      mul_nonneg w (by split_ifs <;> norm_num)
+    have n3 : 0 ≤ (if ρ ∈ Z then W p ρ * (if 2 ≤ Lc (rf c.eval ρ) then (1 : ℝ) else 0) else 0) := by
+      split_ifs <;> first | exact le_rfl | (simp only [mul_one, mul_zero]; first | exact w | exact le_rfl)
+    by_cases h2 : 2 ≤ Lc (rf φ.eval ρ)
+    · rw [ifp h2, mul_one]
+      by_cases ha2 : 2 ≤ Lc (rf a.eval ρ)
+      · rw [ifp ha2, mul_one]; linarith
+      · by_cases ha1 : Lc (rf a.eval ρ) = 1
+        · have hc2 : Lc (rf a.eval ρ) = 1 ∧
+              2 ≤ Lc (fun x => bop b (rf a.eval ρ x) (rf c.eval ρ x)) := ⟨ha1, by rw [← eL]; exact h2⟩
+          rw [ifp hc2, mul_one]; linarith
+        · have ha0 : Lc (rf a.eval ρ) = 0 := by omega
+          obtain ⟨k, hk⟩ := Lc_zero_const _ (rs ρ a) (sev_rs ρ a) ha0
+          have hB := Lc_bop b (fun x => bop b (rf a.eval ρ x) (rf c.eval ρ x)) (rf a.eval ρ)
+            (rf c.eval ρ) (rs ρ a) (rs ρ c) (sev_rs ρ a) (sev_rs ρ c) (fun x => rfl)
+          have hc2 : 2 ≤ Lc (rf c.eval ρ) := by
+            have := hB.2.1 ha0
+            rw [← eL] at this
+            omega
+          have hkb : k = !b := by
+            by_contra hne
+            have hkb' : k = b := by cases k <;> cases b <;> simp at hne ⊢
+            have : Lc (fun x => bop b (rf a.eval ρ x) (rf c.eval ρ x)) = 0 :=
+              Lc_const _ b (fun x => by
+                show bop b (rf a.eval ρ x) (rf c.eval ρ x) = b
+                rw [hk, hkb']; cases b <;> simp [bop])
+            rw [← eL] at this
+            omega
+          have hZm : ρ ∈ Z := (mem_Zc a Δ (!b) ρ).mpr ⟨hρ, fun x => by rw [hk, hkb]⟩
+          rw [ifp hZm, ifp hc2, mul_one]; linarith
+    · rw [ifn h2, mul_zero]; linarith
+  have hsum : N2 p φ Δ ≤ N2 p a Δ + side + N2 p c Z := by
+    have h := Finset.sum_le_sum per
+    rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_ite_mem,
+      Finset.inter_eq_right.mpr (Zc_sub a Δ (!b))] at h
+    exact h
+  have hA := IHa Δ hΔ
+  have hC := IHc Z (Zc_filter a Δ hΔ (!b))
+  have nY : 0 ≤ Real.sqrt c.leaves := Real.sqrt_nonneg _
+  have hS := sideGen p hp0 hp1 hp b a c (2 * p * Real.sqrt c.leaves) (by positivity)
+    (fun Δ' hΔ' => nc_bound p hp0 hp1 hp c s2 hq IHc Δ' hΔ') Δ hΔ
+  have hLit := litProbS p hp0 hp1 a Δ hΔ
+  have nf := mu_nonneg p hp0 hp1 (Zc a Δ false)
+  have nt := mu_nonneg p hp0 hp1 (Zc a Δ true)
+  have hmass := Zc_mass p hp0 hp1 a Δ
+  set R : ℝ := Real.sqrt ((a.leaves : ℝ) * (mu p (Zc a Δ false) * mu p (Zc a Δ true))) with hR
+  have nR : 0 ≤ R := Real.sqrt_nonneg _
+  have Rsq : R ^ 2 = (a.leaves : ℝ) * (mu p (Zc a Δ false) * mu p (Zc a Δ true)) :=
+    Real.sq_sqrt (by positivity)
+  have hP1 : (1 - p) * P1 p a Δ ≤ 2 * p * R := by
+    have h1 : ((1 - p) * P1 p a Δ) ^ 2 ≤ (2 * p * R) ^ 2 := by
+      have e : (2 * p * R) ^ 2 = (2 * p) ^ 2 * R ^ 2 := by ring
+      rw [e, Rsq]
+      calc ((1 - p) * P1 p a Δ) ^ 2
+          ≤ 4 * p ^ 2 * a.leaves * (mu p (Zc a Δ false) * mu p (Zc a Δ true)) := hLit
+        _ = (2 * p) ^ 2 * ((a.leaves : ℝ) * (mu p (Zc a Δ false) * mu p (Zc a Δ true))) := by ring
+    exact (pow_le_pow_iff_left₀ (mul_nonneg t0.le (P1_nonneg p hp0 hp1 a Δ)) (by positivity)
+      (by norm_num)).mp h1
+  have hside2 : (1 - p) ^ 2 * side ≤ 4 * p ^ 2 * (Real.sqrt c.leaves * R) := by
+    calc (1 - p) ^ 2 * side = (1 - p) * ((1 - p) * side) := by ring
+      _ ≤ (1 - p) * (2 * p * Real.sqrt c.leaves * P1 p a Δ) := mul_le_mul_of_nonneg_left hS t0.le
+      _ = 2 * p * Real.sqrt c.leaves * ((1 - p) * P1 p a Δ) := by ring
+      _ ≤ 2 * p * Real.sqrt c.leaves * (2 * p * R) := mul_le_mul_of_nonneg_left hP1 (by positivity)
+      _ = 4 * p ^ 2 * (Real.sqrt c.leaves * R) := by ring
+  have hE : (Real.sqrt c.leaves * R) ^ 2
+      = (a.leaves : ℝ) * c.leaves * (mu p (Zc a Δ b) * mu p (Zc a Δ (!b))) := by
+    rw [mul_pow, Rsq, Real.sq_sqrt (Nat.cast_nonneg _)]
+    cases b <;> simp <;> ring
+  have hmass' : mu p (Zc a Δ b) + mu p (Zc a Δ (!b)) ≤ mu p Δ := by
+    cases b
+    · simpa using hmass
+    · simpa [add_comm] using hmass
+  have key := combine (a.leaves : ℝ) c.leaves s s1 s2 (mu p Δ) (mu p (Zc a Δ b))
+    (mu p (Zc a Δ (!b))) (Real.sqrt c.leaves * R) (Nat.cast_nonneg _) (Nat.cast_nonneg _) hs1 hs2
+    h1s h2s (mu_nonneg p hp0 hp1 _) (mu_nonneg p hp0 hp1 _) hmass' (by positivity) (le_of_eq hE)
+    (by
+      rcases hcase with ⟨e1, e2, e3, e4, e5⟩ | h
+      · left
+        refine ⟨by rw [e1]; norm_num, by rw [e2]; norm_num, e3, e4, e5⟩
+      · right; exact h)
+  have np : 0 ≤ 4 * p ^ 2 := by positivity
+  calc (1 - p) ^ 2 * N2 p φ Δ ≤ (1 - p) ^ 2 * (N2 p a Δ + side + N2 p c Z) :=
+        mul_le_mul_of_nonneg_left hsum (by positivity)
+    _ = (1 - p) ^ 2 * N2 p a Δ + (1 - p) ^ 2 * side + (1 - p) ^ 2 * N2 p c Z := by ring
+    _ ≤ 4 * p ^ 2 * a.leaves * s1 * mu p Δ + 4 * p ^ 2 * (Real.sqrt c.leaves * R)
+          + 4 * p ^ 2 * c.leaves * s2 * mu p Z := by linarith
+    _ = 4 * p ^ 2 * ((a.leaves : ℝ) * s1 * mu p Δ + Real.sqrt c.leaves * R
+          + c.leaves * s2 * mu p (Zc a Δ (!b))) := by ring
+    _ ≤ 4 * p ^ 2 * (((a.leaves : ℝ) + c.leaves) * s * mu p Δ) :=
+        mul_le_mul_of_nonneg_left key np
+    _ = 4 * p ^ 2 * ((a.leaves : ℝ) + c.leaves) * s * mu p Δ := by ring
+
+/-- `sqrt (log₂ L)`. -/
+noncomputable def sl (L : ℕ) : ℝ := Real.sqrt (Real.logb 2 L)
+
+theorem sl_nonneg (L : ℕ) : 0 ≤ sl L := Real.sqrt_nonneg _
+
+theorem sl_one : sl (1 : ℕ) = 0 := by
+  simp [sl]
+
+theorem sl_two : sl (2 : ℕ) = 1 := by
+  simp [sl]
+
+theorem sl_mono (m k : ℕ) (hm : 1 ≤ m) (hmk : m ≤ k) : sl m ≤ sl k := by
+  unfold sl
+  apply Real.sqrt_le_sqrt
+  apply Real.logb_le_logb_of_le (by norm_num)
+  · exact_mod_cast hm
+  · exact_mod_cast hmk
+
+theorem sl_sq (L : ℕ) (hL : 1 ≤ L) : sl L ^ 2 = Real.logb 2 L := by
+  unfold sl
+  apply Real.sq_sqrt
+  apply Real.logb_nonneg (by norm_num)
+  exact_mod_cast hL
+
+/-- The calculus of Lemma 6.1, in the form the step needs. -/
+theorem sl_gap (L1 L2 : ℕ) (h1 : 1 ≤ L1) (h12 : L1 ≤ L2) (h2 : 2 ≤ L2) :
+    1 ≤ 4 * sl L2 * (sl (L1 + L2) - sl L1) := by
+  have hx1 : Real.logb 2 (L1 : ℝ) + 1 ≤ Real.logb 2 ((L1 + L2 : ℕ) : ℝ) := by
+    have e : Real.logb 2 ((2 : ℝ) * L1) = 1 + Real.logb 2 (L1 : ℝ) := by
+      rw [Real.logb_mul (by norm_num) (by
+        have : (0 : ℝ) < L1 := by exact_mod_cast h1
+        exact this.ne')]
+      simp
+    have h : Real.logb 2 ((2 : ℝ) * L1) ≤ Real.logb 2 ((L1 + L2 : ℕ) : ℝ) := by
+      apply Real.logb_le_logb_of_le (by norm_num)
+      · have : (0 : ℝ) < L1 := by exact_mod_cast h1
+        linarith
+      · have : ((2 * L1 : ℕ) : ℝ) ≤ ((L1 + L2 : ℕ) : ℝ) := by exact_mod_cast (by omega : 2 * L1 ≤ L1 + L2)
+        push_cast at this ⊢
+        linarith
+    linarith
+  have hx2 : Real.logb 2 ((L1 + L2 : ℕ) : ℝ) ≤ 4 * Real.logb 2 (L2 : ℝ) := by
+    have e : Real.logb 2 ((L2 : ℝ) ^ 4) = 4 * Real.logb 2 (L2 : ℝ) := by
+      rw [Real.logb_pow]; norm_num
+    rw [← e]
+    apply Real.logb_le_logb_of_le (by norm_num)
+    · have : (0 : ℝ) < ((L1 + L2 : ℕ) : ℝ) := by exact_mod_cast (by omega : 0 < L1 + L2)
+      exact this
+    · have hn : L1 + L2 ≤ L2 ^ 4 := by
+        have h8 : 2 ^ 3 ≤ L2 ^ 3 := Nat.pow_le_pow_left h2 3
+        calc L1 + L2 ≤ L2 * 2 := by omega
+          _ ≤ L2 * L2 ^ 3 := Nat.mul_le_mul_left _ (by omega)
+          _ = L2 ^ 4 := by ring
+      exact_mod_cast hn
+  have q := sl_sq (L1 + L2) (by omega)
+  have q1 := sl_sq L1 h1
+  have q2 := sl_sq L2 (by omega)
+  have n := sl_nonneg (L1 + L2)
+  have n1 := sl_nonneg L1
+  have n2 := sl_nonneg L2
+  have m1 : sl L1 ≤ sl (L1 + L2) := sl_mono _ _ h1 (by omega)
+  have hs2 : sl (L1 + L2) ≤ 2 * sl L2 := by
+    have h : sl (L1 + L2) ^ 2 ≤ (2 * sl L2) ^ 2 := by
+      rw [mul_pow, q, q2]; linarith
+    exact (pow_le_pow_iff_left₀ n (by positivity) (by norm_num)).mp h
+  have f1 : 0 ≤ (2 * sl L2 - sl (L1 + L2)) * (sl (L1 + L2) - sl L1) :=
+    mul_nonneg (by linarith) (by linarith)
+  nlinarith [sq_nonneg (sl (L1 + L2) - sl L1)]
+
+/-- The smallness condition of Lemma 6.1: `q ≤ 1 / (2 sqrt (L log₂ L))` with
+`q = 2p / (1 - p)`. -/
+def Small (p : ℝ) (L : ℕ) : Prop := 4 * p * (Real.sqrt L * sl L) ≤ 1 - p
+
+theorem Small.mono {p : ℝ} (hp0 : 0 ≤ p) {m k : ℕ} (hm : 1 ≤ m) (hmk : m ≤ k) (h : Small p k) :
+    Small p m := by
+  unfold Small at h ⊢
+  have a1 : Real.sqrt m ≤ Real.sqrt k := Real.sqrt_le_sqrt (by exact_mod_cast hmk)
+  have a2 := sl_mono m k hm hmk
+  have a3 : Real.sqrt m * sl m ≤ Real.sqrt k * sl k :=
+    mul_le_mul a1 a2 (sl_nonneg m) (Real.sqrt_nonneg _)
+  have : 4 * p * (Real.sqrt m * sl m) ≤ 4 * p * (Real.sqrt k * sl k) :=
+    mul_le_mul_of_nonneg_left a3 (by positivity)
+  linarith
+
+theorem gate61_le (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hp : p < 1) (b : Bool)
+    (φ a c : DMFormula n) (hφ : ∀ x, φ.eval x = bop b (a.eval x) (c.eval x))
+    (hs : φ.leaves = a.leaves + c.leaves) (hac : a.leaves ≤ c.leaves)
+    (IHa : Small p a.leaves → ∀ Δ' : Finset (Fin n → Option Bool), IsFilter Δ' →
+      (1 - p) ^ 2 * N2 p a Δ' ≤ 4 * p ^ 2 * a.leaves * sl a.leaves * mu p Δ')
+    (IHc : Small p c.leaves → ∀ Δ' : Finset (Fin n → Option Bool), IsFilter Δ' →
+      (1 - p) ^ 2 * N2 p c Δ' ≤ 4 * p ^ 2 * c.leaves * sl c.leaves * mu p Δ')
+    (hq : Small p φ.leaves) (Δ : Finset (Fin n → Option Bool)) (hΔ : IsFilter Δ) :
+    (1 - p) ^ 2 * N2 p φ Δ ≤ 4 * p ^ 2 * φ.leaves * sl φ.leaves * mu p Δ := by
+  have la := leaves_pos a
+  have lc := leaves_pos c
+  have qa : Small p a.leaves := hq.mono hp0 la (by omega)
+  have qc : Small p c.leaves := hq.mono hp0 lc (by omega)
+  have hcase : (a.leaves = 1 ∧ c.leaves = 1 ∧ sl a.leaves = 0 ∧ sl c.leaves = 0 ∧
+      1 ≤ sl (a.leaves + c.leaves)) ∨
+      1 ≤ 4 * sl c.leaves * (sl (a.leaves + c.leaves) - sl a.leaves) := by
+    by_cases h1 : c.leaves = 1
+    · left
+      have h2 : a.leaves = 1 := by omega
+      rw [h1, h2]
+      refine ⟨rfl, rfl, sl_one, sl_one, ?_⟩
+      rw [show (1 + 1 : ℕ) = 2 from rfl, sl_two]
+    · right
+      exact sl_gap _ _ la hac (by omega)
+  have := step61 p hp0 hp1 hp b φ a c hφ (sl (a.leaves + c.leaves)) (sl a.leaves) (sl c.leaves)
+    (sl_nonneg _) (sl_nonneg _) (sl_mono _ _ la (by omega)) (sl_mono _ _ lc (by omega)) hcase qc
+    (IHa qa) (IHc qc) Δ hΔ
+  rw [hs]
+  push_cast
+  exact this
+
+/-- Håstad's Lemma 6.1, for the true size of the restricted function: if
+`q = 2p / (1 - p) ≤ 1 / (2 sqrt (L log₂ L))`, then inside any filter the restrictions that leave
+a function of size at least 2 have weight at most `q² L sqrt (log₂ L)` times the weight of the
+filter. -/
+theorem lemma61 (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (φ : DMFormula n) :
+    Small p φ.leaves → ∀ Δ : Finset (Fin n → Option Bool), IsFilter Δ →
+      (1 - p) ^ 2 * N2 p φ Δ ≤ 4 * p ^ 2 * φ.leaves * sl φ.leaves * mu p Δ := by
+  by_cases hp : p = 1
+  · intro _ Δ _
+    subst hp
+    have := mu_nonneg 1 hp0 hp1 Δ
+    have := sl_nonneg φ.leaves
+    simp only [sub_self, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_mul]
+    positivity
+  have hp' : p < 1 := lt_of_le_of_ne hp1 hp
+  induction φ with
+  | lit j d =>
+    intro _ Δ _
+    have z : N2 p (DMFormula.lit j d) Δ = 0 := by
+      unfold N2
+      apply Finset.sum_eq_zero
+      intro ρ _
+      have := Lc_rf_le ρ (DMFormula.lit j d)
+      simp only [DMFormula.leaves] at this
+      rw [ifn (by omega), mul_zero]
+    rw [z, mul_zero]
+    have := mu_nonneg p hp0 hp1 Δ
+    have := sl_nonneg (DMFormula.lit j d).leaves
+    positivity
+  | and a c ih1 ih2 =>
+    intro hq Δ hΔ
+    rcases le_total a.leaves c.leaves with h | h
+    · exact gate61_le p hp0 hp1 hp' false _ a c (fun x => by simp [DMFormula.eval, bop])
+        (by simp [DMFormula.leaves]) h ih1 ih2 hq Δ hΔ
+    · exact gate61_le p hp0 hp1 hp' false _ c a
+        (fun x => by simp [DMFormula.eval, bop, Bool.and_comm])
+        (by simp [DMFormula.leaves, add_comm]) h ih2 ih1 hq Δ hΔ
+  | or a c ih1 ih2 =>
+    intro hq Δ hΔ
+    rcases le_total a.leaves c.leaves with h | h
+    · exact gate61_le p hp0 hp1 hp' true _ a c (fun x => by simp [DMFormula.eval, bop])
+        (by simp [DMFormula.leaves]) h ih1 ih2 hq Δ hΔ
+    · exact gate61_le p hp0 hp1 hp' true _ c a
+        (fun x => by simp [DMFormula.eval, bop, Bool.or_comm])
+        (by simp [DMFormula.leaves, add_comm]) h ih2 ih1 hq Δ hΔ
+
+theorem univ_filter : IsFilter (Finset.univ : Finset (Fin n → Option Bool)) :=
+  fun _ _ _ _ _ => Finset.mem_univ _
+
+theorem mu_univ (p : ℝ) : mu p (Finset.univ : Finset (Fin n → Option Bool)) = 1 := sumW p
+
+/-- Lemma 6.1 without conditioning: the probability that a function of size at least 2 is
+left. -/
+theorem lemma61_all (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (φ : DMFormula n)
+    (hq : Small p φ.leaves) :
+    (1 - p) ^ 2 * ∑ ρ : Fin n → Option Bool,
+        W p ρ * (if 2 ≤ Lc (rf φ.eval ρ) then (1 : ℝ) else 0)
+      ≤ 4 * p ^ 2 * φ.leaves * sl φ.leaves := by
+  have := lemma61 p hp0 hp1 φ hq Finset.univ univ_filter
+  rw [mu_univ, mul_one] at this
+  exact this
+
+end SP57
+
+#print axioms SP57.lemma61
+#print axioms SP57.litProbS
+#print axioms SP57.sideGen
+
+#print axioms SP57.litProbS
+#print axioms SP57.lemma61_all

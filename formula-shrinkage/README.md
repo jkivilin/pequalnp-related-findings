@@ -32,6 +32,14 @@ The project already has a near-cubic Andreev bound, N³ up to log factors. It re
 - **One step:** take a smallest formula for the restricted function. It has no literal next to a subformula that reads the same input, since otherwise it could be made smaller. Fixing one input both ways removes its leaves, and for one of the two values at least one more leaf next to each. Summed over the free inputs, this gives a ratio of 3/2 rather than 1.
 - **All restrictions at once:** let H(p) be the expected size. Weighting the one-step inequality gives p H′(p) ≥ (3/2) H(p), so H(p) / p^(3/2) does not decrease. Hence H(p) ≤ p^(3/2) H(1).
 
+## Håstad's Lemmas 4.1 and 6.1
+
+**[lean/Hastad61.lean](lean/Hastad61.lean).** Two lemmas of Håstad's 1998 proof, for the true formula size of the restricted function, with q = 2p/(1−p):
+- `SP57.litProbS`, Lemma 4.1: inside any filter, P[one literal left] ≤ q √(L · P[0] · P[1]).
+- `SP57.lemma61`, Lemma 6.1: if q ≤ 1/(2√(L log₂ L)), then inside any filter P[size ≥ 2 left] ≤ q² L √(log₂ L).
+
+Not here: his Lemmas 7.2 to 7.4, which give the exponent-2 law for all formulas.
+
 ## Khrapchenko's bound
 
 **[lean/Khrapchenko.lean](lean/Khrapchenko.lean).** `Khrap.khrapchenko`: for A among the ones and B among the zeros of a formula φ, with E the pairs of A × B at Hamming distance 1, |E|² ≤ leaves(φ) · |A| · |B|. By induction: OR splits A, AND splits B, and Cauchy–Schwarz joins the parts. Parity on n bits needs n² leaves (`parity_floor_inline`). The project's merged L-clb-489 proves the parity bound by its own route.
