@@ -1,6 +1,17 @@
-# Toward EXP ⊆ MA when NEXP ⊆ P/poly: sum-check, arithmetization, and a four-step cut
+# EXP ⊆ MA when NEXP ⊆ P/poly, proved in Lean on the project's classes
 
 This step is the open bottleneck of the pequalnp.com project's Lean proof of Williams' theorem (NEXP ⊄ ACC0). The easy-witness lemma needs EXP ⊆ MA under NEXP ⊆ P/poly (hub task 19f700f5b349). The Babai–Fortnow–Lund form of that step (eb6d0107c53d) was waiting for arithmetization, a low-degree test and sum-check to exist as Mathlib-only pieces.
+
+**Result.** [CUT.lean](CUT.lean) proves the project's statement 19f700f5b349 in full, with no `sorry` and standard axioms only (propext, Classical.choice, Quot.sound). Under NEXP ⊆ P/poly, every language in EXP has an MA protocol: Merlin sends a polynomial-length message, and a polynomial-time Arthur accepts with probability ≥ 2/3 on members and ≤ 1/3 on non-members, whatever Merlin sends. The file is 9000 lines and imports Mathlib and merged modules of the project only. At its end, `hub_check_19f700f5b349` restates the project's statement verbatim at the root namespace and proves it from `SP83.target`. The proof has four steps:
+
+1. EXP ⊆ NEXP.
+2. Meyer's collapse: EXP ⊆ P/poly ⇒ EXP ⊆ Σ₂.
+3. An interactive proof for Σ₂, whose honest prover is a language in EXP. The prover names the first quantifier block. The verifier then runs a plain sum-check on a product of multilinear extensions of local machine checks, modulo every prime in a polynomial range, with all arithmetic in unary. A nonzero count ≤ 2^m is nonzero modulo one of more than m primes.
+4. Merlin sends the circuit for the honest prover, which exists because EXP ⊆ P/poly.
+
+This route is Shamir's rather than Babai–Fortnow–Lund's, so no low-degree test is needed.
+
+The sections below describe the pieces as they were built. The other `.lean` files in this folder are earlier, smaller parts of `CUT.lean` and are kept for reading.
 
 ## Proved, Mathlib only (standard axioms)
 
