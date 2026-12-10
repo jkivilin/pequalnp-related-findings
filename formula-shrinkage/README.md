@@ -14,6 +14,10 @@ The law is B. A. Subbotovskaya's (1961). The statement has exactly the form that
 
 The method is Paterson and Zwick's (1993): weigh a formula by its leaves plus a small weight for each *twig* (a gate whose two inputs are both leaves), and prove the one-step inequality on functions, by induction on the weight. Their twig weight √3 − 1 gives exponent (5 − √3)/2 ≈ 1.634 but needs a long case analysis. The weight 1/7 used here gives 23/15 and keeps all weights integral.
 
+## Exponent 2 for balanced formulas
+
+**[lean/Depth2.lean](lean/Depth2.lean).** `SP48.shrink_depth_hub`: for a formula of depth d, the expected size after a p-random restriction is at most 17 p² L (d+1)² + 1, in the form of the project's SHRINK-2 statement with (d+1)² in place of its (log₂ L + 1)^e. `SP48.shrink2_balanced`: SHRINK-2 itself for formulas of depth O(log L). This is Håstad's (1998) balanced case, for every p. Proved for the true size of the restricted function, so no simplification rules are needed. Håstad's analysis of unbalanced formulas (his Lemma 6.1 and Lemmas 7.2 to 7.4) is not here.
+
 ## How
 
 - **One step:** take a smallest formula for the restricted function. It has no literal next to a subformula that reads the same input, since otherwise it could be made smaller. Fixing one input both ways removes its leaves, and for one of the two values at least one more leaf next to each. Summed over the free inputs, this gives a ratio of 3/2 rather than 1.

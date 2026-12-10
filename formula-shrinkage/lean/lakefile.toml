@@ -1,5 +1,5 @@
 name = "shrinkage"
-defaultTargets = ["Shrinkage", "PZ"]
+defaultTargets = ["Shrinkage", "PZ", "Depth2"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,6 @@ name = "Shrinkage"
 
 [[lean_lib]]
 name = "PZ"
+
+[[lean_lib]]
+name = "Depth2"
