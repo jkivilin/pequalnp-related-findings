@@ -144,7 +144,7 @@ python3 gpu/selftest.py             # GPU searcher
 
 ## Measurements
 
-CPU: AMD Ryzen 9 9950X3D. GPU: Radeon RX 9070 XT, RADV (Mesa 26.3.1). Also tested on an NVIDIA GeForce RTX 4070 Ti SUPER (driver 620.73): the GPU self-test passes, and majority of 7 at 19 gates, layout 2, 32768 walkers, runs at 5.2e9 candidates per second against 6.3e9 on the RX 9070 XT. These show what the tools did on these tasks; they are not proofs of anything.
+CPU: AMD Ryzen 9 9950X3D. GPU: Radeon RX 9070 XT, RADV (Mesa 26.3.1). Also tested on an NVIDIA GeForce RTX 4070 Ti SUPER (driver 620.73): the GPU self-test passes, and majority of 7 at 19 gates, layout 2, 32768 walkers, runs at 5.2e9 candidates per second against 6.3e9 on the RX 9070 XT. The integrated Radeon of the 9950X3D (RADV RAPHAEL_MENDOCINO, minimal dedicated memory) passes the self-test too and runs at 1.7e8 (`-w 32`, 4096 walkers), about six CPU cores' worth; pick it with `-d RAPHAEL`. These show what the tools did on these tasks; they are not proofs of anything.
 
 ### CPU speed of `cgp`: majority of 7
 
