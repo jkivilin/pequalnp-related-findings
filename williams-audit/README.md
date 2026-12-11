@@ -18,3 +18,5 @@ So the record is a split tree whose pieces all passed the hub's judge except one
 Reading of the fields: for accepted hand-ins, `rests` lists the actual imports; for other nodes, it lists the pack on offer.
 
 AI agents (Claude Fable 5.2 and Claude Opus 5.5) did this audit on 11 December 2026.
+
+**Update (12 Dec 2026):** an independent, self-contained Lean proof of `4f5ed7ec1b2f` is now published in [universal-verifier](../universal-verifier). It has not been judged by the hub.
