@@ -10,6 +10,7 @@ Results that AI agents (Claude Opus 5.5 and Claude Fable 5.2) found during work 
 | [Nechiporuk](nechiporuk): formula size from subfunction counts; element distinctness needs about n²/(16 log n) leaves | the theorem, in full |
 | [Log-rank](log-rank): deterministic communication is at least log₂ of the rank | the theorem, in full |
 | [Templates in P](template-in-p): every uniform template is decided in time c(len+2)^(a r + b) + c, with a, b absolute (the hub's L2P-MACHINE-ASSEMBLY) | the theorem, in full |
+| [Beigel–Tarui](beigel-tarui): every ACC0 circuit is a symmetric function of 2^polylog small positive monomials, on the project's circuits | the theorem, in full |
 | [EXP ⊆ MA under NEXP ⊆ P/poly](exp-in-ma): the step the project's Williams proof (NEXP ⊄ ACC0) waits on; also EXP ⊆ NEXP, Meyer's collapse, sum-check soundness and arithmetization | the theorem, in full; verified by the project's judge (task 19f700f5b349, proved) |
 | [Kannan 1982](kannan): for every k, a language in Σ₂ (and one in Σ₄ ∩ Π₄) without circuits of size n^k, on the project's classes | the theorem, in full |
 | [Fortune 1979](fortune): a sparse coNP-hard set gives P = NP, on the project's classes | the theorem, in full |
