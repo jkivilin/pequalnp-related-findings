@@ -106,3 +106,16 @@ The disperser theorem holds for every irreducible p of degree k, so a polynomial
 - **The model:** `SP91.BCircuit` is a plain circuit whose gates apply an arbitrary `op : Bool → Bool → Bool` to two wires. Its size is the number of gates. A read of a missing wire gives `false`, which only makes the model stronger.
 - `SP91.dk_house1_B2`: 3n + 1 ≤ size + 4d for every B₂ circuit computing an affine disperser of dimension d.
 - `SP92.FamC_gate_bound_B2`: the same bound for the concrete family, with dOf n ≤ 1063·sOf n⁴ and sOf n⁵ ≤ n. That is at least 3n + 1 − 4252·n^(4/5) gates; the n^(4/5) form itself is arithmetic, not stated in Lean.
+
+## Constants: where the bound becomes non-trivial
+
+[opt.py](opt.py) (exact integers) minimises d = (t−1)k + Σ_{l<r}(l+g) + 1 + (n − rk) over all admissible parameters: k prime, k ≤ tg + 1, rk ≤ n. Results:
+- With the best parameters, 3n + 1 − 4·d_min(n) > 0 for every n from 203 to 20000, and it fails at 202 (also checked by exhaustive brute force).
+- The resulting lower bound is about 0.75n at n = 10³, 1.5n at 10⁴, 2.0n at 10⁵ and 2.4n at 10⁶.
+- **It beats the trivial n − 1 only from n = 2121, and 2n only from about n = 81750.**
+
+[ExplicitDisperser3nTight.lean](ExplicitDisperser3nTight.lean) has no sorry and uses only the standard axioms. sha256 `259e295dcd330558c504c5de5b4b45622e9d81dcd19d8fe32636fe48f8df2faf`.
+- **The parameter rule** ([rule.py](rule.py)): t = 3, m = ⌊3⌊√n⌋/2⌋, k = the least prime in (m, 2m], g = ⌊(k+1)/3⌋, r = ⌊n/k⌋.
+- **`FamT`** is the concrete construction with these parameters. `FamT_gate_bound` (project model) and `FamT_gate_bound_B2` (B₂) give 3n + 1 ≤ size + 4·dT n, with `dT_lt`: 4·dT n < 3n + 1 for n ≥ 1764. The rule's true threshold is 256, computed to 200000 but not proved; the gap comes from Bertrand's postulate.
+
+**Caveat.** With t fixed, dT n is about 0.56n–0.65n. So FamT's bound is positive from n = 1764 (proved) but stays below n − 1, and it is not 3n − o(n). FamC remains the asymptotic family. A Lean bound that beats n − 1 at moderate n would need t growing with n; that is not done.
