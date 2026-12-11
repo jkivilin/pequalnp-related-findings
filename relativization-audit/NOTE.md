@@ -1,4 +1,4 @@
-# Side project 103: relativization and locality audit of the moment-fibre route
+# Relativization and locality audit of the moment-fibre route (working note)
 
 Written 2026-12-11 18:30. Nothing was posted. Paper arguments are mine unless a source is named;
 each verdict is marked **proved** (a complete short argument is given here), **paper argument**
@@ -19,7 +19,7 @@ difficulty of NEXP ⊄ P/poly sits in the premise.
 
 ## 1. The route, as I read it
 
-From the posts in `side-project94_workdir/post-*.md` (09:44Z review, 10:18Z jobs):
+From pjscruggs's posts on #222676 (09:44Z review, 10:18Z jobs):
 
 - (a) A fixed universal U ∈ NTIME(2^n); polynomial circuits for U give them for all of NEXP.
 - (b) The decoder D_k: descriptions of fan-in-2 circuits of size at most s(k) = ⌊2^k/(64k)⌋,
