@@ -69,3 +69,11 @@ Check with `python3 replay_slice.py fixtures/slice-*.json [--brute 14]` (`fracti
 - The certified minimum grows like 3·C(r, t−1) with r ≈ k/3, i.e. k^Θ(log k), as long as the gauge keeps holding. It holds exactly at every width in the fixtures (to k = 64); this is not proved for all k.
 - It is far below the budget, so the posted statement is not refuted.
 - The lower-bound argument uses the weight-capped domain.
+
+**The gauge for all large k** (a paper argument; [analytic_bound.py](analytic_bound.py) evaluates it exactly).
+- **The witness:** for one top-slice address y = (J, 0), take u(a, z) = Σ_{a ⊆ S ⊆ J} (−1)^(|S|−|a|)·K_{t−|S|}(z) on patterns a ⊆ J. Here K_e is the reproducing kernel at 0 of the polynomials of degree ≤ e on the free cube, so |K_e| ≤ m(n_f, e)/2^(n_f).
+- **Why it works:** writing any polynomial of degree ≤ t on Z as g(a, z) = Σ_{S ⊆ a} g_S(z) with deg g_S ≤ t − |S|, Möbius inversion gives Σ u·g = g(y).
+- **The bound:** gauge(d) ≤ q·2^(t−1)·m(n_f, t)/2^(n_f) = 2^(−2k/3 + O(log² k)) for r = ⌊k/3⌋ and all q = C(r, t−1) slices, against εβ ≈ 2^(−3k/8). It holds from about k = 400: the certified minimum is ≥ 2^42 at k = 400 and ≥ 2^58 at k = 1024.
+- **Below that:** up to k = 64 the exact LP witnesses in the fixtures cover it. In between, this crude bound is not enough.
+
+So for all large k this family meets the hypotheses with a certified minimum repair of k^Θ(log k), superpolynomial, but still far below the exponential budget ⌊2^k/4096⌋.
