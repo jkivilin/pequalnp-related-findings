@@ -1,0 +1,70 @@
+{
+ "name": "parity-flip-face-k9",
+ "k": 9,
+ "domain": "face",
+ "n_free": 8,
+ "t": 4,
+ "beta": "1/4",
+ "eps": "1/8",
+ "eps_beta": "1/32",
+ "budget": 0,
+ "b0": "parity of the free coordinates",
+ "x_star": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "sign": 1,
+ "d": "+A_x*",
+ "dual_roots": [
+  "2",
+  "4",
+  "5",
+  "7"
+ ],
+ "gauge_of_column_exact": "7/40",
+ "gauge_hypothesis_holds": false,
+ "slack_hypothesis_holds": true,
+ "u_layers": [
+  "7/40",
+  "7/40",
+  "1/8",
+  "-7/40",
+  "3/40",
+  "3/40",
+  "-7/40",
+  "1/8",
+  "7/40"
+ ],
+ "p_layers": [
+  "27/40",
+  "27/40",
+  "5/8",
+  "13/40",
+  "23/40",
+  "23/40",
+  "13/40",
+  "5/8",
+  "27/40"
+ ],
+ "T": [
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ "min_flips": 1,
+ "min_flips_reason": "T = {x*} realises d; d != 0 so at least one flip is needed.",
+ "within_budget": false
+}

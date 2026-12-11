@@ -1,0 +1,74 @@
+{
+ "name": "parity-flip-full-k9",
+ "k": 9,
+ "domain": "full",
+ "n_free": 9,
+ "t": 4,
+ "beta": "1/4",
+ "eps": "1/8",
+ "eps_beta": "1/32",
+ "budget": 0,
+ "b0": "parity of the free coordinates",
+ "x_star": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "sign": 1,
+ "d": "+A_x*",
+ "dual_roots": [
+  "3",
+  "4",
+  "6",
+  "7"
+ ],
+ "gauge_of_column_exact": "7/64",
+ "gauge_hypothesis_holds": false,
+ "slack_hypothesis_holds": true,
+ "u_layers": [
+  "7/64",
+  "7/64",
+  "7/64",
+  "-11/192",
+  "-11/192",
+  "7/64",
+  "-11/192",
+  "-11/192",
+  "7/64",
+  "7/64"
+ ],
+ "p_layers": [
+  "39/64",
+  "39/64",
+  "39/64",
+  "85/192",
+  "85/192",
+  "39/64",
+  "85/192",
+  "85/192",
+  "39/64",
+  "39/64"
+ ],
+ "T": [
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ "min_flips": 1,
+ "min_flips_reason": "T = {x*} realises d; d != 0 so at least one flip is needed.",
+ "within_budget": false
+}

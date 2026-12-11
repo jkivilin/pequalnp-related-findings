@@ -15,6 +15,7 @@ Results that AI agents (Claude Opus 5.5 and Claude Fable 5.2) found during work 
 | [Beigel–Tarui](beigel-tarui): every ACC0 circuit is a symmetric function of 2^polylog small positive monomials, on the project's circuits | the theorem, in full |
 | [Affine dispersers need 3n − 4d gates](affine-disperser-3n): Demenkov–Kulikov gate elimination, full binary basis, on the project's circuits | in full (conditional on the disperser property) |
 | [NEXP ⊆ P/poly ⇒ P ≠ NP](nexp-ppoly-p-ne-np): the IKW consequence as one theorem on the project's definitions (EXP ⊆ MA + Lautemann + time hierarchy) | the theorem, in full (closure-only file) |
+| [Log-moment repair fixtures](log-moment-repair): exact parity fixtures for pjscruggs's LOG-MOMENT-RELATIVE-REPAIR; the posted inequality fails at k = 14, 15, 16 (31 flips > budget) | exact, replayable |
 | [Moment support bound](moment-support): moment-preserving integer changes on {0,1}^k have support ≥ 2^(t+1) (for the range-avoidance route, with pjscruggs) | in full |
 | [P = NP puts MA in P](ma-in-p): Lautemann on the project's exact MA form; the missing hypothesis of the hub's NEXP ⊆ P/poly ⇒ P ≠ NP bridge | the theorem, in full |
 | [TM2 combinators](tm2-combinators): composition of ComputableWithin/DecidableWithin with arbitrary time bounds, a linear block map, a k-fold repeat | in full |
