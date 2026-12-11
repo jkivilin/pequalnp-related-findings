@@ -154,3 +154,18 @@ So on these analogs F_l is the largest period that any integer functional sees o
 
   So the capacity-feasible integral splits are {−4, −2, 0, 2, 4}, and only 0 is Boolean-realizable. This is the joint period 2M = 6 at address level.
 - **Exact certificate** ([dual_cert.py](dual_cert.py), standard library; [dual_cert_caseA.json](dual_cert_caseA.json)). With w the indicator of the side-0 addresses on the shared row, an integer combination μ of 10 monomials of degree ≤ 4 gives w − μ·A = 6v, with v integer and in {−1, 0, 1}, on all 5058 addresses. So any two integer tables with equal moments differ by a multiple of 6 on that row, and shifts ±2 and ±4 have empty Boolean fibres. This does not rely on the solver.
+
+## Two sectors with disjoint type sets (case B, on our own reading)
+
+[caseb_domain.py](caseb_domain.py) (env `L`) builds the following domain. There is a selector, and each side's L type labels are free bits of the other side. Two common bits form H, and the degree is t = 4. **This is our reading of the 10:21Z post, not confirmed by its author.**
+
+[caseb_index2.py](caseb_index2.py) gives the index g_R of every top row's side-0 split on the integer kernel, exactly, by elimination over ℤ/p^e. Primes above 13, other than one large prime, are not examined.
+
+| | L = 6 | L = 7 | L = 8 |
+|---|---|---|---|
+| rows H + one label per side | g = 1 | g = 1 | g = 1 |
+| rows {label pair, side 0} ∪ {label pair, side 1}: largest g | 9 | 16 | 36 = F_(L−1)² |
+| F_L·F_(L−1)/2 | 6 (occurs) | 12 (occurs) | 27 (does not occur) |
+
+- **Pair-by-pair rows:** at L = 7, each pair-by-pair row has index equal to the product of the two per-side pair indices (all 392 rows).
+- **Certificate:** [caseb_cert.py](caseb_cert.py) gives an exact certificate at L = 7 for the row of labels {1, 2} on both sides, with g = 16 ([caseb-cert-L7-1_2-1_2.json](caseb-cert-L7-1_2-1_2.json); check with [check_caseb_cert.py](check_caseb_cert.py)). It is an integer combination μ of 52 monomials of degree ≤ 4 with w − μ·A = 16v on all 9122 addresses. So the half-phase shift 8 has an empty Boolean fibre, while the LP has fractional completions at +8.
