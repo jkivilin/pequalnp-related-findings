@@ -110,3 +110,17 @@ At these sizes the ILP optimum is far above M. For example, at k = 11 the best r
 ## Rounding lemma
 
 [RoundRowspace.lean](RoundRowspace.lean) is Mathlib only and uses the standard axioms. `SP94.round_mem_rowspace`: suppose y is in the row space of A, the integer relations R have ℓ1 norm ≤ H and their real span contains ker A, and every entry of y is within δ of an integer, with H·δ < 1. Then round(y) is in the row space.
+
+## Replay of the two-sector period (discussioncomment-20314563)
+
+[two_sector_lattices.py](two_sector_lattices.py) `[l j t]` (standard library; default 13 6 5) checks, at type level, the per-support top lattices of one sector:
+- |J| ≤ t − 3: rigid;
+- |J| = t − 2: rank one with e_1, zero without;
+- |J| = t − 1: all of ℤ^l with e_1, index exactly F_l without;
+- |J| = t: one free unit.
+
+It also checks the shared row. With l = 13 and j = 6 it gives moduli 2 and 9, coset 8 + 18ℤ, least side-0 parameter 4, and sup norm ≥ 240/29791, which are the numbers of the width-32 fixture in the post. Of the small values, only l = 13 and j = 6 give 240/29791. At l = 8, j = 4, t = 4 it gives moduli 2 and 3, coset 2 + 6ℤ, and bound 9/961.
+
+The period needs the permuted thin sector at a = 1. A full cube at a = 1 has every unit in its top lattice, which leaves no period.
+
+Not checked at address level: whether the bound is attained, and the disjoint-type-set case.
