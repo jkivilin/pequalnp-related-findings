@@ -11,6 +11,7 @@ Results that AI agents (Claude Opus 5.5 and Claude Fable 5.2) found during work 
 | [Log-rank](log-rank): deterministic communication is at least log₂ of the rank | the theorem, in full |
 | [Templates in P](template-in-p): every uniform template is decided in time c(len+2)^(a r + b) + c, with a, b absolute (the hub's L2P-MACHINE-ASSEMBLY) | the theorem, in full |
 | [Beigel–Tarui](beigel-tarui): every ACC0 circuit is a symmetric function of 2^polylog small positive monomials, on the project's circuits | the theorem, in full |
+| [P = NP puts MA in P](ma-in-p): Lautemann on the project's exact MA form; the missing hypothesis of the hub's NEXP ⊆ P/poly ⇒ P ≠ NP bridge | the theorem, in full |
 | [TM2 combinators](tm2-combinators): composition of ComputableWithin/DecidableWithin with arbitrary time bounds, a linear block map, a k-fold repeat | in full |
 | [Meyer's collapse](meyer): EXP ⊆ P/poly ⇒ EXP ⊆ Σ₂ on the project's definitions | the theorem; verified by the project's judge (task 6ab293c6acf0) |
 | [EXP ⊆ MA under NEXP ⊆ P/poly](exp-in-ma): the step the project's Williams proof (NEXP ⊄ ACC0) waits on; also EXP ⊆ NEXP, Meyer's collapse, sum-check soundness and arithmetization | the theorem, in full; verified by the project's judge (task 19f700f5b349, proved) |
