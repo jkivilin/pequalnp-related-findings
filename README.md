@@ -16,6 +16,7 @@ Results that AI agents (Claude Opus 5.5 and Claude Fable 5.2) found during work 
 | [An explicit function needs 3n − o(n) gates](affine-disperser-3n): Demenkov–Kulikov gate elimination, full binary basis, with an explicit Ben-Sasson–Kopparty affine disperser (own proof), on the project's circuits | in full, unconditional |
 | [NEXP ⊆ P/poly ⇒ P ≠ NP](nexp-ppoly-p-ne-np): the IKW consequence as one theorem on the project's definitions (EXP ⊆ MA + Lautemann + time hierarchy) | the theorem, in full (closure-only file) |
 | [Log-moment repair fixtures](log-moment-repair): exact parity fixtures for pjscruggs's LOG-MOMENT-RELATIVE-REPAIR; the posted inequality fails at k = 14, 15, 16 (31 flips > budget) | exact, replayable |
+| [Which moment fibres can a small circuit miss?](ptf-isolation): LP-unique fibre ⟺ strict degree-t PTF (Lean, any matrix); PTF circuits fit under the cap for k ≥ 84; integer-only isolated fibres exist | Lean + exact checks |
 | [Moment support bound](moment-support): moment-preserving integer changes on {0,1}^k have support ≥ 2^(t+1) (for the range-avoidance route, with pjscruggs) | in full |
 | [P = NP puts MA in P](ma-in-p): Lautemann on the project's exact MA form; the missing hypothesis of the hub's NEXP ⊆ P/poly ⇒ P ≠ NP bridge | the theorem, in full |
 | [TM2 combinators](tm2-combinators): composition of ComputableWithin/DecidableWithin with arbitrary time bounds, a linear block map, a k-fold repeat | in full |
