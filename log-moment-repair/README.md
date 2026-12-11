@@ -175,3 +175,20 @@ So the table above shows which integer-valued polynomials exist. It does not che
 
 - **Pair-by-pair rows:** at L = 7, each pair-by-pair row has index equal to the product of the two per-side pair indices (all 392 rows).
 - **Certificate:** [caseb_cert.py](caseb_cert.py) gives an exact certificate at L = 7 for the row of labels {1, 2} on both sides, with g = 16 ([caseb-cert-L7-1_2-1_2.json](caseb-cert-L7-1_2-1_2.json); a second one with g = 12 for {2,3}×{1,2} is [caseb-cert-L7-2_3-1_2.json](caseb-cert-L7-2_3-1_2.json); check with [check_caseb_cert.py](check_caseb_cert.py)). It is an integer combination μ of 52 monomials of degree ≤ 4 with w − μ·A = 16v on all 9122 addresses. So the half-phase shift 8 has an empty Boolean fibre, while the LP has fractional completions at +8.
+
+## Capacity fixture on the disjoint recurrence domain (pjscruggs, discussioncomment-20321277)
+
+**Size comparison at full scale** ([capfix_size.py](capfix_size.py), big integers; u = 80, k = 12001, l = 5760). F_l·F_(l−1) has 6350 bits. The legal e_1 addresses on the face y_{J_*} = 1 number 7·31⁹·63¹⁰³⁰, which has 6204 bits. The step exceeds the face capacity by a factor of about 2¹⁴⁶. It also exceeds 63¹⁰⁴⁰ and 2⁶²²⁸.
+
+**Box-face certificate on a scaled-down analog.**
+- **The analog** ([capfix_domain.py](capfix_domain.py)): 7 labels per sector, blocks of 4, t = 5, |H| = 1, one common label. That gives 4546 addresses and a face capacity of 15.
+- **The certificates** ([capfix_sat.py](capfix_sat.py), [capfix-cert-L7-t5.json](capfix-cert-L7-t5.json)): integer combinations of monomials of degree ≤ 5 with 2w − μA ≡ 0 mod 16 and 3w − μ′A ≡ 0 mod 9, where w is the face indicator. Check them with [check_capfix_cert.py](check_capfix_cert.py). So on the integer kernel the face count moves only in multiples of 24 = F_7·F_6.
+- **The conclusion:** 24 > 15 and the planted table is 0 on the face, so every Boolean table with the planted moments is 0 on the whole face.
+- **Fixed top block:** the face count lies in the span of the moments and the side-0 parts of the top rows. So with the mixed top block fixed, the face sum is 0 and the uniform slack is 0.
+- **Smaller analog:** with 6 labels the index is 12 = F_6·F_5. The capacity there is also 15, so no box-face conclusion at that size.
+
+**What is scaled or read by us:**
+- scaled: l, the block size (6 → 4), t (14 → 5), |H| (10 → 1), the common labels and the number of blocks;
+- "exterior ones" is not modelled;
+- "capacity" is read as the number of legal e_1 addresses on the face;
+- the certificates prove only that the index is a multiple of 24, which is the half the argument needs.
