@@ -119,3 +119,17 @@ The disperser theorem holds for every irreducible p of degree k, so a polynomial
 - **`FamT`** is the concrete construction with these parameters. `FamT_gate_bound` (project model) and `FamT_gate_bound_B2` (B₂) give 3n + 1 ≤ size + 4·dT n, with `dT_lt`: 4·dT n < 3n + 1 for n ≥ 1764. The rule's true threshold is 256, computed to 200000 but not proved; the gap comes from Bertrand's postulate.
 
 **Caveat.** With t fixed, dT n is about 0.56n–0.65n. So FamT's bound is positive from n = 1764 (proved) but stays below n − 1, and it is not 3n − o(n). FamC remains the asymptotic family. A Lean bound that beats n − 1 at moderate n would need t growing with n; that is not done.
+
+## Toward beating 3n: Find–Golovnev–Hirsch–Kulikov, conditional on their step lemma
+
+[FGHKConditional.lean](FGHKConditional.lean) (5093 lines: the B₂ base plus about 1450 new) has no sorry and uses only the standard axioms. sha256 `9b815e59d4e5c217000951d638f7a55abf7181411727db84f5486d7419a4f1f6`. It follows ECCC TR15-166, (3 + 1/86)n − o(n).
+- **rdq-sources:** `SP91.RDQ` (Definition 1), `RDQ.contains_affine` (Proposition 4), and `rdq_of_disp`: an affine disperser for dimension d is an rdq-disperser for dimension 2d (Corollary 2). `SP92.FamC_rdq`.
+- **Lemma 3:** `SP101.lemma3`. For a well-formed circuit with no xor part computing an affine disperser of dimension d, 2·(troubled gates) < n + 5d.
+- **The open hypothesis:** `SP101.Step n d f`, which is FGHK Theorem 2 for circuits of least measure mu43 = 43g + 65q + t + 260i. It is stated as a hypothesis and **not proved**: it is the paper's long case analysis.
+- **From it:** `theorem1`, `corollary3_ordinary`, and `fghk_B2_conditional`. For any well-formed B₂ circuit B computing an affine disperser of dimension d, Step at 2d implies 259n < 86·size + 1565d + 1560, i.e. size > 3.0116n − 18.2d − 18.1. `SP92.FamC_fghk_B2` instantiates this for the explicit family.
+
+**Caveats:**
+- The bound is conditional on `Step`.
+- The circuit model's details have not been checked against the paper's case analysis: out-degree ignores the output designation, troubled gates need two distinct inputs, every xor-part gate counts, and circuits read free variables only. So `Step` as stated here could be false even though the paper's Theorem 2 is true. In that case this theorem would be vacuous.
+- This result needs well-formed circuits; the unconditional 3n + 1 bound above does not.
+- The gain over 3n + 1 − 4d needs d < n/1226, so for this family it appears only at astronomically large n.
