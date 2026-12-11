@@ -67,3 +67,12 @@ So every fan-in-two circuit for `Fam n` has at least 3n − 4252·n^(4/5) gates.
 - a weight lemma that isolates one term of the symmetric polynomial.
 
 **Explicitness.** `Fam` uses `GaloisField 2 k` with a basis chosen by `Module.finBasis`. `bits_disperser` and `bits_gate_bound` hold for every field of 2^k elements, every coordinate isomorphism and every nonzero functional, so a concrete F₂[X]/(p) with its power basis can be substituted. That substitution, and a proof that the family is in P, are not done.
+
+## Related independent work
+
+[nameonething/mcsp-circuit-bounds-lean](https://github.com/nameonething/mcsp-circuit-bounds-lean) (Apache-2.0, Lean 4.36, no Mathlib) proves `theorem_affine_disperser_3n`: 3n + 1 ≤ g + 4d for B₂ circuits. That is one gate stronger than `dk_house` here.
+- **The circuit model and the disperser definitions are equivalent to ours**, for d ≤ n. Size counts gates only.
+- **The +1 is a real improvement.** Their potential counts every input form, including one that only feeds the output, and the base case gives 1. Our measure counts only ports read by live gates.
+- **They give no explicit disperser in Lean.** Their explicit 4.6177n bound for Xin Li's extractor is a written proof with a computed check.
+
+We have read the repository but not built it.
