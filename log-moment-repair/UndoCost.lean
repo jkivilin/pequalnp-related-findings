@@ -359,5 +359,152 @@ theorem undo_cost_bool (k t : ℕ) (b0 b1 : (Fin k → Bool) → Bool) (x0 : Fin
 
 end SP94
 
+
+namespace SP94
+
+open SP89
+
+theorem ifp {α : Sort _} {c : Prop} [Decidable c] (h : c) {a b : α} : (if c then a else b) = a := by
+  simp [h]
+
+theorem ifn {α : Sort _} {c : Prop} [Decidable c] (h : ¬ c) {a b : α} : (if c then a else b) = b := by
+  simp [h]
+
+/-- The number of `true` coordinates of a pattern. -/
+def wt {r : ℕ} (a : Fin r → Bool) : ℕ := (Finset.univ.filter (fun i => a i = true)).card
+
+/-- A pattern of weight at most `j` that is `true` on the support of a pattern `a0` of weight `j`
+is `a0`. -/
+theorem eq_of_ind {r j : ℕ} {a a0 : Fin r → Bool} (ha0 : wt a0 = j) (ha : wt a ≤ j)
+    (h : ∀ i ∈ Finset.univ.filter (fun i => a0 i = true), a i = true) : a = a0 := by
+  have hsub : Finset.univ.filter (fun i => a0 i = true) ⊆ Finset.univ.filter (fun i => a i = true) := by
+    intro i hi
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, h i hi⟩
+  have heq := Finset.eq_of_subset_of_card_le hsub (by unfold wt at ha ha0; omega)
+  funext i
+  have hi : i ∈ Finset.univ.filter (fun i => a0 i = true) ↔ i ∈ Finset.univ.filter (fun i => a i = true) := by
+    rw [heq]
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
+  cases h1 : a i <;> cases h2 : a0 i <;> simp [h1, h2] at hi ⊢
+
+/-- **Support inside a top slice.** `f` is a table on patterns times free points, zero on patterns
+of weight above `j`, with all moments of degree at most `t` equal to zero. If `f` is not zero on
+the slice of a pattern `a0` of weight exactly `j`, it is nonzero in at least `2^(t-j+1)` points
+of that slice. -/
+theorem slice_support (r n t j : ℕ) (hj : j ≤ t) (f : (Fin r → Bool) → (Fin n → Bool) → ℤ)
+    (hZ : ∀ a z, j < wt a → f a z = 0)
+    (hm : ∀ (SR : Finset (Fin r)) (SF : Finset (Fin n)), SR.card + SF.card ≤ t →
+      ∑ a : Fin r → Bool, ∑ z : Fin n → Bool, f a z * (ind SR a * ind SF z) = 0)
+    (a0 : Fin r → Bool) (ha0 : wt a0 = j) (hne : f a0 ≠ 0) :
+    2 ^ (t - j + 1) ≤ supp (f a0) := by
+  apply moment_support' n (t - j) (f a0) hne
+  intro SF hSF
+  have h := hm (Finset.univ.filter (fun i => a0 i = true)) SF (by unfold wt at ha0; omega)
+  rw [Finset.sum_eq_single a0] at h
+  · have e : ind (Finset.univ.filter (fun i => a0 i = true)) a0 = 1 := by
+      unfold ind
+      exact ifp (fun i hi => (Finset.mem_filter.mp hi).2)
+    rw [← h]
+    apply Finset.sum_congr rfl
+    intro z _
+    rw [e, one_mul]
+  · intro a _ hane
+    apply Finset.sum_eq_zero
+    intro z _
+    by_cases hw : j < wt a
+    · rw [hZ a z hw, zero_mul]
+    · have hi : ind (Finset.univ.filter (fun i => a0 i = true)) a = 0 := by
+        unfold ind
+        exact ifn (fun hall => hane (eq_of_ind ha0 (by omega) hall))
+      rw [hi, zero_mul, mul_zero]
+  · intro h0
+    exact absurd (Finset.mem_univ a0) h0
+
+/-- **Undoing one bit in each of several top slices.** `δ` is a signed change on the domain
+"patterns of weight at most `j`" (zero elsewhere). `P` is a set of patterns of weight exactly `j`,
+and in the slice of each `a ∈ P` there is a point `y a` with a nonzero amount `c a` that `δ` does
+not cancel. If `δ` has the moments of `-∑_{a∈P} c a · (point (a, y a))` up to degree `t`, then
+`δ` is nonzero in at least `|P|·(2^(t-j+1) - 1)` points. -/
+theorem slice_cost (r n t j : ℕ) (hj : j ≤ t) (δ : (Fin r → Bool) → (Fin n → Bool) → ℤ)
+    (hZ : ∀ a z, j < wt a → δ a z = 0)
+    (P : Finset (Fin r → Bool)) (hP : ∀ a ∈ P, wt a = j)
+    (y : (Fin r → Bool) → (Fin n → Bool)) (c : (Fin r → Bool) → ℤ)
+    (h0 : ∀ a ∈ P, δ a (y a) + c a ≠ 0)
+    (hm : ∀ (SR : Finset (Fin r)) (SF : Finset (Fin n)), SR.card + SF.card ≤ t →
+      ∑ a : Fin r → Bool, ∑ z : Fin n → Bool, δ a z * (ind SR a * ind SF z)
+        = -(∑ a ∈ P, c a * (ind SR a * ind SF (y a)))) :
+    P.card * 2 ^ (t - j + 1) ≤ (∑ a : Fin r → Bool, supp (δ a)) + P.card := by
+  obtain ⟨f, hf⟩ : ∃ f : (Fin r → Bool) → (Fin n → Bool) → ℤ,
+      f = fun a z => δ a z + if a ∈ P ∧ z = y a then c a else 0 := ⟨_, rfl⟩
+  have hfZ : ∀ a z, j < wt a → f a z = 0 := by
+    intro a z hw
+    rw [hf]
+    have hnP : a ∉ P := fun ha => by have := hP a ha; omega
+    simp [hZ a z hw, hnP]
+  have hfm : ∀ (SR : Finset (Fin r)) (SF : Finset (Fin n)), SR.card + SF.card ≤ t →
+      ∑ a : Fin r → Bool, ∑ z : Fin n → Bool, f a z * (ind SR a * ind SF z) = 0 := by
+    intro SR SF hS
+    have inner : ∀ a : Fin r → Bool,
+        ∑ z : Fin n → Bool, (if a ∈ P ∧ z = y a then c a else 0) * (ind SR a * ind SF z)
+          = if a ∈ P then c a * (ind SR a * ind SF (y a)) else 0 := by
+      intro a
+      by_cases ha : a ∈ P
+      · rw [ifp ha, Finset.sum_eq_single (y a)]
+        · simp [ha]
+        · intro z _ hz
+          simp [hz]
+        · intro h; exact absurd (Finset.mem_univ _) h
+      · rw [ifn ha]
+        apply Finset.sum_eq_zero
+        intro z _
+        simp [ha]
+    have split : ∀ a : Fin r → Bool, ∑ z : Fin n → Bool, f a z * (ind SR a * ind SF z)
+        = ∑ z : Fin n → Bool, δ a z * (ind SR a * ind SF z)
+          + (if a ∈ P then c a * (ind SR a * ind SF (y a)) else 0) := by
+      intro a
+      rw [← inner a, ← Finset.sum_add_distrib, hf]
+      exact Finset.sum_congr rfl fun z _ => by ring
+    rw [Finset.sum_congr rfl (fun a _ => split a), Finset.sum_add_distrib, hm SR SF hS,
+      Finset.sum_ite_mem, Finset.univ_inter]
+    ring
+  have key : ∀ a ∈ P, 2 ^ (t - j + 1) ≤ supp (δ a) + 1 := by
+    intro a ha
+    have hne : f a ≠ 0 := by
+      intro h
+      have := congrFun h (y a)
+      rw [hf] at this
+      simp only [ha, and_self, ↓reduceIte, Pi.zero_apply] at this
+      exact h0 a ha this
+    have h1 := slice_support r n t j hj f hfZ hfm a (hP a ha) hne
+    have hsub : (Finset.univ.filter (fun z => f a z ≠ 0))
+        ⊆ insert (y a) (Finset.univ.filter (fun z => δ a z ≠ 0)) := by
+      intro z hz
+      rw [Finset.mem_filter] at hz
+      by_cases hzy : z = y a
+      · rw [hzy]; exact Finset.mem_insert_self _ _
+      · apply Finset.mem_insert_of_mem
+        rw [Finset.mem_filter]
+        refine ⟨Finset.mem_univ _, ?_⟩
+        have := hz.2
+        rw [hf] at this
+        simpa [hzy] using this
+    have h2 := Finset.card_le_card hsub
+    have h3 := Finset.card_insert_le (y a) (Finset.univ.filter (fun z => δ a z ≠ 0))
+    unfold supp at h1 ⊢
+    omega
+  calc P.card * 2 ^ (t - j + 1) = ∑ _a ∈ P, 2 ^ (t - j + 1) := by
+        rw [Finset.sum_const, smul_eq_mul]
+    _ ≤ ∑ a ∈ P, (supp (δ a) + 1) := Finset.sum_le_sum key
+    _ = (∑ a ∈ P, supp (δ a)) + P.card := by
+        rw [Finset.sum_add_distrib, Finset.sum_const, smul_eq_mul, mul_one]
+    _ ≤ (∑ a : Fin r → Bool, supp (δ a)) + P.card := by
+        have : ∑ a ∈ P, supp (δ a) ≤ ∑ a : Fin r → Bool, supp (δ a) :=
+          Finset.sum_le_sum_of_subset (Finset.subset_univ P)
+        omega
+
+end SP94
+
+#print axioms SP94.slice_support
+#print axioms SP94.slice_cost
 #print axioms SP94.undo_cost
 #print axioms SP94.undo_cost_bool

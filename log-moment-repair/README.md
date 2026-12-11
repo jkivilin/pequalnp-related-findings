@@ -44,3 +44,28 @@ Mathlib only, standard axioms. `SP94.undo_cost_bool`: let b0, b1 be Boolean tabl
 [ilp_check.py](ilp_check.py) is an independent cross-check with an ILP (HiGHS through scipy). It finds the optimum 31, proved optimal, for the undo fixtures at k = 9 (face and full cube), 10 and 11 (face).
 
 pjscruggs independently recomputed all degree-t moments at k = 14, 15, 16 (exact integer superset transform) and confirmed the targets, witnesses, gauges and the minimum of 31 (Discussion #222676, 2026-12-11).
+
+## Multi-column residuals: a certified lower bound that grows with the number of prescribed slices
+
+**Domain:** Z = {x : at most j of the r "pattern" coordinates are 1}, with j = t − 1. It is the zero set of the sum of all (j+1)-products of the pattern coordinates, which equals C(w, j+1) on Boolean points: degree j + 1 = t. b0 is parity.
+
+**Residual:** pick q patterns J_1..J_q of weight j, one address y_i in each slice {pattern = J_i}, and set d = −Σ_i (1 − 2·b0(y_i))·A_{y_i}, moving every y_i against its sign.
+
+- **Upper bound:** disjoint (t+1)-dimensional checkerboards through the y_i, minus the y_i: q·(2^(t+1) − 1) flips.
+- **Lower bound, 3q, for any signed repair.** f = repair + units at the y_i has zero moments up to degree t on Z. On Z the monomial x_J cuts out exactly the slice {pattern = J}. So inside each slice f has zero moments up to degree t − j = 1 in the free coordinates, and is nonzero at y_i. By moment support it is nonzero at ≥ 2^(t−j+1) = 4 points of each disjoint slice. **Lean:** `SP94.slice_support`, `SP94.slice_cost` in [UndoCost.lean](UndoCost.lean) (Mathlib only, standard axioms).
+- **Gauge:** an exact orbit witness u0 for one column (constant on the orbits of (|pattern ∩ J|, |pattern ∖ J|, free distance)). The witness for d is the signed sum of its q translates, and the hypothesis is checked via q·max|u0| ≤ εβ.
+
+Check with `python3 replay_slice.py fixtures/slice-*.json [--brute 14]` (`fractions` only).
+
+| k | t | r | q | hypotheses | certified min ≥ | upper bound | single-column cap | budget |
+|---|---|---|---|-----|-----|-----|-----|-----|
+| 16 | 4 | 5 | 4 | hold | 12 | 124 | 31 | 16 |
+| 24 | 5 | 7 | 22 | hold | **66** | 1386 | 63 | 4096 |
+| 32 | 5 | 10 | 170 | hold | **510** | 10710 | 63 | 2^20 |
+| 40 | 6 | 12 | 792 | hold | **2376** | 100584 | 127 | 2^28 |
+| 64 | 6 | 21 | 20349 | hold | **61047** | 2584323 | 127 | 2^52 |
+
+**Reading:**
+- The certified minimum grows like 3·C(r, t−1) with r ≈ k/3, i.e. k^Θ(log k), as long as the gauge keeps holding. It holds exactly at every width in the fixtures (to k = 64); this is not proved for all k.
+- It is far below the budget, so the posted statement is not refuted.
+- The lower-bound argument uses the weight-capped domain.
