@@ -76,3 +76,12 @@ So every fan-in-two circuit for `Fam n` has at least 3n − 4252·n^(4/5) gates.
 - **They give no explicit disperser in Lean.** Their explicit 4.6177n bound for Xin Li's extractor is a written proof with a computed check.
 
 We have read the repository but not built it.
+
+## The +1: 3n + 1 ≤ size + 4d
+
+[ExplicitDisperser3nPlus1.lean](ExplicitDisperser3nPlus1.lean) imports only Mathlib and `PEqualNP.Defs.CircuitLowerBounds`. It has no sorry and uses only the standard axioms. sha256 `131cfd0fa955e2f11beb0b41ceab4c6f8571973c40c2e4e6b77b540f69805d48`.
+
+- `SP91.dk_house1`: 3n + 1 ≤ size + 4d, with the same hypotheses as `dk_house`.
+- `SP92.Fam_gate_bound1`: the explicit family needs at least 3n + 1 − 4252·n^(4/5) gates.
+
+**Method.** This follows the idea of the independent result above: the measure also counts a port that is only the circuit output, and a well-formed circuit of measure 0 is constant, which gives the base case. It was written from a description of the method, without reading that repository's code. The change is local, about 60 changed lines and 130 new ones.
