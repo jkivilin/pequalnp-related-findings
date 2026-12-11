@@ -124,3 +124,20 @@ It also checks the shared row. With l = 13 and j = 6 it gives moduli 2 and 9, co
 The period needs the permuted thin sector at a = 1. A full cube at a = 1 has every unit in its top lattice, which leaves no period.
 
 Not checked at address level: whether the bound is attained, and the disjoint-type-set case.
+
+## Smith invariants: which periods exist at all
+
+[snf94.py](snf94.py) (numpy for ranks mod 2^31 − 1; integers for the rest) computes the exact Smith invariants of the integer moment matrix (all monomials of degree ≤ t) on a domain.
+- **Candidate primes:** the primes of a few maximal minors, computed by Bareiss. The product of the invariant factors divides every maximal minor, so no prime is missed.
+- **Exact p-parts:** elimination over ℤ/p^e.
+
+Usage: `snf94.py obstruction l c B t | slice k w t | cube k t | pattern k r t`.
+
+| domain | invariants ≠ 1 |
+|---|---|
+| obstruction analog (6,2,2,3), sector a = 0 alone | 4 = F_l (×2) |
+| obstruction analog (8,2,2,3), sector a = 0 alone | 9 = F_l (×2) |
+| the same with the a = 1 half-cube (whole domain) | none |
+| Hamming slice k = 9, w = 4, t = 3; full cube; our pattern-weight domain | none |
+
+So on these analogs F_l is the largest period that any integer functional sees on the thin sector, and any full subcube removes every period. With only the t-vs-w inclusion rows, slices give the Smith form of Wilson's diagonal form diag(C(w−i, t−i)). With all rows of degree ≤ t they give none, so the slice-type domains carry no period.
