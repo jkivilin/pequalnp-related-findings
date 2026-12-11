@@ -192,3 +192,15 @@ So the table above shows which integer-valued polynomials exist. It does not che
 - "exterior ones" is not modelled;
 - "capacity" is read as the number of legal e_1 addresses on the face;
 - the certificates prove only that the index is a multiple of 24, which is the half the argument needs.
+
+## Finite claims of the growing capacity post (discussioncomment-20321623)
+
+[capgrow_check.py](capgrow_check.py) (exact integers and fractions) checks:
+1. **The type identity:** 1_{e1}(z) = z1 − z1·z2 − z3·z4 on the recurrence type set, for l from 1 to 200.
+2. **The cross identity:** C0 − R0 − w0(P)·T(E0, Q) = −w0(P)·w1(Q)·C1(E0, E1) holds pointwise on the L = 7 disjoint domain (4,022,802 address–pair triples), with integer interpolating affine functions.
+   - The index of each pair-by-pair split is exactly |w0(P)·w1(Q)| on all 209, 392 and 663 such rows at L = 6, 7, 8, and 0 where the product is 0.
+   - This explains the case B tables above: the largest index F_(L−1)² is |w(1,2)|².
+3. **The bounds:** Σ_P |w(P)| ≤ 18·F_(l−1) and max|r(z)| ≤ 2·F_l, for l from 4 to 3000 and at l = 5760. The largest ratios seen are 6.08 and 1.
+4. **The face fraction at k = 12001:** face / (H = 1 capacity) = 7/31, which is between 7/62 and 1/4.
+
+Our readings: r is normalised by r(v_l) = 1; w(P) = Σ_z r(z)·z_a·z_b; "H = 1 capacity" means the legal e_1 addresses with all H bits equal to 1.
