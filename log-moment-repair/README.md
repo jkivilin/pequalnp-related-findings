@@ -141,3 +141,16 @@ Usage: `snf94.py obstruction l c B t | slice k w t | cube k t | pattern k r t`.
 | Hamming slice k = 9, w = 4, t = 3; full cube; our pattern-weight domain | none |
 
 So on these analogs F_l is the largest period that any integer functional sees on the thin sector, and any full subcube removes every period. With only the t-vs-w inclusion rows, slices give the Smith form of Wilson's diagonal form diag(C(w−i, t−i)). With all rows of degree ≤ t they give none, so the slice-type domains carry no period.
+
+## Two-sector rounding at address level (case A of job 2)
+
+[two_sector_domain.py](two_sector_domain.py) builds a 17-coordinate two-sector domain: l = 8, j = 4, t = 4, two blocks of four per side, H = {15, 16}, shared top row {4, 5, 15, 16}. It has 5058 addresses and 2892 rows of degree ≤ 4. The planted table is the parity of the free bits.
+
+- **Fractional range** ([range2.py](range2.py), LP in floats) of the side-0 part of the shared row: [−5.33, +5.56].
+- **Integral splits** ([two_sector_ilp.py](two_sector_ilp.py) `300 parity SHIFT…`, scipy/HiGHS):
+  - shifts ±2 and +4: the LP relaxation is feasible, and HiGHS proves that no Boolean table exists (−4 was run by the agent's own pass only);
+  - shift ±6: outside the fractional range;
+  - shift 0: the planted table.
+
+  So the capacity-feasible integral splits are {−4, −2, 0, 2, 4}, and only 0 is Boolean-realizable. This is the joint period 2M = 6 at address level.
+- **Certificates:** the emptiness is certified by the solver and by the type-level argument above. No explicit rational dual vector is given yet.
