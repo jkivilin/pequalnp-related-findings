@@ -204,3 +204,16 @@ So the table above shows which integer-valued polynomials exist. It does not che
 4. **The face fraction at k = 12001:** face / (H = 1 capacity) = 7/31, which is between 7/62 and 1/4.
 
 Our readings: r is normalised by r(v_l) = 1; w(P) = Σ_z r(z)·z_a·z_b; "H = 1 capacity" means the legal e_1 addresses with all H bits equal to 1.
+
+## Random tables against the actual cap (pjscruggs direction 2, small widths)
+
+[dep.py](dep.py) ([dep.out](dep.out), [dep.json](dep.json)) runs exactly, in under a minute.
+
+**The certificate.** If a table ignores input i, then m_{S∪{i}} = m_S/2 for every S not containing i. So one violated identity with |S| ≤ t − 1 forces every member of the fibre to depend on i. A B₂ circuit with s gates reads at most s + 1 inputs, so a fibre all of whose members depend on all k inputs cannot be hit with fewer than k − 1 gates. The script records one witness per input.
+
+**The tables.** We took 92 random tables: 20 seeds each at k = 10–13, 5 at k = 14 and 15, and 2 at k = 16.
+- Every input is forced in every table; in 1082 of 1097 cases, 2·m_{i} ≠ m_∅ already suffices.
+- The caps ⌊2^k/(64k)⌋ = 1, 2, 5, 9 at k = 10–13 allow at most 2, 3, 6, 10 inputs. So all 80 random fibres at k = 10–13 are missed. This also holds at k = 12 and 13, where the cap already allows more than t = 4 inputs.
+- At k = 14–16 the caps (18, 34, 64) allow all k inputs, so this test leaves those tables undecided. No SAT run was attempted: it would need 10⁸ to 10⁹ clauses with no checkable proof in sight.
+
+**A probability bound.** A fibre has at most 2^(2^k − m) tables, where m = Σ_{j≤t} C(k, j), and there are at most Π_{j=1..s} 16(k+j−1)² circuits with s gates. So P[the fibre of a uniform table is hit] ≤ (number of circuits)·2^(−m). That is 2^(−1238.7), 2^(−1471.8) and 2^(−1564.5) at k = 14, 15, 16, below 2^(−375) for every k from 10 to 20, and useless from k = 21.
