@@ -21249,7 +21249,7 @@ end cuts4
 
 end SP83
 
--- ===== side project 87, DEV.lean =====
+-- ===== P = NP puts MA in P =====
 -- ===== POLYREL.lean =====
 /-!
 # Polynomial-time relations on the house machines, and PH ⊆ P from P = NP
@@ -21521,7 +21521,7 @@ end SP71
 
 -- ===== MATH.lean =====
 /-!
-# Side project 87: covering by shifts, and the numbers
+# covering by shifts, and the numbers
 
 Mathlib only. `cover_all` and `no_cover` are Lautemann's two counting facts for an operation
 that is injective in each argument; `ma_core` applies them to the product set `A^t` under
@@ -21809,7 +21809,7 @@ end SP87
 
 -- ===== CORE.lean =====
 /-!
-# Side project 87: the ∃∀ form on bit lists
+# the ∃∀ form on bit lists
 
 `core_iff`: for a set `V` of pairs with the completeness and soundness of the MA form at one
 input `x`, membership is equivalent to: some `y` of length `s` such that for every `z` of
@@ -22001,7 +22001,7 @@ end SP87
 
 -- ===== FOLD.lean =====
 /-!
-# Side project 87: a fold over a range with a word state (from side project 84)
+# a fold over a range with a word state
 -/
 
 namespace SP87
@@ -22117,7 +22117,7 @@ end SP87
 
 -- ===== FIN.lean =====
 /-!
-# Side project 87: the relation is polynomial time, and the theorem
+# the relation is polynomial time, and the theorem
 -/
 
 namespace SP87
@@ -22374,7 +22374,7 @@ end SP87
 
 -- ===== the composition =====
 /-!
-# Side project 90: NEXP ⊆ P/poly implies P ≠ NP
+# NEXP ⊆ P/poly implies P ≠ NP
 
 The composition of three proved pieces on the house definitions:
 * `SP83.target` (hub 19f700f5b349): if NEXP ⊆ P/poly, every language in EXP has the MA form;

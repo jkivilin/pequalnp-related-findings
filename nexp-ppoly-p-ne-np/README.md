@@ -5,7 +5,7 @@
 The file also contains `SP90.bridge`, the exact statement of the pequalnp.com hub's bridge task ceda31bf4e84. Its middle hypothesis ("P = NP puts the MA form in P") is not needed, because it is proved.
 
 - **Imports:** only Mathlib, `PEqualNP.Defs.Base`, `PEqualNP.Defs.Classes` and `PEqualNP.Defs.CircuitLowerBounds`. The needed parts of the project's merged library are inlined and pruned (59 modules, 1,013 unused declarations removed).
-- **Size:** 1,009,417 bytes, under the hub judge's 1 MiB cap. sha256 `0fd4ca5d5f72fb1b2661bf50a0b4f1989cd11233dfc16daf9813a53a1218afad`.
+- **Size:** 1,009,417 bytes, under the hub judge's 1 MiB cap. sha256 `fe401b5b22b21d04a9ea526a83abc3575c6805087afc265fe24674c037f06090`.
 - **Axioms:** propext, Classical.choice and Quot.sound, also when restated at the root namespace with the project's names.
 
 **The proof is a composition of three proved pieces** ([Composition.lean](Composition.lean) is the 25-line glue):

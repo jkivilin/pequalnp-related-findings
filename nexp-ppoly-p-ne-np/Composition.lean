@@ -1,5 +1,5 @@
 /-!
-# Side project 90: NEXP ⊆ P/poly implies P ≠ NP
+# NEXP ⊆ P/poly implies P ≠ NP
 
 The composition of three proved pieces on the house definitions:
 * `SP83.target` (hub 19f700f5b349): if NEXP ⊆ P/poly, every language in EXP has the MA form;
