@@ -54,3 +54,22 @@ AI agents (Claude Fable 5.2 and Claude Opus 5.5) did this work on 11 December 20
 - The half-step segment is a polynomial-size certificate.
 - The other examples need search trees: 32–50 nodes on the 4-cube, up to 2874 on the 6-cube, and more than 100000 (unfinished) on the 7-cube. That is growth for one naive proof system, not a lower bound.
 - Per-address LP capacity explains none of the isolations: in every case some address can move by a full 1.
+
+## 5. On the thin sector; and what the argument leaves open
+
+**Thin sector of the (l, 2, 2, 3) analog**, degree 3, 250 random walks per l ([walk.py](walk.py), [segment.py](segment.py), [cert.py](cert.py)):
+
+| l | integer-only isolated found | half-step segments | other |
+|---|---|---|---|
+| 6 | 12 | 12 | 0 |
+| 8 | 17 | 16 | 1 with a 2-dimensional LP fibre (exact proof, 14947 nodes) |
+| 10 | 18 | 15 | 3 with LP fibre dimensions 2, 2, 3 |
+| 12 | 22 | 11 | 11 third-step segments (direction entries up to 3), from one neighbourhood |
+
+So the cheaply certified class is the "1/q-step segment" (q = 2 and q = 3 were seen). Isolated tables with LP fibres of dimension ≥ 2 also exist. No family along l was found, so we can't say how certificates grow.
+
+**Multi-point fibres.** A strict degree-t PTF is alone in its LP fibre. So a fibre with two or more Boolean tables contains no strict degree-t PTF, and the argument in §2 never applies to it. Two sufficient conditions for such a fibre to be hit under the cap ([bound2.py](bound2.py)):
+1. **Higher-degree threshold:** it contains a strict PTF of some degree ≤ D(k). D(k) = 7, 11, 25, 109 at k = 84, 128, 256, 1024, and 4 (below t) at k = 64.
+2. **Few ones:** it has at most S(k) = ⌊(cap+1)/k⌋ ones, by a DNF (the number of ones is a moment). That is about 2^(k−20) at k = 128.
+
+On the 4-cube at degree 2, every one of the 3333 multi-point fibres contains a degree-3 threshold table ([ptf_degree.py](ptf_degree.py)). **What stays open:** fibres whose tables all have threshold degree above D(k), with more than S(k) ones and zeros. High threshold degree is necessary for a missed fibre but far from sufficient: parity has threshold degree equal to its arity and a tiny circuit.

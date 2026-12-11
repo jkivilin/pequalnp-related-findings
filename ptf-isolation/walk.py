@@ -35,6 +35,9 @@ def other_point(b0):
                integrality=np.ones(n), bounds=Bounds(0, 1), options={'time_limit': tl})
     return 'c' if res.x is not None else ('b' if res.status == 2 else '?')
 cnt = {'b': 0, 'c': 0, '?': 0, 'never left': 0}; ex = []; steps = []
+import os
+EXTRA = int(os.environ.get('EXTRA', '0')); CAP = int(os.environ.get('CAP', '20')); later = {'b': 0, 'c': 0, '?': 0}
+rng = np.random.default_rng(int(os.environ.get('SEED', '5')))
 if n == rank: print('  full column rank: every table is the unique LP point'); walks = 0
 for w in range(walks):
     b0 = (A.T @ rng.normal(size=A.shape[0]) > 0).astype(int); order = rng.permutation(n); left = False
@@ -43,7 +46,14 @@ for w in range(walks):
         if not lp_unique(b0): left = True; break
     if not left: cnt['never left'] += 1; continue
     c = other_point(b0); cnt[c] += 1; steps.append(s + 1)
-    if c == 'b' and len(ex) < 20: ex.append([int(v) for v in b0])
+    if c == 'b' and len(ex) < CAP: ex.append([int(v) for v in b0])
+    # keep walking: every later table outside the threshold region is classified too
+    for j in order[s + 1:s + 1 + EXTRA]:
+        b0[j] ^= 1
+        if lp_unique(b0): continue
+        c2 = other_point(b0); later[c2] += 1
+        if c2 == 'b' and len(ex) < CAP: ex.append([int(v) for v in b0])
 print(f'  {walks} walks: left the threshold region after a median of {int(np.median(steps)) if steps else "-"} flips; '
       f'first table outside: (b) {cnt["b"]}, (c) {cnt["c"]}, undetermined {cnt["?"]}, never left in 60 flips {cnt["never left"]}', flush=True)
+if EXTRA: print(f'  later tables on the same walks ({EXTRA} more flips each): (b) {later["b"]}, (c) {later["c"]}, undetermined {later["?"]}', flush=True)
 json.dump({'domain': sys.argv[1], 'points': pts, 'counts': cnt, 'examples_b': ex}, open(f'walk-{sys.argv[1].replace(":", "_")}.json', 'w'))
