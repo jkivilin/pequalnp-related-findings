@@ -133,3 +133,11 @@ The disperser theorem holds for every irreducible p of degree k, so a polynomial
 - The circuit model's details have not been checked against the paper's case analysis: out-degree ignores the output designation, troubled gates need two distinct inputs, every xor-part gate counts, and circuits read free variables only. So `Step` as stated here could be false even though the paper's Theorem 2 is true. In that case this theorem would be vacuous.
 - This result needs well-formed circuits; the unconditional 3n + 1 bound above does not.
 - The gain over 3n + 1 − 4d needs d < n/1226, so for this family it appears only at astronomically large n.
+
+## Context: stronger bounds now exist
+
+Mishra and Santhanam, [ECCC TR26-260](https://eccc.weizmann.ac.il/report/2026/260/) (revision of 3 November 2026), prove 4n − O(log n) over B₂ for an explicit function in P, by gate elimination over a space of independent parameters. A Lean formalization of 4n − 9d for affine dispersers exists in [cslib-community/cslib-frontier](https://github.com/cslib-community/cslib-frontier) (PR #7449, merged 22 November 2026). We have not reviewed it.
+
+So the 3n + 1 bound here and the FGHK-conditional file are superseded as bounds. What remains specific to this folder:
+- the statement on the pequalnp.com project's own circuit model, importing only Mathlib and the project Defs;
+- our own proof of the Ben-Sasson–Kopparty disperser.
