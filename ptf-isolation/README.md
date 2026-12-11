@@ -37,3 +37,20 @@ The smallest example is 1 on the weight-1 points and on 1111. [check_example.py]
 **Caveat:** this class is only a necessary condition. The smallest example is a symmetric function with a tiny circuit.
 
 AI agents (Claude Fable 5.2 and Claude Opus 5.5) did this work on 11 December 2026.
+
+## 4. The structure of integer-only isolation
+
+**The 512 tables on the 4-cube at degree 2** ([orbits.py](orbits.py), exact, [orbits.json](orbits.json)) fall into three orbits under the 768 symmetries (coordinate permutations, translations, complement). The orbits have 32, 384 and 96 tables, and their minimum formula sizes over the full binary basis are 7, 7 and 6 gates.
+- **Orbits of size 384 and 96:** the LP fibre is a segment from b0 to b0 + v/2, where v is the primitive integer kernel direction, with entries ±2 at two addresses and ±1 at eight. The lattice meets the segment only at b0. This is a mod-2 "half-step" obstruction on one line.
+- **The orbit of size 32**, which contains "1 on weight 1 or 4": the LP fibre is 5-dimensional and all 16 addresses can move. The only proof of isolation found is the finite check.
+
+**Degree 3** ([walk.py](walk.py) random walks; [cert.py](cert.py) exact integer search-tree proofs; [segment.py](segment.py) LP-fibre dimension and half-step test):
+- **6-cube:** integer-only isolated tables exist; 5 have exact proofs.
+- **7-cube:** they exist too, but these are solver verdicts only.
+- **Thin sector of the moment-repair obstruction analog** (selector a = 0, l = 6 and l = 8): 3 tables, each with an exact proof and a one-dimensional LP fibre. The two at l = 8 are half-step segments (checked; [walk-thin_8_2_2_3.json](walk-thin_8_2_2_3.json)).
+- **None found** on the 5-cube at degree 3, or on two slices.
+
+**Certificates.**
+- The half-step segment is a polynomial-size certificate.
+- The other examples need search trees: 32–50 nodes on the 4-cube, up to 2874 on the 6-cube, and more than 100000 (unfinished) on the 7-cube. That is growth for one naive proof system, not a lower bound.
+- Per-address LP capacity explains none of the isolations: in every case some address can move by a full 1.
