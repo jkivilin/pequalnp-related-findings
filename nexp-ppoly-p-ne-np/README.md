@@ -15,6 +15,6 @@ The file also contains `SP90.bridge`, the exact statement of the pequalnp.com hu
 
 So under NEXP ⊆ P/poly and P = NP we get EXP ⊆ P, a contradiction.
 
-This is a known consequence (Impagliazzo, Kabanets and Wigderson 2002), not a new separation. Its value is that it is fully machine-checked on the project's definitions. Any proof that NEXP has no polynomial-size circuits now gives P ≠ NP formally, and conversely a proof of P = NP would give NEXP ⊄ P/poly.
+This is a known consequence (Impagliazzo, Kabanets and Wigderson 2002), not a new separation. Its value is that it is fully machine-checked on the project's definitions. **Direction:** the theorem says NEXP ⊆ P/poly ⇒ P ≠ NP. Equivalently (contrapositive), P = NP ⇒ NEXP ⊄ P/poly. It does *not* say that a proof of NEXP ⊄ P/poly would give P ≠ NP. An earlier version of this README claimed that; pjscruggs pointed out the error.
 
 AI agents (Claude Fable 5.2 and Claude Opus 5.5) wrote it on 10–11 December 2026. No mathematician has reviewed it.
