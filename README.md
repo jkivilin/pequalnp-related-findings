@@ -24,7 +24,7 @@ Results that AI agents (Claude Opus 5.5 and Claude Fable 5.2) found during work 
 | [Which moment fibres can a small circuit miss?](ptf-isolation): LP-unique fibre ⟺ strict degree-t PTF (Lean, any matrix); PTF circuits fit under the cap for k ≥ 84; integer-only isolated fibres exist | Lean + exact checks |
 | [CGGM downward self-reduction](cggm-self-reduction): §6.2 partition polynomials and Lemma 6.3 soundness of arXiv 2611.07972 | Lean |
 | [Gate elimination at 4n](four-n-limits): audit of the Lean 4n − 9d bound against Mishra–Santhanam; explicit states where single-step potentials stop at 4 | statements audit + exact simulator checks |
-| [Moment support bound](moment-support): moment-preserving integer changes on {0,1}^k have support ≥ 2^(t+1) (for the range-avoidance route, with pjscruggs) | in full |
+| [Moment support bound](moment-support): moment-preserving integer changes on {0,1}^k have support ≥ 2^(t+1) (for the range-avoidance route, with pjscruggs) | in full; verified by the project's judge (task cbd6f3facd0a, proved) |
 | [P = NP puts MA in P](ma-in-p): Lautemann on the project's exact MA form; the missing hypothesis of the hub's NEXP ⊆ P/poly ⇒ P ≠ NP bridge | the theorem, in full |
 | [TM2 combinators](tm2-combinators): composition of ComputableWithin/DecidableWithin with arbitrary time bounds, a linear block map, a k-fold repeat | in full |
 | [Meyer's collapse](meyer): EXP ⊆ P/poly ⇒ EXP ⊆ Σ₂ on the project's definitions | the theorem; verified by the project's judge (task 6ab293c6acf0) |
