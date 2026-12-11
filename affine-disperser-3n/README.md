@@ -85,3 +85,17 @@ We have read the repository but not built it.
 - `SP92.Fam_gate_bound1`: the explicit family needs at least 3n + 1 − 4252·n^(4/5) gates.
 
 **Method.** This follows the idea of the independent result above: the measure also counts a port that is only the circuit output, and a well-formed circuit of measure 0 is constant, which gives the base case. It was written from a description of the method, without reading that repository's code. The change is local, about 60 changed lines and 130 new ones.
+
+## A concrete family, with no chosen basis
+
+[ExplicitDisperser3nConcrete.lean](ExplicitDisperser3nConcrete.lean) imports only Mathlib and the Defs. It has no sorry and uses only the standard axioms. sha256 `620b0436e37ef96aa7eec29296c56f429369998a3a0325e3db919d739464e623`.
+
+`FamC n` is the same construction over K = F₂[X]/(p), read in the power basis 1, x, …, x^(k−1), with φ = the constant coefficient. p is the least irreducible polynomial X^k + Σ m_i X^i of degree k = kOf n, ordered by m as a binary number. Every ingredient is determined, with no basis chosen by `Classical.choice`.
+
+`SP92.FamC_gate_bound`: 3n + 1 ≤ size + 4·dOf n, with dOf n ≤ 1063·n^(4/5).
+
+**Not shown: that FamC is in P.** Two things stand in the way.
+- **The machines:** they would have to be built on the project's TM2 `P`. That is a project-sized job.
+- **Finding p:** the search for the least irreducible polynomial has no known polynomial bound.
+
+The disperser theorem holds for every irreducible p of degree k, so a polynomial-time version would instead use a deterministic polynomial-time construction of an irreducible polynomial over F₂, such as Shoup's (1990).
