@@ -24,7 +24,6 @@ theorem dk_house (n d : ℕ) (f : (Fin n → ZMod 2) → Bool) (hf : IsAffineDis
 - The induction carries a list of linear constraints.
 
 **Not done:**
-- an explicit affine disperser, so the theorem is conditional on `IsAffineDisperser`;
 - the 3.011n bound of Find, Golovnev, Hirsch and Kulikov;
 - Li and Yang's 3.1n bound.
 
@@ -37,3 +36,34 @@ This file contains AffineDisperser.lean plus the transfer. Imports, axioms and `
 - **`essential_fix`**: fixing an input that is essential on the current subcube removes at least one gate, provided the restriction after fixing is not constant. The proviso is needed: for g = x_i the empty circuit computes g, and nothing is saved.
 - **`essential_chain`**, **`essential_transfer_house`**, **`essential_transfer_affine`**: fix l inputs one after another, each essential at its turn, ending on a subcube where g is an affine disperser for dimension d on m free bits. Then every fan-in-2 house circuit for g has l + 3m ≤ size + 4d.
 - **`essential_transfer_U`**: the shape of pjscruggs's argument for the padded universal language U = 1^|e| 0 e 1^|x| 0 x 1^p. With L + p fixings and a disperser on L − 1 bits, L + p + 3(L − 1) ≤ size + 4d. This uses the 3 of Demenkov–Kulikov; Li–Yang's 3.1 would give their 2.05n. What U itself needs (a machine whose restriction is the disperser, and the sensitivity of the framing bits) is not formalized here.
+
+## Unconditional: an explicit family needs 3n − o(n) gates
+
+[ExplicitDisperser3n.lean](ExplicitDisperser3n.lean) is self-contained: it contains the file above, followed by the disperser. It imports only Mathlib and `PEqualNP.Defs.CircuitLowerBounds`. It has no `sorry`, `native_decide` or `axiom`, and its axioms are propext, Classical.choice and Quot.sound. sha256 `0206bf6c28982b74c7c063f50f2dd861716e70afb5a901fc637d95626d35d5d2`.
+
+```lean
+theorem Fam_disperser (n : ℕ) (hn : 1 ≤ n) : SP91.IsAffineDisperser n (dOf n hn) (Fam n hn)
+
+theorem Fam_gate_bound (n : ℕ) (hn : 1 ≤ n) (C : PEqualNP.CircuitLowerBounds.Circuit)
+    (h2 : ∀ gt ∈ C.gates, gt.inputs.length ≤ 2)
+    (hC : ∀ x : Fin n → Bool, C.eval (List.ofFn x) = Fam n hn (fun i => if x i then 1 else 0)) :
+    3 * n ≤ C.size + 4 * dOf n hn ∧ dOf n hn ≤ 1063 * sOf n ^ 4 ∧ sOf n ^ 5 ≤ n
+```
+
+So every fan-in-two circuit for `Fam n` has at least 3n − 4252·n^(4/5) gates.
+
+**The family** is the Ben-Sasson–Kopparty block construction (ECCC TR10-044, Theorem 7.3), with other parameters; the exponent 4/5 is theirs.
+- **Parameters:** s = ⌊n^(1/5)⌋; k = the least prime in (s³, 2s³] (Bertrand); r = ⌊n/k⌋, g = s², t = ⌊(k−1)/g⌋ + 1.
+- **Input:** the first r·k bits are read as x_0, …, x_(r−1) in GF(2^k) through a basis.
+- **Output:** Fam n = [φ(Σ_{|J|=t} Π_{l∈J} x_l^(2^(l+1)−1)) = 1], where φ is a nonzero functional.
+
+**The field-level theorem** (`field_disperser`): for any field K with [K:F₂] = k prime and t·g ≥ k − 1, the function above is not constant on any affine F₂-subspace of K^r of dimension greater than (t−1)·k + Σ_{l<r}(l+g).
+
+**The proof is not the paper's.** It uses no subspace polynomials and no permanents. Instead:
+- finite differences over F₂;
+- the full (2^w − 1)-power difference is nonzero, by an interpolation argument;
+- a linear Cauchy–Davenport theorem in prime degree, dim(AB) ≥ min(k, dim A + dim B − 1);
+- Bourgain's decomposition as a dimension inequality;
+- a weight lemma that isolates one term of the symmetric polynomial.
+
+**Explicitness.** `Fam` uses `GaloisField 2 k` with a basis chosen by `Module.finBasis`. `bits_disperser` and `bits_gate_bound` hold for every field of 2^k elements, every coordinate isomorphism and every nonzero functional, so a concrete F₂[X]/(p) with its power basis can be substituted. That substitution, and a proof that the family is in P, are not done.
