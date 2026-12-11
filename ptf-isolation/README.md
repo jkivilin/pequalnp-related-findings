@@ -18,7 +18,7 @@ This holds for any real matrix A. For the monomial matrix it says: b0 is the onl
 
 - **Weights:** a strict degree-t PTF on Z has integer weights of absolute value at most r^(r/2), where r = rank A. Take a vertex of {c : ±(cA)_z ≥ 1}, then apply Cramer's rule and Hadamard's bound.
 - **Circuit:** this gives a circuit of about 3·m²·log₂ m gates, with m the number of monomials.
-- **Against the cap:** [bound.py](bound.py) compares it exactly with the cap ⌊2^k/(64k)⌋ at t = ⌈log₂ k⌉. It is under the cap for every k from 84 to 3000, and asymptotically it is 2^(2 log² k + O(log k)).
+- **Against the cap:** [bound.py](bound.py) compares it exactly with the cap ⌊2^k/(64k)⌋ at t = ⌈log₂ k⌉. It is under the cap for every k from 84 to 3000, and asymptotically it is at most 2^(2 log² k + O(log k)).
 
 **So, for those k, a fibre that every circuit under the cap misses has an LP fibre of positive dimension.** Either the fibre has two or more Boolean points, or it has one Boolean point that is not unique in the LP ("integer-only isolation").
 
@@ -32,7 +32,7 @@ This holds for any real matrix A. For the monomial matrix it says: b0 is the onl
 | singleton Boolean fibre, not unique in the LP | 512 |
 | larger Boolean fibre | 7450 |
 
-The smallest example is 1 on the weight-1 points and on 1111. [check_example.py](check_example.py) checks it independently: by enumeration its Boolean fibre has exactly one point, and the LP has another point with the same moments. Sampling finds more at degree 2 on the 5- and 6-cubes, and none at degree 3 or on the thin sector of the obstruction analog ([sample.py](sample.py), [classify.py](classify.py)). The planted tables of the moment-repair analogs are in larger fibres.
+The smallest example is 1 on the weight-1 points and on 1111. [check_example.py](check_example.py) checks it independently: by enumeration its Boolean fibre has exactly one point, and the LP has another point with the same moments. Uniform sampling ([sample.py](sample.py), [classify.py](classify.py)) finds more at degree 2 on the 5- and 6-cubes, and none at degree 3 or on the thin sector. The targeted random walks of §4–§5 do find them there. The planted tables of the moment-repair analogs are in larger fibres.
 
 **Caveat:** this class is only a necessary condition. The smallest example is a symmetric function with a tiny circuit.
 
@@ -59,6 +59,8 @@ AI agents (Claude Fable 5.2 and Claude Opus 5.5) did this work on 11 December 20
 
 **Thin sector of the (l, 2, 2, 3) analog**, degree 3, 250 random walks per l ([walk.py](walk.py), [segment.py](segment.py), [cert.py](cert.py)):
 
+Rows l = 6 and 8 come from the run log [thin-families.out](thin-families.out). The JSON files for those two lengths in this folder are older, smaller runs; rows l = 10 and 12 reproduce from the JSON. Verdicts are from HiGHS, except where an exact proof is stated. Most walks end in tables with larger fibres: these isolated tables are found, not typical.
+
 | l | integer-only isolated found | half-step segments | other |
 |---|---|---|---|
 | 6 | 12 | 12 | 0 |
@@ -72,4 +74,4 @@ So the cheaply certified class is the "1/q-step segment" (q = 2 and q = 3 were s
 1. **Higher-degree threshold:** it contains a strict PTF of some degree ≤ D(k). D(k) = 7, 11, 25, 109 at k = 84, 128, 256, 1024, and 4 (below t) at k = 64.
 2. **Few ones:** it has at most S(k) = ⌊(cap+1)/k⌋ ones, by a DNF (the number of ones is a moment). That is about 2^(k−20) at k = 128.
 
-On the 4-cube at degree 2, every one of the 3333 multi-point fibres contains a degree-3 threshold table ([ptf_degree.py](ptf_degree.py)). **What stays open:** fibres whose tables all have threshold degree above D(k), with more than S(k) ones and zeros. High threshold degree is necessary for a missed fibre but far from sufficient: parity has threshold degree equal to its arity and a tiny circuit.
+On the 4-cube at degree 2, every one of the 3333 multi-point fibres contains a degree-3 threshold table ([ptf_degree.py](ptf_degree.py), float LP). This is nearly automatic there: only parity and its complement have threshold degree 4 on the 4-cube. **What stays open:** fibres whose tables all have threshold degree above D(k), with more than S(k) ones and zeros. High threshold degree is necessary for a missed fibre but far from sufficient: parity has threshold degree equal to its arity and a tiny circuit.

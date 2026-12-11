@@ -4,7 +4,7 @@ Paper: arXiv 2611.07972v1, "A Little Derandomization Goes a Long Way: Unconditio
 
 | Lean | paper |
 |---|---|
-| `P blk A R` | the partition polynomial P_R^(d) for input blocks V_1..V_d |
+| `P blk A R` | the assignment polynomial P_R^(d) (called "partition polynomial" in our Lean docstrings) for input blocks V_1..V_d |
 | `sub blk A i s` | the substitution χ_{i,s} ⊙ x |
 | `BP`, `BP.val` | a branching program and the function computed from each node |
 | `recurrence`, `BP.recurrence` | P_α = P_α0(χ_{i,0} ⊙ x) + P_α1(χ_{i,1} ⊙ x) |

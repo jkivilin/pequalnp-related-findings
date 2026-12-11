@@ -13,7 +13,7 @@ theorem dk_house (n d : ℕ) (f : (Fin n → ZMod 2) → Bool) (hf : IsAffineDis
     3 * n ≤ C.size + 4 * d
 ```
 
-**Basis.** Every gate of the pequalnp.com project's circuit model reads at most two wires, and may be any of its operations. The proof works for gates that carry an arbitrary function of two bits, so it covers the full binary basis B₂. `size` counts gates only, not inputs.
+**Basis.** The exported theorems are about the project's circuit model, restricted to fan-in ≤ 2. Its gate operations are AND, OR, NOT, MOD_m and MAJ. The internal measure lemma (`port_bound` / `port_bound1`) is proved for gates computing an arbitrary function of two bits. No corollary for B₂ circuits as such (for example with single XOR or NAND gates) is exported yet. `size` counts gates only, not inputs.
 
 **Constant.** The bound is 3n − 4d. The paper's corollary is printed as 3n − d, but its own measure bound μ ≥ 4(n − d) gives s ≥ 3n − 4d, so the corollary's constant appears to be a misprint.
 
@@ -50,7 +50,7 @@ theorem Fam_gate_bound (n : ℕ) (hn : 1 ≤ n) (C : PEqualNP.CircuitLowerBounds
     3 * n ≤ C.size + 4 * dOf n hn ∧ dOf n hn ≤ 1063 * sOf n ^ 4 ∧ sOf n ^ 5 ≤ n
 ```
 
-So every fan-in-two circuit for `Fam n` has at least 3n − 4252·n^(4/5) gates.
+So every fan-in-≤2 circuit of the project's model computing `Fam n` has at least 3n − 4252·n^(4/5) gates. **The bound is positive only for n above about 5.7·10^15.** This is an asymptotic statement; the constants were not optimized.
 
 **The family** is the Ben-Sasson–Kopparty block construction (ECCC TR10-044, Theorem 7.3), with other parameters; the exponent 4/5 is theirs.
 - **Parameters:** s = ⌊n^(1/5)⌋; k = the least prime in (s³, 2s³] (Bertrand); r = ⌊n/k⌋, g = s², t = ⌊(k−1)/g⌋ + 1.
@@ -75,7 +75,7 @@ So every fan-in-two circuit for `Fam n` has at least 3n − 4252·n^(4/5) gates.
 - **The +1 is a real improvement.** Their potential counts every input form, including one that only feeds the output, and the base case gives 1. Our measure counts only ports read by live gates.
 - **They give no explicit disperser in Lean.** Their explicit 4.6177n bound for Xin Li's extractor is a written proof with a computed check.
 
-We have read the repository but not built it.
+An AI subagent of ours read that repository's code (it did not build it). The +1 below was then written from a prose description of their method, without the author of the port seeing their code. Their equivalence claims above come from that reading and were not independently checked.
 
 ## The +1: 3n + 1 ≤ size + 4d
 

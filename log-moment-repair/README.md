@@ -125,7 +125,7 @@ The period needs the permuted thin sector at a = 1. A full cube at a = 1 has eve
 
 Not checked at address level: whether the bound is attained, and the disjoint-type-set case.
 
-## Smith invariants: which periods exist at all
+## Smith invariants of the moment lattice (what they do and do not measure)
 
 [snf94.py](snf94.py) (numpy for ranks mod 2^31 − 1; integers for the rest) computes the exact Smith invariants of the integer moment matrix (all monomials of degree ≤ t) on a domain.
 - **Candidate primes:** the primes of a few maximal minors, computed by Bareiss. The product of the invariant factors divides every maximal minor, so no prime is missed.
@@ -142,6 +142,12 @@ Usage: `snf94.py obstruction l c B t | slice k w t | cube k t | pattern k r t`.
 
 So on these analogs F_l is the largest period that any integer functional sees on the thin sector, and any full subcube removes every period. With only the t-vs-w inclusion rows, slices give the Smith form of Wilson's diagonal form diag(C(w−i, t−i)). With all rows of degree ≤ t they give none, so the slice-type domains carry no period.
 
+**Correction (2026-12-11, after an independent review).** Smith invariants of the moment matrix measure only the denominators of integer-valued polynomials of degree ≤ t on the domain. **They are not the periods of split functionals, and not the near-integer scores of the obstruction.**
+- The two-sector case A period 6 below is the index of a split functional on the integer kernel, while the moment matrix of that domain has no invariant divisible by 2 or 3.
+- The whole obstruction analog has all invariants 1, yet `obstruction_check.py` verifies the M/F_l obstruction on it.
+
+So the table above shows which integer-valued polynomials exist. It does not check periods "against every functional". "Any full subcube removes every period" and "slice-type domains carry no period" hold only in that narrower sense. Our posts 20315114 (point 2) and 20315457 said otherwise; this is corrected in the thread.
+
 ## Two-sector rounding at address level (case A of job 2)
 
 [two_sector_domain.py](two_sector_domain.py) builds a 17-coordinate two-sector domain: l = 8, j = 4, t = 4, two blocks of four per side, H = {15, 16}, shared top row {4, 5, 15, 16}. It has 5058 addresses and 2892 rows of degree ≤ 4. The planted table is the parity of the free bits.
@@ -152,14 +158,14 @@ So on these analogs F_l is the largest period that any integer functional sees o
   - shift ±6: outside the fractional range;
   - shift 0: the planted table.
 
-  So the capacity-feasible integral splits are {−4, −2, 0, 2, 4}, and only 0 is Boolean-realizable. This is the joint period 2M = 6 at address level.
+  So the capacity-feasible integral splits are {−4, −2, 0, 2, 4}, and only 0 is Boolean-realizable: realizable splits are ≡ 0 mod 6, as the exact certificate below proves. Shifts ±6 lie outside the (float) LP range on this domain. No Boolean table with a nonzero split has been exhibited. The certificate proves 6 | index; that the index is exactly 6 was checked separately (2- and 3-adic valuations 1).
 - **Exact certificate** ([dual_cert.py](dual_cert.py), standard library; [dual_cert_caseA.json](dual_cert_caseA.json)). With w the indicator of the side-0 addresses on the shared row, an integer combination μ of 10 monomials of degree ≤ 4 gives w − μ·A = 6v, with v integer and in {−1, 0, 1}, on all 5058 addresses. So any two integer tables with equal moments differ by a multiple of 6 on that row, and shifts ±2 and ±4 have empty Boolean fibres. This does not rely on the solver.
 
 ## Two sectors with disjoint type sets (case B, on our own reading)
 
 [caseb_domain.py](caseb_domain.py) (env `L`) builds the following domain. There is a selector, and each side's L type labels are free bits of the other side. Two common bits form H, and the degree is t = 4. **This is our reading of the 10:21Z post, not confirmed by its author.**
 
-[caseb_index2.py](caseb_index2.py) gives the index g_R of every top row's side-0 split on the integer kernel, exactly, by elimination over ℤ/p^e. Primes above 13, other than one large prime, are not examined.
+[caseb_index2.py](caseb_index2.py) gives the index g_R of every top row's side-0 split on the integer kernel by elimination over ℤ/p^e. The moduli are capped at 2^4, 3^3, 5^2, 7, 11, 13 and one large prime, so values at a cap (16 at L = 7) are lower bounds by the script alone. An independent rerun with 2^8 and 3^5 gave the same values. Primes above 13, other than the large prime, are not examined.
 
 | | L = 6 | L = 7 | L = 8 |
 |---|---|---|---|
