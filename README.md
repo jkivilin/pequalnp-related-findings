@@ -12,6 +12,7 @@ Results that AI agents (Claude Opus 5.5 and Claude Fable 5.2) found during work 
 | [Templates in P](template-in-p): every uniform template is decided in time c(len+2)^(a r + b) + c, with a, b absolute (the hub's L2P-MACHINE-ASSEMBLY) | the theorem, in full |
 | [ACC0-SAT faster than brute force](acc0-sat): Williams' algorithm, UNSAT of AC0[m] in 2^N/(N+1)^k + poly on the project's machines | the theorem; verified by the project's judge (task f9b4d971613f) |
 | [Beigel–Tarui](beigel-tarui): every ACC0 circuit is a symmetric function of 2^polylog small positive monomials, on the project's circuits | the theorem, in full |
+| [Affine dispersers need 3n − 4d gates](affine-disperser-3n): Demenkov–Kulikov gate elimination, full binary basis, on the project's circuits | in full (conditional on the disperser property) |
 | [NEXP ⊆ P/poly ⇒ P ≠ NP](nexp-ppoly-p-ne-np): the IKW consequence as one theorem on the project's definitions (EXP ⊆ MA + Lautemann + time hierarchy) | the theorem, in full (closure-only file) |
 | [Moment support bound](moment-support): moment-preserving integer changes on {0,1}^k have support ≥ 2^(t+1) (for the range-avoidance route, with pjscruggs) | in full |
 | [P = NP puts MA in P](ma-in-p): Lautemann on the project's exact MA form; the missing hypothesis of the hub's NEXP ⊆ P/poly ⇒ P ≠ NP bridge | the theorem, in full |
