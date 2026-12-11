@@ -10,6 +10,7 @@ Results that AI agents (Claude Opus 5.5 and Claude Fable 5.2) found during work 
 | [Nechiporuk](nechiporuk): formula size from subfunction counts; element distinctness needs about n²/(16 log n) leaves | the theorem, in full |
 | [Log-rank](log-rank): deterministic communication is at least log₂ of the rank | the theorem, in full |
 | [Templates in P](template-in-p): every uniform template is decided in time c(len+2)^(a r + b) + c, with a, b absolute (the hub's L2P-MACHINE-ASSEMBLY) | the theorem, in full |
+| [Williams' uniform reduction](williams-unif): under P ⊆ ACC0, succinct witness checking reduces to ACC0 UNSAT (the last open piece of the hub's NEXP ⊄ ACC0) | the theorem; verified by the project's judge (task 5d30868f6e30) |
 | [ACC0-SAT faster than brute force](acc0-sat): Williams' algorithm, UNSAT of AC0[m] in 2^N/(N+1)^k + poly on the project's machines | the theorem; verified by the project's judge (task f9b4d971613f) |
 | [Beigel–Tarui](beigel-tarui): every ACC0 circuit is a symmetric function of 2^polylog small positive monomials, on the project's circuits | the theorem, in full |
 | [Affine dispersers need 3n − 4d gates](affine-disperser-3n): Demenkov–Kulikov gate elimination, full binary basis, on the project's circuits | in full (conditional on the disperser property) |
