@@ -153,4 +153,4 @@ So on these analogs F_l is the largest period that any integer functional sees o
   - shift 0: the planted table.
 
   So the capacity-feasible integral splits are {−4, −2, 0, 2, 4}, and only 0 is Boolean-realizable. This is the joint period 2M = 6 at address level.
-- **Certificates:** the emptiness is certified by the solver and by the type-level argument above. No explicit rational dual vector is given yet.
+- **Exact certificate** ([dual_cert.py](dual_cert.py), standard library; [dual_cert_caseA.json](dual_cert_caseA.json)). With w the indicator of the side-0 addresses on the shared row, an integer combination μ of 10 monomials of degree ≤ 4 gives w − μ·A = 6v, with v integer and in {−1, 0, 1}, on all 5058 addresses. So any two integer tables with equal moments differ by a multiple of 6 on that row, and shifts ±2 and ±4 have empty Boolean fibres. This does not rely on the solver.
