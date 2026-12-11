@@ -13,7 +13,7 @@ theorem dk_house (n d : ℕ) (f : (Fin n → ZMod 2) → Bool) (hf : IsAffineDis
     3 * n ≤ C.size + 4 * d
 ```
 
-**Basis.** The exported theorems are about the project's circuit model, restricted to fan-in ≤ 2. Its gate operations are AND, OR, NOT, MOD_m and MAJ. The internal measure lemma (`port_bound` / `port_bound1`) is proved for gates computing an arbitrary function of two bits. No corollary for B₂ circuits as such (for example with single XOR or NAND gates) is exported yet. `size` counts gates only, not inputs.
+**Basis.** The exported theorems are about the project's circuit model, restricted to fan-in ≤ 2. Its gate operations are AND, OR, NOT, MOD_m and MAJ. The internal measure lemma (`port_bound` / `port_bound1`) is proved for gates computing an arbitrary function of two bits. The B₂ corollary is exported in [ExplicitDisperser3nB2.lean](ExplicitDisperser3nB2.lean) (below). `size` counts gates only, not inputs.
 
 **Constant.** The bound is 3n − 4d. The paper's corollary is printed as 3n − d, but its own measure bound μ ≥ 4(n − d) gives s ≥ 3n − 4d, so the corollary's constant appears to be a misprint.
 
@@ -99,3 +99,10 @@ An AI subagent of ours read that repository's code (it did not build it). The +1
 - **Finding p:** the search for the least irreducible polynomial has no known polynomial bound.
 
 The disperser theorem holds for every irreducible p of degree k, so a polynomial-time version would instead use a deterministic polynomial-time construction of an irreducible polynomial over F₂, such as Shoup's (1990).
+
+## Full binary basis B₂
+
+[ExplicitDisperser3nB2.lean](ExplicitDisperser3nB2.lean) is the concrete file plus about 200 lines. It has no sorry and uses only the standard axioms. sha256 `c55f034f91bf21c06547fe2884cefb3f469183913b9bcf622d594da53b5c85a7`.
+- **The model:** `SP91.BCircuit` is a plain circuit whose gates apply an arbitrary `op : Bool → Bool → Bool` to two wires. Its size is the number of gates. A read of a missing wire gives `false`, which only makes the model stronger.
+- `SP91.dk_house1_B2`: 3n + 1 ≤ size + 4d for every B₂ circuit computing an affine disperser of dimension d.
+- `SP92.FamC_gate_bound_B2`: the same bound for the concrete family, with dOf n ≤ 1063·sOf n⁴ and sOf n⁵ ≤ n. That is at least 3n + 1 − 4252·n^(4/5) gates; the n^(4/5) form itself is arithmetic, not stated in Lean.

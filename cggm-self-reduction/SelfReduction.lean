@@ -4,7 +4,7 @@ set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
 /-!
-# Partition polynomials of Boolean functions and the verification of branching programs
+# Assignment polynomials of Boolean functions and the verification of branching programs
 
 Chukhin–Gajulapalli–Golovnev–Mihajlin, arXiv 2611.07972, §6.2: the polynomial `P_R^(d)`, the
 recurrence along a branching program, and the soundness of Lemma 6.3.  No running times.
@@ -30,7 +30,8 @@ def loc (μ : Fin n → Bool) (j : Fin d) : {i : Fin n // blk i = j} → Bool :=
 /-- The monomial of an assignment: one variable from every block. -/
 noncomputable def mon (μ : Fin n → Bool) : MvPolynomial (Var blk) A := ∏ j : Fin d, X ⟨j, loc blk μ j⟩
 
-/-- **The partition polynomial `P_R^(d)`**: the sum of the monomials of the satisfying assignments. -/
+/-- **The assignment polynomial `P_R^(d)`** (paper, §6.1): the sum of the monomials of the satisfying
+assignments. (The paper's *partition polynomial* is a different object, `Z_S`.) -/
 noncomputable def P (R : (Fin n → Bool) → Bool) : MvPolynomial (Var blk) A :=
   ∑ μ : Fin n → Bool, if R μ = true then mon blk A μ else 0
 

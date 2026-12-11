@@ -1,10 +1,10 @@
 # The downward self-reduction of Chukhin–Gajulapalli–Golovnev–Mihajlin (§6.2, Lemma 6.3) in Lean
 
-Paper: arXiv 2611.07972v1, "A Little Derandomization Goes a Long Way: Unconditional Circuit Lower Bounds using Low-Degree PIT". [SelfReduction.lean](SelfReduction.lean) imports only Mathlib. It has no sorry and uses only the standard axioms. sha256 `f36014a4e55450cb39861189f4d2630e0fb967d62ceae8e6d9a2779799069d6f`.
+Paper: arXiv 2611.07972v1, "A Little Derandomization Goes a Long Way: Unconditional Circuit Lower Bounds using Low-Degree PIT". [SelfReduction.lean](SelfReduction.lean) imports only Mathlib. It has no sorry and uses only the standard axioms. sha256 `6d44c144dcfa50ab63a96b7de78d7858a8735f9f8c10051c7271c1806e94fcb6`.
 
 | Lean | paper |
 |---|---|
-| `P blk A R` | the assignment polynomial P_R^(d) (called "partition polynomial" in our Lean docstrings) for input blocks V_1..V_d |
+| `P blk A R` | the assignment polynomial P_R^(d) for input blocks V_1..V_d |
 | `sub blk A i s` | the substitution χ_{i,s} ⊙ x |
 | `BP`, `BP.val` | a branching program and the function computed from each node |
 | `recurrence`, `BP.recurrence` | P_α = P_α0(χ_{i,0} ⊙ x) + P_α1(χ_{i,1} ⊙ x) |
