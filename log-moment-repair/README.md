@@ -77,3 +77,36 @@ Check with `python3 replay_slice.py fixtures/slice-*.json [--brute 14]` (`fracti
 - **Below that:** up to k = 64 the exact LP witnesses in the fixtures cover it. In between, this crude bound is not enough.
 
 So for all large k this family meets the hypotheses with a certified minimum repair of k^Θ(log k), superpolynomial, but still far below the exponential budget ⌊2^k/4096⌋.
+
+## Independent check of pjscruggs's exponential obstruction (discussioncomment-20313999)
+
+[obstruction_check.py](obstruction_check.py) `l c B t [ilp_seconds]` builds a scaled-down analog of the 09:57Z survivor: a selector, l type bits, and B free blocks of c bits, at degree t, with H one bit in each of t − 2 blocks. Steps 1–4 use only integers and `fractions`. Run at (l, c, B, t) = (6,2,2,3), (8,2,2,3) and (7,3,2,4), so k = 11, 13, 14:
+
+1. q = (1 − a)·y_H·Σ(−1)^(l−i)(F_i/F_l)·z_i has degree t. It is integral on every address except the thin ones (a = 0, z = e_1, y_H = 1), where it is ±1/F_l. **Holds.**
+2. μ(z) is affine in z, G is an affine basis, and μ(e_1) = Σ_G λ_z μ(z) with F_l·λ integral. **Holds.**
+3. d = M·μ(e_1) − floors is an integer combination of domain columns. It equals Σ frac·(good-corner column), with every coefficient in [0, 1) and the columns independent. **Holds.**
+4. dist(q(d), ℤ) = M/F_l, so any signed repair uses at least M addresses, with either sign. **Holds.**
+
+At these sizes the ILP optimum is far above M. For example, at k = 11 the best repair found has 32 signed addresses, not proved optimal, against M = 2. Leverage at k = 11 is 0.40, far from the regime of the post.
+
+**Note.** The score is non-polynomial only across types. At a = 0 the domain has no two-dimensional subcube through e_1, which is where such a modular obstruction is allowed to live.
+
+## Two-sector rounding: type-level check (discussioncomment-20314198)
+
+[two_sector_check.py](two_sector_check.py) (default l = 8, j = 4), standard library only.
+
+**Claims that hold:**
+- Zero moments through degree t − 1 force σ = c·ρ for one integer c, with ρ(v_i) = (−1)^(l−i)·F_(l−i+1) and |ρ(e_1)| = F_l.
+- The shared top row has joint period 2M = 6 when M is odd. For even M the period is lcm(2, M).
+- The correcting supports stay at most 3 ones per block, so they avoid the forbidden six-blocks.
+- The lift sup norm is at least F_l·|c| / #(extra-type points with y_H = 1).
+
+**Cost:** all other pair rows can be cancelled on the opposite side without moving c_1, but 8 of the 10 one-type rows need extra-type mass there (least |τ(e_1)| = 3).
+
+**Open:**
+- The period assumes nothing else in the domain moves the shared row. A full cube on those coordinates, like the a = 1 half of the 09:57Z domain, would remove it.
+- The full lattices H_i(ker_ℤ L_i) on an explicit two-sector domain are not computed.
+
+## Rounding lemma
+
+[RoundRowspace.lean](RoundRowspace.lean) is Mathlib only and uses the standard axioms. `SP94.round_mem_rowspace`: suppose y is in the row space of A, the integer relations R have ℓ1 norm ≤ H and their real span contains ker A, and every entry of y is within δ of an integer, with H·δ < 1. Then round(y) is in the row space.
