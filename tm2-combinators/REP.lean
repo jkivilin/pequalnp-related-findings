@@ -2,7 +2,7 @@ import Mathlib
 import PEqualNP.Library.Machines.Run
 
 /-!
-# Side project 84: repeating a machine
+# Repeating a machine
 
 For a machine `M` computing `g` on binary strings, `repM M e₀ d₀ e₁` reads `k` ones, a zero
 and a string `y`, and writes `g^[k] y`. The stacks and the embedding of `M` are those of the

@@ -2,7 +2,7 @@ import Mathlib
 import PEqualNP.Library.Machines.Run
 
 /-!
-# Side project 84: the block-map machine
+# The block-map machine
 
 For a machine `M` computing `G` on binary strings, `bmapM M e₀ e₁` reads a sequence of frames
 (a payload bit `b` as `true b`, the end of a frame as `false false`) and writes the

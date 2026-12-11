@@ -2,7 +2,7 @@ import Mathlib
 import PEqualNP.Library.Machines.ComposeRun
 
 /-!
-# Side project 84: composition for `ComputableWithin` and `DecidableWithin`
+# Composition for `ComputableWithin` and `DecidableWithin`
 
 The house notions of `Defs/CircuitLowerBounds` bound the steps by a function of the input
 itself. The library's `comp_run` is the run of the composite of two machines on one input;
