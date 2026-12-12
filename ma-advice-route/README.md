@@ -247,3 +247,4 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
   - The parameter chain of 20336516 is correct.
   - The low-rank and fixed-set lemmas are correct; the same lemmas hold for MOD3∘AND∘MOD2 with base 2 and density ≥ 1/M.
   - An intermediate-rank window b < ρ < 2.71b + O(log s) is not closed.
+  - Part 2 (20336633): the unary-factor weight bound, the structural reduction and the (√3/2)^t density bound are correct ([unary.py](unary.py)). Combined with the CHLLTV AC⁰[3] generator, this handles gates with t ≤ T or t ≳ 77·T·log₂² r. The window between is open.

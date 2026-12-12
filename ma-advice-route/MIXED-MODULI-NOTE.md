@@ -158,3 +158,87 @@ rank bound for Boolean solutions.
   https://www.math.princeton.edu/node/15542 , https://arxiv.org/pdf/2311.17440 ,
   https://dmtcs.episciences.org/289/pdf , https://cs.stanford.edu/~trevisan/cs254-10/lecture01.pdf
   (search result pages only)
+
+## Part 2: post 20336633
+
+
+Written 2026-12-12 11:17. Nothing was posted. Status words as in DONE.md. Script: `unary.py` (under fate).
+Post 20336647 (the Lean for the mixture) needed no action from me.
+
+## Verdicts
+
+| claim | verdict |
+|---|---|
+| a sum of M products over F_4 with arbitrary unary factors and nonzero density ≥ ρ is nonzero at weight ≤ L + ⌈log₂(2(4r)^L/ρ)⌉, L = ⌈log_(5/4) M⌉ | **correct** (proved; the procedure run exactly on 3,921 instances) |
+| the structural reduction (two disjoint column bases; other rows become a constant plus at most one bit; ≤ 36^t products per gate) | **correct** (proved; exact on 700 random matrices) |
+| density ≤ (√3/2)^t | **correct** (proved; exact on the same gates) |
+| the contamination gap | **narrowed, not closed**: gates with parameter t ≤ T or t ≥ about 77·T·log₂² r are handled together (paper, below); the window between is open |
+
+## 1. The weight bound
+
+Unary factors (φ(0), φ(1)) ≠ (0, 0) fall into the five points of the projective line over
+F_4. For the most frequent direction [a : b] at coordinate i, Δ_i F = a·F|_(x_i=1) − b·F|_(x_i=0)
+kills every term of that direction, so it has at most 4M/5 terms; this also holds after any
+other coordinates are fixed to 0, with the direction still taken from the original terms.
+- *Case A*: some difference (at any coordinate, or at the next coordinate of the order below
+  after the earlier ones are set to 0) is nonzero on ≥ ρ/(4r) of its cube. Recurse; a point
+  where the difference is nonzero lifts to a nonzero of F with one more bit.
+- *Case B*: none is. Let Z be the coordinates whose direction has a = 0. There Δ_i is F at
+  x_i = 0, so that slice carries < ρ/(8r) of the cube, and the nonzeros with x_Z = 1 have mass
+  ≥ 7ρ/8; hence |Z| ≤ log₂(2/ρ). Now set the other coordinates to 0 one at a time: with a ≠ 0,
+  "F(·, 1) ≠ 0 and F(·, 0) = 0" forces Δ ≠ 0, so each step loses at most ρ/(8r), and at the end
+  mass ≥ 3ρ/4 > 0 remains: F(0, 1^Z) ≠ 0.
+- After L recursions one product is left and Case B applies. Weight ≤ L + log₂(2/ρ_L) with
+  ρ_L = ρ/(4r)^L. **Correct**; my constants come out slightly better than the post's, which is
+  fine. The bound holds around any base point (complementing inputs permutes unary factors).
+Script U1: the procedure implemented with exact densities, four kinds of factors (arbitrary,
+literals, characters with literals, monomials): the returned point is a nonzero in all 3,921
+cases. (At these sizes the weight bound exceeds r, so only the logic is tested.)
+
+## 2. The reduction and the density bound
+
+- If a further row had residuals (after elimination on U, respectively on V) with nonzero
+  entries at two different indices outside U ∪ V, those indices would extend both bases.
+  So the two outside supports are: one empty, or both the same single index. With the
+  selected forms and the bits of U ∪ V fixed, the row is a constant plus at most one bit.
+  Summands: ≤ 3^t form values × 4^t bit settings × 3^t characters = 36^t. Correct.
+  Script U2: 700 random matrices over F_3 (r ≤ 9, up to 6 rows, t from 0 to 4), R maximal
+  under adding one row and two columns: in every class of fixed forms and bits, every other
+  row depends on at most one free bit, by enumeration.
+- Density: for fixed outside bits the t selected forms are X + Y + const with X, Y independent
+  uniform on two injective images of {0,1}^t; differences of bits do not wrap mod 3, so each
+  image has additive energy 6^t; the collision probability of X + Y is ≤ (6/16)^t, and a set
+  of ≤ 2^t allowed values is hit with probability ≤ (2·6/16)^(t/2) = (√3/2)^t. Correct.
+  Script U3: random signed gates, density ≤ (√3/2)^t always.
+
+## 3. The gap
+
+**A combination that works** (paper). Let W be the weight bound for M = s·36^T and ρ = 1/2.
+Take the outputs y of the CHLLTV generator for AC⁰[3] and all points within distance W.
+- For a gate with parameter t > T, "the gate fires somewhere within distance W of y" is an OR
+  of at most r^W shifted copies of an AND of MOD3 tests: depth-3 AC⁰[3] of size r^W·poly, of
+  probability ≤ r^W·(√3/2)^t under the uniform distribution. Theorem 4.5 at error 1/(8s) has
+  seed Õ((W·log r)^6·log³ s), below n when T ≤ n^(1/6)/polylog.
+- If every gate has t ≤ T or (√3/2)^t ≤ 1/(8s·r^W), some y has no high gate firing anywhere in
+  its ball, the low part has density ≥ 1/2 and so a nonzero in the ball (section 1), and f = 1
+  there.
+- The second condition reads t ≥ about 4.8·(W·log₂ r + log₂ 8s) ≈ 77·T·log₂² r.
+So the open window is T < t < 77·T·log₂² r: polylogarithmic in ratio, where the rank version
+had ratio 2.71.
+
+**Why it does not close** (my reading).
+- The union bound over the ball is the loss: the lemma gives one nonzero of the low part in
+  each ball, not many, so a high gate must be silent on the whole ball.
+- The fixed-set device of 20336601 (changes only on one set I, for every outside setting)
+  does not carry over: with zero unary factors a sum can vanish on most outside settings,
+  so "every outside setting extends" fails, and choosing a good outside setting from a
+  generator would require fooling the low part itself, which is not in AC⁰[3].
+- Polylogarithmically spaced thresholds leave about log n / log log n scales, but
+  polynomially many gates can occupy every window, so there is no pigeonhole.
+- What would close it is the same object as in DONE.md section 3: a list on which the low
+  part (a quasi-polynomially sparse sum of products over F_4) is nonzero with **density**,
+  not just somewhere.
+
+## Script
+
+`unary.py`: U1 the procedure; U2 the reduction; U3 the density bound.
