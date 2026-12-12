@@ -77,3 +77,5 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
 - **Extrapolation transfer (comment 20339778): all three claims correct** ([arithmetic-route/EXTRAPOLATION-NOTE.md](arithmetic-route/EXTRAPOLATION-NOTE.md), extrap.py).
   - The layer constant is linear.
   - Averaged transfer reaches linear degree for expectations; what remains open is unbounded amplitudes.
+- **Random restriction to degree m/log s (comment 20339866): correct** ([arithmetic-route/RESTRICTION-NOTE.md](arithmetic-route/RESTRICTION-NOTE.md), restrict.py).
+  - The updated map of proved degree ranges is in the note.
