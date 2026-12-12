@@ -135,3 +135,6 @@ Working note: [REVERSED-HISTORY-NOTE.md](REVERSED-HISTORY-NOTE.md). Script: [rev
   - every verifier's YES-side rejection matrix has rank ≥ 2^(⌊n²/2⌋−1).
 - **The weighted oracle bound is correct in both directions.**
 - **Beyond ACC⁰ (partial answer):** a history gives a triangular submatrix, so its length is at most the rank (pjscruggs's triangularity remark). Hence Q′ with n-bit tags holds unconditionally for perfect-completeness verifiers whose YES-side rejection matrix has rank < 2^(n−2) over some field. That includes GF(2)-polynomial verifiers of degree up to about n/log₂ r in the r coins: a degree condition, not an ACC⁰ condition. It needs tags, so neither Q nor Q⁰ follows. No filter family contradicting containment was found.
+- **Follow-up (20335348): the low-degree case gives Q, with no tags. Correct (checked by hand).**
+  - Two machines suffice: "guess an H-passing message", or "the opposite side has an H-passing message plus a rejecting tape". Q holds whenever a deterministic 2^O(n) tape list hits every nonzero YES rejection row infinitely often; for degree ≤ d, the list is all tapes of weight ≤ d.
+  - If Q fails, both sides eventually have t-histories for every fixed t. So a constant bound on triangular rank, infinitely often, on either side, gives Q.
