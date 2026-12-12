@@ -209,3 +209,7 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
   - The "agreement ≥ (1 − 1/n)/K" form is equivalent through the separation, not table by table.
 - **What the linear form buys:** an avoiding selector pins P(x) to ≤ (K − 1)² field values at every x. The algebraic reconstruction doesn't stay inside weak classes, though.
 - **Without separation, for AC⁰ selectors, an explicit table** (paper argument; Håstad's correlation bound, from memory): the direct product of block parities. ACC⁰ via Chen–Ren's hard language looks possible (unsure).
+- **Large outputs (comment 20335971)** (working note [SELECTOR-LARGE-OUTPUT-NOTE.md](SELECTOR-LARGE-OUTPUT-NOTE.md), script [large.py](large.py)):
+  - NEXP ⊄ P/poly suffices for m = O(log n): with 2^m = poly, every line point is good (paper argument).
+  - Beyond that, a proved obstruction applies to every black-box reconstruction. Any procedure that recovers an N-bit W from an everywhere-avoiding oracle with s advice bits needs t ≥ ln 2·(2^m − 1)(1 − s/N) queries per bit (exact on small cases).
+  - So such proofs stop at m = O(log n) under NEXP ⊄ P/poly alone. Whether the statement holds at m = log² n by other means is unsettled.
