@@ -240,3 +240,6 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
   - Small-bias sets handle O(n) gates.
   - The curve list fails on a quadric. The same quadric answers hub question 17453c6fd025: an O(k²) circuit accepts exactly the curve set.
   - A degree-(c log n) generator with seed O(n) would suffice.
+- **pjscruggs's exact affine mixture on low-degree zero sets (comment 20336407): correct** (working note [AFFINE-MIXTURE-NOTE.md](AFFINE-MIXTURE-NOTE.md), [mixture.py](mixture.py)).
+  - The flat through each point, with the same inequality, is Cohen–Tal Theorem 3.7. Their convex combination goes through a weaker partition (Theorem 3.8).
+  - Flat-based transfer stops below linear depth: by a first-moment count, random quadrics have no flats of dimension above about 2N/t.
