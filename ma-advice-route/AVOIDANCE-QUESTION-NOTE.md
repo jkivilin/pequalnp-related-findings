@@ -147,3 +147,13 @@ largest flat inside the inner-product 1-set.
 - **Hub sibling 17453c6fd025 (pjscruggs) is answered by the quadric** (`quadric.py`, k = 2…6). The set {x₀x₂ = x₁²} in GF(2^k)³ has exactly K² points. The curve set {(z, az, a²z)} has K² − K + 1 points, and the difference is {(0, 0, x₂) : x₂ ≠ 0}. So the O(k²)-size circuit "x₀x₂ = x₁² and not (x₀ = x₁ = 0 ≠ x₂)" accepts exactly the curve set, with density (K² − K + 1)/K³ < 1/K. The minimum support, z = 0 included, is K² − K + 1.
 - **Literature context (Servedio–Viola, ECCC TR12-144):** whether IP has polynomial-size AC⁰ circuits with a bottom parity layer is open from depth 4 up. Our class (top XOR) is different: it is depth-3 AC⁰[⊕], where majority is hard (Razborov–Smolensky). So the lower bound implied by a positive answer is known, and no barrier applies.
 - The question text was revised for the proposal (`question2.txt`).
+
+## Answered (2026-12-12 11:25)
+
+Both the question and the sub-question are answered **yes**, by Chattopadhyay, Hatami, Lee, Lovett, Tal and Viola, *Exponential Correlation Bounds for Polynomials* (arXiv 2609.28839v2, October 2026). pjscruggs pointed this out in 20336485/20336487. Checked against the paper:
+- **Theorem 4.5.** For fixed prime power q and depth Δ, there is an explicit PRG that ε-fools size-s, depth-Δ AC⁰[q] circuits with seed length Õ(log^(2Δ)(s)·log³(1/ε)).
+  - Our class is polynomial-size depth-3 AC⁰[2]: parities, then AND, then the top XOR.
+  - Enumerate all seeds at error 1/8: polylog n seed bits, every length, and density ≥ 2/3 − 1/8 on the list.
+- **Theorem 4.3.** It ε-fools Boolean-valued degree-d polynomials over any field with seed Õ(d²·log²n·log(1/ε)). This settles the degree-(c log n) sub-question.
+- **The "known generators" sentence above is outdated.** We missed this paper.
+- **pjscruggs's adaptive extension** (20336487) checks out. Use depth t = ⌊n^δ⌋ AC⁰[q] query trees with AC⁰[q] leaves; each accepting path is one AND of ≤ t + 1 signed circuits. At ε = 2^(−t−4), the seed is Õ(polylog(n)·t³) = o(n) for δ < 1/3, and summing over ≤ 2^t disjoint paths gives error ≤ 1/16.
