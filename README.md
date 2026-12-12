@@ -104,3 +104,6 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - For arbitrary labels the barrier holds unconditionally at size 1024n.
 - **Exact classification on n + 2 examples (comment 20341393): correct; an exact reformulation** ([ma-advice-route/EXACT-CLASSIFICATION-NOTE.md](ma-advice-route/EXACT-CLASSIFICATION-NOTE.md), exact.py).
   - Dichotomy: the promise saves either < O_c(log² n) + 3 bits eventually, or all but O(1) bits infinitely often.
+- **One last pair and logarithmic retrieval (comment 20341559): correct** ([ma-advice-route/LAST-PAIR-NOTE.md](ma-advice-route/LAST-PAIR-NOTE.md), lastpair.py).
+  - c-independent statements equivalent to the separation.
+  - For arbitrary labels, m + Θ(c·log n) bits are needed and suffice.
