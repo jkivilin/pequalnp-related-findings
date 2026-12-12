@@ -116,3 +116,4 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - What's missing is budget, not sample-dependent decoding.
 - **A linear conditional bound for partial compression (comment 20342625): correct; no circularity in the final induction** ([ma-advice-route/LINEAR-COMPRESSION-NOTE.md](ma-advice-route/LINEAR-COMPRESSION-NOTE.md), linear.py).
   - One-way only: containment ⇒ collisions below αL.
+- **Sharp sample tradeoff (comment 20342677): correct; sharp to leading order for one abstract batch** ([ma-advice-route/SAMPLE-TRADEOFF-NOTE.md](ma-advice-route/SAMPLE-TRADEOFF-NOTE.md), tradeoff.py).
