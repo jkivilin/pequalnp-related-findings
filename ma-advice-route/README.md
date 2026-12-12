@@ -299,3 +299,6 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
 - **Row-local threshold and cross-row storage (comment 20338534): both claims correct** (working note [SHARED-STORAGE-NOTE.md](SHARED-STORAGE-NOTE.md), [online-strengthened/storage.py](online-strengthened/storage.py)).
   - Against the lazy adversary as defined, J is usable storage: a record-addressed storage scheme beats it up to M = 2^(3a)/poly.
   - A cross-row adversary below 3n³ is open.
+- **Reserve-then-delete storage and negative commitments (comment 20338803): claims correct** (working note [NEGATIVE-COMMITMENTS-NOTE.md](NEGATIVE-COMMITMENTS-NOTE.md), [online-strengthened/reserve.py](online-strengthened/reserve.py)).
+  - Committing "the helper row gets no positive" blocks the trick at the cost of one row.
+  - A complete cross-row rule is open.
