@@ -1,175 +1,146 @@
 #!/usr/bin/env python3
-"""Project 184, part B (posts 20345828 and 20345858): exact and numerical small checks.
+"""Project 225 (posts 20351394, 20351422): explicit construction and exact tests over prime fields.
 
-K1  The list (x, x^3) and (x, x^3, x^5) over GF(2^n), n = 5..9: largest parity bias against
-    (deg - 1)/sqrt(N) and against eps = 2 ceil(R/n)/sqrt(N); every nonzero difference has at most 2
-    ordered representations.
-K2  Gram row sums for explicit random Cliffords on 6 and 8 qubits (list (x, x^3) over GF(8), GF(16),
-    random phases), degree-p Majorana columns, p = 2, 3:
-    - the pulled-back generators are Paulis whose flip masks span the whole space;
-    - every off-diagonal Gram entry is bounded by eps (zero flip) or r(v)/N (flip v);
-    - within a part (fixed subset of redundant generators) the flip masks are distinct;
-    - row sum of squares <= 1 + (zero-flip terms) eps^2 + sum of (r(v)/N)^2 <= 1 + B (eps^2 + 2 p_ball),
-      with p_ball the exact largest probability that a difference lies in a radius-p ball in the
-      chosen flip basis;
-    - rank of the column matrix >= M / (largest row sum), and the projection inequality for a
-      perturbed vector.
-K3  The numbers of version 2 and the exponents of version 1."""
+For random r x r matrix polynomials M on l bits of degree <= l - H with M(0) = I over GF(P):
+ C1  U, V from rank factorisations of (-1)^(|z|+1) M(z), z != 0:  U V = I and U diag(f(z)) V = 0 for monomials f of
+     degree 1..H-1.
+ C2  Clifford matrices: Gamma_i^2 = I, anticommutation; D(z)^2 = L(z) I with random t_i (standing for indeterminates);
+     T = sum_i t_i P_i (x) Gamma_i;  U T^j V = 0 for 1 <= j <= 2H - 2 (and, in characteristic 2, for all j <= 2^H - 2);
+     rank [V, T V, ..., T^(m-1) V] = m r s;  hence sum_z rank M(z) >= (m + 1) r.
+ C3  H = 3, t_i = t^i (t random in a large field): dim W = dim sum_i im(P_i V) >= 3 r s, and the count 7 r.
+ C4  The flag conjecture, in the equivalent form rank [z^S M(z)]_(z != 0; |S| <= j) >= r sum_(i<=j) C(H, i) for j < H:
+     random and structured M over GF(2), GF(3), GF(10007).
+ C5  The bounds themselves on random M: sum rank >= 2H r (any field), >= 2^H r (characteristic 2), >= 8r (H = 3)."""
 import itertools, random
-from math import log2, comb, ceil, sqrt, e
+from math import comb
 import numpy as np
-random.seed(1840); np.random.seed(1840)
-par = lambda x: bin(x).count("1") & 1
-IRR = {3: 0b1011, 4: 0b10011, 5: 0b100101, 6: 0b1000011, 7: 0b10000011, 8: 0b100011011, 9: 0b1000010001}
-def gmul(a, b, n):
-    r = 0
-    while b:
-        if b & 1: r ^= a
-        b >>= 1; a <<= 1
-        if a >> n: a ^= IRR[n]
-    return r
-def the_list(n, blocks):
-    out = []
-    for x in range(1 << n):
-        v = 0; cur = x; x2 = gmul(x, x, n)
-        for k in range(blocks): v |= cur << (n * k); cur = gmul(cur, x2, n)
-        out.append(v)
-    return out
-def fwht(a):
-    a = a.copy(); h = 1
-    while h < len(a):
-        a = a.reshape(-1, 2, h); a = np.stack((a[:, 0, :] + a[:, 1, :], a[:, 0, :] - a[:, 1, :]), axis=1).reshape(-1); h *= 2
-    return a
+random.seed(225)
 
-print("K1")
-for n in range(5, 10):
-    for blocks in (2, 3):
-        R = n * blocks
-        if R > 22: continue
-        H = the_list(n, blocks); N = 1 << n; assert len(set(H)) == N
-        cnt = np.zeros(1 << R, dtype=np.int64)
-        for hh in H: cnt[hh] += 1
-        mb = int(np.abs(fwht(cnt))[1:].max()); deg = 2 * blocks - 1
-        assert mb <= (deg - 1) * sqrt(N) + 1e-9 and mb <= 2 * ceil(R / n) * sqrt(N)
-        rep = {}
-        for x in H:
-            for y in H:
-                if x != y: rep[x ^ y] = rep.get(x ^ y, 0) + 1
-        assert max(rep.values()) <= 2
-        print(f"  n = {n}, R = {R}: largest |sum| = {mb} <= (deg-1) sqrt(N) = {(deg - 1) * sqrt(N):.1f} (eps sqrt(N) N = {2 * blocks * sqrt(N):.1f}); every nonzero difference has at most {max(rep.values())} ordered representations")
-
-print("K2")
-X = np.array([[0, 1], [1, 0]], dtype=complex); Y = np.array([[0, -1j], [1j, 0]]); Z = np.diag([1, -1]).astype(complex); I2 = np.eye(2, dtype=complex)
-Hd = np.array([[1, 1], [1, -1]], dtype=complex) / np.sqrt(2); Sg = np.diag([1, 1j])
-def kron(ops):
-    out = np.array([[1]], dtype=complex)
-    for o in ops: out = np.kron(out, o)
+def rank_mod(A, p):
+    A = np.array(A, dtype=np.int64) % p
+    if A.size == 0: return 0
+    n, m = A.shape; rk = 0
+    for c in range(m):
+        piv = np.nonzero(A[rk:, c])[0]
+        if len(piv) == 0: continue
+        pr = rk + piv[0]
+        if pr != rk: A[[rk, pr]] = A[[pr, rk]]
+        A[rk] = (A[rk] * pow(int(A[rk, c]), p - 2, p)) % p
+        rows = np.nonzero(A[:, c])[0]; rows = rows[rows != rk]
+        if len(rows): A[rows] = (A[rows] - np.outer(A[rows, c], A[rk])) % p
+        rk += 1
+        if rk == n: break
+    return rk
+def rank_factor(Mz, p):
+    """Mz = U V with U (r x k), V (k x r), k = rank."""
+    A = np.array(Mz, dtype=np.int64) % p; r = A.shape[0]; cols = []; basis = np.zeros((0, r), dtype=np.int64)
+    for c in range(r):
+        if rank_mod(np.column_stack([A[:, j] for j in cols] + [A[:, c]]) if cols else A[:, [c]], p) > len(cols): cols.append(c)
+    k = len(cols)
+    if k == 0: return np.zeros((r, 0), dtype=np.int64), np.zeros((0, r), dtype=np.int64)
+    Um = A[:, cols]; V = np.zeros((k, r), dtype=np.int64)
+    # solve Um * V[:, c] = A[:, c] for each c (Um has full column rank)
+    aug = np.concatenate([Um, A], axis=1) % p; rk = 0; pivs = []
+    for c in range(k):
+        piv = np.nonzero(aug[rk:, c])[0]; pr = rk + piv[0]; aug[[rk, pr]] = aug[[pr, rk]]
+        aug[rk] = (aug[rk] * pow(int(aug[rk, c]), p - 2, p)) % p
+        rows = np.nonzero(aug[:, c])[0]; rows = rows[rows != rk]; aug[rows] = (aug[rows] - np.outer(aug[rows, c], aug[rk])) % p; rk += 1
+    V = aug[:k, k:] % p; assert ((Um @ V - A) % p == 0).all()
+    return Um, V
+def rand_M(l, D, r, p, structured=False):
+    coef = {}
+    if structured:
+        g = random.sample(range(l), D)                                  # M = I * prod_{i in g} (1 - z_i), perturbed by a similarity
+        for S in range(1 << l):
+            if all((S >> i) & 1 == 0 or i in g for i in range(l)): coef[S] = (np.eye(r, dtype=np.int64) * ((-1) ** bin(S).count("1"))) % p
+        return coef
+    for S in range(1 << l):
+        if bin(S).count("1") <= D: coef[S] = np.random.randint(0, p, size=(r, r)) if random.random() < 0.7 else np.zeros((r, r), dtype=np.int64)
+    coef[0] = np.eye(r, dtype=np.int64); return coef
+def values(coef, l, r, p):
+    out = {}
+    for z in range(1 << l):
+        acc = np.zeros((r, r), dtype=np.int64)
+        for S, c in coef.items():
+            if S & z == S: acc = (acc + c) % p
+        out[z] = acc
     return out
-def one(op, i, R): return kron([I2] * i + [op] + [I2] * (R - i - 1))
-def cnot(c, t, R):
-    dim = 1 << R; P = np.zeros((dim, dim), dtype=complex)
-    for x in range(dim):
-        y = x ^ (1 << (R - 1 - t)) if (x >> (R - 1 - c)) & 1 else x; P[y, x] = 1
-    return P
-def random_clifford(R, ngates):
-    U = np.eye(1 << R, dtype=complex)
-    for _ in range(ngates):
-        k = random.randrange(3)
-        if k == 0: U = one(Hd, random.randrange(R), R) @ U
-        elif k == 1: U = one(Sg, random.randrange(R), R) @ U
+def gammas(l, p):
+    s = 1 << l; G = []
+    for i in range(l):
+        g = np.zeros((s, s), dtype=np.int64)
+        for S in range(s):
+            sign = (-1) ** bin(S & ((1 << i) - 1)).count("1"); g[S ^ (1 << i), S] = sign % p
+        G.append(g)
+    return G
+np.random.seed(225)
+
+print("C1-C3")
+for (P, l, H, r) in ((10007, 3, 2, 2), (10007, 4, 2, 2), (10007, 3, 3, 2), (10007, 4, 3, 1), (10007, 4, 3, 2), (2, 3, 2, 2), (2, 4, 3, 2), (2, 4, 2, 2), (3, 4, 3, 2), (3, 3, 3, 2)):
+    ok_all = True; info = None
+    for trial in range(3):
+        coef = rand_M(l, l - H, r, P); vals = values(coef, l, r, P); s = 1 << l
+        blocks = []; Us = []; Vs = []
+        for z in range(1, 1 << l):
+            sgn = (-1) ** (bin(z).count("1") + 1); Uz, Vz = rank_factor((sgn * vals[z]) % P, P)
+            if Uz.shape[1]: blocks += [z] * Uz.shape[1]; Us.append(Uz); Vs.append(Vz)
+        U = np.concatenate(Us, axis=1) % P; V = np.concatenate(Vs, axis=0) % P; Np = U.shape[1]
+        assert ((U @ V - np.eye(r, dtype=np.int64)) % P == 0).all()
+        zb = np.array(blocks)
+        for S in range(1, 1 << l):
+            if bin(S).count("1") <= H - 1:
+                f = ((zb & S) == S).astype(np.int64); assert ((U @ (V * f[:, None])) % P == 0).all()
+        G = gammas(l, P)
+        for i in range(l):
+            assert ((G[i] @ G[i] - np.eye(s, dtype=np.int64)) % P == 0).all()
+            for j in range(i): assert ((G[i] @ G[j] + G[j] @ G[i]) % P == 0).all()
+        # t_i random nonzero with L(z) != 0 at every nonzero z
+        if P > 3:
+            while True:
+                t = [random.randrange(1, P) for _ in range(l)]
+                if all(sum(t[i] * t[i] for i in range(l) if (z >> i) & 1) % P for z in range(1, 1 << l)): break
         else:
-            c, t = random.sample(range(R), 2); U = cnot(c, t, R) @ U
-    return U
-def reduce_basis(vs):
-    basis = []
-    for v in vs:
-        for b in basis: v = min(v, v ^ b)
-        if v: basis.append(v)
-    return basis
-def run(n, p, kind, rows_to_check):
-    R = 2 * n; N = 1 << n; dim = 1 << R; H = the_list(n, 2)
-    psi = np.zeros(dim, dtype=complex)
-    for hh in H: psi[hh] = np.exp(2j * np.pi * random.random()) / np.sqrt(N)
-    U = {"identity": np.eye(dim, dtype=complex), "all Hadamard": kron([Hd] * R)}.get(kind)
-    if U is None: U = random_clifford(R, 40 * R)
-    gam = []
-    for i in range(R): gam.append(kron([Z] * i + [X] + [I2] * (R - i - 1))); gam.append(kron([Z] * i + [Y] + [I2] * (R - i - 1)))
-    flips = []
-    for g in gam:
-        Pm = U.conj().T @ g @ U; col = Pm[:, 0]; v = int(np.argmax(np.abs(col)))
-        assert abs(abs(col[v]) - 1) < 1e-9 and np.sum(np.abs(Pm) > 1e-9) == dim          # a Pauli: one unit entry per column
-        flips.append(v)
-    assert len(reduce_basis(flips)) == R
-    # exact list data
-    cnt = np.zeros(dim, dtype=np.int64)
-    for hh in H: cnt[hh] += 1
-    eps = float(np.abs(fwht(cnt))[1:].max()) / N
-    rep = {}
-    for x in H:
-        for y in H:
-            if x != y: rep[x ^ y] = rep.get(x ^ y, 0) + 1
-    # a flip basis among the generators
-    I = []; basis = []
-    for a, f in enumerate(flips):
-        cur = f
-        for b in basis: cur = min(cur, cur ^ b)
-        if cur: basis.append(cur); I.append(a)
-    red = [a for a in range(2 * R) if a not in I]; assert len(I) == R
-    # coordinates in the flip basis, and the exact largest ball probability
-    coord = {}
-    for mask in range(1 << R):
-        v = 0
-        for k2 in range(R):
-            if (mask >> k2) & 1: v ^= flips[I[k2]]
-        coord[v] = mask
-    ballp = 0.0; dvals = [(coord[v], c) for v, c in rep.items()] + [(0, N)]
-    for centre in range(1 << R):
-        tot = sum(c for y, c in dvals if bin(y ^ centre).count("1") <= p); ballp = max(ballp, tot / (N * N))
-    B = sum(comb(R, i) for i in range(p + 1)); Mcols = list(itertools.combinations(range(2 * R), p)); M = len(Mcols)
-    Upsi = U @ psi; cols = []
-    for J in Mcols:
-        v = Upsi
-        for a in reversed(J): v = gam[a] @ v
-        cols.append(v)
-    Fm = np.array(cols).T; G = Fm.conj().T @ Fm; A2 = np.abs(G) ** 2; rowsums = A2.sum(axis=1)
-    sets = [frozenset(J) for J in Mcols]; worst_struct = 0.0; maxzero = 0
-    for si in rows_to_check(M):
-        S = sets[si]; zero = 0; struct = 1.0; parts = {}
-        for ti, Tset in enumerate(sets):
-            if ti == si: continue
-            v = 0
-            for a in S ^ Tset: v ^= flips[a]
-            parts.setdefault(frozenset(Tset & set(red)), []).append(v)
-            if v == 0: assert abs(G[si, ti]) <= eps + 1e-9; zero += 1; struct += eps * eps
-            else: rr = rep.get(v, 0) / N; assert abs(G[si, ti]) <= rr + 1e-9; struct += rr * rr
-        for rho, vs in parts.items(): assert len(vs) == len(set(vs)) and len(rho) <= p
-        assert len(parts) <= B and zero <= B
-        assert rowsums[si] <= struct + 1e-9 <= 1 + B * (eps * eps + 2 * ballp) + 1e-9
-        worst_struct = max(worst_struct, struct); maxzero = max(maxzero, zero)
-    rk = np.linalg.matrix_rank(Fm, tol=1e-8); assert rk >= M / rowsums.max() - 1e-9
-    # projection inequality for a perturbed vector
-    delta = 0.3; noise = np.random.randn(dim) + 1j * np.random.randn(dim); noise *= delta / np.linalg.norm(noise); phi = Upsi + noise
-    keep = random.sample(range(M), min(M, 40))                      # a low-rank competitor: the span of 40 columns of F(phi)
-    cols2 = []
-    for J in [Mcols[i] for i in keep]:
-        v = phi
-        for a in reversed(J): v = gam[a] @ v
-        cols2.append(v)
-    Qm, _ = np.linalg.qr(np.array(cols2).T); cap = np.linalg.norm(Qm.conj().T @ Fm) ** 2
-    assert cap <= sqrt(Qm.shape[1]) * sqrt(A2.sum()) + 1e-6
-    return M, B, eps, ballp, float(rowsums.max()), worst_struct, maxzero, rk
-for (n, p) in ((3, 2), (3, 3), (4, 2), (4, 3)):
-    for kind in ("identity", "all Hadamard", "random", "random"):
-        if n == 4 and p == 3 and kind == "all Hadamard": continue
-        chk = (lambda M: range(M)) if (n == 3 or p == 2) else (lambda M: random.sample(range(M), 25))
-        M, B, eps, ballp, rs, ws, mz, rk = run(n, p, kind, chk)
-        print(f"  {2 * n} qubits, p = {p}, Clifford {kind}: M = {M}, B = {B}; largest row sum {rs:.3f} <= entrywise bound {ws:.3f} <= 1 + B(eps^2 + 2 p_ball) = {1 + B * (eps * eps + 2 * ballp):.2f}; "
-              f"zero-flip terms per row at most {mz} (<= B); rank {rk} >= M / row sum = {M / rs:.1f}")
+            t = None
+        if t is None:
+            info = (Np, "bounds only (field too small to stand in for indeterminates)"); continue
+        # T on F^(Np) (x) F^s: block k (point z) acts by D(z)
+        Tm = np.zeros((Np * s, Np * s), dtype=np.int64)
+        for k_, z in enumerate(blocks):
+            Dz = sum(t[i] * G[i] for i in range(l) if (z >> i) & 1) % P; Tm[k_ * s:(k_ + 1) * s, k_ * s:(k_ + 1) * s] = Dz
+            Lz = sum(t[i] * t[i] for i in range(l) if (z >> i) & 1) % P; assert ((Dz @ Dz - Lz * np.eye(s, dtype=np.int64)) % P == 0).all()
+        Ut = np.kron(U, np.eye(s, dtype=np.int64)) % P; Vt = np.kron(V, np.eye(s, dtype=np.int64)) % P
+        m = 2 * H - 1; cur = Vt.copy(); stack = [Vt]; zero_upto = 0
+        for j in range(1, 2 * H + 1):
+            cur = (Tm @ cur) % P; z_ = ((Ut @ cur) % P == 0).all()
+            if j <= 2 * H - 2: assert z_
+            if z_ and zero_upto == j - 1: zero_upto = j
+            if j <= m - 1: stack.append(cur)
+        rk = rank_mod(np.concatenate(stack, axis=1), P); assert rk == m * r * s and Np >= m * r
+        info = (Np, f"U T^j V = 0 for j = 1..{zero_upto} (needed: 1..{2 * H - 2}); rank [V..T^(m-1)V] = {rk} = m r s with m = {m}")
+        if H == 3:
+            tt = random.randrange(2, P); Wcols = []
+            for i in range(l):
+                Pi = np.kron(np.diag(((zb >> i) & 1).astype(np.int64)), np.eye(s, dtype=np.int64)); Wcols.append((Pi @ Vt) % P)
+            dW = rank_mod(np.concatenate(Wcols, axis=1), P); assert dW >= 3 * r * s and Np >= 7 * r
+            info = (Np, info[1] + f"; dim W = {dW} >= 3rs = {3 * r * s}; N' = {Np} >= 7r")
+    print(f"  GF({P}), l = {l}, H = {H}, r = {r}: N' = sum over z != 0 of ranks = {info[0]}; {info[1]}")
 
-print("K3")
-H2 = lambda x: -x * log2(x) - (1 - x) * log2(1 - x)
-print(f"  version 2: H2(0.11) = {H2(0.11):.6f} < 1/2; 2 H2(0.055) = {2 * H2(0.055):.6f} < 1; exponent {2 * H2(0.055) - H2(0.11):.5f}; B/2^n <= 2^(-{(1 - 2 * H2(0.11)):.6f} n)")
-for (lgn, a) in ((10, 3), (20, 3), (20, 6)):
-    n = 2 ** lgn; t = n // (a * lgn); R = n ** a
-    logB = t * log2(e * R / t)
-    print(f"  version 1, n = 2^{lgn}, a = {a}: t = {t}; log2 B <= {logB / n:.4f} n (1 - 1/a = {1 - 1 / a:.4f}); log2(B eps^2) <= {(logB - n + 2 + 2 * (a - 1) * lgn) / n:.4f} n")
+print("C4-C5")
+viol = 0; cnt = 0; tightflag = 0; minr = {}
+for trial in range(900):
+    P = random.choice((2, 3, 10007)); l = random.randint(2, 5); H = random.randint(1, l); r = random.randint(1, 2); structured = random.random() < 0.25
+    coef = rand_M(l, l - H, r, P, structured=structured); vals = values(coef, l, r, P)
+    tot = sum(rank_mod(vals[z], P) for z in range(1 << l)); need = max(2 * H, (2 ** H if P == 2 else 0), (8 if H == 3 else 0), (2 if H == 1 else 0)) * r
+    assert tot >= need
+    key = (P, H); minr[key] = min(minr.get(key, 99.0), tot / (2 ** H * r))
+    for j in range(H):
+        cols = []
+        for S in range(1 << l):
+            if bin(S).count("1") <= j:
+                for c in range(r): cols.append(np.concatenate([(vals[z][:, c] if (z & S) == S else np.zeros(r, dtype=np.int64)) for z in range(1, 1 << l)]))
+        rk = rank_mod(np.stack(cols, axis=1), P); target = r * sum(comb(H, i) for i in range(j + 1))
+        if rk < target: viol += 1; print("   FLAG VIOLATION", P, l, H, r, j, rk, target)
+        tightflag += rk == target
+    cnt += 1
+print(f"  {cnt} random and structured M over GF(2), GF(3), GF(10007) (l = 2..5, every H, r = 1, 2): the proved bounds hold in all; smallest (sum of ranks)/(2^H r) seen per (field, H): " + ", ".join(f"({k[0]},{k[1]}): {v:.2f}" for k, v in sorted(minr.items()) if v < 1.6))
+print(f"  flag conjecture (rank of [z^S M(z)] over z != 0, |S| <= j, against r sum_(i<=j) C(H, i), all j < H): violations {viol}; equality in {tightflag} (case, j) pairs")
