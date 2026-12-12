@@ -72,3 +72,5 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
 - **The cut pair inside arbitrary circuits (comments 20339372 and 20339426): correct** ([arithmetic-route/CUT-PAIR-CIRCUITS-NOTE.md](arithmetic-route/CUT-PAIR-CIRCUITS-NOTE.md), swaps.py, spectral.py).
   - The sign-twisted Caputo–Liggett–Richthammer gap is valid.
   - With the exempt set of the first comment, a factor of order L is unavoidable.
+- **Fourth powers in the one-sided gate argument (comment 20339618): both claims correct** ([arithmetic-route/FOURTH-POWERS-NOTE.md](arithmetic-route/FOURTH-POWERS-NOTE.md), moments.py).
+  - Added an L2 version for bounded-amplitude approximants, via a Chebyshev-type composition.
