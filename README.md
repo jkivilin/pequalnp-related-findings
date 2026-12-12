@@ -121,3 +121,5 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - Under containment, the one-high sample budget is Θ(L). This is one-way.
 - **Half the gate-list length, one useful seed (comment 20342813): correct, given the induction of 20342625** ([ma-advice-route/HALF-GATE-LIST-NOTE.md](ma-advice-route/HALF-GATE-LIST-NOTE.md), half.py).
   - The 1/2 is 1/(wire fields per gate), so it's specific to this format. This is one-way.
+- **A selector naming a long word (comment 20342974): correct; equivalent to separation at the polynomial scale** ([ma-advice-route/LONG-WORD-SELECTOR-NOTE.md](ma-advice-route/LONG-WORD-SELECTOR-NOTE.md), longword.py).
+  - The code decodes by a hierarchical error count; "large n" is astronomically large here.
