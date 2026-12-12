@@ -243,3 +243,7 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
 - **pjscruggs's exact affine mixture on low-degree zero sets (comment 20336407): correct** (working note [AFFINE-MIXTURE-NOTE.md](AFFINE-MIXTURE-NOTE.md), [mixture.py](mixture.py)).
   - The flat through each point, with the same inequality, is Cohen–Tal Theorem 3.7. Their convex combination goes through a weaker partition (Theorem 3.8).
   - Flat-based transfer stops below linear depth: by a first-moment count, random quadrics have no flats of dimension above about 2N/t.
+- **Mixed moduli (comments 20336553, 20336601) and the every-length AC⁰[2] table (20336516)** (working note [MIXED-MODULI-NOTE.md](MIXED-MODULI-NOTE.md), [chars.py](chars.py); part 1).
+  - The parameter chain of 20336516 is correct.
+  - The low-rank and fixed-set lemmas are correct; the same lemmas hold for MOD3∘AND∘MOD2 with base 2 and density ≥ 1/M.
+  - An intermediate-rank window b < ρ < 2.71b + O(log s) is not closed.
