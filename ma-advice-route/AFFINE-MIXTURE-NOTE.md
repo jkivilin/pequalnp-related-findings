@@ -115,3 +115,9 @@ variety extractors after 2015 was not read.
 - Cohen, Tal: https://eccc.weizmann.ac.il/report/2013/145/ (read; arXiv 1404.0654)
 - Search pages only: https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.APPROX-RANDOM.2015.680 ,
   https://arxiv.org/pdf/2205.13725 , https://eccc.weizmann.ac.il/report/2024/093/download
+
+## Lean (2026-12-12 11:25)
+
+pjscruggs posted a standalone Lean proof of the averaging inequality in 20336647 (OpenGoat question 23d71a52e785).
+- It compiled here unchanged, with Lean 4.36.0 and Mathlib fc4f59e5: 0 errors, 0 warnings, and 8 axiom reports with only the standard axioms.
+- The statements are `polynomial_transfer`, `quadratic_transfer` and `binary_quadratic_transfer`, and they match the prose. The proof uses minimum support (weight ≥ 2^(N−r)) in place of parity.
