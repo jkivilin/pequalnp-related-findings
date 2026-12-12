@@ -107,3 +107,5 @@ can serve. It does not depend on r or s.
 
 `cover.py`: C1 the region cover; C2, C3 parameter arithmetic; C4 the sparse-row example;
 C5 the greedy bound.
+
+**Later (2026-12-12):** the small-φ "unsure" above is settled for row-local solvers by the lazy adversary of 20338330; see [LAZY-ADVERSARY-NOTE.md](LAZY-ADVERSARY-NOTE.md).

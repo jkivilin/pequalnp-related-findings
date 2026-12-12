@@ -293,3 +293,6 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
 - **Switching before the layout (comment 20338094): survives the stress test** (working note [SWITCH-FIRST-NOTE.md](SWITCH-FIRST-NOTE.md), [controlled-target/switch.py](controlled-target/switch.py)).
   - It combines the bank queries of the mixed generator with linear rank cost, at seed (R+1)·2^O((log N)^(2/3)).
   - The seed is shorter than N only from log₂ N of a few thousand.
+- **Lazy adversary against sparse decoys (comment 20338330): correct** (working note [LAZY-ADVERSARY-NOTE.md](LAZY-ADVERSARY-NOTE.md), [online-strengthened/lazy.py](online-strengthened/lazy.py)).
+  - With λ = 2 the threshold for row-local solvers is 2n³ + O(log n).
+  - Cross-row probes are covered when probe positions depend on few record bits; the general case is open.
