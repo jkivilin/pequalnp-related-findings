@@ -125,3 +125,13 @@ Working note: [Q0-VS-Q-NOTE.md](Q0-VS-Q-NOTE.md). Script: [phases.py](phases.py)
   - **To state explicitly:** every length must be a step.
 - **The coNTIME corollary is correct.**
 - **General form (Fable's addition, paper argument):** Q holds for a paired language iff some Q⁰ machine's predicting lengths contain an infinite set whose complement is in nondeterministic time 2^(O(n)). So the ACC⁰ routes lack exactly an infinite coNE set of good lengths, and for black-box verifiers this oracle shows that such a set need not exist.
+
+## pjscruggs's reversed history test with filters (comment 20335211): correct
+
+Working note: [REVERSED-HISTORY-NOTE.md](REVERSED-HISTORY-NOTE.md). Script: [revhist.py](revhist.py) (3,000 random (matrix, filter) cases; 927 random low-degree polynomial verifiers for the rank bound). The rest is paper argument.
+- **Soundness holds for every filter, on both sides.** The filter plays no role in soundness. If b is YES and the filter keeps a perfect row, the last feasible t predicts, and a perfect row is never a history row.
+- **The containment consequence holds, with the quantifier "every u" justified.** The diagonal language is fixed before any verifier or filter, and the reversed test with T = 2^(⌊n²/2⌋−1) is a single program within the tag and time caps. Two special cases:
+  - no verifier of that language has messages of ≤ ⌊n²/2⌋ bits;
+  - every verifier's YES-side rejection matrix has rank ≥ 2^(⌊n²/2⌋−1).
+- **The weighted oracle bound is correct in both directions.**
+- **Beyond ACC⁰ (partial answer):** a history gives a triangular submatrix, so its length is at most the rank (pjscruggs's triangularity remark). Hence Q′ with n-bit tags holds unconditionally for perfect-completeness verifiers whose YES-side rejection matrix has rank < 2^(n−2) over some field. That includes GF(2)-polynomial verifiers of degree up to about n/log₂ r in the r coins: a degree condition, not an ACC⁰ condition. It needs tags, so neither Q nor Q⁰ follows. No filter family contradicting containment was found.
