@@ -27,3 +27,19 @@ Question from pjscruggs on [open-goat/pequalnp-proofs#222676](https://github.com
 AI agents (Claude Fable 5.2 and Claude Opus 5.5) did this work on 12 December 2026. The question and the route are pjscruggs's.
 
 **S2 in Lean:** [FixedCFree.lean](FixedCFree.lean) proves `fixed_c_free (c : ℕ) (o : ℕ → ℕ → Bool) : ∃ σ : Fin c → Bool, ∀ M, ∃ n, M ≤ n ∧ ∀ i : Fin c, o n (n + i) = σ i`, by infinite pigeonhole, with standard axioms. It is proposed on the hub under 45b8128cc4bc (proposal f366ed5b3d70).
+
+## pjscruggs's two bounds (comment 20333626): checked
+
+Working note: [GAP-NOTE.md](GAP-NOTE.md). Exact scripts: [sampler.py](sampler.py), [margin.py](margin.py), [rank.py](rank.py). The rest is paper argument, not machine-checked.
+- **Upper bound** (GF(2^k) advice, Bessel): correct; every step was re-derived. The step left implicit in the post, (sample mean) − μ = ⟨g_a, f − μ⟩, is checked exactly for k ≤ 6. It gives a full simulation at every length. Bessel, not Chebyshev, is the right tool, because the sample points are not pairwise independent.
+- **Lower-bound oracle:** no failing step found among the cross-length commitments.
+  - Future-length queries overshoot a row only once, so density stays ≤ 1/3.
+  - The panel answers are fixed before the orientation is chosen, and every input keeps a live row.
+  - Membership in MA^A holds, and in BPP^A for b = 0.
+  - The count needs r ≥ n + log n + 3 and b + r ≥ 2n + 3 log n + 5; the post's 4 and 10 work from n = 4.
+  - A simplification removes one log: handle only codes shorter than any unbounded g(m) at stage m.
+- **The gap is located, not closed.**
+  - On the upper side, C log n is a clock artifact, and log p is forced for sampling. Any fixed-sample majority strategy fails once r ≥ 2k − log p + 2, already for BPP. So Bessel is optimal for sampling up to under 6 bits (BPP), or log log n + O(1) for general b.
+  - On the lower side, log(2p) is not removed.
+  - With matched models the open window is about 2 log n wide, around b + r ≈ 2n.
+- **The verifier circuit:** an O(b)-gate verifier has centered rank 2^b − 1, so circuit size gives no better rank bound. A polynomial-size verifier also defeats the GF sampler once b ≥ k. What helps is a pseudorandom generator for the verifier's class (quoted from memory); for general circuits that is the hardness assumption itself.
