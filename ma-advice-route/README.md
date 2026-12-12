@@ -290,3 +290,6 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
 - **Separate overlap conditions for controls and data (comment 20337734): correct** (working note [OVERLAP-LAYOUT-NOTE.md](OVERLAP-LAYOUT-NOTE.md), [controlled-target/layout.py](controlled-target/layout.py)).
   - Seed (R + log N)·2^O(√log N) against R ternary forms followed by a polylog-degree binary polynomial.
   - It complements the mixed-model generator.
+- **Switching before the layout (comment 20338094): survives the stress test** (working note [SWITCH-FIRST-NOTE.md](SWITCH-FIRST-NOTE.md), [controlled-target/switch.py](controlled-target/switch.py)).
+  - It combines the bank queries of the mixed generator with linear rank cost, at seed (R+1)·2^O((log N)^(2/3)).
+  - The seed is shorter than N only from log₂ N of a few thousand.
