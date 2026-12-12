@@ -171,3 +171,16 @@ Working note: [RANGE-AVOIDANCE-NOTE.md](RANGE-AVOIDANCE-NOTE.md). Script: [decod
 - **The decoder is correct (proved).** Both directions of the conjectured equivalence with NEXP ⊄ P/poly hold (paper argument). The paired-MA property obtained is exactly Q′ with n-bit tags.
 - **The orbit structure gives no shortcut (proved).** Without the counter and the flag, the decoder is a product map with a shared header. So avoiding its range is exactly a hitting-set problem against the 2^(poly(n)) header-defined sets: the difficulty is the header's circuit class, not the map's shape. With AC⁰ headers, Braverman's sample avoids it; with ACC⁰ headers, Chen's generator does at its good lengths.
 - **Literature comparison (from memory, not rechecked):** FS₂P avoidance gives only an S₂P-type predictor. Results on NC⁰ avoidance don't apply.
+
+## pjscruggs's overlap-width thresholds (comment 20335719): checked; 6 is reachable for n = 4, 5
+
+Working note: [OVERLAP-WIDTH-NOTE.md](OVERLAP-WIDTH-NOTE.md). Scripts: [overlap.py](overlap.py), [search6.py](search6.py).
+- **The eight-line construction (exact for t = 3–6).** The multiplicities [8,12,6,…] and [3,5,1,…] are as claimed, and no three lines are concurrent. The minimum overlap is exactly 5, so the bound is tight for this list. The list has 4 repeated rows.
+- **5 → 6 at width 2n − 3:**
+  - 7 is impossible for every n ≥ 4 (proved, by parity and counting);
+  - for sets, odd overlaps can't occur, so 5 implies 6;
+  - explicit sets with minimum overlap 6 for n = 4 and n = 5, verified independently;
+  - n = 6 open (search running); general n unsure.
+- **The cases s = n − 1 and s = n:** proved. The n = 3 case is exhaustive (490,314 multisets).
+- **The width rows for s ≤ 3** depend on the cited OpenGoat records 803680/804428, which we couldn't find.
+- **The Williams step is correct in substance,** but in Williams 2010 the universal-witness statement is Lemma 3.1 (from IKW); Theorem 3.1 is the local-checkability reduction.
