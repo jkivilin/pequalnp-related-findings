@@ -132,3 +132,6 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - For D ≥ 3, the integration at vector arity ≥ 2 is checked by argument only.
 - **Below the quadratic threshold via squarefree monomials (comment 20343846): correct; works end to end on small instances** ([ma-advice-route/SQUAREFREE-NOTE.md](ma-advice-route/SQUAREFREE-NOTE.md), squarefree.py, lemma_core.py).
 - **The Fourier criterion (comment 20343815) and its linear-relation form (20343921): correct; equivalent to separation; no circularity in the clock** ([ma-advice-route/FOURIER-CRITERION-NOTE.md](ma-advice-route/FOURIER-CRITERION-NOTE.md), fourier.py).
+- **Unconditional Fourier child selectors (comments 20343929, 20343986, 20344019): correct as far as checked** ([ma-advice-route/FOURIER-SELECTORS-NOTE.md](ma-advice-route/FOURIER-SELECTORS-NOTE.md), cubic.py, local.py).
+  - The cubic layer sidesteps the degree-3 problem of 20343605.
+  - None of them gives a lower bound.
