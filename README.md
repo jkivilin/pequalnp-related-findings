@@ -69,3 +69,6 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
 - **Parity of mod-3 cuts (comment 20339147): both claims correct** ([arithmetic-route/CUT-PARITY-NOTE.md](arithmetic-route/CUT-PARITY-NOTE.md), cut.py, model.py).
   - Degree-3 translations are impossible: an odd-order automorphism fixing an edge is the identity.
   - The char-2 Pfaffian note above carries two corrections.
+- **The cut pair inside arbitrary circuits (comments 20339372 and 20339426): correct** ([arithmetic-route/CUT-PAIR-CIRCUITS-NOTE.md](arithmetic-route/CUT-PAIR-CIRCUITS-NOTE.md), swaps.py, spectral.py).
+  - The sign-twisted Caputo–Liggett–Richthammer gap is valid.
+  - With the exempt set of the first comment, a factor of order L is unavoidable.
