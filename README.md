@@ -83,3 +83,6 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - Wide certificates aren't ruled out by the condition alone.
   - A decoder-side variant of the lower bound.
   - The per-row bound isn't the source of hardness: all-dense rows are easy.
+- **Round bound for one known target row (comment 20340073): correct, with a gap of 4 rounds** ([ma-advice-route/ROUND-BOUND-NOTE.md](ma-advice-route/ROUND-BOUND-NOTE.md), rounds.py).
+  - It also holds for the general problem.
+  - The note states the open core relative to 20339899.
