@@ -1,130 +1,157 @@
 #!/usr/bin/env python3
-"""Project 179, part B addendum (post 20343986, cubic layer): exact small checks.
+"""Project 218 (post 20350580): exact small checks of the residual count by a tensor-network sweep.
 
-K1  m(t)^4 <= E_(u,x,y) (-1)^T(u,x,y) for random cubic phases, every b-frequency t (T = third
-    derivative, u restricted to the block).
-K2  For any phase, block B, subspace X and L inside both: the B-marginal at t is at most the
-    L-marginal at t|L, and the L-marginal is the average of the L-marginals on the cosets of X.
-K3  The last stage end to end at scaled size: a cubic with no cubic monomial meeting L inside
-    X (one coset bit); the L-relevant quadratic parts for both cosets lie in a 2-parameter
-    family; the construction of 20343929 on that family (R = 1, dim L = 5 > g(R+1) = 4) gives
-    one frequency whose L-marginal is <= 2^-R on each coset, hence the B-marginal too."""
-import itertools, random, sys
+Random circuits with arbitrary binary truth tables, trimmed to the output cone.  For each, reveal the first j
+multiply-used vertices in topological order with random values of positive probability, plug them in as distinct
+constant leaves, trim again, and then:
+ W1  residual excess (sum of fanout - 1 over non-output vertices) <= original excess - (number revealed);
+ W2  build the tensor network (wire indices, gate relations, all-ones at free coins, pins at constants, one-pin at the
+     output, trivalent equality chains at fanout): connected, max degree 3, cycle rank E - V + 1 = residual excess;
+ W3  a vertex sweep storing partial sums indexed by the crossing wires gives (count)/2^(free coins) equal to the
+     brute-force conditional acceptance probability given the revealed values (exact fractions);
+ W4  reducing the graph (remove degree <= 2 vertices, loops, parallel pairs) never raises the cycle rank and ends in the
+     empty graph or a simple cubic graph with N = 2 * (cycle rank) - 2 vertices.
+Also the numbers: c3 = (3/(4 pi)) arccos(5/6), 7.14 c3, and the thresholds."""
+import itertools, random
 from fractions import Fraction as Fr
-sys.path.insert(0, ".")
-from lemma_core import reduce_basis, in_span, rank, nullspace_functionals, algorithm
-random.seed(1791)
-par = lambda x: bin(x).count("1") & 1
-def wht(tab):
-    f = list(tab); h = 1
-    while h < len(f):
-        for i in range(0, len(f), 2 * h):
-            for j in range(i, i + h):
-                a, b = f[j], f[j + h]; f[j], f[j + h] = a + b, a - b
-        h *= 2
+from math import acos, pi
+random.seed(218)
+
+def rand_circuit(r0, g0):
+    nodes = [("coin",) for _ in range(r0)]
+    for _ in range(g0): nodes.append(("gate", random.randrange(len(nodes)), random.randrange(len(nodes)), random.randrange(16)))
+    return trim(nodes)
+def trim(nodes):
+    out = len(nodes) - 1; used = set(); stack = [out]
+    while stack:
+        v = stack.pop()
+        if v in used: continue
+        used.add(v)
+        if nodes[v][0] == "gate": stack += [nodes[v][1], nodes[v][2]]
+    order = sorted(used); idx = {v: i for i, v in enumerate(order)}; res = []
+    for v in order:
+        n = nodes[v]
+        res.append(("gate", idx[n[1]], idx[n[2]], n[3]) if n[0] == "gate" else n)
+    return res
+def tt(code, x, y): return (code >> (2 * x + y)) & 1
+def fanouts(circ):
+    f = [0] * len(circ)
+    for n in circ:
+        if n[0] == "gate": f[n[1]] += 1; f[n[2]] += 1
     return f
-def mass(f, W, mask, val): return Fr(sum(c * c for a, c in enumerate(f) if a & mask == val), 4 ** W)
-def table(monos, W): return [sum(1 for m in monos if m & x == m) & 1 for x in range(1 << W)]
-def rand_cubic(W, dens=0.3):
-    return {sum(1 << i for i in S) for deg in range(1, 4) for S in itertools.combinations(range(W), deg) if random.random() < dens}
+def excess(circ):
+    f = fanouts(circ); return sum(f[i] - 1 for i in range(len(circ) - 1))
+def evaluate(circ, coinvals):
+    val = []; it = iter(coinvals)
+    for n in circ:
+        if n[0] == "coin": val.append(next(it))
+        elif n[0] == "const": val.append(n[1])
+        else: val.append(tt(n[3], val[n[1]], val[n[2]]))
+    return val
 
-print("K1")
-cnt = 0; ratio = 0.0
-for trial in range(40):
-    W = 7; k = 3; na = W - k; q = table(rand_cubic(W, random.choice((0.05, 0.2, 0.5))), W); f = wht([1 - 2 * v for v in q])
-    tot = Fr(0)
-    for u in range(1 << k):
-        U = u << na; rows = []
-        for i in range(W):
-            r = 0
-            for j in range(W):
-                if i != j:
-                    pts = [0, U, 1 << i, 1 << j, U ^ (1 << i), U ^ (1 << j), (1 << i) ^ (1 << j), U ^ (1 << i) ^ (1 << j)]
-                    r |= (sum(q[p] for p in pts) & 1) << j
-            rows.append(r)
-        tot += Fr(1, 2 ** rank(rows))
-    biasT = tot / (1 << k)
-    for t in range(1 << k):
-        m = mass(f, W, ((1 << k) - 1) << na, t << na); assert m ** 4 <= biasT; ratio = max(ratio, float(m ** 4 / biasT))
-    cnt += 1
-print(f"  {cnt} random cubics (W = 7, block 3): m(t)^4 <= bias of the trilinear form for all t (largest ratio {ratio:.3f})")
+def network(circ):
+    """Tensors: (list of edge ids, dict assignment-tuple -> int)."""
+    f = fanouts(circ); tensors = []; ne = 0; ports = {}                     # ports[(v, k)] = edge id of the k-th use of v
+    out_edge = {}
+    for v, n in enumerate(circ):
+        uses = f[v] if v != len(circ) - 1 else 1
+        e0 = ne; ne += 1; out_edge[v] = e0; cur = e0; plist = []
+        for k in range(uses - 1):                                           # equality chain
+            a = ne; b = ne + 1; ne += 2; tensors.append(([cur, a, b], {(0, 0, 0): 1, (1, 1, 1): 1})); plist.append(a); cur = b
+        plist.append(cur); ports[v] = plist
+    used = {v: 0 for v in range(len(circ))}
+    def take(v):
+        e = ports[v][used[v]]; used[v] += 1; return e
+    for v, n in enumerate(circ):
+        if n[0] == "coin": tensors.append(([out_edge[v]], {(0,): 1, (1,): 1}))
+        elif n[0] == "const": tensors.append(([out_edge[v]], {(n[1],): 1}))
+        else:
+            ea = take(n[1]); eb = take(n[2])
+            tensors.append(([ea, eb, out_edge[v]], {(x, y, tt(n[3], x, y)): 1 for x in (0, 1) for y in (0, 1)}))
+    tensors.append(([take(len(circ) - 1)], {(1,): 1}))
+    return tensors, ne
+def sweep(tensors):
+    remaining = {}
+    for edges, _ in tensors:
+        for e in edges: remaining[e] = remaining.get(e, 0) + 1
+    table = {(): 1}; open_edges = []; maxcut = 0
+    for edges, ent in tensors:
+        new = {}; new_open = open_edges + [e for e in edges if e not in open_edges]
+        for key, val in table.items():
+            asg = dict(zip(open_edges, key))
+            for tup, w in ent.items():
+                if all(asg.get(e, b) == b for e, b in zip(edges, tup)) and len({(e, b) for e, b in zip(edges, tup)}) == len(set(edges)):
+                    a2 = dict(asg); a2.update(zip(edges, tup)); k2 = tuple(a2[e] for e in new_open); new[k2] = new.get(k2, 0) + val * w
+        for e in edges: remaining[e] -= 1
+        keep = [e for e in new_open if remaining[e] > 0]; table = {}
+        for key, val in new.items():
+            a2 = dict(zip(new_open, key)); k3 = tuple(a2[e] for e in keep); table[k3] = table.get(k3, 0) + val
+        open_edges = keep; maxcut = max(maxcut, len(keep))
+    return table.get((), 0), maxcut
+def reduce_graph(tensors):
+    adj = {}; E = []
+    ends = {}
+    for i, (edges, _) in enumerate(tensors):
+        for e in edges: ends.setdefault(e, []).append(i)
+    edges = [tuple(v) for v in ends.values()]; assert all(len(x) == 2 for x in edges)
+    V = set(range(len(tensors)))
+    def rank(V, edges): return len(edges) - len(V) + 1
+    c0 = rank(V, edges); changed = True
+    while changed and V:
+        changed = False
+        loops = [e for e in edges if e[0] == e[1]]
+        if loops: edges.remove(loops[0]); changed = True; continue
+        deg = {v: 0 for v in V}
+        for a, b in edges: deg[a] += 1; deg[b] += 1
+        low = [v for v in V if deg[v] <= 2]
+        if low:
+            v = low[0]; inc = [e for e in edges if v in e]
+            for e in inc: edges.remove(e)
+            if len(inc) == 2:
+                x = inc[0][0] if inc[0][1] == v else inc[0][1]; y = inc[1][0] if inc[1][1] == v else inc[1][1]; edges.append((x, y))
+            V.discard(v); changed = True; continue
+        seen = {}
+        for e in edges:
+            key = frozenset(e)
+            if key in seen:
+                a, b = e; edges = [((a if x == b else x), (a if y == b else y)) for x, y in edges if frozenset((x, y)) != key or False]
+                # contracting the pair removes both parallel edges and merges b into a
+                V.discard(b); changed = True; break
+            seen[key] = True
+    return c0, V, edges
 
-print("K2")
-cnt = 0
-for trial in range(60):
-    W = 8; q = table(rand_cubic(W, 0.2), W) if trial % 2 else [random.randrange(2) for _ in range(1 << W)]
-    f = wht([1 - 2 * v for v in q])
-    Lm = 0b00111100 & ~random.choice((0, 4, 32)); Bm = 0b11111100; Xm = Lm | 0b00000011 | random.choice((0, 64))   # L inside B and X; cosets of X = the remaining bits
-    cm = ((1 << W) - 1) & ~Xm; nx = bin(Xm).count("1")
-    for t in [random.randrange(64) << 2 for _ in range(6)]:
-        mB = mass(f, W, Bm, t); mL = mass(f, W, Lm, t & Lm); assert mB <= mL
-        # coset marginals: fix the bits outside X
-        acc = Fr(0); ncos = 0
-        sub = cm
-        vals = []; v = 0
-        while True:
-            vals.append(v)
-            v = (v - cm) & cm
-            if v == 0: break
-        for v in vals:
-            pts = [x for x in range(1 << W) if x & cm == v]
-            # L-marginal on the coset: E over non-L X-coordinates of (E over L of phase * character)^2
-            groups = {}
-            for x in pts:
-                key = x & Xm & ~Lm; s = (1 - 2 * q[x]) * (1 - 2 * par(x & t & Lm))
-                groups[key] = groups.get(key, 0) + s
-            nl = bin(Lm).count("1")
-            acc += Fr(sum(g * g for g in groups.values()), len(groups) * 4 ** nl); ncos += 1
-        assert acc / ncos == mL
-    cnt += 1
-print(f"  {cnt} phases (W = 8), 6 frequencies each: B-marginal <= L-marginal = average over the cosets of X of the coset L-marginals")
-
-print("K3")
-def select(Qt, nv, lpos, R):
-    """20343929 on a family of quadratics given as tables on nv variables; block = positions lpos; returns a block frequency (as mask over variables)"""
-    k = len(lpos); g = len(Qt)
-    def polar(j, x, y): return Qt[j][x ^ y] ^ Qt[j][x] ^ Qt[j][y] ^ Qt[j][0]
-    C = [[sum(polar(j, 1 << lpos[i], 1 << c) << i for i in range(k)) for j in range(g)] for c in range(nv)]
-    V, U = algorithm(C, k, g, R); assert len(V) <= R * g
-    perp = nullspace_functionals(V, k); assert len(perp) > g
-    def lift(u): return sum(1 << lpos[i] for i in range(k) if (u >> i) & 1)
-    delta = [sum((Qt[j][lift(u)] ^ Qt[j][0]) << j for j in range(g)) for u in perp]
-    basis = []; u = None
-    for idx, dv in enumerate(delta):
-        tag = 1 << idx
-        for bv, bt in basis:
-            if dv ^ bv < dv: dv ^= bv; tag ^= bt
-        if dv == 0:
-            u = 0
-            for i2 in range(len(perp)):
-                if (tag >> i2) & 1: u ^= perp[i2]
-            break
-        basis.append((dv, tag)); basis.sort(reverse=True)
-    assert u
-    return 1 << lpos[u.bit_length() - 1]
-cnt = 0; zero = 0; worst = Fr(0)
-for trial in range(30):
-    W = 8; Lm = 0b01111100; lpos = [2, 3, 4, 5, 6]; R = 1
-    q = rand_cubic(W, random.choice((0.15, 0.4)))
-    q = {m for m in q if not (bin(m).count("1") == 3 and not (m >> 7) and (m & Lm))}        # no cubic monomial meeting L inside X = bits 0..6
-    if trial % 2: q = {m for m in q if not (bin(m & 0x7f).count("1") == 2 and (m & Lm) and random.random() < 0.85)}   # mostly low rank
-    parts = []
-    for v in (0, 1):
-        mono = set()
-        for m in q:
-            if (m >> 7) and not v: continue
-            mono ^= {m & 0x7f}
-        parts.append({m for m in mono if m & Lm})                 # the terms that involve L
-        assert all(bin(m).count("1") <= 2 for m in parts[-1])     # they are quadratic
-    fam = [table(parts[0], 7), table(parts[0] ^ parts[1], 7)]     # true members: (1,0) and (1,1)
-    tau = select(fam, 7, lpos, R)
-    qt = table(q, W); f = wht([1 - 2 * x for x in qt]); cos = []
-    for v in (0, 1):
-        fv = wht([1 - 2 * qt[x | (v << 7)] for x in range(128)]); m = mass(fv, 7, Lm, tau); cos.append(m)
-        fq = wht([1 - 2 * x for x in table(parts[v], 7)]); assert m == mass(fq, 7, Lm, tau)   # L-free terms do not matter
-        assert m <= Fr(1, 2 ** R); zero += (m == 0)
-    for ext in (0, 0x80):
-        mB = mass(f, W, Lm | 0x80, tau | ext); assert mB <= sum(cos) / 2 <= Fr(1, 2 ** R); worst = max(worst, mB)
-    cnt += 1
-print(f"  {cnt} planted cubics (W = 8, dim L = 5, one coset bit, R = 1): the L-relevant parts are quadratic and equal in marginal to the full phase on each coset; "
-      f"the chosen frequency has coset L-marginal <= 2^-R on both cosets ({zero} of {2 * cnt} exactly 0); B-marginal at both extensions <= the average (largest {float(worst):.4f})")
+cases = 0; cores = 0; maxc = 0
+for trial in range(700):
+    circ = rand_circuit(random.randint(2, 8), random.randint(3, 16)); f = fanouts(circ); splits = [v for v in range(len(circ) - 1) if f[v] >= 2]
+    e0 = excess(circ); j = random.randint(0, len(splits)); ncoins = sum(1 for n in circ if n[0] == "coin")
+    allvals = [evaluate(circ, bits) for bits in itertools.product((0, 1), repeat=ncoins)]
+    pick = random.choice(allvals); revealed = {v: pick[v] for v in splits[:j]}
+    cond = [vals for vals in allvals if all(vals[v] == b for v, b in revealed.items())]; target = Fr(sum(vals[-1] for vals in cond), len(cond))
+    # residual: each use of a revealed vertex becomes its own constant leaf
+    nodes = list(circ); res = []
+    for v, n in enumerate(circ):
+        if n[0] == "gate":
+            ins = []
+            for src in (n[1], n[2]):
+                if src in revealed: nodes.append(("const", revealed[src])); ins.append(len(nodes) - 1)
+                else: ins.append(src)
+            nodes[v] = ("gate", ins[0], ins[1], n[3])
+    order = [i for i in range(len(nodes)) if nodes[i][0] != "gate"] + [i for i in range(len(nodes)) if nodes[i][0] == "gate"]
+    pos = {v: i for i, v in enumerate(order)}; re = [("gate", pos[nodes[v][1]], pos[nodes[v][2]], nodes[v][3]) if nodes[v][0] == "gate" else nodes[v] for v in order]
+    # keep the original output last: gates keep their relative order, and the output is the last gate
+    resid = trim(re)
+    if (len(circ) - 1) in revealed: continue
+    eres = excess(resid); assert eres <= e0 - j
+    tensors, ne = network(resid); V = len(tensors); assert all(len(ed) <= 3 for ed, _ in tensors) and ne - V + 1 == eres
+    free = sum(1 for n in resid if n[0] == "coin"); count, cut = sweep(tensors); assert Fr(count, 2 ** free) == target
+    c0, Vc, Ec = reduce_graph(tensors); assert c0 == eres
+    if Vc:
+        deg = {v: 0 for v in Vc}
+        for a_, b_ in Ec: deg[a_] += 1; deg[b_] += 1
+        cfin = len(Ec) - len(Vc) + 1
+        assert all(d == 3 for d in deg.values()) and len({frozenset(e) for e in Ec}) == len(Ec) and len(Vc) == 2 * cfin - 2 and cfin <= eres; cores += 1; maxc = max(maxc, len(Vc))
+    cases += 1
+print(f"W1-W4: {cases} (circuit, revealed prefix) cases: residual excess <= excess - revealed; cycle rank of the network = residual excess; the sweep count / 2^(free coins) equals the brute-force conditional probability; {cores} nonempty cores, all simple cubic with N = 2 * (cycle rank) - 2 (largest N = {maxc})")
+c3 = 3 / (4 * pi) * acos(5 / 6)
+print(f"c3 = (3/(4 pi)) arccos(5/6) = {c3:.6f}; 7.14 c3 = {7.14 * c3:.5f} (<= .99834); n/c3 = {1 / c3:.4f} n, so N <= 7.14n leaves margin {1 - 7.14 * c3:.5f} n in the exponent")
+print(f"with pathwidth n/6 + o(n) instead (Fomin-Hoie, from memory): N < 6n, residual excess < 3n, total excess < 5n, gates < 8n")
