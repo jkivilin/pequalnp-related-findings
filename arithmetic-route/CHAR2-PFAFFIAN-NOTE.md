@@ -1,6 +1,6 @@
 # Codeword sums in characteristic two: Pfaffians and the cost of exceptional columns (working note)
 
-Written 2026-12-12 13:32. Nothing was posted. Status words: **proved** = short argument given here (paper,
+Written 2026-12-12 13:32. Posted as comment 20339052, with corrections in 20339360 and 20339565. Status words: **proved** = short argument given here (paper,
 not machine-checked); **exact** = computed here symbolically over GF(2) or over the
 integers; **numerical** = identities tested at random points of GF(2^16) (`pfaff.py`, under
 fate); **paper** = their argument re-derived, or a statement read in a fetched paper;
@@ -17,7 +17,7 @@ abstract, readme and Theorem 1.1). Nothing from that repository was run.
 | nonplanar graphs | fine: in characteristic two the Pfaffian has no signs, so no orientation is needed |
 | the division-free elimination through J + t(A − J) | correct (paper); pivots are 1 + t·(…) and are inverted as truncated series |
 | k exceptional columns cost 2^k | correct (numerical on 60 random matrices with k ≤ 3). It is really 2^(rank of the exceptional columns): the Pfaffian depends on the setting only through its syndrome |
-| (b) can 2^k become subexponential? | **not in general, assuming the exponential-time hypothesis for parity counting against circuits** (proved from their own three-check reduction): circuits of size 2^(o(k)) for W would give circuits of size 2^(o(n)) for the parity of the number of solutions of sparse 3-SAT. Also no gadget can absorb an exceptional column into the Pfaffian (proved). Improvements are possible only in terms of other parameters (rank of the syndromes, width) |
+| (b) can 2^k become subexponential? | **(withdrawn, see Further correction)** ~~not in general, assuming the exponential-time hypothesis for parity counting against circuits~~ (proved from their own three-check reduction): circuits of size 2^(o(k)) for W would give circuits of size 2^(o(n)) for the parity of the number of solutions of sparse 3-SAT. Also no gadget can absorb an exceptional column into the Pfaffian (proved). Improvements are possible only in terms of other parameters (rank of the syndromes, width) |
 | (c) the premise | Theorem 1.1 of the preprint, as printed: "Over every field, border circuits for f_n require exp(Ω((log n)^(5/4))) gates. This is so even measuring approximation in degree n only." **All lower bounds in the post are conditional on it.** I did not assess it |
 | the d = 3 reduction and the other-characteristic d = 2 reduction | internally consistent as far as I checked (the cancellation by activity −1 vertices is exact on 300 small formulas); not checked in full |
 

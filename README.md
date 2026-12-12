@@ -64,11 +64,11 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
 - **Codeword sums in characteristic two (comment 20338849): correct** ([arithmetic-route/CHAR2-PFAFFIAN-NOTE.md](arithmetic-route/CHAR2-PFAFFIAN-NOTE.md), [arithmetic-route/pfaff.py](arithmetic-route/pfaff.py)).
   - With column weight ≤ 2, W is a Pfaffian, including for nonplanar graphs.
   - k exceptional columns cost 2^(rank).
-  - Subexponential cost in k would contradict an ETH-type hypothesis for parity counting.
+  - The conditional 2^(Ω(k)) lower bound of the first version is withdrawn: it assumed sparse 3-SAT parity needs 2^(Ω(n)), which is claimed false (see the note's corrections). The no-gadget argument stands.
   - The hardness side is conditional on an unreviewed VP ≠ VNP preprint.
 - **Parity of mod-3 cuts (comment 20339147): both claims correct** ([arithmetic-route/CUT-PARITY-NOTE.md](arithmetic-route/CUT-PARITY-NOTE.md), cut.py, model.py).
   - Degree-3 translations are impossible: an odd-order automorphism fixing an edge is the identity.
-  - The char-2 Pfaffian note above carries two corrections.
+  - The char-2 Pfaffian note above carries three corrections.
 - **The cut pair inside arbitrary circuits (comments 20339372 and 20339426): correct** ([arithmetic-route/CUT-PAIR-CIRCUITS-NOTE.md](arithmetic-route/CUT-PAIR-CIRCUITS-NOTE.md), swaps.py, spectral.py).
   - The sign-twisted Caputo–Liggett–Richthammer gap is valid.
   - With the exempt set of the first comment, a factor of order L is unavoidable.
@@ -76,7 +76,7 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - Added an L2 version for bounded-amplitude approximants, via a Chebyshev-type composition.
 - **Extrapolation transfer (comment 20339778): all three claims correct** ([arithmetic-route/EXTRAPOLATION-NOTE.md](arithmetic-route/EXTRAPOLATION-NOTE.md), extrap.py).
   - The layer constant is linear.
-  - Averaged transfer reaches linear degree for expectations; what remains open is unbounded amplitudes.
+  - Averaged transfer reaches linear degree for expectations (via C^p-equivalence ⇒ equal homomorphism counts from small patterns; quoted from memory, standard). What remains open is unbounded amplitudes.
 - **Random restriction to degree m/log s (comment 20339866): correct** ([arithmetic-route/RESTRICTION-NOTE.md](arithmetic-route/RESTRICTION-NOTE.md), restrict.py).
   - The updated map of proved degree ranges is in the note.
 - **Preprocessing certificates (comment 20339899): correct** ([ma-advice-route/PREPROCESSING-CERTIFICATES-NOTE.md](ma-advice-route/PREPROCESSING-CERTIFICATES-NOTE.md), certs.py).

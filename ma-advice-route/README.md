@@ -146,7 +146,7 @@ Working note: [TAPE-LISTS-NOTE.md](TAPE-LISTS-NOTE.md). Script: [lists.py](lists
 - **B. Verifiers reading at most D = cn coins adaptively (decision-tree depth, or CNF clause width): Q holds (paper argument).** An (r, D)-universal set (Naor–Schulman–Srinivasan, size checked only from the abstract) hits every subcube of codimension ≤ D.
 - **C. Message-dependent lists are satisfiability search (elementary).** With perfect completeness, x ∈ L iff some message has an unsatisfiable rejection predicate. So for classes with polynomial-time satisfiability, the language is in NP.
 - **D. Obstruction (proved, by counting).** Single-clause acceptance gives identity rejection matrices, so no fixed list leaves bounded triangular rank for AC⁰, ROBPs, rectangles or wide CNF. This defeats the list method, not Q.
-- **E. Conditional (paper argument):** message-dependent lists for 3-CNF would contradict ETH.
+- **E. Conditional (paper argument):** message-dependent lists for 3-CNF with r = n^k coins would put 3-SAT in time 2^(O(r^(1/k))). The original "contradicts ETH" is withdrawn (ETH is claimed refuted; the obstruction now rests on the weaker belief that 3-SAT needs 2^(r^ε) time for some fixed ε > 0).
 - For ACC⁰, the YES side's nearly perfect rows are what the list method cannot reach.
 
 ## pjscruggs's translated samples (comment 20335500): correct
@@ -263,7 +263,7 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
   - The quantifier exchange is refuted: dead ends are generic.
   - Exploiting a dead prefix costs log₂ of the number of live prefixes in a nameable cell.
   - The common-row obstruction is correct.
-  - The transcript solves the next search iff the row is in a nameable class of ≤ 2^(Cn²) missed rows.
+  - The transcript solves the next search if the row is in a nameable class of ≤ 2^(Cn²) missed rows (sufficient; no converse). Proved for the padded construction of 20336575, not for 20336336 as first posted.
   - Query-only procedures are ruled out at matching parameters.
 - **Mixed-modulus mixture (comment 20336936): correct** (working note [MIXED-MIXTURE-NOTE.md](MIXED-MIXTURE-NOTE.md), [mixed_mixture.py](mixed_mixture.py)).
   - The constant is huge for the window |S| ≤ 4√L; |S| ≤ √L/2 fixes it.

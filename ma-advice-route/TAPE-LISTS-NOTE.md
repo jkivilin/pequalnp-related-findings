@@ -88,9 +88,12 @@ So **for AC⁰, ROBPs, rectangles and CNF acceptance of unbounded width no fixed
 bounded triangular rank**, whatever the construction. (This defeats the method, not Q: such a
 verifier can sit on a trivial language.)
 
-**E. Message-dependent lists for CNF rejection contradict ETH** (paper; conditional). If the
+**E. Message-dependent lists for CNF rejection would give fast 3-SAT** (paper; conditional). If the
 rejection predicate may be an arbitrary 3-CNF in r coins, a list of 2^(r^(1/k)) tapes containing
-a satisfying assignment whenever there is one decides 3-SAT in subexponential time.
+a satisfying assignment whenever there is one decides 3-SAT in time 2^(O(r^(1/k))). (Corrected
+2026-12-12: this was first stated as contradicting ETH, which is claimed refuted. 2^(O(r^(1/k)))
+is far below the claimed 2^(r/(log r)^(1/2+o(1))) and not known; the obstruction now rests on the
+weaker belief that 3-SAT needs 2^(r^ε) time for some fixed ε > 0.)
 
 **F. Black box.** For a verifier given as an oracle, a deterministic procedure making 2^(O(n))
 queries leaves untouched near-perfect rows as in D; the same count applies (paper). Combined
