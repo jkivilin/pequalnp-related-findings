@@ -236,3 +236,7 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
 - **Online search under containment (comment 20336336): the conditional statement is correct; density cannot rule out the adjacent blocks** (working note [ONLINE-SEARCH-NOTE.md](ONLINE-SEARCH-NOTE.md); paper only).
   - Given hard leaves, density alone forces the adjacent-block pattern, so excluding it is the same statement as "no long legal history".
   - By Nisan–Wigderson reconstruction, every legal history with a successor has a polynomial-size lookup circuit, unconditionally.
+- **Our avoidance question: deterministic hitting lists for XORs of affine-subspace gates** (working note [AVOIDANCE-QUESTION-NOTE.md](AVOIDANCE-QUESTION-NOTE.md), [affine.py](affine.py), [quadric.py](quadric.py), text [avoidance-question.txt](avoidance-question.txt)). We lead this step on pjscruggs's invitation.
+  - Small-bias sets handle O(n) gates.
+  - The curve list fails on a quadric. The same quadric answers hub question 17453c6fd025: an O(k²) circuit accepts exactly the curve set.
+  - A degree-(c log n) generator with seed O(n) would suffice.
