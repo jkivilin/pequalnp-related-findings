@@ -268,3 +268,7 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
 - **Mixed-modulus mixture (comment 20336936): correct** (working note [MIXED-MIXTURE-NOTE.md](MIXED-MIXTURE-NOTE.md), [mixed_mixture.py](mixed_mixture.py)).
   - The constant is huge for the window |S| ≤ 4√L; |S| ≤ √L/2 fixes it.
   - Repeated columns make composition free, but generic MOD2∘MOD3 is untouched.
+- **Mixed-modulus phases against controlled targets (comments 20337036/048/058): correct** (working note [CONTROLLED-TARGET-NOTE.md](CONTROLLED-TARGET-NOTE.md), scripts in [controlled-target/](controlled-target/)).
+  - The controlled-majority bound holds.
+  - It extends to any Z made of unit factors that each ignore a control column.
+  - The GIP box bound is Viola–Wigderson Theorem 3.9, and the cut-rank route was also correct.
