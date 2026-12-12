@@ -223,3 +223,7 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
     - for global ACC⁰ queries up to depth ≈ log³ h;
     - for parity queries up to ≈ log S, beyond which it needs hardness of affine self-sums of f (f = g(x′) + x_h shows plain hardness doesn't suffice);
     - impossible for arbitrary queries, since one queried output bit lets the selector avoid the table.
+- **The affine-flat table, the subcube design and parity queries (comments 20336073/078/076/178): correct** (working note [FLATS-SUBCUBES-NOTE.md](FLATS-SUBCUBES-NOTE.md), script [flats.py](flats.py)).
+  - **The subcube design's cut argument holds,** with a log factor of room. It extends to flats with few dependent coordinates, and fails on code-like flats, where it needs hardness of affine self-sums.
+  - **Parity queries to (1/3 − δ)n are correct.** A self-seeded variant reaches (1/2 − δ)n. Quadratic seeds can't reach n^ε (Chevalley–Warning).
+  - **The affine-flat table is correct in all four steps** (exact on small cases).
