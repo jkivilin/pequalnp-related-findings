@@ -110,3 +110,5 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
 - **Discard one output on a blank circuit (comments 20341878 and 20341982): correct; equivalent to separation** ([ma-advice-route/BLANK-CIRCUIT-NOTE.md](ma-advice-route/BLANK-CIRCUIT-NOTE.md), [ma-advice-route/ONE-LOSS-NOTE.md](ma-advice-route/ONE-LOSS-NOTE.md), lemma.py).
   - The tournament lemma raises the exponent to k = n^(c − g(c)).
   - The partial-compressor form is also an equivalence.
+- **A random second seed and the sharp rate R(δ) (comment 20342453): correct** ([ma-advice-route/RANDOM-SEED-NOTE.md](ma-advice-route/RANDOM-SEED-NOTE.md), rate.py).
+  - The condition tolerates s = 2^(o(k)) low false positives per high circuit and seed, counted by description.
