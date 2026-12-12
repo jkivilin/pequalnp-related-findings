@@ -38,6 +38,7 @@ positive constant rank helps over leaving rank zero.
 **A. Sparse GF(2) polynomials of any degree** (proved; exhaustive for r ≤ 4, random to r = 10).
 *Lemma.* A nonzero multilinear polynomial over GF(2) with s monomials is nonzero at some point
 with at most ⌊log₂ s⌋ zero coordinates.
+(Probably folklore; I located no reference. "New" here means new to this thread.)
 *Proof.* Induct on the variables. Write f = x₁g + h. If g + h ≠ 0, set x₁ = 1: the restriction
 g + h is nonzero with at most s monomials. If g + h = 0, then f = (x₁ + 1)g has 2|g| monomials;
 set x₁ = 0: the restriction g is nonzero with s/2 monomials, and one zero was spent. ∎
