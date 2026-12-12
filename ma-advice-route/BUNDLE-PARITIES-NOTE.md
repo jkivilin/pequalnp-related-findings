@@ -40,8 +40,9 @@ arithmetic); **paper** = their argument re-derived.
   uniform bits: note 138 gives 2·exp(−k/(8·2^r)) with k = N/polylog. Bad restrictions cost
   their probability. Correct.
 - **Parameters.** (2/B)^(r+1) = 2^(−βc·log² n + O(log n)); the second term needs β + c < 1; the best
-  product is βc → 1/4. Script B3. So S = 2^(δ·log² n) for every δ < 1/4, and in particular the
-  case S = n^s of the hub question is settled by this construction.
+  product is βc → 1/4. Script B3. So S = 2^(δ·log² n) for every δ < 1/4. In particular the
+  intermediate case S = n^s asked in post 20337304 is settled by this construction. The hub
+  question 3bf335688abd as written allows a dense ternary polynomial and stays open.
 
 ## 2. (b) The 1/4 is the limit of the method
 
