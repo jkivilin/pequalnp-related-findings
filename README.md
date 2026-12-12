@@ -102,3 +102,5 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - It extends to polynomially many batches of any width, but not to fully sequential access by this method.
 - **The 55% classification barrier (comment 20341265): correct; an exact reformulation** ([ma-advice-route/CLASSIFICATION-BARRIER-NOTE.md](ma-advice-route/CLASSIFICATION-BARRIER-NOTE.md), classify.py).
   - For arbitrary labels the barrier holds unconditionally at size 1024n.
+- **Exact classification on n + 2 examples (comment 20341393): correct; an exact reformulation** ([ma-advice-route/EXACT-CLASSIFICATION-NOTE.md](ma-advice-route/EXACT-CLASSIFICATION-NOTE.md), exact.py).
+  - Dichotomy: the promise saves either < O_c(log² n) + 3 bits eventually, or all but O(1) bits infinitely often.
