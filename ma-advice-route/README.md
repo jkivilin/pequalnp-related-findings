@@ -259,3 +259,9 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
 - **Deep adaptive trees via phase polynomials (comment 20336883): correct** (working note [PHASE-TREES-NOTE.md](PHASE-TREES-NOTE.md), [phase_trees.py](phase_trees.py)).
   - Mixing characteristics side by side costs no mass; linear mixed phases are proved.
   - Composing characteristics forces mass ≥ 1.5^M in the linear dictionary, which is the MOD2∘MOD3 core again.
+- **Online search, strengthened (comments 20336406, 20336575, 20336426)** (working note [ONLINE-STRENGTHENED-NOTE.md](ONLINE-STRENGTHENED-NOTE.md), scripts in [online-strengthened/](online-strengthened/)).
+  - The quantifier exchange is refuted: dead ends are generic.
+  - Exploiting a dead prefix costs log₂ of the number of live prefixes in a nameable cell.
+  - The common-row obstruction is correct.
+  - The transcript solves the next search iff the row is in a nameable class of ≤ 2^(Cn²) missed rows.
+  - Query-only procedures are ruled out at matching parameters.
