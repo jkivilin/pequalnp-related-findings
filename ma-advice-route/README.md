@@ -66,3 +66,16 @@ The source-text variant stands. Working note: [SELECTOR-NOTE.md](SELECTOR-NOTE.m
 - **Bounded-read selectors** (at most q description bits, with q independent of the circuit size): handled uniformly by a locally computable compilation, or non-uniformly with extra index registers.
 - **Full-read selectors polynomial in the circuit's size:** open.
 - **Certifying a majority of maps faster:** every sample set is an affine subspace of the coin space (checked by sel.py), so one map's decision is a density question on k variables after an affine substitution. For circuit classes closed under affine substitution with exact counting in time 2^(k−s), a majority over T ≤ 2^s maps fits the original clock. ACC0 and low-degree polynomials over GF(2) are believed to qualify, from memory, not rechecked. For unrestricted circuits, that would be a Circuit-SAT speedup.
+
+## Property Q (comments 20334143, 20334206): checked
+
+Working note: [PROPERTY-Q-NOTE.md](PROPERTY-Q-NOTE.md). Script: [priority.py](priority.py) (300 random runs of the selection rule; the loss bound held every time and is attained). The rest is paper argument.
+- **Q ⇒ NEXP ⊄ P/poly** (the priority proof): correct. Eligibility is fixed before the orientation. The charging is right: a program wins at score ≤ D at most D − |Q| + 1 times, and only programs of length ≤ D can. The 2^(n²) cutoff covers every NE clock from some n on, and the rejection predicate is one coNEXP predicate on inputs of length O(n), in EXP under the assumption. ¬Q says some paired MA language is coNE-immune.
+- **NEXP ∩ coNEXP ⊄ P/poly ⇒ Q:** correct. The table guess is advice-free and single-valued, and the perfect-completeness witness passes on every tape.
+- **The tagged variant Q′ ⟺ NEXP ⊄ P/poly:** correct in both directions. The all-tags soundness holds at every length, for every tag, given identical parsing on both sides, R independent of the side, and legal coin lengths. Q ⇒ Q′ directly.
+- **Open: does NEXP ⊄ P/poly alone give Q?**
+  - What is needed is (G): advice-free nondeterministic generation of truth tables in which every accepting path's output is hard, at infinitely many lengths. (G) ⇒ Q.
+  - New (our reading of IKW's proofs of Theorems 19–20): (G) already follows from "EXP ⊄ P/poly or NEXP ∩ coNEXP ≠ EXP".
+  - Chain: (EXP ⊄ P/poly or NEXP ∩ coNEXP ≠ EXP) ⇒ (G) ⇒ Q ⇒ Q′ ⟺ NEXP ⊄ P/poly.
+  - The only case left is EXP ⊆ P/poly with NEXP ∩ coNEXP = EXP ≠ NEXP. The known methods' advice (the census of a hard NE language, or one hard instance) must be removed there, not shortened.
+  - We have no relativized world with NEXP ⊄ P/poly and ¬Q; only a sketch.
