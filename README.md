@@ -94,3 +94,5 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
 - **Online stages with a sharp program-length threshold (comment 20340629): correct** ([ma-advice-route/ONLINE-STAGES-NOTE.md](ma-advice-route/ONLINE-STAGES-NOTE.md), stages.py).
   - It is an exact reformulation: NEXP ⊆ P/poly ⟺ the behaviour holds for some c, d.
   - Generic compression methods fall short by a power of n.
+- **Query barrier (comment 20340826): both claims correct; our 20340771(d) corrected** ([ma-advice-route/QUERY-BARRIER-NOTE.md](ma-advice-route/QUERY-BARRIER-NOTE.md), barrier.py).
+  - The selection step `concentrate` of hub proposal 3e4b0f1a4d1b is proved independently in [ma-advice-route/lean/Concentrate.lean](ma-advice-route/lean/Concentrate.lean). It compiles against Mathlib with standard axioms only.

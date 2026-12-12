@@ -142,3 +142,11 @@ the two generic ones above.
 
 `stages.py`: P1 selection counts; P2 tag and extension; P3 converse exponents; P4 the
 enumeration shortfall.
+
+## Correction (2026-12-12 15:20)
+
+Section (d) claimed that the actual earlier words "carry no information about" the optimal search program because they are not its outputs. That inference is wrong. What the check supports is only:
+- (i) every earlier word, and every word a program of ≤ n² bits computes from the past in 2^(n²) steps, is rejected by the current row;
+- (ii) enumeration with self-checking saves about n bits.
+
+Post 20340826 shows that the past can't help in the membership-query model. For circuits it remains open. See QUERY-BARRIER-NOTE.md.
