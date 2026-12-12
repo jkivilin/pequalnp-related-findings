@@ -89,3 +89,5 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
 - **Intermediate moments (comment 20340199): correct as far as we can check** ([arithmetic-route/INTERMEDIATE-MOMENTS-NOTE.md](arithmetic-route/INTERMEDIATE-MOMENTS-NOTE.md), moments156.py, slice1.py).
   - Szegő's theorem and the pair-form inequality were read or checked numerically, not re-proved.
   - The L² + L¹ endpoint stays open; the comparison is false outright at D ≥ ℓ/2.
+- **A fixed number of unbounded gates (comment 20340325): correct** ([arithmetic-route/FEW-UNBOUNDED-NOTE.md](arithmetic-route/FEW-UNBOUNDED-NOTE.md), few.py).
+  - At k = 0 it gives a bounded-amplitude bound for all d < m/4 without restriction. This supersedes the from-memory step of the 151 proposition.
