@@ -117,3 +117,5 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
 - **A linear conditional bound for partial compression (comment 20342625): correct; no circularity in the final induction** ([ma-advice-route/LINEAR-COMPRESSION-NOTE.md](ma-advice-route/LINEAR-COMPRESSION-NOTE.md), linear.py).
   - One-way only: containment ⇒ collisions below αL.
 - **Sharp sample tradeoff (comment 20342677): correct; sharp to leading order for one abstract batch** ([ma-advice-route/SAMPLE-TRADEOFF-NOTE.md](ma-advice-route/SAMPLE-TRADEOFF-NOTE.md), tradeoff.py).
+- **One signed threshold per mask (comment 20342718): correct given the induction of 20342625** ([ma-advice-route/SIGNED-THRESHOLD-NOTE.md](ma-advice-route/SIGNED-THRESHOLD-NOTE.md), signed.py).
+  - Under containment, the one-high sample budget is Θ(L). This is one-way.
