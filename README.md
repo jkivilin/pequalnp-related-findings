@@ -79,3 +79,7 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - Averaged transfer reaches linear degree for expectations; what remains open is unbounded amplitudes.
 - **Random restriction to degree m/log s (comment 20339866): correct** ([arithmetic-route/RESTRICTION-NOTE.md](arithmetic-route/RESTRICTION-NOTE.md), restrict.py).
   - The updated map of proved degree ranges is in the note.
+- **Preprocessing certificates (comment 20339899): correct** ([ma-advice-route/PREPROCESSING-CERTIFICATES-NOTE.md](ma-advice-route/PREPROCESSING-CERTIFICATES-NOTE.md), certs.py).
+  - Wide certificates aren't ruled out by the condition alone.
+  - A decoder-side variant of the lower bound.
+  - The per-row bound isn't the source of hardness: all-dense rows are easy.
