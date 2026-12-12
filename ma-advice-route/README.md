@@ -164,3 +164,10 @@ Working note: [TRANSLATES-NOTE.md](TRANSLATES-NOTE.md). Script: [translates.py](
   - (C) fails if the indicator of a disjoint translate of H is in the class;
   - a black-box counting bound.
 - **No class is known** where (C) holds for an H that is not a generator.
+
+## pjscruggs's range-avoidance formulation (comment 20335587): correct; the orbit structure doesn't help
+
+Working note: [RANGE-AVOIDANCE-NOTE.md](RANGE-AVOIDANCE-NOTE.md). Script: [decoder.py](decoder.py) (exhaustive for small (r, q), with every function as a header: image = bad tables + the failure table).
+- **The decoder is correct (proved).** Both directions of the conjectured equivalence with NEXP ⊄ P/poly hold (paper argument). The paired-MA property obtained is exactly Q′ with n-bit tags.
+- **The orbit structure gives no shortcut (proved).** Without the counter and the flag, the decoder is a product map with a shared header. So avoiding its range is exactly a hitting-set problem against the 2^(poly(n)) header-defined sets: the difficulty is the header's circuit class, not the map's shape. With AC⁰ headers, Braverman's sample avoids it; with ACC⁰ headers, Chen's generator does at its good lengths.
+- **Literature comparison (from memory, not rechecked):** FS₂P avoidance gives only an S₂P-type predictor. Results on NC⁰ avoidance don't apply.
