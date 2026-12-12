@@ -136,3 +136,4 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - The cubic layer sidesteps the degree-3 problem of 20343605.
   - None of them gives a lower bound.
 - **Quadratic symmetries (comment 20344100): correct. The quartic candidate (20344083): the mixed symmetry step is correct, but the composition and the final bound are unverified** ([ma-advice-route/SYMMETRIES-QUARTIC-NOTE.md](ma-advice-route/SYMMETRIES-QUARTIC-NOTE.md), b3.py).
+- **Avoiding one nearly constant truth table (comment 20344834): correct where we checked fully (the all-seeds cost; the parameter order); the rest got a light check; an equivalence** ([ma-advice-route/NEARLY-CONSTANT-TABLE-NOTE.md](ma-advice-route/NEARLY-CONSTANT-TABLE-NOTE.md), guv.py).
