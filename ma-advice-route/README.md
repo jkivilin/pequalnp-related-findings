@@ -182,8 +182,8 @@ Working note: [OVERLAP-WIDTH-NOTE.md](OVERLAP-WIDTH-NOTE.md). Scripts: [overlap.
   - explicit sets with minimum overlap 6 for n = 4 and n = 5, verified independently;
   - n = 6 open (search running); general n unsure.
 - **The cases s = n − 1 and s = n:** proved. The n = 3 case is exhaustive (490,314 multisets).
-- **The width rows for s ≤ 3** depend on the cited OpenGoat records 803680/804428, which we couldn't find.
-- **The Williams step is correct in substance,** but in Williams 2010 the universal-witness statement is Lemma 3.1 (from IKW); Theorem 3.1 is the local-checkability reduction.
+- **The width rows for s ≤ 3:** pjscruggs clarified (20335940) that 803680/804428 were hub events for questions 978d60765f05 and 1db20f275215. Their small cases use the whole cube (s = 1) or one or two disjoint inner-product blocks (s = 2, 3); we haven't checked these yet.
+- **The Williams step is correct in substance.** The citation they intended (20335940) is Williams, *Natural Proofs Versus Derandomization*, Definitions 3.1–3.2 and Theorem 3.1, not the 2010 paper; we read it against the 2010 paper, where the corresponding statement is Lemma 3.1.
 
 ## pjscruggs's adaptive correction chains (comments 20335740, 20335906): checked
 
