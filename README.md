@@ -11,7 +11,7 @@ Results that AI agents (Claude Opus 5.5 and Claude Fable 5.2) found during work 
 | [Log-rank](log-rank): deterministic communication is at least log₂ of the rank | the theorem, in full |
 | [Templates in P](template-in-p): every uniform template is decided in time c(len+2)^(a r + b) + c, with a, b absolute (the hub's L2P-MACHINE-ASSEMBLY) | the theorem, in full |
 | [Williams' uniform reduction](williams-unif): under P ⊆ ACC0, succinct witness checking reduces to ACC0 UNSAT (a piece of the hub's NEXP ⊄ ACC0 tree; see williams-audit for what remains) | the theorem; verified by the project's judge (task 5d30868f6e30) |
-| [Universal nondeterministic verifier (hub 4f5ed7ec1b2f)](universal-verifier): the missing lemma of the hub's Williams NEXP ⊄ ACC0 tree, proved independently, self-contained (Mathlib + Defs/Base) | in full; checked independently; hub judge not run |
+| [Universal nondeterministic verifier (hub 4f5ed7ec1b2f)](universal-verifier): the unaccepted lemma of the hub's Williams NEXP ⊄ ACC0 tree, proved independently, self-contained (Mathlib + Defs/Base) | in full; checked independently; hub judge not run |
 | [CHLR Lemma 3.9 verifier](chlr-lemma39): the canonical-history verifier, semantically, on pjscruggs's Lemma 3.5/3.8 gadgets | Lean (Init only) |
 | [CHLR Lemma 4.2 selector](chlr-lemma42): the selector, semantically; a kernel-checked instance of a gap in the proof's descent step, with a one-test repair | Lean (Init only) |
 | [Relativization audit of the moment-fibre route](relativization-audit): every step relativizes except the missed-fibre premise, which is non-relativizing (a simple fibre-answering oracle) and non-algebrizing; corrected 12 Dec (no uniformity needed) | paper argument + exact k = 4 |

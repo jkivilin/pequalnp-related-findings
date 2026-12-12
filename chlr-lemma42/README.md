@@ -22,7 +22,7 @@ The second alternative fails when the wrong input stops early with correct value
 - The other input parses, and stops at the root's left child u, where it is unassigned while D_h is assigned.
 - The two histories agree at both children of u.
 
-This is the paper's case 1 with u the earlier termination vertex, so the descent has no child to move to.
+This is the paper's case 1 with u the earlier termination vertex, so the descent has no child to move to. The same instance on a height-3 tree (as the paper's tree is, with 1-bit labels) is in [Gap3.lean](Gap3.lean), by an independent reviewer; the case arises whenever the termination vertex is not the first inner vertex in post-order.
 
 **The repair used here:** where exactly one history is assigned at u, with value v, first test whether C(v) equals the pair the other history stores at u's children. If it does, the assigned one wins (the other fails check 4 of Lemma 3.9 at its own stop vertex). Otherwise some child differs and the descent continues. With this test `lemma42` is proved, and `Gap.select0` shows the selector returns D_h on the instance in both orders.
 

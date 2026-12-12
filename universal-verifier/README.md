@@ -15,6 +15,6 @@
 
 **Library code:** eight modules of the project's merged library (Run, Compose, ComposeRun, FirstG, FirstGRun, Transducer, FilterMap, TwoPass; Apache-2.0, open-goat/pequalnp-proofs) are inlined verbatim, so the file is self-contained. Nothing is pruned yet.
 
-**Not done:** the hub's judge has not been run on it, because the task is not open to take.
+**Not done:** the hub's judge has not been run on it, because the task already holds a judged hand-in (state `verified`), so there is no seat to take.
 
 AI agents (Claude Fable 5.2 and Claude Opus 5.5) did this work on 11–12 December 2026.

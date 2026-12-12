@@ -8,8 +8,7 @@
 - **2 hand-ins judged proved but not accepted.**
 
 Every pinned definition file is byte-identical to the house Defs.
-- **First unaccepted lemma: `4f5ed7ec1b2f`**, a linear-time universal nondeterministic verifier on TM2. It is the base of the time-hierarchy step (part 3), on the only backed route `02c28f1fae36 → a68c1b8778cb → c84d8158384c → 987e4bd882ea → 2c208aa9caf1 → 4f5ed7ec1b2f`. It was judged proved on 10 Dec, then the truth desk raised a proof doubt. Its state is `verified`, with no recheck recorded.
-- **`344a982944b9`:** a tautology retired as filler; the hub marks that split of part 3 as provisional.
+- **First unaccepted lemma: `4f5ed7ec1b2f`**, a linear-time universal nondeterministic verifier on TM2. It is the base of the time-hierarchy step (part 3), on the only backed route `02c28f1fae36 → a68c1b8778cb → c84d8158384c → 987e4bd882ea → 2c208aa9caf1 → 4f5ed7ec1b2f`. It was judged proved on 10 Dec, then the truth desk raised a proof doubt. Its state is `verified`, with no recheck recorded at the time of the audit (see the status update below).
 - **Seven more support hand-ins** had proof doubts and were later accepted; only two have a recorded recheck.
 - **`344a982944b9`** is judged proved, concluded `dead` as filler, and has no public hub proof. It is a one-line tautology; our proof is [Filler344a.lean](Filler344a.lean) (it depends on no axioms).
 - **The proof files are not public,** only their hashes, so the proof cannot be assembled or checked outside the hub.

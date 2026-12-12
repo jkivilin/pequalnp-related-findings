@@ -72,7 +72,7 @@ enumeration of oracle circuits. What is **not** used: "EXP ⊆ P/poly ⇒ EXP = 
 other direction (the priority construction needs the diagonal language inside MA), which the
 oracle construction replaces by building the language directly in BPP^A.
 Consequence worth stating: pjscruggs's oracle is a world with NEXP^A = EXP^A ⊆ P^A/poly built
-by hand, so it can stand in for Heller's oracle in project 111's obstruction.
+by hand. (Correction, 12 Dec: it does **not** stand in for Heller's oracle in the bounded-excess obstruction, which needs the diagonal language in BPP^A/MA^A; pjscruggs's adaptiveOracle or S3 construction does.)
 
 ## 3. (c) One parallel SAT batch from the circuit's syntax
 

@@ -103,7 +103,7 @@ construction, and none is to be expected short of that lower bound.
 - L paired and in NP: guess a witness for x. L paired and in coNP: guess a certificate that the
   sibling of x is not in L. So within the pairs NP and coNP are the same and both trivial; the
   same holds for RP and coRP.
-- L in MA with a verifier using at most n − O(1) random bits: guess Merlin's proof and
+- L in MA with a verifier using at most n − O(log n) random bits: guess Merlin's proof and
   enumerate Arthur's coins in time O(2^n).
 What remains is exactly two-sided or Merlin-quantified randomness with more than n coins.
 

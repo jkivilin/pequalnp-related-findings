@@ -72,9 +72,7 @@ linear feasibility. The promise (densities ≤ 5/16 and ≥ 11/16, trivial orien
 depend on t, so V is a legal verifier whatever τ returns, and V stays polynomial time. The rule
 then runs exactly the map V attacks. So under the same conditions as for one fixed map
 (p ≥ B, or p·2^b ≥ BL), every advice string misses a YES or has ≥ L false positives.
-**No factor T.** The same works if τ reads the verifier's circuit at length n, since that
-circuit is a polynomial-time function of e and n, and if the maps are input- or
-witness-specific.
+**No factor T.** (The circuit-input variant that stood here is withdrawn; see SELECTOR-NOTE.md §1.) It also works if the maps are input- or witness-specific.
 
 **(b) A menu indexed by advice bits is the same as no menu (exact count).** If log₂ T of the n
 advice bits name the map, each map has ℓ′ = ℓ − log₂ T and 2^(ℓ′+1) blocks, so the adversary
