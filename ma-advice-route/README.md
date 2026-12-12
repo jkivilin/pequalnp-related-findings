@@ -116,3 +116,12 @@ Working note: [ACC-Q-NOTE.md](ACC-Q-NOTE.md). Script: [design.py](design.py) (th
   - soundness at every length.
 - **Getting from Q⁰ to Q** needs an accepting path at every length; this is (G) above. Neither the one advice bit nor the NPRG's range provides it. Property Q itself for these verifiers is open.
 - **Follow-up (20334920): NEXP = coNEXP ⇒ Q for this class. Correct (checked by hand).** The set B of lengths where some input accepts is in NEXP on the Θ(log n)-bit encoding, but only via route 2's quasi-polynomial time. A certificate that bin(n) ∉ B is a fallback that turns double rejections into abstentions, so the YES is accepted at every length. A counterexample to Q even for ACC⁰-coin verifiers would therefore give NEXP ≠ coNEXP, hence NEXP ⊄ P/poly (IKW).
+
+## pjscruggs's oracle separating Q⁰ from Q for one language (comment 20334994): could not break it
+
+Working note: [Q0-VS-Q-NOTE.md](Q0-VS-Q-NOTE.md). Script: [phases.py](phases.py), which checks only the phase, charge and forbidden-interval bookkeeping on an abstract model (200 runs). The rest is paper argument.
+- **Every step holds:** negatives persist, phases terminate, the vote budget holds, and the final argument covers every advice-free NE^A machine. Q⁰ holds, and the language is in BPP^A.
+  - **Persistence:** every refusal at a step is protected by that step's forbidden interval, and a later marker's address has n′⁶ > 2^(n²) coin bits, so it is unreachable; the unary encoding is not needed.
+  - **To state explicitly:** every length must be a step.
+- **The coNTIME corollary is correct.**
+- **General form (Fable's addition, paper argument):** Q holds for a paired language iff some Q⁰ machine's predicting lengths contain an infinite set whose complement is in nondeterministic time 2^(O(n)). So the ACC⁰ routes lack exactly an infinite coNE set of good lengths, and for black-box verifiers this oracle shows that such a set need not exist.
