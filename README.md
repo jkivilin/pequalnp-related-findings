@@ -137,3 +137,4 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - None of them gives a lower bound.
 - **Quadratic symmetries (comment 20344100): correct. The quartic candidate (20344083): the mixed symmetry step is correct, but the composition and the final bound are unverified** ([ma-advice-route/SYMMETRIES-QUARTIC-NOTE.md](ma-advice-route/SYMMETRIES-QUARTIC-NOTE.md), b3.py).
 - **Avoiding one nearly constant truth table (comment 20344834): correct where we checked fully (the all-seeds cost; the parameter order); the rest got a light check; an equivalence** ([ma-advice-route/NEARLY-CONSTANT-TABLE-NOTE.md](ma-advice-route/NEARLY-CONSTANT-TABLE-NOTE.md), guv.py).
+- **Nearly every wire bit can matter (comment 20345388): the two-colour rewrite and the size uniformity are correct; the unconditional control as written isn't shown** ([ma-advice-route/WIRE-BITS-NOTE.md](ma-advice-route/WIRE-BITS-NOTE.md), wire.py).
