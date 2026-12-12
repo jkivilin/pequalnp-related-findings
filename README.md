@@ -125,3 +125,4 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - The code decodes by a hierarchical error count; "large n" is astronomically large here.
 - **Avoiding a word in affine-payload samplers (comments 20343168, 20343225, 20343309): all correct; the low-rank span lemma's D·d bound is attained** ([ma-advice-route/AFFINE-PAYLOAD-NOTE.md](ma-advice-route/AFFINE-PAYLOAD-NOTE.md), affine.py, lemma174.py).
   - Plus a fourth unconditional regime (a left-kernel certificate) for any degree.
+- **Quadratic payloads with arbitrary h (comment 20343483): correct, unconditional; no hidden search problem** ([ma-advice-route/QUADRATIC-PAYLOAD-NOTE.md](ma-advice-route/QUADRATIC-PAYLOAD-NOTE.md), quad.py).
