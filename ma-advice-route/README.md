@@ -89,3 +89,14 @@ Working note: [QPRIME-NOTE.md](QPRIME-NOTE.md). Script: [qprime.py](qprime.py) (
 - **The white-box question** (one parallel SAT batch from the circuit's syntax): no route for general circuits, which would prove NEXP ⊄ P/poly.
   - New (paper argument, with the hardness-to-randomness generator from memory): if the tag may have polynomial length chosen *after* the language, Q′ is unconditionally true. So the whole content is compressing a table hard for the verifier's size into an n-bit tag that an NE machine can expand.
   - A possibly tractable subproblem: Q′ for verifiers that are ACC0 in their coins.
+
+## pjscruggs's single-language oracle (comments 20334651, 20334760): could not break it
+
+Working note: [SINGLE-ORACLE-NOTE.md](SINGLE-ORACLE-NOTE.md). Script: [hist.py](hist.py) (the history-predictor logic on 4,000 random pass matrices; exact binomial tails for T = 2^e, e ≤ 256; the listing bound). The rest is paper argument.
+- **The predictor side is correct.** Listing w + 1 tapes gives a polynomial tag chosen after the language, with no hardness theorem needed. In the history predictor, the tag rule never predicts against a YES side. The C = 1 bit-saving counts correctly.
+- **The oracle for C > 1: every step holds.**
+  - Negatives persist across block boundaries: the final oracle is one of the completions quantified over, and every cell of a block is assigned when the block ends.
+  - The exceptional-row budget holds for adaptive paths: each iteration adds ones only to one fresh row; there are ≤ 2^(N²+O(N)) committed cells against 2^(a⁶) rows; and NO rows stay far below 1/3.
+  - The final count is ≤ 2^(N+o(N)) rows with a one at N.
+- **The attempted counter-scenario (the history predictor itself) fails instructively.** The marking procedure builds exactly the long histories that neutralise each tested predictor, one row per test.
+- **The follow-up is correct:** n-bit tags suffice for horizons T ≤ K·2^n, and any unbounded T/2^n admits a counter-oracle. So the threshold is sharp.
