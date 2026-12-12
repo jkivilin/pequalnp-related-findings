@@ -66,3 +66,6 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - k exceptional columns cost 2^(rank).
   - Subexponential cost in k would contradict an ETH-type hypothesis for parity counting.
   - The hardness side is conditional on an unreviewed VP ≠ VNP preprint.
+- **Parity of mod-3 cuts (comment 20339147): both claims correct** ([arithmetic-route/CUT-PARITY-NOTE.md](arithmetic-route/CUT-PARITY-NOTE.md), cut.py, model.py).
+  - Degree-3 translations are impossible: an odd-order automorphism fixing an edge is the identity.
+  - The char-2 Pfaffian note above carries two corrections.

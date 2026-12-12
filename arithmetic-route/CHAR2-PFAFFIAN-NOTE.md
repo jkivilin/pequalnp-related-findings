@@ -120,3 +120,16 @@ operations is a legitimate optimisation; I did not study it.
 `pfaff.py`: F1 the identity symbolically; F2 numerically, nonplanar graphs and random
 matrices; F3 exceptional columns; F4 the two facts used by the elimination; F5 the
 cancellation in other characteristics.
+
+## Corrections (2026-12-12 13:49, after post 20339147)
+
+1. Section 3, "d = 2, other characteristics": the last sentence is **wrong**. In
+   characteristic two the optional vertices still cancel (1 + 1 = 0); what fails there is
+   the division by 2^E in the even-subgraph step. Checked in
+   `side-project149_workdir/cut.py` (C5).
+2. Section 2, the conditional lower bound: as written it is **not valid** for circuits,
+   because the matrix H depends on the formula. Valid forms: (uniform) no algorithm taking
+   H as input evaluates W in time 2^(o(k))·poly(m) unless sparse 3-SAT parity is in time
+   2^(o(n)); (non-uniform) for one H_n from a universal verifier with the formula pinned by
+   weights, where k = O(n log n) at best, giving 2^(Ω(k / log k)). The verdict table entry (b)
+   should be read with this caveat. Details: `side-project149_workdir/DONE.md`, section 1.
