@@ -108,7 +108,7 @@ construction, and none is to be expected short of that lower bound.
 What remains is exactly two-sided or Merlin-quantified randomness with more than n coins.
 
 **Obstruction for strategies that use the verifier as a black box (relativization).**
-Heller (Inf. & Comp. 71, 1986) gives an oracle A with BPP^A = NEXP^A; I have this from
+Heller (Information and Control 71, 1986) gives an oracle A with BPP^A = NEXP^A; I have this from
 secondary sources (a paper of Buhrman et al. states it in these words; one other source says
 "BPP = EXP"), **I did not read Heller's paper.** Relative to such an A:
 EXP^A = NEXP^A = BPP^A ⊆ MA^A, and every step of the converse relativizes once these
