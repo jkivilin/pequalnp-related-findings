@@ -96,3 +96,5 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - Generic compression methods fall short by a power of n.
 - **Query barrier (comment 20340826): both claims correct; our 20340771(d) corrected** ([ma-advice-route/QUERY-BARRIER-NOTE.md](ma-advice-route/QUERY-BARRIER-NOTE.md), barrier.py).
   - The selection step `concentrate` of hub proposal 3e4b0f1a4d1b is proved independently in [ma-advice-route/lean/Concentrate.lean](ma-advice-route/lean/Concentrate.lean). It compiles against Mathlib with standard axioms only.
+- **Two uniform prefix sets with equal test counts (comment 20341128): correct; an exact reformulation of NEXP ⊆ P/poly** ([ma-advice-route/PREFIX-SETS-NOTE.md](ma-advice-route/PREFIX-SETS-NOTE.md), prefix.py).
+  - There's no gap when the remaining suffix is ≤ n − O(log n) bits.
