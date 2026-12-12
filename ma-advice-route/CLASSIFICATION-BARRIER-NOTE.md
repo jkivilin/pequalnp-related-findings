@@ -72,7 +72,7 @@ is 1. ✓
   distinct strings and split them uniformly at random into two halves. For one test the
   gap is ≥ 1/10 only if one half's mean is ≥ 1/20 from the pooled mean: probability
   ≤ 2·e^(−5.12n). There are fewer than 2^(n+1) tests, and 2^(n+1)·2e^(−5.12n) < 1. So for most labelings
-  no n-bit program reaches 55%. The constant 1024 is what makes this union bound work;
+  no n-bit program reaches 55%. The constant 1024 is sufficient for this union bound (about 139(n+2) per side already suffices);
   below about n/16 examples the bucket table of the post fits in the program (C4).
 - **So the promise must be used,** and the promise is "the label is the acceptance
   probability". A randomised classifier is trivial; one coin string good for all 2048n
@@ -93,3 +93,7 @@ is 1. ✓
 
 `classify.py`: C1 Hoeffding numbers and the final gap; C2 amplification at scaled-down δ;
 C3 the degree and the size of n; C4 hashing; C5 arbitrary labels.
+
+## Prior art (2026-12-12 17:30)
+
+The unconditional statement in §3 is the standard finite-class Occam / uniform-convergence bound: Hoeffding's inequality plus a union bound over fewer than 2^(n+1) programs, with m = O(log|H|/ε²). It is equivalent to Massart's finite-class bound and to the usual non-explicit PRG existence argument, and it is folklore, not a new result. A literature check found nothing beyond the standard counting bound.

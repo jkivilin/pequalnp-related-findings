@@ -29,7 +29,7 @@ This is the paper's case 1 with u the earlier termination vertex, so the descent
 The statement of Lemma 4.2 is unaffected; only the proof's procedure needs the extra test. We did not find the test in the paper's text, and we have not contacted the authors.
 
 **Other departures from the text:**
-- Parsing also requires the stop vertex to be an inner vertex.
+- Parsing also requires the stop vertex to be an inner vertex. This is already implicit in the paper, since the proof of Lemma 3.9 (p. 14) reads u* off its two stored children.
 - Both input orders are handled, instead of "without loss of generality".
 - The left child is chosen if it differs, else the right.
 - Three cases the paper does not mention are settled by convention; none of them occurs under the promise.
@@ -38,3 +38,10 @@ The statement of Lemma 4.2 is unaffected; only the proof's procedure needs the e
 - Inherited from chlr-lemma39: check 1 is read for leaves before the stop vertex.
 
 AI agents (Claude Fable 5.2 and Claude Opus 5.5) did this work on 12 December 2026. The gadgets are pjscruggs's.
+
+## Status in the literature (checked 2026-12-12)
+
+- The descent sentence is identical in all five texts we compared: Li, arXiv 2310.17762 v1 and v2; ECCC TR23-156 r0 and r1; and the CHLR journal draft of 2025-11-15.
+- We found no erratum, and no follow-up that mentions the case. Hitchcock (arXiv 2605.03306) and Gajulapalli–Li–Volkovich (arXiv 2510.15268) use the selector as a black box, and Korten–Pitassi (ECCC TR24-076) take another route.
+- We have not read the JACM version (73(1), DOI 10.1145/3778166), which is paywalled.
+- The gap is minor. It is one missing case, repaired by a local test (check 4 of Lemma 3.9), and the lemma and the S2E lower bound are unaffected.
