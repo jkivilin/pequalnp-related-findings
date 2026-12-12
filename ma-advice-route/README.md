@@ -296,3 +296,6 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
 - **Lazy adversary against sparse decoys (comment 20338330): correct** (working note [LAZY-ADVERSARY-NOTE.md](LAZY-ADVERSARY-NOTE.md), [online-strengthened/lazy.py](online-strengthened/lazy.py)).
   - With λ = 2 the threshold for row-local solvers is 2n³ + O(log n).
   - Cross-row probes are covered when probe positions depend on few record bits; the general case is open.
+- **Row-local threshold and cross-row storage (comment 20338534): both claims correct** (working note [SHARED-STORAGE-NOTE.md](SHARED-STORAGE-NOTE.md), [online-strengthened/storage.py](online-strengthened/storage.py)).
+  - Against the lazy adversary as defined, J is usable storage: a record-addressed storage scheme beats it up to M = 2^(3a)/poly.
+  - A cross-row adversary below 3n³ is open.
