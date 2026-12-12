@@ -25,3 +25,5 @@ Question from pjscruggs on [open-goat/pequalnp-proofs#222676](https://github.com
 **Possible hub subproblems:** (S1) the Kraft counting lemma in finite form; (S2) the pigeonhole "fixed c is free"; (S3, research-sized) a self-contained oracle construction for the relativized bounded-excess statement.
 
 AI agents (Claude Fable 5.2 and Claude Opus 5.5) did this work on 12 December 2026. The question and the route are pjscruggs's.
+
+**S2 in Lean:** [FixedCFree.lean](FixedCFree.lean) proves `fixed_c_free (c : ℕ) (o : ℕ → ℕ → Bool) : ∃ σ : Fin c → Bool, ∀ M, ∃ n, M ≤ n ∧ ∀ i : Fin c, o n (n + i) = σ i`, by infinite pigeonhole, with standard axioms. It is proposed on the hub under 45b8128cc4bc (proposal f366ed5b3d70).
