@@ -213,3 +213,13 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
   - NEXP ⊄ P/poly suffices for m = O(log n): with 2^m = poly, every line point is good (paper argument).
   - Beyond that, a proved obstruction applies to every black-box reconstruction. Any procedure that recovers an N-bit W from an everywhere-avoiding oracle with s advice bits needs t ≥ ln 2·(2^m − 1)(1 − s/N) queries per bit (exact on small cases).
   - So such proofs stop at m = O(log n) under NEXP ⊄ P/poly alone. Whether the statement holds at m = log² n by other means is unsettled.
+- **pjscruggs's ACC⁰ table for m = log² n against shallow decision trees with ACC⁰ leaves (comment 20336040): correct** (paper argument; [SELECTOR-ACC-NOTE.md](SELECTOR-ACC-NOTE.md)).
+  - A leaf is a subcube, so an unread block stays uniform.
+  - The true advice bit is 1 at every hard length, so hardwiring 1 is right.
+  - The XOR of m outputs as a DNF fits below S = 2^(log³ h).
+  - Every admitted table works at good lengths.
+  - **Adaptive leakage:**
+    - handled for queries on ≤ c blocks each;
+    - for global ACC⁰ queries up to depth ≈ log³ h;
+    - for parity queries up to ≈ log S, beyond which it needs hardness of affine self-sums of f (f = g(x′) + x_h shows plain hardness doesn't suffice);
+    - impossible for arbitrary queries, since one queried output bit lets the selector avoid the table.
