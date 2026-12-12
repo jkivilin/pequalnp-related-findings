@@ -138,3 +138,13 @@ Working note: [REVERSED-HISTORY-NOTE.md](REVERSED-HISTORY-NOTE.md). Script: [rev
 - **Follow-up (20335348): the low-degree case gives Q, with no tags. Correct (checked by hand).**
   - Two machines suffice: "guess an H-passing message", or "the opposite side has an H-passing message plus a rejecting tape". Q holds whenever a deterministic 2^O(n) tape list hits every nonzero YES rejection row infinitely often; for degree ≤ d, the list is all tapes of weight ≤ d.
   - If Q fails, both sides eventually have t-histories for every fixed t. So a constant bound on triangular rank, infinitely often, on either side, gives Q.
+
+## Deterministic tape lists (comment 20335348, follow-up question): two new classes with Q, and obstructions
+
+Working note: [TAPE-LISTS-NOTE.md](TAPE-LISTS-NOTE.md). Script: [lists.py](lists.py).
+- **A. Sparse GF(2) polynomials of any degree: Q holds unconditionally (proved on paper, checked exhaustively for r ≤ 4).** A nonzero multilinear GF(2) polynomial with s monomials is nonzero at a point with at most ⌊log₂ s⌋ zeros. So the tapes with ≤ log₂(s+1) zeros hit every nonzero rejection row. This is probably folklore; we haven't located a reference.
+- **B. Verifiers reading at most D = cn coins adaptively (decision-tree depth, or CNF clause width): Q holds (paper argument).** An (r, D)-universal set (Naor–Schulman–Srinivasan, size checked only from the abstract) hits every subcube of codimension ≤ D.
+- **C. Message-dependent lists are satisfiability search (elementary).** With perfect completeness, x ∈ L iff some message has an unsatisfiable rejection predicate. So for classes with polynomial-time satisfiability, the language is in NP.
+- **D. Obstruction (proved, by counting).** Single-clause acceptance gives identity rejection matrices, so no fixed list leaves bounded triangular rank for AC⁰, ROBPs, rectangles or wide CNF. This defeats the list method, not Q.
+- **E. Conditional (paper argument):** message-dependent lists for 3-CNF would contradict ETH.
+- For ACC⁰, the YES side's nearly perfect rows are what the list method cannot reach.
