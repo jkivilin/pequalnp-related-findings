@@ -115,3 +115,4 @@ Working note: [ACC-Q-NOTE.md](ACC-Q-NOTE.md). Script: [design.py](design.py) (th
   - Lemma 6.4 and the design;
   - soundness at every length.
 - **Getting from Q⁰ to Q** needs an accepting path at every length; this is (G) above. Neither the one advice bit nor the NPRG's range provides it. Property Q itself for these verifiers is open.
+- **Follow-up (20334920): NEXP = coNEXP ⇒ Q for this class. Correct (checked by hand).** The set B of lengths where some input accepts is in NEXP on the Θ(log n)-bit encoding, but only via route 2's quasi-polynomial time. A certificate that bin(n) ∉ B is a fallback that turns double rejections into abstentions, so the YES is accepted at every length. A counterexample to Q even for ACC⁰-coin verifiers would therefore give NEXP ≠ coNEXP, hence NEXP ⊄ P/poly (IKW).
