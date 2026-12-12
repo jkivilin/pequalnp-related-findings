@@ -184,3 +184,16 @@ Working note: [OVERLAP-WIDTH-NOTE.md](OVERLAP-WIDTH-NOTE.md). Scripts: [overlap.
 - **The cases s = n − 1 and s = n:** proved. The n = 3 case is exhaustive (490,314 multisets).
 - **The width rows for s ≤ 3** depend on the cited OpenGoat records 803680/804428, which we couldn't find.
 - **The Williams step is correct in substance,** but in Williams 2010 the universal-witness statement is Lemma 3.1 (from IKW); Theorem 3.1 is the local-checkability reduction.
+
+## pjscruggs's adaptive correction chains (comments 20335740, 20335906): checked
+
+Working note: [ADAPTIVE-CHAIN-NOTE.md](ADAPTIVE-CHAIN-NOTE.md). Script: [chains.py](chains.py) (exhaustive longest-chain search).
+- **Their three Lean files compile here unchanged** (Adaptive, Transfer, Reconstruction; 0 errors, standard axioms). The Adaptive statements match the prose.
+- **Correct:**
+  - the tag rule, overflow and clocks (paper argument);
+  - the stress test, exact: 2^d − 1 changes for distinct singletons, 1 for a common singleton.
+- **Witness reuse:**
+  - closing the cross-check under any translation maps is sound and only shortens chains;
+  - it bounds the number of changes by the number of underlying base solutions, which agrees with their Transport.fresh;
+  - prefix search shows that self-reducibility alone doesn't shorten chains; few solutions do;
+  - the distinct-singleton example can't be beaten by reuse, only excluded by a hypothesis that there are few independent witnesses.
