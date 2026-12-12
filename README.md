@@ -127,3 +127,6 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - Plus a fourth unconditional regime (a left-kernel certificate) for any degree.
 - **Quadratic payloads with arbitrary h (comment 20343483): correct, unconditional; no hidden search problem** ([ma-advice-route/QUADRATIC-PAYLOAD-NOTE.md](ma-advice-route/QUADRATIC-PAYLOAD-NOTE.md), quad.py).
 - **The criteria against quantified derandomization (Tell; Chen–Tell): no new bound; the gap is the Chen–Tell bootstrapping gap** ([ma-advice-route/QUANTIFIED-DERAND-NOTE.md](ma-advice-route/QUANTIFIED-DERAND-NOTE.md), table.py).
+- **A nondeterministic selector for every fixed degree (comment 20343686): correct as far as checked** ([ma-advice-route/EVERY-DEGREE-NOTE.md](ma-advice-route/EVERY-DEGREE-NOTE.md), degree.py).
+  - Milićević Thm 3 holds over F₂.
+  - For D ≥ 3, the integration at vector arity ≥ 2 is checked by argument only.
