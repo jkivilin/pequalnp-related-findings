@@ -281,3 +281,6 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
 - **Adaptive local ternary transcripts (comment 20337402): correct** (working note [LOCAL-TRANSCRIPTS-NOTE.md](LOCAL-TRANSCRIPTS-NOTE.md), [controlled-target/local.py](controlled-target/local.py)).
   - It covers the symmetric e_(r+1) example of the bundle-parities note.
   - The remaining frontier is a generic sparse polynomial just above 2^(log²n/4) monomials.
+- **Preprocessing versus post-description feedback (comments 20337534/541/587): correct** (working note [PREPROCESSING-THRESHOLD-NOTE.md](PREPROCESSING-THRESHOLD-NOTE.md), [online-strengthened/cover.py](online-strengthened/cover.py)).
+  - The threshold is 3n³ ± O(log n) in both models.
+  - Sparse-row variant: the threshold holds up to a log(1/φ) term; below that it is open.
