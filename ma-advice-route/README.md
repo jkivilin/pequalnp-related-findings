@@ -227,3 +227,9 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
   - **The subcube design's cut argument holds,** with a log factor of room. It extends to flats with few dependent coordinates, and fails on code-like flats, where it needs hardness of affine self-sums.
   - **Parity queries to (1/3 − δ)n are correct.** A self-seeded variant reaches (1/2 − δ)n. Quadratic seeds can't reach n^ε (Chevalley–Warning).
   - **The affine-flat table is correct in all four steps** (exact on small cases).
+- **The full affine route, the δn transfer and the unrestricted equivalence (comments 20336211/219/222, 20336209, 20336295): correct** (paper audit; [AFFINE-ROUTE-NOTE.md](AFFINE-ROUTE-NOTE.md), [route.py](route.py)).
+  - The two-stage rank argument conditions on nothing.
+  - The certificate is only the stored polynomial and f's certificates.
+  - The masked-sign step is exact.
+  - **So there is an unconditional ACC⁰ table for every affine flat of dimension ≥ n^ε,** and selector-table avoidance on every flat of dimension ≥ n^ε against unrestricted selectors still follows from NEXP ⊄ P/poly.
+  - One sentence to add: a two-sided guarantee for T is used; Bessel gives it.
