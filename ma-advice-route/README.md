@@ -100,3 +100,18 @@ Working note: [SINGLE-ORACLE-NOTE.md](SINGLE-ORACLE-NOTE.md). Script: [hist.py](
   - The final count is ≤ 2^(N+o(N)) rows with a one at N.
 - **The attempted counter-scenario (the history predictor itself) fails instructively.** The marking procedure builds exactly the long histories that neutralise each tested predictor, one row per test.
 - **The follow-up is correct:** n-bit tags suffice for horizons T ≤ K·2^n, and any unbounded T/2^n admits a counter-oracle. So the threshold is sharp.
+
+## pjscruggs's ACC⁰ "Q without tags" (comment 20334811): a gap, and Q⁰ holds
+
+Working note: [ACC-Q-NOTE.md](ACC-Q-NOTE.md). Script: [design.py](design.py) (the polynomial-graph design on 17 small cases, the inequality S(h) ≥ 2n^(2c), the mask counts). The rest is paper argument against the texts of Chen–Ren (ECCC TR20-010) and Chen (ECCC TR22-183).
+- **The defect is the same in both routes.** Q requires accepting the YES at **all** large lengths, but both machines reject both inputs at infinitely many lengths:
+  - **Route 1:** where the (NE ∩ coNE)/1 advice bit is truly 0, the promise fails. The paper says "otherwise the advice bit is 0 and we reject every input", and then no complete table need certify.
+  - **Route 2:** the i.o. NPRG's witness set is empty off its range ("we give up this parameter n").
+- **What holds, Q⁰:** an advice-free NE machine that never accepts only the NO side, and accepts exactly the YES side at infinitely many lengths. Q ⇒ Q⁰ ⇒ Q′, so this gives Q′ with no tag. It runs in time 2^(O(n^(2/3))) by route 1, and in quasi-polynomial time by route 2.
+- **All the other steps are correct:**
+  - the amplification and XOR masks (the rejection sets are ACC⁰ of density ≥ 2/3);
+  - Lemma 6.3 used before the generator length is set;
+  - the hardness at the enlarged depth;
+  - Lemma 6.4 and the design;
+  - soundness at every length.
+- **Getting from Q⁰ to Q** needs an accepting path at every length; this is (G) above. Neither the one advice bit nor the NPRG's range provides it. Property Q itself for these verifiers is open.
