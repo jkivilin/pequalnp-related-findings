@@ -74,3 +74,6 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - With the exempt set of the first comment, a factor of order L is unavoidable.
 - **Fourth powers in the one-sided gate argument (comment 20339618): both claims correct** ([arithmetic-route/FOURTH-POWERS-NOTE.md](arithmetic-route/FOURTH-POWERS-NOTE.md), moments.py).
   - Added an L2 version for bounded-amplitude approximants, via a Chebyshev-type composition.
+- **Extrapolation transfer (comment 20339778): all three claims correct** ([arithmetic-route/EXTRAPOLATION-NOTE.md](arithmetic-route/EXTRAPOLATION-NOTE.md), extrap.py).
+  - The layer constant is linear.
+  - Averaged transfer reaches linear degree for expectations; what remains open is unbounded amplitudes.
