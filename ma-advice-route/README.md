@@ -265,3 +265,6 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
   - The common-row obstruction is correct.
   - The transcript solves the next search iff the row is in a nameable class of ≤ 2^(Cn²) missed rows.
   - Query-only procedures are ruled out at matching parameters.
+- **Mixed-modulus mixture (comment 20336936): correct** (working note [MIXED-MIXTURE-NOTE.md](MIXED-MIXTURE-NOTE.md), [mixed_mixture.py](mixed_mixture.py)).
+  - The constant is huge for the window |S| ≤ 4√L; |S| ≤ √L/2 fixes it.
+  - Repeated columns make composition free, but generic MOD2∘MOD3 is untouched.
