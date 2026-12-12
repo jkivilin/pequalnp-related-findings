@@ -135,3 +135,4 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
 - **Unconditional Fourier child selectors (comments 20343929, 20343986, 20344019): correct as far as checked** ([ma-advice-route/FOURIER-SELECTORS-NOTE.md](ma-advice-route/FOURIER-SELECTORS-NOTE.md), cubic.py, local.py).
   - The cubic layer sidesteps the degree-3 problem of 20343605.
   - None of them gives a lower bound.
+- **Quadratic symmetries (comment 20344100): correct. The quartic candidate (20344083): the mixed symmetry step is correct, but the composition and the final bound are unverified** ([ma-advice-route/SYMMETRIES-QUARTIC-NOTE.md](ma-advice-route/SYMMETRIES-QUARTIC-NOTE.md), b3.py).
