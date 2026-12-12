@@ -111,3 +111,12 @@ needs some structure in the list.
 `flats.py`: F1 the constant and the potential sum; F2 toy T; F3 toy S; F4 sizes
 and lower bounds. (F3 prints 1/L for the fibre flat as the argument's value; the
 flat itself is not constructed in the script.)
+
+## Correction to (c) (2026-12-12, after pjscruggs 20349291)
+(c) The post's family S = {r-bit prefix of (u, au, …, a^(g−1)u) : u ∈ T, a ∈ A}, |T| = M, |A| = L, needs Ω(r·k²) points.
+- **The fibre count.** Put e = ⌊(r − d)/t⌋. That's g − 1 if at least d bits of the last block survive truncation, and g − 2 otherwise.
+  - Any e whole fibres span at most e·t ≤ r − d dimensions, so one flat of codimension d contains them, and k flats contain k·e fibres.
+  - Forms on the first block alone give flats F′ × (everything). A flat F′ of codimension d in F_Q contains any t − d + 1 points of T.
+- **The bound, at the post's threshold.** The post accepts on more than half, so soundness requires L ≥ 2k·e and M ≥ 2k(t − d + 1). Hence L·M ≥ 4k²·⌊(r − d)/t⌋·(t − d + 1) ≈ 4·r·k²·(1 − d/t).
+- **At other thresholds.** For a translate test with any threshold θ ≤ 2/3, the constants 2 become 1.5, and the product becomes 2.25·k²·⌊(r − d)/t⌋·(t − d + 1).
+- **What changed.** The earlier version had g − 1 in place of ⌊(r − d)/t⌋. That's wrong when fewer than d bits of the last block survive; pjscruggs pointed this out. The Ω(r·k²) conclusion is unchanged.
