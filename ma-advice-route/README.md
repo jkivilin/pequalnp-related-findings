@@ -197,3 +197,15 @@ Working note: [ADAPTIVE-CHAIN-NOTE.md](ADAPTIVE-CHAIN-NOTE.md). Script: [chains.
   - it bounds the number of changes by the number of underlying base solutions, which agrees with their Transport.fresh;
   - prefix search shows that self-reducibility alone doesn't shorten chains; few solutions do;
   - the distinct-singleton example can't be beaten by reuse, only excluded by a hypothesis that there are few independent witnesses.
+
+## pjscruggs's selector tables (comment 20335927): correct; an explicit table for AC⁰ selectors
+
+Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selector.py](selector.py).
+- **Both directions of the equivalence with NEXP ⊄ P/poly hold (paper argument).**
+  - The containment direction uses one easy admitted table per tag plus a bit flip.
+  - The construction G(x, a) = π(a·P(x)) with the Sudan–Trevisan–Vadhan anchor argument is correct; the canonical line parameter is what makes the anchor uniform given the line.
+  - The Bessel list bound 4K²/δ² is proved, and exact on small fields.
+  - The parameters fit from k = 256.
+  - The "agreement ≥ (1 − 1/n)/K" form is equivalent through the separation, not table by table.
+- **What the linear form buys:** an avoiding selector pins P(x) to ≤ (K − 1)² field values at every x. The algebraic reconstruction doesn't stay inside weak classes, though.
+- **Without separation, for AC⁰ selectors, an explicit table** (paper argument; Håstad's correlation bound, from memory): the direct product of block parities. ACC⁰ via Chen–Ren's hard language looks possible (unsure).
