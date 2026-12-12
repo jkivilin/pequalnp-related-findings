@@ -278,3 +278,6 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
 - **Sparse ternary phases via bundle parities (comments 20337304/316): correct** (working note [BUNDLE-PARITIES-NOTE.md](BUNDLE-PARITIES-NOTE.md), [controlled-target/bundles.py](controlled-target/bundles.py)).
   - The δ < 1/4 limit is tight for "restrict, then box" (proved obstruction).
   - Replacing the union bound gains only a polynomial factor.
+- **Adaptive local ternary transcripts (comment 20337402): correct** (working note [LOCAL-TRANSCRIPTS-NOTE.md](LOCAL-TRANSCRIPTS-NOTE.md), [controlled-target/local.py](controlled-target/local.py)).
+  - It covers the symmetric e_(r+1) example of the bundle-parities note.
+  - The remaining frontier is a generic sparse polynomial just above 2^(log²n/4) monomials.

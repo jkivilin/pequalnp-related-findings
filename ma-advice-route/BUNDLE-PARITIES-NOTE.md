@@ -92,3 +92,5 @@ obstruction's probabilities.
 ## Coordinator's remark (2026-12-12 14:10)
 
 `bundles.py` was rerun and matches, and the obstruction arithmetic was checked by hand: max over r of (r+1)(log n − r) is log²n/4. Scope: the intermediate case of 20337304 (S = n^s ternary monomials) is settled by this construction. Hub question 3bf335688abd as written also allows dense ternary polynomials, so it is **not** settled.
+
+**Later (2026-12-12):** the symmetric example above defeats only restriction-plus-box. The transcript-conditioning method of 20337402 handles it; see [LOCAL-TRANSCRIPTS-NOTE.md](LOCAL-TRANSCRIPTS-NOTE.md).
