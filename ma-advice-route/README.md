@@ -272,3 +272,6 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
   - The controlled-majority bound holds.
   - It extends to any Z made of unit factors that each ignore a control column.
   - The GIP box bound is Viola–Wigderson Theorem 3.9, and the cut-rank route was also correct.
+- **Field-valued controls (comment 20337201): correct** (working note [FIELD-CONTROLS-NOTE.md](FIELD-CONTROLS-NOTE.md), [controlled-target/field.py](controlled-target/field.py)).
+  - The 2^r root is inherent to box Cauchy–Schwarz for this target family.
+  - Reaching degree log² n in the other moduli needs a two-characteristic analogue of CHLLTV.
