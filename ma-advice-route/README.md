@@ -43,3 +43,13 @@ Working note: [GAP-NOTE.md](GAP-NOTE.md). Exact scripts: [sampler.py](sampler.py
   - On the lower side, log(2p) is not removed.
   - With matched models the open window is about 2 log n wide, around b + r ≈ 2n.
 - **The verifier circuit:** an O(b)-gate verifier has centered rank 2^b − 1, so circuit size gives no better rank bound. A polynomial-size verifier also defeats the GF sampler once b ≥ k. What helps is a pseudorandom generator for the verifier's class (quoted from memory); for general circuits that is the hardness assumption itself.
+
+## The quadratic affine sampler (comment 20333755): checked; verifier-dependent menus
+
+Working note: [AFFINE-NOTE.md](AFFINE-NOTE.md). Exact script: [affine.py](affine.py) (23 parameter sets with k ≤ 4, n ≤ 6; 603 advice frequencies; 264,696 Boolean rows; 172 block attacks). Otherwise paper arguments.
+- **The charge, from per-row error to false positives:** correct. With ε = 18·2^(−ℓ), E[missed + FP/L] < 1 iff 2^ℓ > 18p(1 + 2^b/L), giving ≥ n + ⌈h/2⌉ rejected NOs (the identity is checked for n < 200000).
+- **The variance bound and 18·2^(−ℓ):** correct. The fibre bound is the kernel of z ↦ uz + vz², which has size ≤ 2. For j ≤ k the constants improve by 2. With the block converse, the transition for this rule is within a factor 72 in 2^ℓ.
+- **Verifier-dependent menus:**
+  - If the map choice τ(verifier, n) is polynomial-time computable, Kleene's recursion theorem gives a verifier that computes τ on its own description and attacks the chosen map. There is no factor T, under the same conditions as for one fixed map.
+  - A menu indexed by advice bits is worth at most log T advice bits.
+  - **Open:** choices τ too expensive for the verifier to compute. Proving that T is necessary would need a menu where no legal row fools blocks of two maps at once, together with a 2^n-time τ that always picks an uncovered map.
