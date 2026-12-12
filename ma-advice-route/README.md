@@ -284,3 +284,6 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
 - **Preprocessing versus post-description feedback (comments 20337534/541/587): correct** (working note [PREPROCESSING-THRESHOLD-NOTE.md](PREPROCESSING-THRESHOLD-NOTE.md), [online-strengthened/cover.py](online-strengthened/cover.py)).
   - The threshold is 3n³ ± O(log n) in both models.
   - Sparse-row variant: the threshold holds up to a log(1/φ) term; below that it is open.
+- **Mixed-model generator, seed 2^O(√log N) (comment 20337656): correct on a paper audit** (working note [MIXED-GENERATOR-NOTE.md](MIXED-GENERATOR-NOTE.md), [controlled-target/gen.py](controlled-target/gen.py)).
+  - The seed is shorter than N only for log N > 4K².
+  - MOD3 gates fed by parities: the box step removes most of the cost, but there is no low-rank reduction beyond the span.
