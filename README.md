@@ -91,3 +91,6 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - The L² + L¹ endpoint stays open; the comparison is false outright at D ≥ ℓ/2.
 - **A fixed number of unbounded gates (comment 20340325): correct** ([arithmetic-route/FEW-UNBOUNDED-NOTE.md](arithmetic-route/FEW-UNBOUNDED-NOTE.md), few.py).
   - At k = 0 it gives a bounded-amplitude bound for all d < m/4 without restriction. This supersedes the from-memory step of the 151 proposition.
+- **Online stages with a sharp program-length threshold (comment 20340629): correct** ([ma-advice-route/ONLINE-STAGES-NOTE.md](ma-advice-route/ONLINE-STAGES-NOTE.md), stages.py).
+  - It is an exact reformulation: NEXP ⊆ P/poly ⟺ the behaviour holds for some c, d.
+  - Generic compression methods fall short by a power of n.
