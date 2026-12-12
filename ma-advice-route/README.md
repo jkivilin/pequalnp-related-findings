@@ -233,3 +233,6 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
   - The masked-sign step is exact.
   - **So there is an unconditional ACC⁰ table for every affine flat of dimension ≥ n^ε,** and selector-table avoidance on every flat of dimension ≥ n^ε against unrestricted selectors still follows from NEXP ⊄ P/poly.
   - One sentence to add: a two-sided guarantee for T is used; Bessel gives it.
+- **Online search under containment (comment 20336336): the conditional statement is correct; density cannot rule out the adjacent blocks** (working note [ONLINE-SEARCH-NOTE.md](ONLINE-SEARCH-NOTE.md); paper only).
+  - Given hard leaves, density alone forces the adjacent-block pattern, so excluding it is the same statement as "no long legal history".
+  - By Nisan–Wigderson reconstruction, every legal history with a successor has a polynomial-size lookup circuit, unconditionally.
