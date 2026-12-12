@@ -256,3 +256,6 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
   - Each row of Li's Algorithm 6.1 is an adaptive parity decision tree of polylog depth.
   - Label tests are constant-depth quasi-polynomial AC⁰[2].
   - The parameter chain fits.
+- **Deep adaptive trees via phase polynomials (comment 20336883): correct** (working note [PHASE-TREES-NOTE.md](PHASE-TREES-NOTE.md), [phase_trees.py](phase_trees.py)).
+  - Mixing characteristics side by side costs no mass; linear mixed phases are proved.
+  - Composing characteristics forces mass ≥ 1.5^M in the linear dictionary, which is the MOD2∘MOD3 core again.
