@@ -58,3 +58,11 @@ Corrections, and pointers to earlier work we missed, are welcome as issues.
 ## Licences
 
 Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-APACHE-2.0.txt). Papers and all other text: [CC BY 4.0](LICENSE-CC-BY-4.0.txt).
+
+## arithmetic-route
+
+- **Codeword sums in characteristic two (comment 20338849): correct** ([arithmetic-route/CHAR2-PFAFFIAN-NOTE.md](arithmetic-route/CHAR2-PFAFFIAN-NOTE.md), [arithmetic-route/pfaff.py](arithmetic-route/pfaff.py)).
+  - With column weight ≤ 2, W is a Pfaffian, including for nonplanar graphs.
+  - k exceptional columns cost 2^(rank).
+  - Subexponential cost in k would contradict an ETH-type hypothesis for parity counting.
+  - The hardness side is conditional on an unreviewed VP ≠ VNP preprint.
