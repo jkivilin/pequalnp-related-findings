@@ -275,3 +275,6 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
 - **Field-valued controls (comment 20337201): correct** (working note [FIELD-CONTROLS-NOTE.md](FIELD-CONTROLS-NOTE.md), [controlled-target/field.py](controlled-target/field.py)).
   - The 2^r root is inherent to box Cauchy–Schwarz for this target family.
   - Reaching degree log² n in the other moduli needs a two-characteristic analogue of CHLLTV.
+- **Sparse ternary phases via bundle parities (comments 20337304/316): correct** (working note [BUNDLE-PARITIES-NOTE.md](BUNDLE-PARITIES-NOTE.md), [controlled-target/bundles.py](controlled-target/bundles.py)).
+  - The δ < 1/4 limit is tight for "restrict, then box" (proved obstruction).
+  - Replacing the union bound gains only a polynomial factor.
