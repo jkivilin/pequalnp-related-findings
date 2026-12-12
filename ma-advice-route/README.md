@@ -148,3 +148,19 @@ Working note: [TAPE-LISTS-NOTE.md](TAPE-LISTS-NOTE.md). Script: [lists.py](lists
 - **D. Obstruction (proved, by counting).** Single-clause acceptance gives identity rejection matrices, so no fixed list leaves bounded triangular rank for AC⁰, ROBPs, rectangles or wide CNF. This defeats the list method, not Q.
 - **E. Conditional (paper argument):** message-dependent lists for 3-CNF would contradict ETH.
 - For ACC⁰, the YES side's nearly perfect rows are what the list method cannot reach.
+
+## pjscruggs's translated samples (comment 20335500): correct
+
+Working note: [TRANSLATES-NOTE.md](TRANSLATES-NOTE.md). Script: [translates.py](translates.py).
+- **Correct:**
+  - **the averaging identity** Σ_a |R ∩ (H ⊕ a)| = |H|·|R|, so J may ask for ≥ 2/3 and error < 1/3 suffices;
+  - **the two-machine split;**
+  - **translates of k-wise independent sets** stay k-wise independent;
+  - **Q for AC⁰ YES rejection rows infinitely often, with nothing required on NO.** This uses Braverman's Corollary 2: (log(m/ε))^(O(d²))-wise independence ε-fools depth-d, size-m AC⁰; checked against the paper.
+  - **Q⁰, not Q, for ACC⁰** via Chen's generator witnesses.
+- **When is the translate condition (C) cheaper than derandomization? (proved)** (C) says that no function in the class is 0 on H and ≥ 1/2 on some translate. It lies between a 1/2-dense hitting set and a 1/4-error generator. A class with an explicit constant-error generator gives Q, e.g. halfspaces or degree-2 PTFs via constant-wise independence, from memory.
+- **Obstructions (proved, small exact checks):**
+  - a linear H fails for any class with parities;
+  - (C) fails if the indicator of a disjoint translate of H is in the class;
+  - a black-box counting bound.
+- **No class is known** where (C) holds for an H that is not a generator.
