@@ -252,3 +252,7 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
   - CHLLTV Corollary 4.4 fools sums of literal products but not characters.
   - The part it misses contains parities of MOD3 gates exactly.
   - A density list with τ ≥ M^(−0.04) for sums of products would close the 132 windows; for pure character sums, sufficiency is not shown.
+- **Li's affine extractor as an AC⁰[2] label circuit (comment 20336768): correct** (paper audit; working note [LI-ROWS-NOTE.md](LI-ROWS-NOTE.md)).
+  - Each row of Li's Algorithm 6.1 is an adaptive parity decision tree of polylog depth.
+  - Label tests are constant-depth quasi-polynomial AC⁰[2].
+  - The parameter chain fits.
