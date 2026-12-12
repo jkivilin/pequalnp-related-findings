@@ -11,7 +11,7 @@ fate) checks small finite facts by brute force.
 | it predicts when a filter keeps a perfect YES row and has no length-T history | correct; the history rows are distinct imperfect rows |
 | (a) the containment consequence with "every u" | **correct**; the quantifier order is right (language first, then verifier and predicate) |
 | (b) the weighted oracle bound | **correct**, both directions, including "the perfect row cannot be a history row" and the bucket count |
-| (c) isolating perfect witnesses beyond ACC⁰ | partial answer: the test gives the tagged property Q′ unconditionally for verifiers with **low-rank** rejection matrices, which is not an ACC⁰ condition (new, section 4). It gives nothing without tags, and I found no filter class that makes the containment consequence contradictory |
+| (c) isolating perfect witnesses beyond ACC⁰ | partial answer: the test gives the tagged property Q′ unconditionally for verifiers with **low-rank** rejection matrices, which is not an ACC⁰ condition (section 4; the rank bound itself is pjscruggs's remark, the class is my addition). It gives nothing without tags, and I found no filter class that makes the containment consequence contradictory |
 
 No counter-scenario: nothing failed.
 
@@ -81,7 +81,10 @@ it. So the tag length log₂(2A) cannot be compressed in general.
 
 ## 4. (c) Beyond ACC⁰
 
-**What the test gives unconditionally (paper argument, rank fact checked by script; the rank bound makes explicit pjscruggs's triangularity remark in 20334651).**
+**What the test gives unconditionally (paper argument, rank fact checked by script).**
+Credit: the rank bound for histories is pjscruggs's own remark in 20334651 ("A low-rank nonzero
+pattern of the rejection matrix suffices by triangularity"); this section only makes it
+explicit. What I add is the class it covers, in particular low-degree GF(2) verifiers.
 A history of length t yields rows w_1 … w_t and tapes τ_1 … τ_t (one rejecting tape from each
 block) with w_j rejected at τ_j and w_i accepted at τ_j for i > j: a triangular submatrix of the
 rejection matrix with nonzero diagonal. So every history is at most as long as the rank of
