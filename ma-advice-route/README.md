@@ -248,3 +248,7 @@ Working note: [SELECTOR-TABLE-NOTE.md](SELECTOR-TABLE-NOTE.md). Script: [selecto
   - The low-rank and fixed-set lemmas are correct; the same lemmas hold for MOD3∘AND∘MOD2 with base 2 and density ≥ 1/M.
   - An intermediate-rank window b < ρ < 2.71b + O(log s) is not closed.
   - Part 2 (20336633): the unary-factor weight bound, the structural reduction and the (√3/2)^t density bound are correct ([unary.py](unary.py)). Combined with the CHLLTV AC⁰[3] generator, this handles gates with t ≤ T or t ≳ 77·T·log₂² r. The window between is open.
+- **The core of the mixed-moduli gap: depth-2 MOD2∘MOD3** (working note [MOD2-MOD3-CORE-NOTE.md](MOD2-MOD3-CORE-NOTE.md), [density.py](density.py)).
+  - CHLLTV Corollary 4.4 fools sums of literal products but not characters.
+  - The part it misses contains parities of MOD3 gates exactly.
+  - A density list with τ ≥ M^(−0.04) for sums of products would close the 132 windows; for pure character sums, sufficiency is not shown.
