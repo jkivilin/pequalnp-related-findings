@@ -107,3 +107,6 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
 - **One last pair and logarithmic retrieval (comment 20341559): correct** ([ma-advice-route/LAST-PAIR-NOTE.md](ma-advice-route/LAST-PAIR-NOTE.md), lastpair.py).
   - c-independent statements equivalent to the separation.
   - For arbitrary labels, m + Θ(c·log n) bits are needed and suffice.
+- **Discard one output on a blank circuit (comments 20341878 and 20341982): correct; equivalent to separation** ([ma-advice-route/BLANK-CIRCUIT-NOTE.md](ma-advice-route/BLANK-CIRCUIT-NOTE.md), [ma-advice-route/ONE-LOSS-NOTE.md](ma-advice-route/ONE-LOSS-NOTE.md), lemma.py).
+  - The tournament lemma raises the exponent to k = n^(c − g(c)).
+  - The partial-compressor form is also an equivalence.
