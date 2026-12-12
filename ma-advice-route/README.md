@@ -79,3 +79,13 @@ Working note: [PROPERTY-Q-NOTE.md](PROPERTY-Q-NOTE.md). Script: [priority.py](pr
   - Chain: (EXP ⊄ P/poly or NEXP ∩ coNEXP ≠ EXP) ⇒ (G) ⇒ Q ⇒ Q′ ⟺ NEXP ⊄ P/poly.
   - The only case left is EXP ⊆ P/poly with NEXP ∩ coNEXP = EXP ≠ NEXP. The known methods' advice (the census of a hard NE language, or one hard instance) must be removed there, not shortened.
   - We have no relativized world with NEXP ⊄ P/poly and ¬Q; only a sketch.
+
+## Q′ follow-ups (comment 20334426): checked
+
+Working note: [QPRIME-NOTE.md](QPRIME-NOTE.md). Script: [qprime.py](qprime.py) (the count-tag case analysis in 359,790 cases; the charge bounds through stage 64 for three coin functions). The rest is paper argument.
+- **Count tag:** correct. r < |Y| both sides accept, r > |Y| neither, and r = |Y| accepts side b iff f(Y) = b. The second test needs witnesses only for the chosen indices.
+- **The oracle threshold is a dichotomy.** r(n) ≤ Cn infinitely often gives Q′ relative to any oracle. For r(n)/n → ∞ the oracle construction checks out step by step: freezing comes before the orientation; at most a 16·4^(−m) fraction of each length-m row is fixed, counting cells fixed ahead; the cutoff eventually exceeds every NE clock (that is where r/n → ∞ is used); and the language is in BPP.
+- **"Q′ fails relative to A ⇒ NEXP^A = EXP^A ⊆ P^A/poly": correct.** The contrapositive splits into two implications that each relativize: EXP^A ⊄ P^A/poly ⇒ Q′^A (exact hard table, IKW Theorem 11 with oracle gates), and NEXP^A ≠ EXP^A ⇒ Q′^A (a hard-witness instance as the tag). The non-relativizing steps (BFL, IKW Theorem 24) are not used. This oracle can replace Heller's in the obstruction above.
+- **The white-box question** (one parallel SAT batch from the circuit's syntax): no route for general circuits, which would prove NEXP ⊄ P/poly.
+  - New (paper argument, with the hardness-to-randomness generator from memory): if the tag may have polynomial length chosen *after* the language, Q′ is unconditionally true. So the whole content is compressing a table hard for the verifier's size into an n-bit tag that an NE machine can expand.
+  - A possibly tractable subproblem: Q′ for verifiers that are ACC0 in their coins.
