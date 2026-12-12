@@ -79,7 +79,8 @@ feeds back. ht² = (q ∝ ht) × (cuts ∝ t). ✓
 - For this family the square looks final as far as indistinguishability goes. One
   head with a one-bit counter can compute bit i of every S_j in one sweep, reading bit i
   of each word, and bit i + 1 on the way back: about N monotone pieces and O(log L) space
-  give all the z_j. The template built for cap t has N ≈ L/(8000·h·t·(M+1)²·log L), so N ≤ t as soon
+  decide whether some z_j ≠ 0 (blank vs mixed, which is all the argument needs); storing all
+  the z_j takes M + O(log L) space. The template built for cap t has N ≈ L/(8000·h·t·(M+1)²·log L), so N ≤ t as soon
   as h·t² ≥ L/(8000(M+1)²·log L). (Script X4: for example t = 2^22 at L = 2^100, M + 1 = 2^18.) Beyond
   that point mixed inputs are distinguishable from blanks, so no splicing argument
   on this template can prove more than ht²·(s + n²) > L/n^(O(B)).

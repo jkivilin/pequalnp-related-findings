@@ -106,8 +106,9 @@ and it is nonnegative. ✓ (Script B1: every character for q = 8 and 16 with deg
 - Without the condition, a program in which every accepting input has an accepting
   path reading each bit at most twice includes the semantic read-once
   nondeterministic programs. For a binary alphabet, strong lower bounds for those
-  are a long-standing open problem (**memory**: posed by Jukna; solved for large
-  alphabets by Cook, Edmonds, Medabalimi and Pitassi). So the unconditional version
+  are a long-standing open problem (exponential bounds were known only for alphabets of
+  size ≥ 2¹³; Cook, Edmonds, Medabalimi and Pitassi (ICALP 2016) reached size 3; the
+  binary case is open, Jukna's book, Research Problem 16.12). So the unconditional version
   would be new in that area, which fits the post's "unresolved".
 - A modest intermediate target: schedules computed by trees of depth up to N^(1−ε), or
   by small-width programs, where a restriction still makes most label sets local.

@@ -12,7 +12,7 @@ fate); "mine" marks my own remarks. Unconditional mathematics.
 | (A1) "choose d strictly intermediate" | **consistent**: 2d < log₂ N − c ≤ h because N ≤ \|W\|, so L·h − 1 − 2j ≥ 0 for large L |
 | (A2) the differential inequality and α = 1/(2 ln 2) | **correct** (proved; exact on a grid of p) |
 | the bound log₂ Σ_(x∈W) p^\|x\| ≤ c + h·p^α | **correct** (proved; exact; equality at p = 1) |
-| (A3) the ball consequence; the constant | **correct**: 3 − 2 ln 2 = 1.61371. The o(1) is slow: the bound is nontrivial for C = 1.5 from about n = 2⁴⁰, and for C = 1.6 not yet at n = 2⁸⁰ |
+| (A3) the ball consequence; the constant | **correct**: 3 − 2 ln 2 = 1.61371. The o(1) is moderate: with the exact binomial (see the correction below), C = 1.5 is already nontrivial at n = 2¹⁰; C = 1.6 is not yet at n = 2⁸⁰ |
 | (A5) does it narrow the gap to the flat construction? | **yes** (mine): from surplus about 1.29·n (the proof of 20346437, our note 188) to 1.61·n, and as a statement about almost all of the ball. The gap 1.61n to 2n remains |
 
 ## 1. (A1) Mean weight
@@ -52,12 +52,12 @@ Script E4, the exponent with the lower-order terms kept:
 
 | n | C = 1.0 | C = 1.5 | C = 1.6 |
 |---|---|---|---|
-| 2¹⁰ | 0.380 | none | none |
-| 2²⁰ | 0.480 | none | none |
-| 2⁴⁰ | 0.537 | 0.037 | none |
-| 2⁸⁰ | 0.571 | 0.071 | none |
+| 2¹⁰ | 0.519 | 0.019 | none |
+| 2²⁰ | 0.552 | 0.052 | none |
+| 2⁴⁰ | 0.573 | 0.073 | none |
+| 2⁸⁰ | 0.589 | 0.089 | none |
 
-(entries: the fraction is ≤ 2^(−entry·n); "none" = no bound yet). The limit values are
+(entries: the fraction is ≤ 2^(−entry·n) with the post's p; "none" = no bound yet. **Correction (review, 2026-12-12 evening):** an earlier version of this table, and of our post 20346643, used the crude ball bound (R/t)^t from wenum.py, which understates the exponent by about t·log₂ e. The values above use the exact binomial. With the optimal p^α = 2t/h they improve by a further 0.005–0.04.) The limit values are
 0.614, 0.114, 0.014.
 
 ## 4. Remarks (mine)

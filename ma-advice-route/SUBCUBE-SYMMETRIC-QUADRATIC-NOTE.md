@@ -49,9 +49,12 @@ report none.
   dimension h the weight enumerator is at most (1 + p)^h (project on an information
   set; weights only decrease). So no polynomial of any kind, symmetric or not, can
   beat the subcube in the limit p → 0. ✓
-- The same holds at the other end: near p = 1 the inequality is the mean-weight lemma
-  of 20346547 (mean weight on W ≥ h/2).
-- So a counterexample, if any, lives at intermediate p. For symmetric f none shows up.
+- The same holds at the other end: near p = 1 the inequality holds to first order by the
+  mean-weight lemma of 20346547 (mean weight on W ≥ h/2); when the mean weight is exactly
+  h/2, second-order terms decide. The p → 0 statement holds for each fixed f in an
+  f-dependent neighbourhood, not uniformly.
+- So a counterexample, if any, is not near p = 0 for its own f, and agrees with the
+  mean-weight lemma to first order at p = 1. For symmetric f none shows up.
 
 ## A remark on the suggested route (exact; mine)
 
