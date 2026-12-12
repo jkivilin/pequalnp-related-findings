@@ -8,13 +8,13 @@ Braun ([arXiv 2609.23015](https://arxiv.org/abs/2609.23015)) proves an exponenti
 
 **The limit of small computation.** The criterion needs B = k(D+1) ≥ 6k with B below the refutation degree d. Every computable instance has d ≤ 6, so small numbers cannot certify a useful space for any formula.
 
-**A necessary condition** (our reading of Theorem 9.1's parameters): the bound is at most exp(d²/(24v)), so d must beat √v.
+**A necessary condition** (our reading of Theorem 9.1's parameters): for a useful bound, d must beat √v. An earlier version derived this from "the bound is at most exp(d²/(24v))", which mis-used Corollary 9.2: that is a lower bound on the ratio in (9.1). The conclusion stands when (9.1) is evaluated directly.
 - Unary, functional and onto PHP, and the ordering principle, have v ≈ n² and d = O(n). They are ruled out whatever the space.
 - bit-PHP and random k-CNF pass.
 
 **Below the refutation degree, the share of degree-≤4 polynomials kept separated:**
 - PHP variants and ordering: 10–38 % (unary 7→6: 0.351; functional 6→5: 0.104; ordering on 8 elements: 0.376).
-- Random 3-CNF at 24–30 variables: 0.935–0.964 at k = 3.
+- Random 3-CNF at 24–30 variables: 0.935–0.964 at k = 3. Note: the 24-variable, 110-clause instance (seed 2), which gives the 0.935 end, is satisfiable (4 solutions), so it is not a refutation instance.
 - Random 4-CNF on 20 variables: 0.951 at k = 4.
 - bit-PHP: 0.957.
 

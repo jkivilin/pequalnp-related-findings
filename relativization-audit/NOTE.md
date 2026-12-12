@@ -1,5 +1,8 @@
 # Relativization and locality audit of the moment-fibre route (working note)
 
+> **Correction (12 Dec 2026):** §§1–3 below wrongly require the moment vector μ_k to be computable ("the verifier must know it"). μ is part of the verifier's input, of length 2^O(log² k), and the easy-witness step then works with the plain non-uniform premise. That premise is non-relativizing by a simple oracle answering fibre queries. See README.md. The Wilson citation, called unverified in §3, was checked against Aaronson–Wigderson's text: EXP^(NP^A) ⊂ P^A/poly.
+
+
 Written 2026-12-11 18:30. Nothing was posted. Paper arguments are mine unless a source is named;
 each verdict is marked **proved** (a complete short argument is given here), **paper argument**
 (depends on a cited result I could not open), or **unsure**.

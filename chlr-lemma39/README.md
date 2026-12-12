@@ -20,7 +20,7 @@ theorem lemma39 (hs : LeastSpec lt g inv) (ht : Tri lt) (t : Leaves α) (stop : 
 - Links to the Frontier gadget: `evalD_assigned_iff` (assigned exactly before u*), `evalD_coherent`, `evalD_roots`.
 
 **Where the formalization departs from the paper's text:**
-1. The paper's check 1 (every leaf carries f) conflicts with check 5 (⊥ at and after u*) for leaves after u*. We restrict check 1 to leaves before u*, as Lemma 3.8's proof and Definition 3.6 require.
+1. Read literally ("consistent with" as equality at every leaf), the paper's check 1 (every leaf carries f) conflicts with check 5 (⊥ at and after u*) for leaves after u*. We restrict check 1 to leaves before u*. This matches the ⊥ convention of Lemma 3.8's proof (Eval gives ⊥ after u*). Definition 3.6 defers to Algorithm 1, whose text is ambiguous on this point.
 2. "Lexicographically smallest" is an abstract relation with trichotomy. Trichotomy is used only for soundness.
 3. Any binary tree (`Leaves α`), not only the perfect one.
 
