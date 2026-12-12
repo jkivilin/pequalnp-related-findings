@@ -119,3 +119,5 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
 - **Sharp sample tradeoff (comment 20342677): correct; sharp to leading order for one abstract batch** ([ma-advice-route/SAMPLE-TRADEOFF-NOTE.md](ma-advice-route/SAMPLE-TRADEOFF-NOTE.md), tradeoff.py).
 - **One signed threshold per mask (comment 20342718): correct given the induction of 20342625** ([ma-advice-route/SIGNED-THRESHOLD-NOTE.md](ma-advice-route/SIGNED-THRESHOLD-NOTE.md), signed.py).
   - Under containment, the one-high sample budget is Θ(L). This is one-way.
+- **Half the gate-list length, one useful seed (comment 20342813): correct, given the induction of 20342625** ([ma-advice-route/HALF-GATE-LIST-NOTE.md](ma-advice-route/HALF-GATE-LIST-NOTE.md), half.py).
+  - The 1/2 is 1/(wire fields per gate), so it's specific to this format. This is one-way.
