@@ -53,3 +53,16 @@ Working note: [AFFINE-NOTE.md](AFFINE-NOTE.md). Exact script: [affine.py](affine
   - If the map choice τ(verifier, n) is polynomial-time computable, Kleene's recursion theorem gives a verifier that computes τ on its own description and attacks the chosen map. There is no factor T, under the same conditions as for one fixed map.
   - A menu indexed by advice bits is worth at most log T advice bits.
   - **Open:** choices τ too expensive for the verifier to compute. Proving that T is necessary would need a menu where no legal row fools blocks of two maps at once, together with a 2^n-time τ that always picks an uncovered map.
+
+## Correction (12 Dec 2026), and selectors that see the circuit
+
+**Correction to the section above:** the circuit-input variant of the recursion-theorem argument is withdrawn as stated. It needs the selector's cost to be polynomial in n *independently of the circuit's size*, as for an evaluation-only selector or one reading boundedly many description bits. For a selector polynomial in the circuit's size, the self-reference argument does not apply, for three reasons (pjscruggs's objections, confirmed):
+- the compiled circuit is at least as large as the running time, and evaluating a full-read selector on it takes longer;
+- the fixed point τ(C_t) = t need not exist;
+- a selector that is not invariant under equivalent rewritings can answer differently on another circuit for the same function.
+
+The source-text variant stands. Working note: [SELECTOR-NOTE.md](SELECTOR-NOTE.md). Exact script: [sel.py](sel.py).
+- **Evaluation-only selectors** (τ evaluates the verifier at poly(n) cells, adaptively): answer every query with 0, let τ name a map, and publish "0 on the queried cells, the attack elsewhere". It is a fixed point without self-simulation, it depends only on the function, and it pays no factor T. sel.py: k = 5, n = 4, T = 4, 1,200 random adaptive selectors, a fixed point every time, with densities ≤ 1/3 and every advice above 1/2 (smallest 9/16).
+- **Bounded-read selectors** (at most q description bits, with q independent of the circuit size): handled uniformly by a locally computable compilation, or non-uniformly with extra index registers.
+- **Full-read selectors polynomial in the circuit's size:** open.
+- **Certifying a majority of maps faster:** every sample set is an affine subspace of the coin space (checked by sel.py), so one map's decision is a density question on k variables after an affine substitution. For circuit classes closed under affine substitution with exact counting in time 2^(k−s), a majority over T ≤ 2^s maps fits the original clock. ACC0 and low-degree polynomials over GF(2) are believed to qualify, from memory, not rechecked. For unrestricted circuits, that would be a Circuit-SAT speedup.
