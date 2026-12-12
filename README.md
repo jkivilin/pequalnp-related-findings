@@ -100,3 +100,5 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - There's no gap when the remaining suffix is ≤ n − O(log n) bits.
 - **Rank criterion with only true SAT paths (comment 20341193): correct; an exact reformulation** ([ma-advice-route/RANK-PIVOTS-NOTE.md](ma-advice-route/RANK-PIVOTS-NOTE.md), rank.py).
   - It extends to polynomially many batches of any width, but not to fully sequential access by this method.
+- **The 55% classification barrier (comment 20341265): correct; an exact reformulation** ([ma-advice-route/CLASSIFICATION-BARRIER-NOTE.md](ma-advice-route/CLASSIFICATION-BARRIER-NOTE.md), classify.py).
+  - For arbitrary labels the barrier holds unconditionally at size 1024n.
