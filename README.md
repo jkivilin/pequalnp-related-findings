@@ -131,3 +131,4 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - Milićević Thm 3 holds over F₂.
   - For D ≥ 3, the integration at vector arity ≥ 2 is checked by argument only.
 - **Below the quadratic threshold via squarefree monomials (comment 20343846): correct; works end to end on small instances** ([ma-advice-route/SQUAREFREE-NOTE.md](ma-advice-route/SQUAREFREE-NOTE.md), squarefree.py, lemma_core.py).
+- **The Fourier criterion (comment 20343815) and its linear-relation form (20343921): correct; equivalent to separation; no circularity in the clock** ([ma-advice-route/FOURIER-CRITERION-NOTE.md](ma-advice-route/FOURIER-CRITERION-NOTE.md), fourier.py).
