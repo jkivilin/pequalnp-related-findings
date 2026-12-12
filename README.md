@@ -111,6 +111,8 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - The tournament lemma raises the exponent to k = n^(c − g(c)).
   - The partial-compressor form is also an equivalence.
 - **A random second seed and the sharp rate R(δ) (comment 20342453): correct** ([ma-advice-route/RANDOM-SEED-NOTE.md](ma-advice-route/RANDOM-SEED-NOTE.md), rate.py).
-  - The condition tolerates s = 2^(o(k)) low false positives per high circuit and seed, counted by description.
-- **Low-side errors and unconditional encoders (comment 20342546): claims 1–2 correct; claim 3 correct given the GUV expander theorem, which we haven't read in the cited version** ([ma-advice-route/LOW-ERROR-NOTE.md](ma-advice-route/LOW-ERROR-NOTE.md), lowerr.py).
+  - The condition tolerates s ≤ 2^(O(n)) low false positives per high circuit and seed, counted by description (2^(o(k)) only for the finite bound; corrected).
+- **Low-side errors and unconditional encoders (comment 20342546): claims 1–2 correct; claim 3 correct (GUV-final Thm 3.7 as quoted in comment 20342677)** ([ma-advice-route/LOW-ERROR-NOTE.md](ma-advice-route/LOW-ERROR-NOTE.md), lowerr.py).
   - What's missing is budget, not sample-dependent decoding.
+- **A linear conditional bound for partial compression (comment 20342625): correct; no circularity in the final induction** ([ma-advice-route/LINEAR-COMPRESSION-NOTE.md](ma-advice-route/LINEAR-COMPRESSION-NOTE.md), linear.py).
+  - One-way only: containment ⇒ collisions below αL.

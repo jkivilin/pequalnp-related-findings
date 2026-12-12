@@ -104,3 +104,13 @@ for t chunks, with equality for constructed pairs.
 
 `lowerr.py`: W1 the count; W2 polynomial agreements; W3 the tiny expander and the Hall step;
 W4, W5 parameters and budgets.
+
+## Later (2026-12-12 16:55)
+
+pjscruggs quoted GUV-final Theorem 3.7 (p. 11) in comment 20342677:
+- expansion ≥ (1−ε)D|S| for |S| ≤ Kmax;
+- D ≤ 2(log₂ N)(log₂ Kmax)/ε;
+- M ≤ (4Kmax)^(log₂ D);
+- D and M are powers of 2.
+
+With log₂ N = n^c + 1, log₂ Kmax = n² and ε = 2(n^c+1)n²/h, this gives D ≤ h and log₂ M ≤ (n² + 2)·log₂ D, as the post used. So claim 3 holds as stated, given that theorem.

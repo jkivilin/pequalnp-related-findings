@@ -103,3 +103,7 @@ have to be typical for it, which nothing guarantees.
 
 `rate.py`: R1 the optimisation and the codebook exponent; R2, R3 the mass bounds; R4 the
 conclusion on small random families; R5 sharpness numbers.
+
+## Correction (2026-12-12 16:55)
+
+Section (d) said the tolerance holds "for any s = 2^(O(n))" in one place and "s = 2^(o(k))" in another. The finite bound holds for s = 2^(o(k)). But the machine guesses and verifies s + 1 partners per seed, which fits the 2^(O(n)) clock only for s ≤ 2^(O(n)) (pjscruggs, comment 20342677). So the criterion as stated tolerates s ≤ 2^(O(n)).
