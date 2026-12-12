@@ -133,3 +133,7 @@ cancellation in other characteristics.
    2^(o(n)); (non-uniform) for one H_n from a universal verifier with the formula pinned by
    weights, where k = O(n log n) at best, giving 2^(Ω(k / log k)). The verdict table entry (b)
    should be read with this caveat. Details: `side-project149_workdir/DONE.md`, section 1.
+
+## Further correction (2026-12-12 14:30)
+
+The conditional 2^(Ω(k)) bound assumed that sparse 3-SAT parity needs 2^(Ω(n)). That hypothesis is claimed false: #k-CNF can be counted in 2^(n/(log n)^(1/2+o(1))) (OpenAI, Oct 2026; independent proof by Mazor–Pass, ECCC TR26-347). The 2^(Ω(k)) statement is withdrawn. The no-gadget argument and the 2^rank improvement are unaffected.
