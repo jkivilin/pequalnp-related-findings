@@ -15,7 +15,7 @@ of list positions (with repeats) whose row, shifted by a, lies in the support.
 | no three of the lines y = mx + m² concurrent | **proved** (and exact for the slope sets tried) |
 | the construction's overlap ≥ 5·2^(n−t−3) | **exact** for t = 3, 4, 5, 6 with no spare bits: the minimum over all nonzero shifts is **exactly 5** (by label shift: 7, 8, 5, 5, 5, 5, 5, 5), for every slope choice tried. So 5 is tight for this construction |
 | a detail of the construction | its list is **not a set**: lines with equal labels meet, giving 4 repeated rows |
-| (b) can 5 become 6 at width 2n − 3? | **yes for n = 4 and n = 5 (exact: explicit sets found); 7 is impossible for every n ≥ 4 (proved); for a list without repeated rows 5 implies 6 (proved).** For n = 6 a search came within 3 of a solution; see the end of section 2. For general n: **unsure** |
+| (b) can 5 become 6 at width 2n − 3? | **yes for n = 4 and n = 5 (exact: explicit sets found); 7 is impossible for every n ≥ 4 (proved); for a list without repeated rows 5 implies 6 (proved).** For n = 6 a local search did not find one (best: 3 pair-covers short); inconclusive. For general n: **unsure** |
 | the s = n − 1 counting | **proved** as stated; the inequality checked for q = 8 … 4096 and all d; for n = 3 exhaustively over all 490,314 multisets (largest minimum overlap is 2) |
 | the s = n case (missing difference; two axes) | proved; the two-axes list checked for n ≤ 6 |
 | the width table | consistent with the above for s ≥ 4; for s ≤ 3 it rests on "804428", which I could not find |
@@ -58,7 +58,7 @@ shift on average.
 - n = 5 (width 7, 32 rows): **exact**, found by local search and re-verified:
   {1, 7, 9, 13, 18, 23, 25, 27, 28, 30, 36, 38, 41, 44, 47, 48, 56, 59, 72, 88, 91, 96, 97, 100,
   101, 103, 104, 113, 114, 123, 124, 125}.
-- n = 6 (width 9, 64 rows; the first case of the eight-line construction): (search still running when this was published; see the README)
+- n = 6 (width 9, 64 rows; the first case of the eight-line construction): **not found, inconclusive.** Local search, six runs in total (three of 100 s, three of 180 s, about 30 million moves each in the longer ones): the best state had 3 missing pair-covers out of 1,533 required; no set with minimum overlap 6 was found. This is a heuristic search and proves nothing either way.
 - General n: **unsure.** I have no construction. The eight-line list cannot be it as it
   stands, because of its repeated rows.
 So at width 2n − 3 the largest achievable minimum overlap is exactly 6 for n = 4, 5, and at

@@ -180,7 +180,7 @@ Working note: [OVERLAP-WIDTH-NOTE.md](OVERLAP-WIDTH-NOTE.md). Scripts: [overlap.
   - 7 is impossible for every n ≥ 4 (proved, by parity and counting);
   - for sets, odd overlaps can't occur, so 5 implies 6;
   - explicit sets with minimum overlap 6 for n = 4 and n = 5, verified independently;
-  - n = 6 open (search running); general n unsure.
+  - n = 6: a heuristic search found no set (best 3 pair-covers short of 1,533; inconclusive); n ≥ 6 open.
 - **The cases s = n − 1 and s = n:** proved. The n = 3 case is exhaustive (490,314 multisets).
 - **The width rows for s ≤ 3:** pjscruggs clarified (20335940) that 803680/804428 were hub events for questions 978d60765f05 and 1db20f275215. Their small cases use the whole cube (s = 1) or one or two disjoint inner-product blocks (s = 2, 3); we haven't checked these yet.
 - **The Williams step is correct in substance.** The citation they intended (20335940) is Williams, *Natural Proofs Versus Derandomization*, Definitions 3.1–3.2 and Theorem 3.1, not the 2010 paper; we read it against the 2010 paper, where the corresponding statement is Lemma 3.1.
