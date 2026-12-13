@@ -12,12 +12,12 @@ Neither a reduction (R) nor a full barrier (S). What I have:
 1. **A characterisation (proved):** a non-adaptive reduction whose encodings
    act separately on points and wedges exists if and only if the membership
    matrix is a union of polylog many one-sided pieces, each the sign pattern
-   of a bilinear form in polylog dimension. So the card is exactly a
+   of a bilinear form in polylog dimension, realizable with Boolean vectors and polylog-bit weights. So the card is exactly a
    question about that matrix class.
 2. **A barrier for one piece (cited):** already for K = 2 a single piece
    needs dimension (log N)^(Ω(log log N)), which is not polylog.
 3. **No barrier for several pieces, and a warning:** unions of pieces are
-   far stronger than one piece. The Hadamard matrix, of sign-rank √N, is a
+   far stronger than one piece. The Hadamard matrix, of sign-rank ≥ √N, is a
    union of O(log N) pieces of dimension O(log² N). So sign-rank lower bounds alone cannot
    give (S).
 4. **A weak bound for low-degree pieces (proved)** and small experiments
@@ -44,12 +44,12 @@ most L Boolean vectors φ^c_j(p) and every wedge x to at most L vectors ψ^c_i(x
 see only that point or that wedge; the call returns the maximum weighted
 inner product over all pairs; the answer is any function g of the q numbers.
 
-**Lemma 1 (proved).** Let 𝒳, 𝒫 be sets of fewer than N wedges and points of
-the allowed format, and v_c(x, p) = max_(i,j) ⟨ψ^c_i(x), φ^c_j(p)⟩_w. With T_c(p) = max of v_c(x′, p) over x′ ∈ 𝒳 not containing p:
+**Lemma 1 (proved).** Let 𝒳, 𝒫 be any sets of wedges and points of
+the allowed format (for example all of them), and v_c(x, p) = max_(i,j) ⟨ψ^c_i(x), φ^c_j(p)⟩_w. With T_c(p) = max of v_c(x′, p) over x′ ∈ 𝒳 not containing p:
 **p ∈ x if and only if v_c(x, p) > T_c(p) for some c.**
 - "If": by definition of T_c.
-- "Only if": otherwise the instances ({x′ ∌ p}, {p}) (answer no) and the same with x added
-  (answer yes) return the same q numbers.
+- "Only if": for each c pick x_c ∈ 𝒳 not containing p with v_c(x_c, p) = T_c(p). If v_c(x, p) ≤ T_c(p) for all c, the instances ({x_1..x_q}, {p}) (answer no) and the same with x added
+  (answer yes) have q + 1 and q + 2 objects and return the same q numbers.
 So the membership matrix on 𝒳 × 𝒫 is a union of q·L² matrices [⟨ψ(x), φ(p)⟩_w > T(p)], each contained in it
 and each of sign-rank ≤ D′ + 1.
 
@@ -74,7 +74,7 @@ poly(D) pieces, this only shows that several pieces are necessary.
 
 Over {0,1}^n × {0,1}^n the set [⟨x,p⟩ odd] is the union of the level sets [⟨x,p⟩ = e], e odd, and [⟨x,p⟩ = e] is the sign
 pattern of 1/2 − (⟨x,p⟩ − e)², of rank ≤ C(n,2) + n + 1. Script E1: n = 6, 8: union exact, ranks 22 and 37, against
-Forster's 8 and 16 for the whole matrix (the gap widens with n). The
+Forster's 8 and 16 for the whole matrix. At these sizes the pieces are larger; O(n²) beats 2^(n/2) from n = 14 on. The
 same lifting turns any condition "a bilinear value lies in a small set"
 into few pieces. A barrier must use one-sidedness, not sign-rank.
 

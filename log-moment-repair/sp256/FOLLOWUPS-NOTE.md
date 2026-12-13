@@ -8,7 +8,7 @@ fate); **proved** = short argument given here, not machine-checked;
 | gap | result |
 |---|---|
 | (a) end-to-end trace of the corrected template, D = 2, n = 2, q = 16 | **done**: the programmed circuit replays every answer in all 120 runs (exact) |
-| (b) case B, L = 7: reachable nonzero multiples of 16 | ±48, ±64: **impossible** (proved, exact identity). ±32: infeasible (solver). ±16: **undecided** (see section 2 for the last runs) |
+| (b) case B, L = 7: reachable nonzero multiples of 16 | ±48, ±64: **impossible** (proved, exact identity). ±32: infeasible (solver). ±16: **undecided** (see the Addendum for the last runs) |
 | (c) slice family at k = 16: is the minimum repair ≤ 16? | **no**: it is ≥ 28 (proved). New bounds 28 ≤ minimum ≤ 60 (was 12 and 124) |
 
 ## 1. (a) The trace (`trace.py`, passed on the first run)
