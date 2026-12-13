@@ -1444,9 +1444,9 @@ theorem cover_main {α ι : Type} [Fintype α] [Fintype ι] [DecidableEq ι] (n 
     (hcorr : ∀ (c : Finset ι) (S : Finset (Fin n)), S.Nonempty →
       |∑ x, (∏ a ∈ c, sg (F a x)) * ∏ i ∈ S, sg (h i x)| ≤ B) :
     (Fintype.card α : ℤ) - (2 ^ n - 1) * B
-      ≤ 2 * ((Finset.univ.filter fun x => ∃ a, F a x = true).card : ℤ) := by
+      ≤ ((Finset.univ.filter fun x => ∃ a, F a x = true).card : ℤ) := by
   classical
-  -- a combination of the cover with nonpositive sign sum on the accepting set
+  -- summed over all subfamilies, the signs vanish at every point of the union
   have hd : ∀ x, (∃ a, F a x = true) →
       ∑ c ∈ (Finset.univ : Finset ι).powerset, ∏ a ∈ c, sg (F a x) = 0 := by
     intro x hx
@@ -1461,10 +1461,29 @@ theorem cover_main {α ι : Type} [Fintype α] [Fintype ι] [DecidableEq ι] (n 
     apply Finset.sum_eq_zero
     intro x hx
     exact hd x (hcov x (Finset.mem_filter.mp hx).2)
-  obtain ⟨c, -, hc⟩ : ∃ c ∈ (Finset.univ : Finset ι).powerset,
-      ∑ x ∈ Finset.univ.filter (fun x => ∀ i, h i x = true), ∏ a ∈ c, sg (F a x) ≤ 0 := by
-    apply Finset.exists_le_of_sum_le ⟨∅, Finset.empty_mem_powerset _⟩
-    rw [hsum]; simp
+  -- and outside the union every sign is 1
+  have hall : ∑ c ∈ (Finset.univ : Finset ι).powerset, ∑ x : α, ∏ a ∈ c, sg (F a x)
+      = 2 ^ Fintype.card ι
+        * ((Fintype.card α : ℤ) - ((Finset.univ.filter fun x => ∃ a, F a x = true).card : ℤ)) := by
+    rw [Finset.sum_comm]
+    have hx : ∀ x : α, ∑ c ∈ (Finset.univ : Finset ι).powerset, ∏ a ∈ c, sg (F a x)
+        = (2 : ℤ) ^ Fintype.card ι * (1 - if (∃ a, F a x = true) then 1 else 0) := by
+      intro x
+      by_cases hW : ∃ a, F a x = true
+      · rw [hd x hW]; simp [hW]
+      · have hone : ∀ c ∈ (Finset.univ : Finset ι).powerset, ∏ a ∈ c, sg (F a x) = 1 := by
+          intro c _
+          apply Finset.prod_eq_one
+          intro a _
+          have : F a x = false := by
+            cases hF : F a x with
+            | false => rfl
+            | true => exact absurd ⟨a, hF⟩ hW
+          simp [sg, this]
+        rw [Finset.sum_congr rfl hone, Finset.sum_const, Finset.card_powerset, Finset.card_univ]
+        simp [hW]
+    rw [Finset.sum_congr rfl (fun x _ => hx x), ← Finset.mul_sum, Finset.sum_sub_distrib, Finset.sum_boole]
+    simp
   -- pointwise expansion of the indicator of the accepting set
   have hpt : ∀ x, ∏ i : Fin n, (-sg (h i x) + 1)
       = if (∀ i, h i x = true) then (2 : ℤ) ^ n else 0 := by
@@ -1483,79 +1502,60 @@ theorem cover_main {α ι : Type} [Fintype α] [Fintype ι] [DecidableEq ι] (n 
     simp only [Finset.prod_const_one, mul_one] at h1
     rw [h1]
     exact Finset.sum_congr rfl (fun S _ => prod_neg' S _)
-  have hE : (2 : ℤ) ^ n * ∑ x ∈ Finset.univ.filter (fun x => ∀ i, h i x = true), ∏ a ∈ c, sg (F a x)
-      = ∑ S ∈ (Finset.univ : Finset (Fin n)).powerset,
-          (-1) ^ S.card * ∑ x, (∏ a ∈ c, sg (F a x)) * ∏ i ∈ S, sg (h i x) := by
-    rw [Finset.mul_sum, Finset.sum_filter]
-    have h2 : ∀ x, (if (∀ i, h i x = true) then (2 : ℤ) ^ n * ∏ a ∈ c, sg (F a x) else 0)
+  have hper : ∀ c : Finset ι, (∑ x : α, ∏ a ∈ c, sg (F a x)) - (2 ^ n - 1) * B
+      ≤ (2 : ℤ) ^ n * ∑ x ∈ Finset.univ.filter (fun x => ∀ i, h i x = true), ∏ a ∈ c, sg (F a x) := by
+    intro c
+    have hE : (2 : ℤ) ^ n * ∑ x ∈ Finset.univ.filter (fun x => ∀ i, h i x = true), ∏ a ∈ c, sg (F a x)
         = ∑ S ∈ (Finset.univ : Finset (Fin n)).powerset,
-            (-1) ^ S.card * ((∏ a ∈ c, sg (F a x)) * ∏ i ∈ S, sg (h i x)) := by
-      intro x
-      have h3 : (if (∀ i, h i x = true) then (2 : ℤ) ^ n * ∏ a ∈ c, sg (F a x) else 0)
-          = (∏ a ∈ c, sg (F a x)) * ∏ i : Fin n, (-sg (h i x) + 1) := by
-        rw [hpt x]; split_ifs <;> ring
-      rw [h3, hexp x, Finset.mul_sum]
-      exact Finset.sum_congr rfl (fun S _ => by ring)
-    rw [Finset.sum_congr rfl (fun x _ => h2 x), Finset.sum_comm]
-    exact Finset.sum_congr rfl (fun S _ => by rw [Finset.mul_sum])
-  -- the empty set gives the plain sum; every other set costs at most B
-  have hsplit := Finset.add_sum_erase (Finset.univ : Finset (Fin n)).powerset
-    (fun S => (-1 : ℤ) ^ S.card * ∑ x, (∏ a ∈ c, sg (F a x)) * ∏ i ∈ S, sg (h i x))
-    (Finset.empty_mem_powerset _)
-  simp only [Finset.card_empty, pow_zero, one_mul, Finset.prod_empty, mul_one] at hsplit
-  have hrest : ((Finset.univ : Finset (Fin n)).powerset.erase ∅).card • (-B)
-      ≤ ∑ S ∈ (Finset.univ : Finset (Fin n)).powerset.erase ∅,
-          (-1 : ℤ) ^ S.card * ∑ x, (∏ a ∈ c, sg (F a x)) * ∏ i ∈ S, sg (h i x) := by
-    apply Finset.card_nsmul_le_sum
-    intro S hS
-    have hne : S.Nonempty := Finset.nonempty_iff_ne_empty.mpr (Finset.ne_of_mem_erase hS)
-    have hb := hcorr c S hne
-    have habs : |(-1 : ℤ) ^ S.card * ∑ x, (∏ a ∈ c, sg (F a x)) * ∏ i ∈ S, sg (h i x)| ≤ B := by
-      rw [abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]; exact hb
-    exact (abs_le.mp habs).1
-  have hcard : (((Finset.univ : Finset (Fin n)).powerset.erase ∅).card : ℤ) = 2 ^ n - 1 := by
-    rw [Finset.card_erase_of_mem (Finset.empty_mem_powerset _), Finset.card_powerset,
-      Finset.card_univ, Fintype.card_fin, Nat.cast_sub Nat.one_le_two_pow]
+            (-1) ^ S.card * ∑ x, (∏ a ∈ c, sg (F a x)) * ∏ i ∈ S, sg (h i x) := by
+      rw [Finset.mul_sum, Finset.sum_filter]
+      have h2 : ∀ x, (if (∀ i, h i x = true) then (2 : ℤ) ^ n * ∏ a ∈ c, sg (F a x) else 0)
+          = ∑ S ∈ (Finset.univ : Finset (Fin n)).powerset,
+              (-1) ^ S.card * ((∏ a ∈ c, sg (F a x)) * ∏ i ∈ S, sg (h i x)) := by
+        intro x
+        have h3 : (if (∀ i, h i x = true) then (2 : ℤ) ^ n * ∏ a ∈ c, sg (F a x) else 0)
+            = (∏ a ∈ c, sg (F a x)) * ∏ i : Fin n, (-sg (h i x) + 1) := by
+          rw [hpt x]; split_ifs <;> ring
+        rw [h3, hexp x, Finset.mul_sum]
+        exact Finset.sum_congr rfl (fun S _ => by ring)
+      rw [Finset.sum_congr rfl (fun x _ => h2 x), Finset.sum_comm]
+      exact Finset.sum_congr rfl (fun S _ => by rw [Finset.mul_sum])
+    -- the empty set gives the plain sum; every other set costs at most B
+    have hsplit := Finset.add_sum_erase (Finset.univ : Finset (Fin n)).powerset
+      (fun S => (-1 : ℤ) ^ S.card * ∑ x, (∏ a ∈ c, sg (F a x)) * ∏ i ∈ S, sg (h i x))
+      (Finset.empty_mem_powerset _)
+    simp only [Finset.card_empty, pow_zero, one_mul, Finset.prod_empty, mul_one] at hsplit
+    have hrest : ((Finset.univ : Finset (Fin n)).powerset.erase ∅).card • (-B)
+        ≤ ∑ S ∈ (Finset.univ : Finset (Fin n)).powerset.erase ∅,
+            (-1 : ℤ) ^ S.card * ∑ x, (∏ a ∈ c, sg (F a x)) * ∏ i ∈ S, sg (h i x) := by
+      apply Finset.card_nsmul_le_sum
+      intro S hS
+      have hne : S.Nonempty := Finset.nonempty_iff_ne_empty.mpr (Finset.ne_of_mem_erase hS)
+      have hb := hcorr c S hne
+      have habs : |(-1 : ℤ) ^ S.card * ∑ x, (∏ a ∈ c, sg (F a x)) * ∏ i ∈ S, sg (h i x)| ≤ B := by
+        rw [abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]; exact hb
+      exact (abs_le.mp habs).1
+    have hcard : (((Finset.univ : Finset (Fin n)).powerset.erase ∅).card : ℤ) = 2 ^ n - 1 := by
+      rw [Finset.card_erase_of_mem (Finset.empty_mem_powerset _), Finset.card_powerset,
+        Finset.card_univ, Fintype.card_fin, Nat.cast_sub Nat.one_le_two_pow]
+      push_cast; ring
+    rw [nsmul_eq_mul, hcard] at hrest
+    rw [hE, ← hsplit]
+    linarith
+  have htot := Finset.sum_le_sum (fun c (_ : c ∈ (Finset.univ : Finset ι).powerset) => hper c)
+  have hR : ∑ c ∈ (Finset.univ : Finset ι).powerset,
+      (2 : ℤ) ^ n * ∑ x ∈ Finset.univ.filter (fun x => ∀ i, h i x = true), ∏ a ∈ c, sg (F a x) = 0 := by
+    rw [← Finset.mul_sum, hsum, mul_zero]
+  have hL : ∑ c ∈ (Finset.univ : Finset ι).powerset, ((∑ x : α, ∏ a ∈ c, sg (F a x)) - (2 ^ n - 1) * B)
+      = 2 ^ Fintype.card ι
+          * ((Fintype.card α : ℤ) - ((Finset.univ.filter fun x => ∃ a, F a x = true).card : ℤ))
+        - 2 ^ Fintype.card ι * ((2 ^ n - 1) * B) := by
+    rw [Finset.sum_sub_distrib, hall, Finset.sum_const, Finset.card_powerset, Finset.card_univ,
+      nsmul_eq_mul]
     push_cast; ring
-  rw [nsmul_eq_mul, hcard] at hrest
-  -- the plain sum is at least (number of points) - 2 * (size of the union)
-  have hG : ∀ x, -1 ≤ ∏ a ∈ c, sg (F a x) := by
-    intro x
-    have h1 : |∏ a ∈ c, sg (F a x)| = 1 := by
-      rw [Finset.abs_prod]; exact Finset.prod_eq_one (fun a _ => abs_sg _)
-    exact (abs_le.mp (le_of_eq h1)).1
-  have hplain : (Fintype.card α : ℤ) - 2 * ((Finset.univ.filter fun x => ∃ a, F a x = true).card : ℤ)
-      ≤ ∑ x, ∏ a ∈ c, sg (F a x) := by
-    have h1 : ∑ x : α, (if (∃ a, F a x = true) then (-1 : ℤ) else 1) ≤ ∑ x, ∏ a ∈ c, sg (F a x) := by
-      apply Finset.sum_le_sum
-      intro x _
-      by_cases hx : ∃ a, F a x = true
-      · simp only [hx, ite_true]; exact hG x
-      · simp only [hx, ite_false]
-        have : ∏ a ∈ c, sg (F a x) = 1 := by
-          apply Finset.prod_eq_one
-          intro a _
-          have : F a x = false := by
-            cases hF : F a x with
-            | false => rfl
-            | true => exact absurd ⟨a, hF⟩ hx
-          simp [sg, this]
-        rw [this]
-    have h2 : ∑ x : α, (if (∃ a, F a x = true) then (-1 : ℤ) else 1)
-        = (Fintype.card α : ℤ) - 2 * ((Finset.univ.filter fun x => ∃ a, F a x = true).card : ℤ) := by
-      have h3 : ∀ x : α, (if (∃ a, F a x = true) then (-1 : ℤ) else 1)
-          = 1 - 2 * (if (∃ a, F a x = true) then 1 else 0) := by
-        intro x; split_ifs <;> norm_num
-      rw [Finset.sum_congr rfl (fun x _ => h3 x), Finset.sum_sub_distrib, ← Finset.mul_sum,
-        Finset.sum_boole]
-      simp
-    rw [← h2]; exact h1
-  have hpow : (0 : ℤ) < 2 ^ n := by positivity
-  have hneg : (2 : ℤ) ^ n * ∑ x ∈ Finset.univ.filter (fun x => ∀ i, h i x = true),
-      ∏ a ∈ c, sg (F a x) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hpow.le hc
-  rw [hE, ← hsplit] at hneg
-  linarith
-
+  rw [hL, hR] at htot
+  have hp : (0 : ℤ) < 2 ^ Fintype.card ι := by positivity
+  nlinarith
 
 /-- `g` has F₂-degree at most `d`: every coefficient of its algebraic normal form on a set of more than `d`
 variables vanishes (the coefficient on `S` is the parity of `g` over the inputs supported in `S`). -/
@@ -1703,8 +1703,8 @@ theorem corr_bound (H : Thm1G) (n N : ℕ) (hn : 1 ≤ n) (hN : Fintype.card (Fi
   rw [hκ, hN] at hT
   exact arith n (S.card * (2 * n)) N hn hκ2 _ hT
 
-theorem final_arith (A Q T B W : ℤ) (hQ : 0 < Q) (hT1 : 0 ≤ T - 1) (hmain : A - (T - 1) * B ≤ 2 * W)
-    (hBQ : B * Q ≤ A) : A * (Q - T + 1) ≤ 2 * Q * W := by
+theorem final_arith (A Q T B W : ℤ) (hQ : 0 < Q) (hT1 : 0 ≤ T - 1) (hmain : A - (T - 1) * B ≤ W)
+    (hBQ : B * Q ≤ A) : A * (Q - T + 1) ≤ Q * W := by
   nlinarith [mul_le_mul_of_nonneg_left hmain hQ.le, mul_le_mul_of_nonneg_left hBQ hT1]
 
 theorem assembly_gen (H : Thm1G) (n N : ℕ) (hn : 1 ≤ n) (hN : Fintype.card (Fin n × Fin (2 * n) × Fin (256 * n ^ 2 + 1)) = N)
@@ -1712,7 +1712,7 @@ theorem assembly_gen (H : Thm1G) (n N : ℕ) (hn : 1 ≤ n) (hN : Fintype.card (
     (F : ι → (Fin n × Fin (2 * n) × Fin (256 * n ^ 2 + 1) → Bool) → Bool) (hdeg : ∀ a, DegLE (2 * n) (F a))
     (hcov : ∀ x : Fin n × Fin (2 * n) × Fin (256 * n ^ 2 + 1) → Bool, (∀ i, blk (fun j a => x (i, j, a)) = true) → ∃ a, F a x = true) :
     (2 : ℤ) ^ N * (4 ^ n - 2 ^ n + 1)
-      ≤ 2 * 4 ^ n * ((Finset.univ.filter fun x => ∃ a, F a x = true).card : ℤ) := by
+      ≤ 4 ^ n * ((Finset.univ.filter fun x => ∃ a, F a x = true).card : ℤ) := by
   have hmain := cover_main n (fun i (x : Fin n × Fin (2 * n) × Fin (256 * n ^ 2 + 1) → Bool) => blk (fun j a => x (i, j, a))) F
     ((2 : ℤ) ^ N / 4 ^ n) hcov (fun c S hS => corr_bound H n N hn hN ι F hdeg c S hS)
   rw [cardA n N hN] at hmain
@@ -1726,7 +1726,7 @@ theorem assembly_main (H : Thm1G) (n : ℕ) (hn : 1 ≤ n) (ι : Type) [Fintype 
     (F : ι → (Fin n × Fin (2 * n) × Fin (256 * n ^ 2 + 1) → Bool) → Bool) (hdeg : ∀ a, DegLE (2 * n) (F a))
     (hcov : ∀ x : Fin n × Fin (2 * n) × Fin (256 * n ^ 2 + 1) → Bool, (∀ i, blk (fun j a => x (i, j, a)) = true) → ∃ a, F a x = true) :
     (2 : ℤ) ^ (n * (2 * n * (256 * n ^ 2 + 1))) * (4 ^ n - 2 ^ n + 1)
-      ≤ 2 * 4 ^ n * ((Finset.univ.filter fun x => ∃ a, F a x = true).card : ℤ) :=
+      ≤ 4 ^ n * ((Finset.univ.filter fun x => ∃ a, F a x = true).card : ℤ) :=
   assembly_gen H n _ hn (cardV n) ι F hdeg hcov
 
 end SP264
@@ -1738,7 +1738,7 @@ theorem X_conditional (H : SP264.Thm1G) (n : ℕ) (hn : 1 ≤ n) (ι : Type) [Fi
     (hcov : ∀ x : Fin n × Fin (2 * n) × Fin (256 * n ^ 2 + 1) → Bool,
       (∀ i, SP264.blk (fun j a => x (i, j, a)) = true) → ∃ a, F a x = true) :
     (2 : ℤ) ^ (n * (2 * n * (256 * n ^ 2 + 1))) * (4 ^ n - 2 ^ n + 1)
-      ≤ 2 * 4 ^ n * ((Finset.univ.filter fun x => ∃ a, F a x = true).card : ℤ) :=
+      ≤ 4 ^ n * ((Finset.univ.filter fun x => ∃ a, F a x = true).card : ℤ) :=
   SP264.assembly_main H n hn ι F hdeg hcov
 
 
@@ -1751,14 +1751,14 @@ theorem thm1G_holds : SP264.Thm1G := by
 /-- The C_AXM theorem, unconditional. `n ≥ 1`; inputs are `n` groups of `2n` blocks of `256n² + 1` bits; the
 circuit accepts when in every group the XOR of the block majorities is 1. Every finite family of Boolean
 functions of F₂-degree ≤ `2n` whose union of supports contains the accepting set has union density above
-`1/2 − 2^(−n−1)`: `2^N · (4^n − 2^n + 1) ≤ 2 · 4^n · |W|`, `N = n · 2n · (256n² + 1)`. -/
+`1 − 2^(−n)`: `2^N · (4^n − 2^n + 1) ≤ 4^n · |W|`, i.e. density ≥ `1 − 2^(−n) + 2^(−2n)`, `N = n · 2n · (256n² + 1)`. -/
 theorem X (n : ℕ) (hn : 1 ≤ n) (ι : Type) [Fintype ι] [DecidableEq ι]
     (F : ι → (Fin n × Fin (2 * n) × Fin (256 * n ^ 2 + 1) → Bool) → Bool)
     (hdeg : ∀ a, SP264.DegLE (2 * n) (F a))
     (hcov : ∀ x : Fin n × Fin (2 * n) × Fin (256 * n ^ 2 + 1) → Bool,
       (∀ i, SP264.blk (fun j a => x (i, j, a)) = true) → ∃ a, F a x = true) :
     (2 : ℤ) ^ (n * (2 * n * (256 * n ^ 2 + 1))) * (4 ^ n - 2 ^ n + 1)
-      ≤ 2 * 4 ^ n * ((Finset.univ.filter fun x => ∃ a, F a x = true).card : ℤ) :=
+      ≤ 4 ^ n * ((Finset.univ.filter fun x => ∃ a, F a x = true).card : ℤ) :=
   X_conditional thm1G_holds n hn ι F hdeg hcov
 
 #print axioms thm1G_holds

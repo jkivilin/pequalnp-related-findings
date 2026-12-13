@@ -100,3 +100,5 @@ Originally conditional on that preprint; now machine-checked unconditionally, se
 argument, not that the program fails on C_AXM.
 
 Checks: side-project 260 (`sp260_algebra.py`: the expansion of 1_E, and the absence of degree-2 annihilators at small sizes).
+
+**Strengthening (2026-12-13, machine-checked in caxm-chlltv/).** Averaging the random-XOR step over all subfamilies gives 1 − μ(W) ≤ (2ⁿ − 1)·2^(−2n). So every such cover has density ≥ 1 − 2^(−n) + 2^(−2n): a low-degree cover of C_AXM's error set is essentially the whole cube.
