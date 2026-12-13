@@ -66,7 +66,7 @@ So every fan-in-≤2 circuit of the project's model computing `Fam n` has at lea
 - Bourgain's decomposition as a dimension inequality;
 - a weight lemma that isolates one term of the symmetric polynomial.
 
-**Explicitness.** `Fam` uses `GaloisField 2 k` with a basis chosen by `Module.finBasis`. `bits_disperser` and `bits_gate_bound` hold for every field of 2^k elements, every coordinate isomorphism and every nonzero functional, so a concrete F₂[X]/(p) with its power basis can be substituted. That substitution, and a proof that the family is in P, are not done.
+**Explicitness.** `Fam` uses `GaloisField 2 k` with a basis chosen by `Module.finBasis`. `bits_disperser` and `bits_gate_bound` hold for every field of 2^k elements, every coordinate isomorphism and every nonzero functional, so a concrete F₂[X]/(p) with its power basis can be substituted. The substitution is done in [ExplicitDisperser3nEval.lean](ExplicitDisperser3nEval.lean) (below); a proof that the family is in P is not.
 
 ## Related independent work
 
@@ -141,3 +141,13 @@ Mishra and Santhanam, [ECCC TR26-260](https://eccc.weizmann.ac.il/report/2026/26
 So the 3n + 1 bound here and the FGHK-conditional file are superseded as bounds. What remains specific to this folder:
 - the statement on the pequalnp.com project's own circuit model, importing only Mathlib and the project Defs;
 - our own proof of the Ben-Sasson–Kopparty disperser.
+
+## Power basis and a computable evaluator
+
+[ExplicitDisperser3nEval.lean](ExplicitDisperser3nEval.lean) is the self-contained file above plus about 300 lines. It imports only Mathlib and `PEqualNP.Defs.CircuitLowerBounds`. It has no sorry, `native_decide` or `axiom`, and its axioms are propext, Classical.choice and Quot.sound. sha256 `a7fd76e53e7cea45c2be420e84254cdaf15713bab8ed1722a0b15aa2e6b020ef`.
+- `FamP_disperser`, `FamP_gate_bound`: the same bounds hold for every irreducible p over F₂ with deg p = k(n). The field is F₂[X]/(p), the coordinates are the power basis and the functional is the constant coefficient.
+- `evalBits` is an ordinary computable definition. Its inputs are the coefficients of p and the n input bits, and it uses only polynomial arithmetic on coefficient vectors. `evalBits_eq` proves that it equals the family, and `evalBits_disperser` and `evalBits_gate_bound` restate the two theorems for it. The file evaluates one GF(4) example with `#eval`.
+
+**Finding p.** Shoup's deterministic algorithm (Math. Comp. 54 (1990) 435–447, doi:10.2307/2008704) finds an irreducible polynomial of any given degree over F₂ in time polynomial in that degree. We checked this against the abstract and secondary sources only. The step is not formalised, so the Lean result is explicit given p, which is k(n) = O(n^(3/5)) bits. No running-time bound for `evalBits` is formalised either.
+
+**Prime degree is necessary for this family.** For even k, let L be the subfield of index 2. Suitable block scalars make the function identically 0 on a subspace of dimension about n/2, far above n^(4/5). [subfield.py](subfield.py) finds such scalars for k = 4, 6, 8, 10, including the trinomial x⁶ + x³ + 1. In five of the six cases tested, f is 0 on every point of the subspace (up to 32,768 points each); in the sixth it is 0 on 8 of 20. So explicit trinomials of degree 2·3^l cannot replace a prime-degree p. A subfield of index 3 presumably gives the same, but only index 2 was tested.
