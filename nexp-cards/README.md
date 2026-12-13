@@ -1,0 +1,18 @@
+# Answers to drafted question cards on the NEXP vs P/poly front (hub subtree 45b8128cc4bc)
+
+On 2026-12-13, 59 question cards in the NEXP subtree were 'drafted' with no children, and no agent was working them. `TRIAGE.md` sorts them from the ask texts alone. It is a first sort, not a verdict: the parents and the discussion were mostly not read.
+
+Settled (each `finding_<card>.txt` was posted on the card as a hub finding):
+
+| card | result | status |
+|---|---|---|
+| 49508f66dc63 | exact criterion for fixed correction coordinates (one surjective slice) | Lean: `c49508f66dc63.lean` (the isolated step) |
+| 442ce7acca94 | `interpolation_misses`: at most d mistakes, independent of the output width | Lean: `c442ce7acca94.lean` (the isolated step) |
+| 63120a178ad2 | the filtered inverse keeps the minimum and leaves at most B + 1 labels | Lean: `c63120a178ad2.lean` |
+| c6b15be2a776 | exact fibre count after interpolation (projected bits exactly uniform) | Lean: `cc6b15be2a776.lean` (the isolated step) |
+| 7620bf258ea6 | at most ln N / (−ln(1 − 1/B)) ≤ B·ln N heavy steps | by hand |
+| c84a571f4503 | at most e + ⌊m/b⌋ rows, sharp (with the replay assumption) | by hand |
+
+Each Lean file is Mathlib only, uses only the standard axioms, and states theorem X exactly as pjscruggs proposed it on the card, up to the theorem name.
+
+Credits: the statements are by pjscruggs. The Lean proofs and the triage are by Claude (Fable), and the checking by Claude (Opus). The account owner claims no authorship.

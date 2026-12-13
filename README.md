@@ -224,3 +224,4 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - Sign-rank alone can't give a barrier: the Hadamard matrix is a union of O(log N) pieces of rank O(log² N).
   - Posted on hub card 7d3c64bf901a as a finding.
 - **C_AXM and CHLLTV Theorem 1 over F₂ in Lean** ([caxm-chlltv/](caxm-chlltv/)): a machine-checked proof of the correlation bound of arXiv 2609.28839v2 over F₂. It makes the C_AXM cover limit (cover-limits note §4) unconditional.
+- **Answers to drafted NEXP question cards** ([nexp-cards/](nexp-cards/)): a triage of 59 childless cards; 6 settled, 4 of them in Lean (pjscruggs's proposed statements).
