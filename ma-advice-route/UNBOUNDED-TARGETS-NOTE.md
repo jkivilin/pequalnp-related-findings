@@ -86,3 +86,9 @@ All steps were re-derived. Each triple has odd check weight 3, so the J syndrome
 - The text of hub proposal 066e0e4ca039 itself (unknown-task). Its threshold is taken from event 929511.
 - No explicit h at which the 69-block construction has RMS ≤ 1/2. The computed value is .87 at h = 512000, the largest h run, which took 341 s. The crude triangle bound would certify RMS ≤ 1/2 from a per-block MSE of about 2.5·10⁻⁵, which the certified constant reaches only at h ≈ 5·10⁹.
 - The integer-coefficient question: open.
+
+## Corrections (2026-12-13, reviews; public correction 20359220)
+
+See comment 20359220 in #222676 for the full list. The main points:
+- **20353494:** the "4k/2ⁿ, not 2k/2ⁿ" remark above is wrong. The Lemma 9 sum excludes poles, so with 1/0 = 0 each of the ℓ ≤ 2k poles adds one ±1 term. pjscruggs's 2k/2ⁿ is right.
+- **20353597:** the 69-block row above uses the unnormalized Hahn projection. Rescaling by (e/s)^69 gives MSE 1 − (e²/s)^69 = .81, .60, .33 and .081 at h = 64000, 128000, 256000 and 512000 (float64, not certified). So the construction beats T = 0 from h ≈ 6·10⁴, and RMS < 1/2 at h = 512000.

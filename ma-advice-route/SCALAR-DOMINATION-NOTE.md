@@ -138,3 +138,10 @@ No ETH/SETH premise, and no literature is cited.
 - The B rate optimisation and the C5 scans are float.
 
 Scripts (all passed; `b_rankproduct.py`'s first version did O(b²) exact sums and was killed for slowness, then fixed): `a_counterexample.py` (7 s), `b_rankproduct.py` (19 s), `c_square.py` (1 s), `d_rect.py` (5 s), `e_symmetric.py` (0.5 s).
+
+## Corrections (2026-12-13, reviews; public correction 20359220)
+
+See comment 20359220 in #222676 for the full list. The main points:
+- **The .426 step** is true as stated; it is a remark, not a gap.
+- **The B table** gives upper bounds, not exact values.
+- **"|S∩T| for every H"** is proved, with brute force on 4 values of H.

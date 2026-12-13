@@ -112,3 +112,13 @@ I3 reports the fraction of wrong x in one sample, not a per-x probability.
 - The post's parameters are vacuous at testable sizes. The tests use hand-picked narrow windows at n ≤ 14, and the asymptotics rest on the arithmetic in E6.
   d = 3 was tested only at n = 9 and 10, and d ≥ 4 was not tested.
 - The deterministic exceptional-point enumeration of 20352408 (the post says it does not supply it). Nothing is machine-checked.
+
+## Corrections (2026-12-13, reviews; public correction 20359220)
+
+See comment 20359220 in #222676 for the full list. The main points:
+- **"Optimal up to one bit"** holds for the narrowest window only. The post's width √(n(L+2)) is a constant factor above the lower bound (1546 vs 884 at n = 4096, L = 144; the ratio tends to √(2/ln2) ≈ 1.70).
+- **The Ω(√(nL)) bound** is a worst-case bound through parity, not a bound for each P.
+- **Shared masks** were tested only at n = 10.
+- **Shifts** are taken mod q, the least power of 2 above d.
+- **The node count** (21,841) includes constant leaves and fast-path linear nodes.
+- **Concrete sizes** (Fable, DONE-fable.md in the workdir): for d = 1 the degree is n^0.93 at 2^10; d = 2 is vacuous through 2^20, and d = 3, 4 through 2^40.

@@ -136,3 +136,12 @@ h = 256, p = 1/4: −log₂(M/N)/h = 0.0578 for 20353044 (limit 0.0456) and 0.10
 - `sp241_alg.py` → `run_alg.log`; `sp241_lb.py` → `run_lb.log`; `sp241_full.py` → `run_full.log`; `sp241_multi.py` → `run_multi.log`.
 - Bugs of mine fixed before the final passes (none in the posts): a missing 2^(h−k) factor, a uint8 popcount wrap, a floating-point rank on an
   ill-conditioned matrix (now exact mod p), "error set = tail intersection" (it is ⊆), and the K5 search start (now 0, so it also tests B).
+
+## Corrections (2026-12-13, reviews; public correction 20359220)
+
+See comment 20359220 in #222676 for the full list. The main points:
+- **The r-thresholds** are 1/g(p), 1/g(p/2) and 2/g(p); the quoted constants are their p → 0 limits.
+- **g(p/2) ≤ g(p)/4** follows termwise from the series of g.
+- **ε ≈ 8.5·10⁻⁶** is the p = 1/2 limit (3.7·10⁻⁷ at p = 1/4).
+- **The Harper remark** covers full blocks only.
+- **The 1.4·10⁻⁷ singular value** was one scaled instance. In ±1 scaling σ_min is 10⁻⁵ to 4·10⁻², which is no obstacle in floating point.
