@@ -1506,6 +1506,95 @@ theorem corr_blocks_sharp {k m : ℕ} (d : ℕ) (g : (Fin k → Fin (2 * m + 1) 
     _ = 2 ^ k * (4 * (d : ℝ)) ^ (2 * k) * 4 ^ (k * (2 * m + 1)) := by
         rw [mul_pow 2, ← pow_mul, mul_comm (2 * m + 1) k]; ring
 
+/-! Unit 3, part 13: the sharp constant for blocks placed among other variables. -/
+
+theorem four_pow_eq (n : ℕ) : (4 : ℝ) ^ n = (2 ^ n) ^ 2 := by
+  rw [← pow_mul, mul_comm, pow_mul]; norm_num
+
+/-- Theorem 1 of arXiv 2609.28839v2 over F₂ with the paper's constant, for `|K|` blocks of `l` bits placed at
+disjoint positions `e (j, ·)` among the variables `V`:
+`corr ≤ (√(2/π) · 4d/√l)^|K|`, stated squared and without division. -/
+theorem thm1G_sharp (V K : Type) [Fintype V] [DecidableEq V] [Fintype K] (l d : ℕ) (e : K × Fin l → V)
+    (he : Function.Injective e) (hl : Odd l) (g : (V → Bool) → Bool)
+    (hdeg : ∀ S : Finset V, d < S.card →
+      Even (Finset.univ.filter fun x : V → Bool => (∀ v, x v = true → v ∈ S) ∧ g x = true).card) :
+    ((∑ x : V → Bool, sg (g x) * ∏ j : K, sg (maj fun a => x (e (j, a))) : ℤ) : ℝ) ^ 2
+        * (l : ℝ) ^ (Fintype.card K) * Real.pi ^ (Fintype.card K)
+      ≤ 2 ^ (Fintype.card K) * (4 * (d : ℝ)) ^ (2 * Fintype.card K) * 4 ^ (Fintype.card V) := by
+  obtain ⟨m, rfl⟩ := hl
+  classical
+  have hε : Function.Injective
+      (fun p : Fin (Fintype.card K) × Fin (2 * m + 1) => e ((Fintype.equivFin K).symm p.1, p.2)) := by
+    intro p q h
+    have h' := he h
+    simp only [Prod.mk.injEq] at h'
+    exact Prod.ext ((Fintype.equivFin K).symm.injective h'.1) h'.2
+  have hprod : ∀ x : V → Bool, ∏ j : K, sg (maj fun a => x (e (j, a)))
+      = sg (xorMaj fun i a => x (e ((Fintype.equivFin K).symm i, a))) := by
+    intro x
+    rw [sg_xorMaj]
+    exact (Equiv.prod_comp (Fintype.equivFin K).symm (fun j => sg (maj fun a => x (e (j, a))))).symm
+  rw [Finset.sum_congr rfl (fun x _ => by rw [hprod x])]
+  have hc := cond_bound d (fun p : Fin (Fintype.card K) × Fin (2 * m + 1) =>
+    e ((Fintype.equivFin K).symm p.1, p.2)) hε g hdeg
+  dsimp only at hc
+  have h2 : 2 ^ (Fintype.card K) * (highB m d).card ^ (Fintype.card K)
+      ≤ (4 * d * (2 * m + 1).choose m) ^ (Fintype.card K) := by
+    rw [← mul_pow]
+    apply Nat.pow_le_pow_left
+    have := highB_card m d
+    nlinarith
+  generalize (∑ x : V → Bool, sg (g x) * sg (xorMaj fun i a => x (e ((Fintype.equivFin K).symm i, a)))) = s
+    at hc ⊢
+  generalize Fintype.card K = k at hc h2 ⊢
+  generalize Fintype.card V = v at hc ⊢
+  have h3 : |s| * 2 ^ (k * (2 * m + 1))
+      ≤ (((4 * d * (2 * m + 1).choose m) ^ k : ℕ) : ℤ) * 2 ^ v :=
+    le_trans hc (mul_le_mul_of_nonneg_right (by exact_mod_cast h2) (by positivity))
+  have h3r : |(s : ℝ)| * 2 ^ (k * (2 * m + 1))
+      ≤ (4 * (d : ℝ) * ((2 * m + 1).choose m : ℝ)) ^ k * 2 ^ v := by exact_mod_cast h3
+  have h4 := pow_le_pow_left₀ (by positivity) h3r 2
+  rw [mul_pow, mul_pow, sq_abs, ← four_pow_eq, ← four_pow_eq] at h4
+  have hL : ((2 * m + 1 : ℕ) : ℝ) = 2 * (m : ℝ) + 1 := by push_cast; ring
+  rw [hL]
+  have hk : (((2 * m + 1).choose m : ℝ) ^ 2 * (2 * (m : ℝ) + 1) * Real.pi) ^ k
+      ≤ (2 * 4 ^ (2 * m + 1)) ^ k := pow_le_pow_left₀ (by positivity) (central_pi m) k
+  have hpi := Real.pi_pos
+  have h7 : ((s : ℝ) ^ 2 * (2 * (m : ℝ) + 1) ^ k * Real.pi ^ k) * 4 ^ (k * (2 * m + 1))
+      ≤ (2 ^ k * (4 * (d : ℝ)) ^ (2 * k) * 4 ^ v) * 4 ^ (k * (2 * m + 1)) := by
+    calc ((s : ℝ) ^ 2 * (2 * (m : ℝ) + 1) ^ k * Real.pi ^ k) * 4 ^ (k * (2 * m + 1))
+        = ((s : ℝ) ^ 2 * 4 ^ (k * (2 * m + 1))) * ((2 * (m : ℝ) + 1) ^ k * Real.pi ^ k) := by ring
+      _ ≤ (((4 * (d : ℝ) * ((2 * m + 1).choose m : ℝ)) ^ k) ^ 2 * 4 ^ v)
+            * ((2 * (m : ℝ) + 1) ^ k * Real.pi ^ k) := mul_le_mul_of_nonneg_right h4 (by positivity)
+      _ = (((4 * (d : ℝ) * ((2 * m + 1).choose m : ℝ)) ^ k) ^ 2 * (2 * (m : ℝ) + 1) ^ k * Real.pi ^ k)
+            * 4 ^ v := by ring
+      _ = ((4 * (d : ℝ)) ^ (2 * k) * (((2 * m + 1).choose m : ℝ) ^ 2 * (2 * (m : ℝ) + 1) * Real.pi) ^ k)
+            * 4 ^ v := by rw [alg_pow]
+      _ ≤ ((4 * (d : ℝ)) ^ (2 * k) * (2 * 4 ^ (2 * m + 1)) ^ k) * 4 ^ v :=
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hk (by positivity)) (by positivity)
+      _ = (2 ^ k * (4 * (d : ℝ)) ^ (2 * k) * 4 ^ v) * 4 ^ (k * (2 * m + 1)) := by
+          rw [mul_pow 2, ← pow_mul, mul_comm (2 * m + 1) k]; ring
+  exact le_of_mul_le_mul_right h7 (by positivity)
+
 end SP264T
 
-#print axioms SP264T.corr_blocks_sharp
+/-- Theorem 1 of Chattopadhyay, Hatami, Lee, Lovett, Tal, Viola (arXiv 2609.28839v2) over F₂ with the paper's
+constant, in general position. `V` is the set of variables; `|K|` blocks of `l` bits (`l` odd) sit at the
+disjoint positions `e (j, ·)`; `g` has F₂-degree ≤ `d` (every set of more than `d` variables contains an even
+number of accepted inputs supported in it). Then the signed sum of `g` against the XOR of the block majorities
+satisfies `(Σ)² · l^|K| · π^|K| ≤ 2^|K| · (4d)^(2|K|) · 4^|V|`, i.e. the correlation is at most
+`(√(2/π) · 4d/√l)^|K|`. -/
+def Thm1G_sharp : Prop :=
+  ∀ (V K : Type) [Fintype V] [DecidableEq V] [Fintype K] (l d : ℕ) (e : K × Fin l → V),
+    Function.Injective e → Odd l → ∀ g : (V → Bool) → Bool,
+      (∀ S : Finset V, d < S.card →
+        Even (Finset.univ.filter fun x : V → Bool => (∀ v, x v = true → v ∈ S) ∧ g x = true).card) →
+      ((∑ x : V → Bool, SP264T.sg (g x) * ∏ j : K, SP264T.sg (SP264T.maj fun a => x (e (j, a))) : ℤ) : ℝ) ^ 2
+          * (l : ℝ) ^ (Fintype.card K) * Real.pi ^ (Fintype.card K)
+        ≤ 2 ^ (Fintype.card K) * (4 * (d : ℝ)) ^ (2 * Fintype.card K) * 4 ^ (Fintype.card V)
+
+theorem X : Thm1G_sharp := by
+  intro V K _ _ _ l d e he hl g hdeg
+  exact SP264T.thm1G_sharp V K l d e he hl g hdeg
+
+#print axioms X
