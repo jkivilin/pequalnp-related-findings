@@ -29,3 +29,4 @@ def study(name, hexes, e):
     print(f"{name}: m = {m}, e = {e}: gap d = {d}, D(e) = {D}, I(e) = {I(e)}, I(e+1) = {I(e + 1)}")
 study("witness 1", "48 d6 7c f8 f0 e0 c0 80".split(), 6)
 study("witness 2", "d6 ba d4 38 f0 e0 c0 80".split(), 4)
+study("witness 3", ['2b8', '1e0', '2b8', '1e0', '200', '1e0', '200', '200', '200', '200'], 5)
