@@ -29,8 +29,8 @@ reading tool; **exact** = `bridge.py` (self-contained, passes under fate with
 | item | what it gives | mark |
 |---|---|---|
 | Chen 2018 (arXiv 1805.10698) | N²·poly(d)/log^(ω(1)) N for ℤ-OV (Hopcroft), ℓ2-furthest pair, bichromatic ℓ2-closest pair, ℤ-Max-IP or Weighted Max-IP in polylog d ⇒ NEXP ⊄ THR∘THR; Boolean Max-IP or (1+1/log^(ω(1)))-approximate closest pair ⇒ NEXP ⊄ SYM∘THR; Max-IP in dimension N^ε in N²/log^(ω(1)) N ⇒ NEXP ⊄ THR∘THR | [read] |
-| its transfer step (Theorem 2.5, from Ben-Sasson–Viola and Williams) | SAT for an AND of 3 circuits of a class closed under projections, in 2^n/n^k for all k ⇒ NEXP ⊄ that class; co-nondeterministic algorithms suffice | [read] |
-| its structure lemmas | THR ⊆ DOR∘ETHR (Hansen–Podolskii); THR∘THR ≡ Gap-OR∘THR∘MAJ (deterministic, polynomial); THR∘THR ≡ DOR∘MAJ∘MAJ (randomized) | [read] |
+| its transfer step (Theorem 2.5, from Ben-Sasson–Viola and Williams) | SAT for an AND of 3 circuits of a class efficiently closed under projections (Chen Sec 2.2: this includes negation, literal substitution and fixing inputs), in 2^n/n^k for all k ⇒ NEXP ⊄ that class; co-nondeterministic algorithms suffice | [read] |
+| its structure lemmas | THR ⊆ DOR∘ETHR (Hansen–Podolskii); THR∘THR ≡ Gap-OR∘THR∘MAJ (deterministic, polynomial); THR∘THR ≡ DOR∘MAJ∘MAJ (randomized, top fan-in 2^{O(εn)}, so subexponential size) | [read] |
 | depth 3 in Chen 2018 | only the remark THR∘THR ⊆ MAJ∘MAJ∘MAJ and SAT equivalences for constant depth; no depth-3 lower-bound route | [read] |
 | Chen–Tal–Wang 2026 (ECCC TR26-039) | E^NP needs THR∘THR size n^(2.5−ε), by acceptance estimation for an XOR of two circuits | [abs], project 252 |
 | Williams 2018 (arXiv 1802.09121) | E^NP needs 2^(Ω(n)) terms as a linear combination of ACC∘THR circuits; depth-2 ReLU bounds for NTIME classes | [search] |
@@ -57,7 +57,7 @@ problem; no k-wise geometry appears.
 
 **T2, lifting the top fan-in.**
 - OR of K: K separate Max-IP instances. Free. (proved)
-- **AND of K, K unbounded: first rung where the Max-IP route fails.**
+- **AND of K, K unbounded: first rung where the known expansion to Max-IP is no longer polynomial (whether some other reduction exists is open, L6).**
   Exactly why: the expansion above has s'^K terms, polynomial only for K = O(1).
   The alternative merge, "AND of K disjoint ORs = [sum of all terms = K]" (exact),
   turns the circuit into an exact threshold *of* exact thresholds,
@@ -119,3 +119,9 @@ reads the PDF directly; I had them through a reading tool.
 Not attempted. From the searches: explicit rigidity with an NP oracle is
 stuck at rank 2^((log N)^(1/4−ε)) [search], and I found no E^NP sign-rank result. The wedge
 route looked more concrete, so I spent the time there.
+
+## Review corrections (2026-12-13, 6-hourly review)
+- Card 1's partial result "any algorithm in time O(N^2 * D^O(1)) with no factor K" is withdrawn: brute force already meets it whenever K ≤ D^O(1). The adopted hub card 487d190b7c8f does not contain it.
+- Bit sizes: middle-layer weights can need Θ(s log s) bits, which can exceed D when the bottom fan-in is small. Read "integers of at most D bits" as "at most (log N)^c bits" (or pad D).
+- K = 1: WE with K = 1 is threshold Max-IP between integer and Boolean vectors. Chen's Weighted Max-IP (one shared weight vector) is a special case of it, and it reduces back to Weighted Max-IP after a binary expansion of the normals (dimension D·bits, still polylog).
+- Card 2's barrier clause should speak of the N×N membership matrix of an instance, not of an instance's yes/no pattern.
