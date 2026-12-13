@@ -6,7 +6,7 @@
    - Setting: blocks of l bits (l odd) sit at disjoint positions among the variables, and g has F₂-degree ≤ d.
    - Bound: corr(g, XOR of the k block majorities) ≤ (4d/√l)^k. It is stated squared, to avoid square roots.
    - The proof follows the paper. Majority is versatile; the basis T(A, S); Lemmas 3.5–3.7 are stated in span form, so uniqueness of expansion is never needed. Lemma 3.6 is by strong induction on weight. Then come the count of allowed basis functions, a central-binomial bound, and conditioning on the variables outside the blocks.
-   - The constant is 4, against the paper's √(2/π)·4; a sharper version is planned.
+   - The constant is 4 in this file. `Thm1Sharp_kBlocks.lean` proves the paper's constant √(2/π)·4 on exactly k blocks (`corr_blocks_sharp`, via `central_pi`: C(2m+1, m)²·(2m+1)·π ≤ 2·4^(2m+1), from Mathlib's Wallis product). The general embedded form with the sharp constant is in progress.
 2. **`X`: the C_AXM cover limit, unconditional.**
    - Setting: n groups of 2n blocks of l = 256n² + 1 bits. C_AXM accepts when every group's XOR of block majorities is 1.
    - Bound: every union W of supports of F₂-degree ≤ 2n functions that contains the accepting set satisfies 2^N·(4ⁿ − 2ⁿ + 1) ≤ 2·4ⁿ·|W|, so density(W) > 1/2 − 2^(−n−1).
