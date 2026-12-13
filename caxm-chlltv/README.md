@@ -20,3 +20,18 @@
 **Hub.** Proposals under 68e508f7b504: the density 52963645a051, the cover-from-correlation unit 12983c0a31bd (strengthened in ec24a550784e), the conditional assembly 183285fed3a5, CAXM-CORRELATION 85d380b7de4b, and the unconditional result 5bda4983df90 (strengthened in 17359dbca065).
 
 Check: `lake env lean CaxmTheorem.lean` inside a Mathlib project (pequalnp-proofs/lean).
+
+## Every field: `ChlltvField.lean`
+
+About 1,176 lines, Mathlib only, standard axioms, no sorry or native_decide. Theorem `X` is CHLLTV Theorem 1 over an arbitrary field F, finite or infinite, of any characteristic, with the paper's constant √(2/π)·4.
+- **Hypotheses:** g is Boolean on k blocks of 2m+1 bits, and its 0/1 value in F equals a multilinear polynomial over F with no monomial of degree above d.
+- **Conclusion:** corr(g, XOR of the block majorities) ≤ (√(2/π)·4d/√l)^k.
+
+**Not covered:**
+- The reduction from total degree ≤ d to a multilinear form on the cube. This is standard (x² = x), but not formalized.
+- The embedded "blocks among other variables" form, which exists only over F₂ (above).
+- The paper's extensions: non-Boolean P, complex phases, Parity blocks.
+
+**Differences from the paper's proof:**
+- Isolating h_j uses the identity h_j = P·(1 − 2r) + r, which needs only r² = r. So there is no division by 2 and no case split on the characteristic.
+- The counting uses dimensions, so infinite fields work.
