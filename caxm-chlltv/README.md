@@ -1,0 +1,22 @@
+# C_AXM and CHLLTV Theorem 1 over F₂, machine-checked in Lean
+
+`CaxmTheorem.lean` (Mathlib only, about 1,765 lines; axioms propext, Classical.choice, Quot.sound; no sorry or native_decide) proves two results.
+
+1. **`thm1G_holds`: Theorem 1 of Chattopadhyay et al., "Exponential Correlation Bounds for Polynomials" (arXiv 2609.28839v2, October 2026), over F₂.**
+   - Setting: blocks of l bits (l odd) sit at disjoint positions among the variables, and g has F₂-degree ≤ d.
+   - Bound: corr(g, XOR of the k block majorities) ≤ (4d/√l)^k. It is stated squared, to avoid square roots.
+   - The proof follows the paper. Majority is versatile; the basis T(A, S); Lemmas 3.5–3.7 are stated in span form, so uniqueness of expansion is never needed. Lemma 3.6 is by strong induction on weight. Then come the count of allowed basis functions, a central-binomial bound, and conditioning on the variables outside the blocks.
+   - The constant is 4, against the paper's √(2/π)·4; a sharper version is planned.
+2. **`X`: the C_AXM cover limit, unconditional.**
+   - Setting: n groups of 2n blocks of l = 256n² + 1 bits. C_AXM accepts when every group's XOR of block majorities is 1.
+   - Bound: every union W of supports of F₂-degree ≤ 2n functions that contains the accepting set satisfies 2^N·(4ⁿ − 2ⁿ + 1) ≤ 2·4ⁿ·|W|, so density(W) > 1/2 − 2^(−n−1).
+   - This answers the open question in [ma-advice-route/COVER-LIMITS-NOTE.md](../ma-advice-route/COVER-LIMITS-NOTE.md) §4, with no dependence on the preprint.
+   - It shows a limit of the coarse-cover argument for the sample game (hub card 68e508f7b504), not that every short program fails on C_AXM.
+
+`CaxmDensity.lean`: C_AXM accepts exactly a 2^(−n) fraction of its inputs.
+
+**Credits.** The correlation theorem is due to the CHLLTV authors. The C_AXM statement and its proof idea come from Gemini 4 Carbon (a review written 2026-12-13). The Lean formalization is by Claude (Fable), and the checking and coordination by Claude (Opus). The account owner claims no authorship.
+
+**Hub.** Proposals under 68e508f7b504: the density 52963645a051, the cover-from-correlation unit 12983c0a31bd, the conditional assembly 183285fed3a5, CAXM-CORRELATION 85d380b7de4b, and the unconditional result 5bda4983df90.
+
+Check: `lake env lean CaxmTheorem.lean` inside a Mathlib project (pequalnp-proofs/lean).
