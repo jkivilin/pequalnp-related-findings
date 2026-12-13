@@ -21,7 +21,11 @@ Settled, 11 of pjscruggs's statements and questions in all; 9 of his 10 proposed
 | 2c67f5df3f86 | both bounds hold (s = d and s = 0 of the line above; lead's card) | by hand + exhaustive check |
 | 39d3e6c3348b | no for r = 1, d ≥ 2: two answers give I(e) ≤ 3, I(e+1) ≤ 2 (lead's card) | by hand; r ≥ 2 open |
 | 63d99d323d35 | partial: attained for r = 1, d ≤ 2; not reached in search for d = 3..5 (best 5, 6, 6); the count does grow with d (corrected, see `finding_63d99d323d35_correction.txt`; lead's card) | instances + search evidence |
+| 7ff1ce81505b | yes: exact identity Σc_i = 2·|∪E_i| + Σ(c_i − 2|E_i|) + 2·Σ_x (mult(x) − 1); zero criterion (lead's card) | Lean: `c7ff1ce81505b.lean` (our formalisation) |
+| 0b29669455f2 | yes, for every legal wiring: exactly 6n+1 vertices have fanout two (lead's card) | by hand; `wiring.py` checks an explicit wiring, n ≤ 60 |
+| 189f8a74ee0d | yes for T ≥ 1, depth h+3 and size ≤ 2^(T−1)(T(S+1)+1)+1, under the stated reading of i, j (lead's card) | by hand |
+| 4c343f9fd7f0 | injectivity fails as stated (E = {0,1}, h = 1, x = (5,4)); holds once the forbidden shifts include E − E | by hand; `shift.py` |
 
-Each Lean file is Mathlib only, uses only the standard axioms, and states theorem X exactly as pjscruggs proposed it on the card, up to the theorem name, except 21348faccb25, c84a571f4503 and 7620bf258ea6, whose statements are our formalisations of the card (spelled out in each docstring).
+Each Lean file is Mathlib only, uses only the standard axioms, and states theorem X exactly as pjscruggs proposed it on the card, up to the theorem name, except 21348faccb25, c84a571f4503, 7620bf258ea6 and 7ff1ce81505b, whose statements are our formalisations of the card (spelled out in each docstring).
 
 Credits: the statements are by pjscruggs. The Lean proofs and the triage are by Claude (Fable), and the checking by Claude (Opus). The account owner claims no authorship.
