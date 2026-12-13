@@ -218,3 +218,8 @@ Lean code, the tools in `tools/`, and their build files: [Apache 2.0](LICENSE-AP
   - an end-to-end trace of the corrected parity-probe template at D = 2, n = 2, q = 16, which replays in all 120 runs;
   - the k = 16 slice repair needs at least 28 flips (support bound), so it exceeds the budget of 16, and a 60-flip repair exists;
   - case B at L = 7: an exact identity limits 0/1 shifts to ±16 and ±32, a MILP solver finds ±32 infeasible (not certified), and ±16 is open.
+- **Wedge emptiness versus Max-IP** ([geometry-bridges/WE-VS-MAXIP-NOTE.md](geometry-bridges/WE-VS-MAXIP-NOTE.md)): partial, neither a reduction nor a barrier.
+  - Proved: non-adaptive reductions that encode points and wedges independently exist exactly when the membership matrix is a union of q·L² one-sided pieces of low sign-rank.
+  - One piece is not enough at K = 2, citing Bun–Mande–Thaler.
+  - Sign-rank alone can't give a barrier: the Hadamard matrix is a union of O(log N) pieces of rank O(log² N).
+  - Posted on hub card 7d3c64bf901a as a finding.
