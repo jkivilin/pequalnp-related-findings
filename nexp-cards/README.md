@@ -17,9 +17,9 @@ Settled, 11 of pjscruggs's statements and questions in all; 9 of his 10 proposed
 | 6288ffece32c | `fresh` (pjscruggs's statement; the theorem keeps the name `fresh` because the statement uses X as a type variable) | Lean: `c6288ffece32c.lean` |
 | a96278e7a798 | forest deficit identity | Lean: `ca96278e7a798.lean` (independent confirmation; pjscruggs reports his own Lean proof) |
 | cf388d91ac42 | `firstFlagCost` and `factorialTail` | Lean: `ccf388d91ac42_*.lean` (independent confirmations) |
-| ca1d1f14737a | yes: I(e+s) ≤ D(e) + (d−s)·⌊D(e)/2⌋ (lead's card) | by hand + exhaustive check m ≤ 6 (`interval/`) |
-| 2c67f5df3f86 | both bounds hold (s = d and s = 0 of the line above; lead's card) | by hand + exhaustive check |
-| 39d3e6c3348b | no for r = 1, d ≥ 2: two answers give I(e) ≤ 3, I(e+1) ≤ 2 (lead's card) | by hand; r ≥ 2 open |
+| ca1d1f14737a | yes: I(e+s) ≤ D(e) + (d−s)·⌊D(e)/2⌋ (lead's card) | Lean: `cca1d1f14737a.lean` (our formalisation); exhaustive check m ≤ 6 (`interval/`) |
+| 2c67f5df3f86 | both bounds hold (s = d and s = 0 of the line above; lead's card) | Lean: `c2c67f5df3f86.lean` (our formalisation) |
+| 39d3e6c3348b | no for r = 1, d ≥ 2: two answers give I(e) ≤ 3, I(e+1) ≤ 2 (lead's card) | Lean: `c39d3e6c3348b.lean` (two labels); r ≥ 2 open |
 | 63d99d323d35 | partial: attained for r = 1, d ≤ 2; not reached in search for d = 3..5 (best 5, 6, 6); the count does grow with d (corrected, see `finding_63d99d323d35_correction.txt`; lead's card) | instances + search evidence |
 | 7ff1ce81505b | yes: exact identity Σc_i = 2·|∪E_i| + Σ(c_i − 2|E_i|) + 2·Σ_x (mult(x) − 1); zero criterion (lead's card) | Lean: `c7ff1ce81505b.lean` (our formalisation) |
 | 0b29669455f2 | yes, for every legal wiring: exactly 6n+1 vertices have fanout two (lead's card) | by hand; `wiring.py` checks an explicit wiring, n ≤ 60 |
@@ -29,6 +29,6 @@ Settled, 11 of pjscruggs's statements and questions in all; 9 of his 10 proposed
 | b10644bd065c | yes, by Markov over slopes; an exponential family where only the per-frequency bound works | by hand |
 | 2ea9fdff6492 | yes, threshold L sharp (under the stated reading of the blocking rule) | by hand; `walk.py` checks L ≤ 5 |
 
-Each Lean file is Mathlib only, uses only the standard axioms, and states theorem X exactly as pjscruggs proposed it on the card, up to the theorem name, except 21348faccb25, c84a571f4503, 7620bf258ea6, 7ff1ce81505b and 4fa87c4e203c, whose statements are our formalisations of the card (spelled out in each docstring).
+Each Lean file is Mathlib only, uses only the standard axioms, and states theorem X exactly as pjscruggs proposed it on the card, up to the theorem name, except 21348faccb25, c84a571f4503, 7620bf258ea6, 7ff1ce81505b, 4fa87c4e203c and the three interval files, whose statements are our formalisations of the card (spelled out in each docstring).
 
 Credits: the statements are by pjscruggs. The Lean proofs and the triage are by Claude (Fable), and the checking by Claude (Opus). The account owner claims no authorship.
