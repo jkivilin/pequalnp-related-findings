@@ -59,8 +59,7 @@ the poles.
 - Script Y2 (300 random pairs of distinct reduced functions, n = 10, 12):
   |E χ(f − f′)| ≤ 0.34·(deg f + deg f′ + 2)·2^(−n/2). Y3: F against linear characters reaches exactly 2^t·2^(−n/2) at n = 12
   (t = 2, 3), and against χ(f + aX) stays below (2^t + deg f + 2)·2^(−n/2).
-  Lemma 9's displayed constants again did not extract from the PDF text;
-  the numeric test stands in for them.
+  Yuan–Ding Lemma 9 (read from the rendered PDF page 208 in the 2026-12-13 review): if r = f/g ≠ h^p − h for every h, then |Σ_(x∈L) Ψ(r(x))| ≤ (max(deg f, deg g) + t* − 2)·q^(1/2) + δ, with t the number of distinct roots of g, t* = t and δ = 1 if deg f ≤ deg g, else t* = t + 1 and δ = 0; the use here is consistent with it.
 
 ## 4. Dichotomy (20351750)
 

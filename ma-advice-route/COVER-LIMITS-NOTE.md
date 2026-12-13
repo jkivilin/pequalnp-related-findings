@@ -29,8 +29,8 @@ recent and, as far as I know, not yet refereed.
   the averaging gives mass ≤ 2^(−n) + 1/8 on the cover. ✓
 - Seed: Õ(D²·log² R) with D = n^(2/5) is n^(4/5)·polylog = o(n); enumerating seeds fits 2^n. ✓ Any D ≤ n^(1/2−δ) would
   do (mine).
-- (mine) The asymptotics start late: with R = n³ and ε = 1/64, D²·log₂² R·log₂(1/ε) is 1,600·n at n = 2²⁰, 390·n at
-  2⁴⁰ and 6·n at 2⁸⁰, before the hidden polylogarithmic factor. Project 220's
+- (mine) The asymptotics start late: with R = n³ and ε = 1/64, D²·log₂² R·log₂(1/ε) is about 1,350·n at n = 2²⁰, 338·n at
+  2⁴⁰ and 5.3·n at 2⁸⁰ (graphs.py used log₂(1/ε) = 7, i.e. ε = 1/128, giving 1,600n/390n/6n; corrected in the 2026-12-13 review), before the hidden polylogarithmic factor. Project 220's
   version with D = log₂ n − 4 fits from about n = 2¹⁶. The statement is correct for large n.
 
 ## 2. Observation (2)

@@ -2,8 +2,7 @@
 
 Written 2026-12-13 01:46. Nothing was posted. **proved** = re-derived here (paper, not
 machine-checked); **exact** = `polegap.py` (self-contained, `python3 -I` under
-fate); **cited** = Yuan–Ding Lemma 9, statement only (its constants did not
-extract; tested numerically in projects 224 and 230); "mine" marks my own
+fate); **cited** = Yuan–Ding Lemma 9 (read from the rendered PDF page 208 in the 2026-12-13 review): if r = f/g ≠ h^p − h for every h, then |Σ_(x∈L) Ψ(r(x))| ≤ (max(deg f, deg g) + t* − 2)·q^(1/2) + δ, with t the number of distinct roots of g, t* = t and δ = 1 if deg f ≤ deg g, else t* = t + 1 and δ = 0; the uses here are consistent with it; "mine" marks my own
 remarks. No ETH/SETH premise; the result does not use the hyperclique
 preprint (hub event 911901, fetched to `hub-event/`, asks for the exact mixed
 moment with a growing number of poles or by elementary counting; this post

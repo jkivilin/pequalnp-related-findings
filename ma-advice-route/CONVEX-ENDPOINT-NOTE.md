@@ -63,7 +63,7 @@ g(k) = E φ(Bin(k, 1/2)), Ψ_φ(X) = Σ g(p+q)·Δ^X_pq on thresholds 0 ≤ p, q
   bound tends to 1 from below: the uncovered part of the layer is only
   about a fraction 2/log₂ n. This is a failure to cover, not a small density.
 - For comparison, the same formula at n = 64, 1024, 4096 (s = ⌊n/log₂ n⌋, n/log₂ n not an integer)
-  gives 2^(+7.6), 2^(+7.7), 2^(+7.8): no obstruction, because s·log₂ n < n leaves slack 2^(2(n − s·log₂ n)).
+  gives 2^(+7.5), 2^(+7.7), 2^(+7.8): no obstruction, because s·log₂ n < n leaves slack 2^(2(n − s·log₂ n)).
 
 ## 3. What "depends on rounding" means
 

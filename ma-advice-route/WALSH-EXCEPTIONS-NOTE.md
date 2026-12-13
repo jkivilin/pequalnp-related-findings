@@ -64,7 +64,7 @@ machine-checked); **exact** = `walsh.py`, `block.py` (each self-contained,
   row. The known rigidity lower bound (from memory, Kashin–Razborov: ≥ 4^n/(4·rank) changes) asks
   only for n^c/4 changes per row at rank 2^n/n^c, so it does not forbid this. The one
   explicit splitting I know in that regime, H − 2^(n/2)·I of rank 2^(n−1) (from memory), gains only
-  a factor 2. So: no construction, no obstruction.
+  a factor 2. So: no construction, no obstruction. Prior art (added in the 2026-12-13 review, from memory): this is essentially the Alman–Williams non-rigidity construction for the Walsh–Hadamard matrix (STOC 2017, "Probabilistic rank and matrix rigidity"), a middle-layer polynomial plus near-pair corrections, giving rank 2^(n(1 − Θ(ε²/log(1/ε)))) with 2^(εn) changes per row; at s = log² n it gives no saving either.
 - Easy remarks: the cheaper of the two lists can be used for the
   neighbour enumeration, so the second term is min(|A|, |B|)·C(n, ≤ 2r); and direct pairing costs |A|·|B|,
   which wins when the two savings add up to more than n.

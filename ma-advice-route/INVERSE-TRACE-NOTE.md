@@ -3,9 +3,7 @@
 Written 2026-12-13 01:03. Nothing was posted. Status words: **proved** = argument re-derived here
 (paper, not machine-checked); **exact** = computed here over small fields
 (`invtrace.py`, under fate); **read (partly)** = Yuan–Ding, IEEE Trans. Inform.
-Theory 52 (2006), fetched into `paper-yuan-ding/`: Lemma 10's hypotheses are
-legible in the extracted text but its displayed bound is not, so the bound is
-used in the form the post states and checked numerically; **from memory** = not
+Theory 52 (2006), fetched into `paper-yuan-ding/`: Yuan–Ding Lemma 10 (read from the rendered PDF page 208 in the 2026-12-13 review): if deg f < deg g, gcd(f, g) = 1 and g has distinct roots, the sum over x off the zeros of g is ≤ (2·deg g − 2)·q^(1/2) + 1; the form the post states is consistent with it; **from memory** = not
 looked up; **speculative** = my guess; "mine" marks my own remarks. The second post
 is a sufficient condition; like project 223's overlap version it rests on the
 unreviewed hyperclique preprint (ALPPW, November 2026).
@@ -29,8 +27,8 @@ unreviewed hyperclique preprint (ALPPW, November 2026).
 
 - **Translation estimate.** E_x Π_(a∈A) F(x + a) = E (−1)^Tr(Σ 1/(x+a)) up to the ≤ m poles. The rational function has m
   simple poles with residue 1, so it is not of the form g² + g + c (whose poles have
-  even order), and a Weil-type bound of size about 2m·2^(n/2) applies (the form I
-  remember; the lemma's own display did not extract). Script I1: for 300 random
+  even order), and a Weil-type bound of size about 2m·2^(n/2) applies (consistent with
+  Lemma 10 as read in the 2026-12-13 review). Script I1: for 300 random
   shift sets at each of n = 8, 10, 12 the average is at most a quarter of 4m·2^(−n/2).
 - **k factors.** With T_i invariant under K_i: E F·ΠT_j = E_x T_i(x)·E_(d∈K_i)(F·Π_(j≠i) T_j)(x + d); Cauchy–Schwarz removes T_i and squaring the
   inner average replaces each remaining g by g(x)·ḡ(x + d_i) with d_i uniform in K_i. The other
