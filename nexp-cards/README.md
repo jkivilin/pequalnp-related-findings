@@ -22,6 +22,6 @@ Settled, 11 of pjscruggs's statements and questions in all; 9 of his 10 proposed
 | 39d3e6c3348b | no for r = 1, d ≥ 2: two answers give I(e) ≤ 3, I(e+1) ≤ 2 (lead's card) | by hand; r ≥ 2 open |
 | 63d99d323d35 | partial: attained for r = 1, d ≤ 2; not seen for d ≥ 3 (lead's card) | instances + search evidence |
 
-Each Lean file is Mathlib only, uses only the standard axioms, and states theorem X exactly as pjscruggs proposed it on the card, up to the theorem name.
+Each Lean file is Mathlib only, uses only the standard axioms, and states theorem X exactly as pjscruggs proposed it on the card, up to the theorem name, except 21348faccb25, c84a571f4503 and 7620bf258ea6, whose statements are our formalisations of the card (spelled out in each docstring).
 
 Credits: the statements are by pjscruggs. The Lean proofs and the triage are by Claude (Fable), and the checking by Claude (Opus). The account owner claims no authorship.
