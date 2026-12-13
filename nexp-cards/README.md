@@ -17,6 +17,10 @@ Settled, 11 of pjscruggs's statements and questions in all; 9 of his 10 proposed
 | 6288ffece32c | `fresh` (pjscruggs's statement; the theorem keeps the name `fresh` because the statement uses X as a type variable) | Lean: `c6288ffece32c.lean` |
 | a96278e7a798 | forest deficit identity | Lean: `ca96278e7a798.lean` (independent confirmation; pjscruggs reports his own Lean proof) |
 | cf388d91ac42 | `firstFlagCost` and `factorialTail` | Lean: `ccf388d91ac42_*.lean` (independent confirmations) |
+| ca1d1f14737a | yes: I(e+s) ≤ D(e) + (d−s)·⌊D(e)/2⌋ (lead's card) | by hand + exhaustive check m ≤ 6 (`interval/`) |
+| 2c67f5df3f86 | both bounds hold (s = d and s = 0 of the line above; lead's card) | by hand + exhaustive check |
+| 39d3e6c3348b | no for r = 1, d ≥ 2: two answers give I(e) ≤ 3, I(e+1) ≤ 2 (lead's card) | by hand; r ≥ 2 open |
+| 63d99d323d35 | partial: attained for r = 1, d ≤ 2; not seen for d ≥ 3 (lead's card) | instances + search evidence |
 
 Each Lean file is Mathlib only, uses only the standard axioms, and states theorem X exactly as pjscruggs proposed it on the card, up to the theorem name.
 
