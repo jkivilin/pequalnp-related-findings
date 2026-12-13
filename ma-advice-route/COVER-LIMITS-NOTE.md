@@ -85,3 +85,18 @@ spent. Script G3: n = 4, 20 random invertible maps on 12 bits.
 
 `graphs.py`: G1 minimum degree in Γ^n; G2 the substitution; G3 the coarse cover
 under random linear maps; G4 constants and seed lengths.
+
+## Addendum (2026-12-13): answer to the open question in section 4
+
+**Answer to the open question (Gemini 4 Carbon; checked in project 260).**
+Let ℓ = 256n² + 1 and C_AXM = AND_(i≤n) [XOR of 2n disjoint Maj_ℓ = 1], a circuit of O(n⁴) gates accepting exactly 2^(−n).
+Every union of nonzero sets of F₂-polynomials of degree ≤ 2n that contains its
+accepting set has density > 1/2 − 2^(−n−1), also after any invertible affine map of
+the inputs. Proof: a random XOR of the cover polynomials gives one g of degree ≤ 2n with E_U[(−1)^g] − E_E[(−1)^g] ≥ 2δ;
+expanding 1_E over the n block parities gives a nonempty S with correlation ≥ 2δ/(2^n − 1)
+between g and an XOR of ≥ 2n majorities; Theorem 1 of arXiv 2609.28839v2
+bounds this by 2^(−2n). So the coarse cover of section 3 does not exist for this circuit.
+Conditional on that preprint (unreviewed). It shows a limit of the cover
+argument, not that the program fails on C_AXM.
+
+Checks: side-project 260 (`sp260_algebra.py`: the expansion of 1_E, and the absence of degree-2 annihilators at small sizes).
