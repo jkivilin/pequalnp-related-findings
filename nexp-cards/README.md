@@ -11,7 +11,7 @@ Settled (each `finding_<card>.txt` was posted on the card as a hub finding):
 | 63120a178ad2 | the filtered inverse keeps the minimum and leaves at most B + 1 labels | Lean: `c63120a178ad2.lean` |
 | c6b15be2a776 | exact fibre count after interpolation (projected bits exactly uniform) | Lean: `cc6b15be2a776.lean` (the isolated step) |
 | 7620bf258ea6 | at most ln N / (−ln(1 − 1/B)) ≤ B·ln N heavy steps | by hand |
-| c84a571f4503 | at most e + ⌊m/b⌋ rows, sharp (with the replay assumption) | by hand |
+| c84a571f4503 | at most e + ⌊m/b⌋ rows, sharp (with the same-answers assumption) | by hand |
 
 Each Lean file is Mathlib only, uses only the standard axioms, and states theorem X exactly as pjscruggs proposed it on the card, up to the theorem name.
 
