@@ -77,3 +77,15 @@ Planted table: 64 ones among the 128 row addresses.
   bound 39; for m = 6, 7 it found nothing useful in 80 s.
 - So **28 ≤ minimum ≤ 60**; the exact value is open. The question asked,
   whether it is ≤ 16, is settled: no.
+
+## Addendum (2026-12-13 15:57): the last runs for (b)
+
+- `caseb_reach_min.py`, 420 s per shift: +16 and −16 both hit the time limit.
+- `caseb_reach.py`, 1500 s, shift +16: time limit, no table found and no
+  infeasibility verdict.
+- **Final state of (b):** ±48, ±64 impossible (proved); ±32 infeasible
+  (solver); **±16 undecided**. HiGHS on the full 9122-variable model does
+  not settle it within 25 minutes. Deciding it needs either a
+  hand-built table or a certificate of a new kind (an identity like the
+  one above only excludes shifts through a count bound, and ±16 passes
+  that bound).
