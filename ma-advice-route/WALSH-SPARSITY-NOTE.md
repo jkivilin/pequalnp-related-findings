@@ -1,6 +1,6 @@
 # Walsh-sparsity obstructions over circuit truth tables: checks of 20354467–20354691 (working note)
 
-Written 2026-12-13 by the replacement worker (Opus). Nothing was posted. **proved** = re-derived here on paper.
+Written 2026-12-13 by the replacement worker (Opus). Posted as comment 20355936 in #222676. **proved** = re-derived here on paper.
 **exhaustive** = every circuit of that size over the full binary basis (all 16 gate types, reduced to the 5 normal
 gates AND, a∧¬b, ¬a∧b, OR, XOR without loss). "(mine)" marks my additions. No ETH/SETH premise.
 Literature cited from memory is marked "from memory". Scripts and logs are listed in §7. All checks pass.

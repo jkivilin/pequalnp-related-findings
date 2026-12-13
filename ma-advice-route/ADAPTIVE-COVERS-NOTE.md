@@ -1,6 +1,6 @@
 # Adaptive covers and upper-triangular scalar domination: checks of 20354591, 20354766, 20354785 (working note)
 
-Written 2026-12-13. Nothing was posted. Scope: pjscruggs 20354591, 20354766, 20354785 (brief items 1–12); 247's DONE.md is used only for the comparison. No ETH/SETH premise. "(mine)" marks my additions; "from memory" marks cited facts.
+Written 2026-12-13. Posted as comment 20355699 in #222676. Scope: pjscruggs 20354591, 20354766, 20354785 (brief items 1–12); 247's DONE.md is used only for the comparison. No ETH/SETH premise. "(mine)" marks my additions; "from memory" marks cited facts.
 Scripts (self-contained, run as `python3 -I` under fate, all passed; outputs in `*.out`): `a_tri3.py` (591, exact), `b_flags.py` (785, exact), `c_brute.py` (785, embedded C enumeration, m ≤ 8), `d_theorem.py`, `d_theorem_big.py`, `d_check_unreduced.py` (766, toy LPs, float), `e_sim.py` (591 item 7 and tree DP, float), `f_extra.py` (785 extras). Every inequality was decided with integers, exact rationals or rigorous rational intervals for 2^x (atanh series for ln 2, Taylor with remainder).
 
 ## Verdicts

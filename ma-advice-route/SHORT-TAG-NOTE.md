@@ -1,6 +1,6 @@
-# The t = 1 short-tag theorem is equivalent to NEXP ⊄ P/poly, with a black-box barrier (working note on 20336575)
+# The t = 1 short-tag theorem (general form) is equivalent to NEXP ⊄ P/poly, with a black-box barrier for robustly sound pairs (working note on 20336575)
 
-Written 2026-12-13 by an Opus worker standing in for Fable. Nothing was posted. Status words as in note131:
+Written 2026-12-13 by an Opus worker standing in for Fable. Posted as comment 20358411 in #222676. Status words as in note131:
 **proved** = argument given here; **exact** = script; **paper** = cited result (from memory unless marked "checked");
 **unsure** = not settled. The construction, the padded verifier and the diagonal are pjscruggs's (20336336, 20336575).
 
@@ -78,7 +78,7 @@ prefixes exist, and the dead fraction is ≥ 1 − 2^(m+2r−p).
   - In the black-box model, exploiting a dead length-1 prefix costs ≥ m − log₂T − 2n² − 4 tag bits, and
     ≤ 3(m+2r) + O(n) bits (note131's hash cell, which is black-box). The lower bound realizes note131's "unsure"
     lower-bound item (1.4a) with a dead fraction near 1 instead of one dead prefix. ST_1 must cover verifiers
-    with m, r ≥ n⁴, so a black-box ST_1 with n³-bit tags is false.
+    with m, r ≥ n⁴, so no robustly sound black-box pair family with n³-bit tags works for all such verifiers.
   - The adversary defeats the pair of Theorem 2. It puts every generator output into one row's zero set, and
     that row is not a small circuit. **The missing ingredient is the fact that rows are polynomial-size circuits,
     used non-black-box (Nisan–Wigderson reconstruction), against a certified hard function.** By Theorem 2 that
@@ -89,7 +89,7 @@ prefixes exist, and the dead fraction is ≥ 1 − 2^(m+2r−p).
   Pairs that are only *ordinarily* sound can single out the perfect row and need the relativized diagonal instead
   (note131 1.6, Heller's BPP = NEXP oracle, **paper**, from memory). Not done here.
 - **exact** (`scripts/blackbox_t1.py`, 40 random instances; m = r = 6, 6-bit pad, 262144 prefixes; 40 robustly
-  sound tags: 8 generator lists of 12 tapes, 16 hash cells, 16 census pairs with k = 2). Before: 0 live prefixes,
+  sound tags: 8 random lists of 12 tapes (the toy illustrates the adversary; its parameters are outside the hypotheses of Theorem 3), 16 hash cells, 16 census pairs with k = 2). Before: 0 live prefixes,
   all 40 tags active. The adversary made 38–40 fixes. A from-scratch audit passed on every final instance: zero
   sets ≤ 20 ≤ 21 = 2^r/3, 4 missed rows, 32–34 live of 12288 legal prefixes (dead fraction ≥ 0.997), no tag active,
   Y ⇔ X for every tag on all 64 one-perfect-row instances. Contrast: with rows restricted to codimension-2 affine

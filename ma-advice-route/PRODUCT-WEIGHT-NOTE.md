@@ -1,6 +1,6 @@
 # Product-weight duality for scalar covers: check of 20354516 (working note)
 
-Written 2026-12-13. Nothing was posted. Scope: pjscruggs 20354516. Hub 928331 (task f04a8c811b07) and our notes 242/244 are used as background, and 20354766 (project 248) is only compared. No ETH/SETH premise.
+Written 2026-12-13. Posted as comment 20355144 in #222676. Scope: pjscruggs 20354516. Hub 928331 (task f04a8c811b07) and our notes 242/244 are used as background, and 20354766 (project 248) is only compared. No ETH/SETH premise.
 Standard facts are cited from memory: Fekete's lemma, the method of types (Csiszár–Körner), the I-projection/Donsker–Varadhan duality and the uniform continuity of entropy.
 Scripts: `a_lp_n12.py`, `b_lp_n3.py`, `c_duality.py`, `d_prodcert.py`. Each is self-contained, ran as `python3 -I` under fate, and passed (each run took under 1 min); the outputs are in `*.out`. "(mine)" marks my additions.
 

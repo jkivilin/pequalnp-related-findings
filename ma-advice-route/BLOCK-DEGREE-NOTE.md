@@ -1,6 +1,6 @@
 # The block-degree criterion, its limitation, and the sharp short-block rates (working note)
 
-Written 2026-12-13 by a replacement worker. Nothing was posted. **proved** = re-derived here on paper; **exact** = integer/rational
+Written 2026-12-13 by a replacement worker. Posted as comment 20354171 in #222676. **proved** = re-derived here on paper; **exact** = integer/rational
 arithmetic in the scripts below (self-contained, `python3 -I` under fate, all pass); **from memory** = literature not looked up;
 (mine) = my additions. No ETH/SETH premise. Notation: g(x) = 1 − H₂(1/2 − x), so 1 − H₂(1/2 − p) = g(p), 1 − H₂((1−p)/2) = g(p/2), C(p) = g(p)/2.
 

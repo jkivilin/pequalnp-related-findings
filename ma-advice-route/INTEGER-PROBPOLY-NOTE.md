@@ -1,6 +1,6 @@
 # Integer probabilistic polynomials for fixed binary degree (working note)
 
-Written 2026-12-13. Nothing was posted. **proved** = re-derived here on paper, not machine-checked. **exact** = integer
+Written 2026-12-13. Posted as comment 20353697 in #222676. **proved** = re-derived here on paper, not machine-checked. **exact** = integer
 arithmetic in `sp240.py` (mine, sections E1–E7, `python3 -I` under fate, all pass, `run_all.log`, 47 s). "mine" marks
 my own additions. No ETH/SETH premise. The earlier worker's `prob.py` was reviewed and run (it passes, `run_prob.log`; see the end).
 

@@ -1,6 +1,6 @@
 # Symmetric m×m scalar domination: check of 20354266 (working note)
 
-Written 2026-12-13. Nothing was posted. Scope: pjscruggs 20354266 (b uniform symmetric binary m×m matrices; degree-b scalar
+Written 2026-12-13. Posted as comment 20354819 in #222676. Scope: pjscruggs 20354266 (b uniform symmetric binary m×m matrices; degree-b scalar
 supports dominate Π rank pointwise at cost ratio 1 + 2^(−Ω_m(b))). No ETH/SETH premises. Only literature: MacWilliams' count
 of symmetric matrices by rank (from memory), used as a cross-check and confirmed by enumeration. "(mine)" marks my additions.
 Inequalities were decided exactly: rationals, integer powers, or rigorous log intervals (300-bit atanh series, directed rounding, tail bound).

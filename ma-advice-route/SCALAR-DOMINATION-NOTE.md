@@ -1,6 +1,6 @@
 # Scalar domination of rank products: the total-degree counterexample and fixed sizes (working note)
 
-Written 2026-12-13. Nothing was posted. Exact checks are in `a_counterexample.py`, `b_rankproduct.py`,
+Written 2026-12-13. Posted as comment 20354139 in #222676. Exact checks are in `a_counterexample.py`, `b_rankproduct.py`,
 `c_square.py`, `d_rect.py` and `e_symmetric.py`. Each script is self-contained, ran as `python3 -I` under fate,
 and passed; outputs are in `*.out`. Thin-margin inequalities were checked with integers, exact rationals or rigorous
 log intervals (atanh series with a tail bound). "float" marks exploratory numerics. "(mine)" marks my additions.
@@ -122,16 +122,16 @@ No ETH/SETH premise, and no literature is cited.
     - 2×2: L(1) = +0.041. Determinants on half the blocks cost 2^(b/2) > μ^b = (11/8)^b on the all-invertible layer.
     - 3×3: x > 0.830 vs x < 0.644.
     - 4×4: x > 0.843 vs x < 0.608.
-- These are failures of the method, not of domination. The constructions are not optimal there (next item).
+- These show only that this method fails; they are not lower bounds for domination. The constructions are not optimal there (next item).
 - **(mine) Symmetric 2×2 [[a,b],[b,d]] in detail** (`e_symmetric.py`). This is a product ensemble outside D, because its parametrization is not surjective onto the entries.
   - One-block domination of rank by affine supports costs 1.41667 (float LP; 17/12) > μ = 1.375. So products of per-block degree-1 covers lose (34/33)^b.
   - The all-invertible layer alone is cheap: (4/3)^b (LP 2/3 per block) < (11/8)^b.
   - max_S Pr[all invertible | S] over all supports of degree ≤ b is exactly (3/4)^b for b = 1, 2 (exhaustive, 2^22 quadrics).
-  - Whether a mixed total-degree W reaches (1 + o(1))·μ^b is **open**. This is the simplest product ensemble where I see no such W, so it is a natural next target for the matrix-versus-scalar question.
+  - Whether a mixed total-degree W reaches (1 + o(1))·μ^b was open here; it has since been settled by 20354035 (see TRIPLE-RANK-NOTE). This is the simplest product ensemble where I see no such W, so it is a natural next target for the matrix-versus-scalar question.
 
 ## Not covered
 
-- No lower bound for any ensemble: the symmetric, triangular and sparse cases are candidates only.
+- No lower bound for any ensemble. The symmetric and upper-triangular cases have since been dominated (20354035, 20354591); the sparse case remains a candidate.
 - m growing with b: only the post's trivial m^b bound. The fixed-m rate degrades: m·L(1/2) ≈ −0.26 at m = 31, and the Hoeffding constant scales as 1/m². The intermediate regime is unquantified.
 - Finite-b ratios for C and D: not computed (B only).
 - Fields other than GF(2): not checked.

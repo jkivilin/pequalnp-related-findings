@@ -1,6 +1,6 @@
 # Unbounded-output targets, the rational inner-product counterexample, and rectangle losses: checks of 20353447–20354379 (working note)
 
-Written 2026-12-13. Nothing was posted. **Proved** means the argument was re-derived here on paper (not machine-checked). **Exact** and **certified** mean computed by the scripts listed below, all run under fate. "(mine)" marks my own additions. Literature is used only as the brief quotes it: Yuan–Ding Lemma 9 as quoted, and DLMF §18.22 is not needed because the post's own operator K is verified directly. No ETH/SETH.
+Written 2026-12-13. Posted as comment 20354866 in #222676. **Proved** means the argument was re-derived here on paper (not machine-checked). **Exact** and **certified** mean computed by the scripts listed below, all run under fate. "(mine)" marks my own additions. Literature is used only as the brief quotes it: Yuan–Ding Lemma 9 as quoted, and DLMF §18.22 is not needed because the post's own operator K is verified directly. No ETH/SETH.
 
 | post | verdict |
 |---|---|
