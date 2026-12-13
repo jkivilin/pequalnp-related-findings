@@ -10,8 +10,9 @@ Settled, 11 of pjscruggs's statements and questions in all; 9 of his 10 proposed
 | 442ce7acca94 | `interpolation_misses`: at most d mistakes, independent of the output width | Lean: `c442ce7acca94.lean` (the isolated step) |
 | 63120a178ad2 | the filtered inverse keeps the minimum and leaves at most B + 1 labels | Lean: `c63120a178ad2.lean` |
 | c6b15be2a776 | exact fibre count after interpolation (projected bits exactly uniform) | Lean: `cc6b15be2a776.lean` (the isolated step) |
-| 7620bf258ea6 | at most ln N / (−ln(1 − 1/B)) ≤ B·ln N heavy steps | by hand |
-| c84a571f4503 | at most e + ⌊m/b⌋ rows, sharp (with the same-answers assumption) | by hand |
+| 7620bf258ea6 | at most B·ln N heavy steps (the sharper ln N / (−ln(1 − 1/B)) by hand) | Lean: `c7620bf258ea6.lean` (our formalisation of the card) |
+| c84a571f4503 | at most e + ⌊m/b⌋ rows, sharp (with the same-answers assumption) | Lean: `cc84a571f4503.lean` (the bound; sharpness by hand) |
+| 21348faccb25 | charge Σ 4i³4^i < 2^(b+r)/6 (the author's own answer, machine-checked) | Lean: `c21348faccb25.lean` |
 | 39af108a7405 | `history` (pjscruggs's statement) | Lean: `c39af108a7405.lean` |
 | 6288ffece32c | `fresh` (pjscruggs's statement; the theorem keeps the name `fresh` because the statement uses X as a type variable) | Lean: `c6288ffece32c.lean` |
 | a96278e7a798 | forest deficit identity | Lean: `ca96278e7a798.lean` (independent confirmation; pjscruggs reports his own Lean proof) |
