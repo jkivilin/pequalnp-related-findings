@@ -100,8 +100,12 @@ prefixes exist, and the dead fraction is ≥ 1 − 2^(m+2r−p).
 - Natural cell: F_x = the prefixes whose pad is a witness for x (or the E truth table); all its legal prefixes are
   dead, as the O(1)-bit probe "run the generator on the pad, print an output D accepts" hits every row.
 - With a pad of 2^n bits: L stays 2^(O(n)), the extractor seed stays O(n), and the generator seed O(n²/log n) fits
-  the probe clock. So under NEXP ⊄ P/poly the cell pair is active infinitely often. With that pad the cell form
-  is equivalent to the separation as well (proved, same caveats).
+  the probe clock. **Correction (Fable review, project 250):** this does *not* show the cell pair is active under
+  NEXP ⊄ P/poly. A cell pair can be active at n only if M ≠ ∅ at n (Y asks for a legal prefix). Hardness that a probe
+  can compute itself empties M: in the EXP ⊄ P/poly case the hard lengths have no legal prefix. In the NEXP ≠ EXP case
+  the hard lengths need not have M ≠ ∅. So the equivalence of the cell form with the separation is **not proved**, even
+  at pad 2^n. Project 250 sketches an oracle relative to which EXP ⊄ P/poly and no cell pair is active at any large n,
+  so no relativizing argument gives the cell form. It follows from almost-everywhere hardness hypotheses.
 - With pjscruggs's pad (m+2r+n+1)², the pad-held function needs length ≤ p and complexity ≥ r^(1+Ω(1)). That is
   hardness polynomial in its own length (the high-end regime, exponentially hard NE witnesses). The easy-witness
   argument gives only (log p)^(ω(1)) for witnesses that short. **unsure**: whether NEXP ⊄ P/poly alone gives an
