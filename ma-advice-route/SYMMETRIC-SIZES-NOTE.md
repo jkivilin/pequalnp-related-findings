@@ -44,7 +44,7 @@ Inequalities were decided exactly: rationals, integer powers, or rigorous log in
   [t,k]₂ is odd for 0 ≤ k ≤ t ≤ 64. So Σ_V [V ⊆ ker S] mod 2 = [nullity ≥ k] has degree ≤ km − C(k,2).
 - **(mine) Exact ANF degrees of [nullity ≥ k], k = 1..m:** m=3: 3,4,6; m=4: 4,5,8,10; m=5: 5,6,10,12,15; m=6: 6,7,12,14,18,21;
   m=7: 7,8,14,16,21,24,28. They fit ⌈k/2⌉·m + [k even]·k/2 (observed for m ≤ 7, not proved).
-  So D_2 = m+1 is exact, but D_k is loose for k ≥ 3 (e.g. 2m vs 3m − 3 at k = 3). Sharper prices would widen the margins below.
+  So D_2 = m+1 is exact, but D_k is loose for 3 ≤ k < m (e.g. 2m vs 3m − 3 at k = 3, m ≥ 4) and tight at k = m. Sharper prices would widen the margins below.
 
 ## 3. Probabilities: correct
 - The rank counts (e.g. m = 5: 1, 31, 620, 4340, 13888, 13888) equal 2^(m(m+1)/2)·q_(m−r) for m = 3..7.

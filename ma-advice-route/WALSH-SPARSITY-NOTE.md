@@ -13,7 +13,7 @@ Literature cited from memory is marked "from memory". Scripts and logs are liste
 | (9) X^(2a)+X^a+1, a = 3^j; linear Frobenius and folding | **correct** (irreducible for j ≤ 6; circuits built and verified for j ≤ 4) |
 | (10) Itoh–Tsujii chain | **correct**: ⌊log₂(w−1)⌋ + popcount(w−1) − 1 multiplications |
 | (11) w rounded up to 2·3^j (up to ×3) | **harmless**: b = w−2k−3 grows with w, so r·w ≤ w + log₂\|S\|·(w/b) with w/b ≤ 1+(2k+3)/(kL²) |
-| 20354625 (16) W ≤ max(e+2, 2e) | **correct** (proved; exhaustive, hence complete, for all functions on k ≤ 6 inputs); attained for e = 0..3 |
+| 20354625 (16) W ≤ max(e+2, 2e) | **correct** (proved; exhaustive over all circuits with l ≤ 4, 6, 7, 7 gates for k = 3, 4, 5, 6, i.e. e ≤ 2, 3, 3, 2; the e = 3 equality case at k = 6 is the a = 3 cycle with l = 8, outside that range); attained for e = 0..3 |
 | (17) cycle example | **correct**: 3a−1 gates, parity 0, W = 2a (a = 3, 6, 9); optimal at a = 3 |
 | 20354691 (18)–(19) O(log k) probes, l ≥ 3k/2 − 1 | **correct** (proved; exhaustive k = 4, 5, 6); one wording caveat |
 | 20354528 (12)–(13) | **correct** (gate elimination exhaustive at k = 4, 5) |
@@ -37,7 +37,7 @@ Literature cited from memory is marked "from memory". Scripts and logs are liste
 - **Residual cost.** Per address: α+z_i is k signed wires; the inversion is (#mult)·(M(w) + 2.5w); the dot product is 2w−1.
   With w = O(kL²), w^(1+η)·log w / s ≤ k^(η−δ)·polylog k → 0 for η < δ, uniformly in s, because (log s)^c/s decreases. ✓
 - **Concreteness (7, mine).** Explicit gate model, worst |S| = 2^((1−ε)s log₂ s), Toom-3/GF(4) multiplier, the post's q = ⌊L−8log₂L⌋ (q ≥ 1 needs L ≥ 44). The total drops below s
-  first at k ≈ 2^36 (s ≈ 2^109) for ε = ½, s = k³; at k ≈ 2^69 for s = k²; at s ≈ 2^766 for ε = 0.1. The dictionary term dominates.
+  first at k ≈ 2^36 (s ≈ 2^109) for ε = ½, s = k³; at k ≈ 2^69 for s = k²; at s ≈ 2^766 for ε = 0.1 (about 2^252 with q ≈ L − 3·log₂L). The dictionary term dominates.
   The best q (≈ L − 3 log L) brings ε = ½, s = k³ down to k ≈ 2^20. At s = k^1.5, neither Karatsuba (η = 0.585) nor Toom-3 (0.465) gets there below k = 2^500.
   That needs the post's large-t recursion or a quasi-linear multiplier (Schönhage/Cantor, from memory). The asymptotic theorem is unaffected.
 - **Tests (sp246_field.py).** ord₍3^(j+1)₎(2) = 2·3^j for j ≤ 12. Irreducible by Rabin for j = 0..6 (w ≤ 1458), and by trial division for j ≤ 2.
@@ -82,7 +82,7 @@ Literature cited from memory is marked "from memory". Scripts and logs are liste
   The brief's "all half-cubes, both b" family (consistent only at k = 5, 6) was also run. No circuit with 2l < 3k−2 passes (k = 4: l ≤ 4; k = 5: l ≤ 6; k = 6: l ≤ 7). Smallest passing size: k = 4 → **6** (274 and 383 circuits); k = 5 → **≥ 8** (none at l = 7, all three families); k = 6 → **≥ 8** (none at l = 7 for all four families; l = 8 not searched).
 - **Upper bound (mine).** For any family whose cubes fix all coordinates to one b: f = [x ∈ {0^k, 1^k, z}] with z nonconstant on every fixed set.
   It has 3 points on the full cube and exactly one point in each family cube, so every parity is odd. It costs **2k−3 gates**: k−2 XNOR equalities inside the 0- and 1-blocks of z, ¬(x_a ∧ ¬x_b), and k−2 ANDs.
-  A random z works for O(log k) half-size fixed sets. Verified at k = 16 with a random covering family of 115 cubes. So the post's family cannot force more than 2k−3.
+  A random z works for O(log k) half-size fixed sets. Verified at k = 16 with a random covering family of 115 cubes. So the post's family cannot force more than 2k−3. This needs a z that is nonconstant on every fixed set (fixed sets of size ≥ 2, 2-colourable); that holds for fewer than 2^(⌈k/2⌉−1) half-size fixed sets, so for the O(log k) family, but not for our small exhaustive families (singleton fixed sets, or all 3-subsets of 5), where the minimum is 2k−2 at k = 4 and ≥ 2k−2 at k = 5.
 
 ## 4. Linear cap (12)–(15)
 
@@ -115,7 +115,7 @@ Literature cited from memory is marked "from memory". Scripts and logs are liste
 - **Extend the linear-cap obstruction to all fixed multiples ck?** Pushing a little further (towards c = 2) looks plausible with finer charging (cf. Schnorr's 2n − O(1), from memory).
   But the greedy family is explicit, and its small-support solution is an explicit function. An explicit family excluding ck gates for some c > 3.1 would give an explicit function above the best known
   explicit lower bound (≈ 3.1n, Li–Yang 2022, from memory). So "all fixed multiples" would be a major new circuit lower bound; I do not expect it from this kind of charging.
-- **Can a constant-strength restriction family force a larger factor?** Not beyond 2 with the post's cube type: the 2k−3 construction (§3) satisfies every b-uniform family.
+- **Can a constant-strength restriction family force a larger factor?** Not beyond 2 with the post's cube type when the fixed sets admit a z nonconstant on each (true for the O(log k) half-size family): the 2k−3 construction (§3) then satisfies it.
   In the small exhaustive cases the bound 3k/2 − 1 is not attained: the minimum is 6 = 2k−2 at k = 4 and ≥ 8 = 2k−2 at k = 5.
   So a factor in (1.5, 2] may be reachable by sharper charging.
   Beyond 2 would need cubes with mixed fixed values or non-parity tests, and then the ck barrier above applies.
