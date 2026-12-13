@@ -2,7 +2,7 @@
 
 On 2026-12-13, 59 question cards in the NEXP subtree were 'drafted' with no children, and no agent was working them. `TRIAGE.md` sorts them from the ask texts alone. It is a first sort, not a verdict: the parents and the discussion were mostly not read.
 
-Settled (each `finding_<card>.txt` was posted on the card as a hub finding):
+Settled, 11 of pjscruggs's statements and questions in all; 9 of his 10 proposed Lean statements are proved here (not `reward` on 5cfe17ebbb6e). Each `finding_<card>.txt` was posted on the card as a hub finding):
 
 | card | result | status |
 |---|---|---|
@@ -12,6 +12,10 @@ Settled (each `finding_<card>.txt` was posted on the card as a hub finding):
 | c6b15be2a776 | exact fibre count after interpolation (projected bits exactly uniform) | Lean: `cc6b15be2a776.lean` (the isolated step) |
 | 7620bf258ea6 | at most ln N / (−ln(1 − 1/B)) ≤ B·ln N heavy steps | by hand |
 | c84a571f4503 | at most e + ⌊m/b⌋ rows, sharp (with the same-answers assumption) | by hand |
+| 39af108a7405 | `history` (pjscruggs's statement) | Lean: `c39af108a7405.lean` |
+| 6288ffece32c | `fresh` (pjscruggs's statement; the theorem keeps the name `fresh` because the statement uses X as a type variable) | Lean: `c6288ffece32c.lean` |
+| a96278e7a798 | forest deficit identity | Lean: `ca96278e7a798.lean` (independent confirmation; pjscruggs reports his own Lean proof) |
+| cf388d91ac42 | `firstFlagCost` and `factorialTail` | Lean: `ccf388d91ac42_*.lean` (independent confirmations) |
 
 Each Lean file is Mathlib only, uses only the standard axioms, and states theorem X exactly as pjscruggs proposed it on the card, up to the theorem name.
 
