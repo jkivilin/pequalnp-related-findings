@@ -1,0 +1,12 @@
+Audit of Ren and Williams, ECCC TR26-118 ("Near-Maximum Circuit Lower Bounds for Exponential Time with Merlin-Arthur Queries"), against the paired-MA prediction cards c5426dc2713a and c635b83bd49b. Read in full; analysis by hand; proofs read, not verified.
+
+Statement, as printed: "Theorem 1.1 (Main Result). There is a function in E^prMA/1 that requires circuits of Ω(2^n/n) size." It holds at infinitely many lengths (Theorem 4.3: "an infinitely-often smart-FP^prMA/1 algorithm A solving AVOID").
+
+Uses of the oracle.
+U1, U2: plain SAT queries (the branch simulating BF_i; A_Korten of Lemma 4.4). Both answers used.
+U3: in Recon (Theorem 4.1), r' = O(r log t) adaptive prMA queries find, bit by bit, the largest prefix of a succinct PCP proof of the history. That prefix lists the number of accepted NP queries per round (Lemma 3.2): a census. A NO answer certifies that no sound proof has a larger prefix.
+U4: a last query gives the output bit.
+
+Can the cards' predictors replace them? U1, U2: no; not about MA. U3: no. The query has no partner with exactly one YES (its NO side is a coMA statement); the census has r' bits, far above an n-bit tag; and a census that is too small lets wrong outputs pass, so as a tag it would lie. U4: yes in format. With the exact census the query and its bit-flipped twin are a pair with one YES; Theorem 5.1 uses exactly this for (MA_E ∩ coMA_E)/2^εn. The ACC variant does not apply: Arthur evaluates Merlin's arbitrary circuit at coin-dependent points.
+
+Verdict: the cards ask for more than the paper needs. The paper never predicts MA; its stated gap (Section 5) is "the highly adaptive search-to-decision reduction for SAT", and even conditionally it keeps 2^εn advice bits for the census. The cards want an NE predictor of arbitrary paired MA with a short tag that never lies. Shared obstacle: certifying that a census is maximal. For a superpolynomial NEXP bound by this route the missing piece is a short self-certifying census, not MA prediction.
