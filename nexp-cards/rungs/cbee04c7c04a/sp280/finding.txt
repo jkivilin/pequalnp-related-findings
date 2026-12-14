@@ -1,0 +1,13 @@
+For cbee04c7c04a: the three small-dimension constructions hold up under an independent re-derivation; two finite steps are machine-checked (Lean 4, Mathlib only, standard axioms).
+
+1. Rank sampler (the supplement). Bias.lean, theorem subspace_mass: if every nonzero parity of a random vector has bias at most e, it lies in a subspace of codimension c with probability at most 2^-c + e. RowBias.lean, theorem row_bias: for a row (L(beta alpha^j))_j over a finite field K, L a nonzero additive functional, the signed sum of the parity along v over all (alpha, beta) is at most deg(p_v)|K|, so the bias is at most (a-1)/|K|. By hand: with the seed bits outside a row's set fixed, each other row takes at most 2^J values, so earlier rows span at most s 2^J <= R/2; failure at most s(2^(-R/2) + a/2^l).
+
+2. Seed function: a polynomial of degree k-1 over GF(2^a) is k-wise independent on distinct points. With mu = 2^(b-D) >= 1024 n^4 2^(2E) and k about 10a(b+1) <= mu, the k-th moment tail (Bellare-Rompel form, from memory) gives failure at most 8n^(-1.5k) per flat and label, against 2^(a(b+1)+D) pairs. Checking every b-flat costs 2^O(ab) = 2^o(n) for C > 6.
+
+3. Two stages and the masked sign: only the marginal of one chunk is used; the event "label = u" is dropped, never conditioned on; E' = 3P + E pays for the sum over tuples. The extractor variant uses only that a linear map that is not onto is at distance 1/2 from uniform, so at most 2 eps of the seeds lose rank.
+
+4. The variant n = 2^(ceil(log2 h)^2) + h, flats of dimension 2^(4 ceil(sqrt(log2 n))) >= 16h^4: the constraints hold (R/s >= 8h^2, then h/(2w); verification 2^o(n); S(h) = 2^(log^J h), J >= 4C + 26).
+
+5. Remark: for modulus a power of two the hard bit can be the explicit function of arXiv 2609.28839v2 (correlation 2^(-n^Omega(1)) with AC0[q], per its introduction): the table at every length, no certificates. Odd moduli also need parity, a mixed modulus.
+
+Items 2-5 are by hand. Chen-Ren Lemma 6.3 is used as printed.

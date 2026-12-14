@@ -1,0 +1,9 @@
+For c635b83bd49b. Item 1 settles prime-power modulus; items 2-4 concern the rest.
+
+1. Prime-power modulus: yes, at every length. Chattopadhyay, Hatami, Lee, Lovett, Tal, Viola, arXiv 2609.28839v2, Theorem 4.5 (as printed): for a fixed prime power q and depth D there is an explicit generator that eps-fools size-s depth-D AC0[q] circuits with seed about log^(2D)(s) log^3(1/eps). Take s = n^c, eps = 1/6. Machine: guess a message, accept iff the verifier accepts on every generated tape. A perfect YES message passes every tape. A NO message accepts at most 1/3 of all tapes, so at most 1/2 of the generated ones, and some tape rejects it. No advice bit, no generator witness, no closure assumption; time 2^polylog(n); correct at every length. Open after this: m with two distinct prime factors (m = 6), which that theorem does not cover.
+
+2. For such m the two-bit test of the earlier reply (guess the advice bit) never excludes NO. In Chen-Ren TR20-010 advice bit 0 means "reject every input" (the enumeration step; "otherwise the advice bit is 0 and we reject every input"). Under bit 0 the all-zero table certifies at every length, its generator outputs only the all-zero tape, and in the 2R-mask form a NO message that accepts some tape r0 passes it with r0 as a mask.
+
+3. The separator condition of that reply is right, and it is exact: a sound machine plus a set S within the time bound that contains the lengths where YES is not accepted and misses infinitely many predicting lengths gives the predictor, and conversely (Lean: fallback, fallback_conv in Fallback.lean, Mathlib only, standard axioms). The empty lengths are in the papers: Chen TR22-183, proof of Theorem 4.1, "trivial functions that always output 0".
+
+4. By the hand arguments in discussion 222676 (20334321, 20334954), a counterexample for mixed moduli needs all of: EXP in P/poly; NEXP cap coNEXP = EXP; NEXP != coNEXP; no E-computable tape list hitting dense ACC sets infinitely often.

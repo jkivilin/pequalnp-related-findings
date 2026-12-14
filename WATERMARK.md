@@ -178,3 +178,8 @@ The watermark changed the files' sha256. Earlier posts quote the hashes in the l
 | machine-kit/handin/prop10_circuits.lean | `a0de28b4d20fca4d38e6fbd7dc3b8d5291d7f91aa298aae714ae2b220c746336` | `25f83d62b0707af666f669e8de20b2cb92e1328df61dd3507d96f732d75b3e0e` |
 | nexp-cards/rungs/428946003e64/Repair.lean | `fa89b3b63ad3aa29478713ea680a3aec91f9b95d7fcb4bf7d93254e6f0de763c` | `d9c08496d0eb97db6277285c9e78c1452709ba246c6755d35258cf5f7c4de987` |
 | nexp-cards/rungs/c635b83bd49b/Cover.lean | `764390cb0f160ea7ba30f6f1bb202bfb2d8dd67360f5a7581d082d79b81dfc3e` | `80862578a868dadbf2d8c35f745a035e46e2a9126a7dfed58ba38442d410b589` |
+| nexp-cards/rungs/c635b83bd49b/sp280/Fallback.lean | `bf58bb3067be7aeebcf590954271d15366ee2cab33b9cba79ea55ead2deaa0ff` | `3eb32ee8f705fba4ba236a618753cbdcacafc55ec59f9a0559597d4c2a09b6d2` |
+| nexp-cards/rungs/cbee04c7c04a/sp280/Bias.lean | `7ed34b15ccc2ee01cad1fe4bafa4af3143f430b1dbd65796c17bf04ff3e54293` | `0863729ae357ee3dd29acfdabeae175fd5275ee87df2832850befc78bd0a0859` |
+| nexp-cards/rungs/cbee04c7c04a/sp280/RowBias.lean | `7c5ece65a030c1d6b13b3d0b96e7ff8fb8192b282c2b0ea8889fd1fd2d4d8eb2` | `30991f54fbd4861e9b0f30ebb0a547cf5f23fe4788361097b37eb97b8b7d9f75` |
+| nexp-cards/rungs/c5426dc2713a/sp280/History.lean | `1044fe51c3dc7552ee0f952723fe069581eac1e8d903ac85d1ab3d79930e1db7` | `8d9943e13d4d41b6b72bd8249e441f8e03cfdaa0392c54e3776b00f67376ca7b` |
+| nexp-cards/rungs/c5426dc2713a/sp280/Littlestone.lean | `b6691682d2766eb6802d4771839866ff793dad15a41ffa49629b073592f16b38` | `888e9573d763b0bca58c4ed603f02ecb95bb12afa6bfb4ecb3d9c762b4e26526` |
