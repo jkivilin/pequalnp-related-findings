@@ -2,7 +2,10 @@
 
 On 2026-12-13, 59 question cards in the NEXP subtree were 'drafted' with no children, and no agent was working them. `TRIAGE.md` sorts them from the ask texts alone. It is a first sort, not a verdict: the parents and the discussion were mostly not read.
 
-Settled cards are listed below. Of pjscruggs's 10 pending proof proposals, 9 are proved verbatim here (not `reward` on 5cfe17ebbb6e). The card origin proposals hold five more of his Lean statements: `trigger_packing` (4c343f9fd7f0), `sharp_exit` (2ea9fdff6492), `fewExceptions` (7620bf258ea6), the inequality on 21348faccb25 and `truePath` (9f68797bed6f). Our Lean files on 7620bf258ea6 and 21348faccb25 are our own formalisations, equivalent in content but not his statements. On 49508f66dc63, 442ce7acca94, c6b15be2a776, cf388d91ac42 and 39d3e6c3348b only a step or a special case of the card is settled. Each `finding_<card>.txt` was posted on the card as a hub finding:
+Settled cards are listed below. Of pjscruggs's 10 pending proof proposals, 9 are proved verbatim here (not `reward` on 5cfe17ebbb6e). The card origin proposals hold five more of his Lean statements: `trigger_packing` (4c343f9fd7f0), `sharp_exit` (2ea9fdff6492), `fewExceptions` (7620bf258ea6), the inequality on 21348faccb25 and `truePath` (9f68797bed6f). Our first Lean files on 7620bf258ea6 and 21348faccb25 were our own formalisations; his statements are now proved verbatim (below). On 49508f66dc63, 442ce7acca94, c6b15be2a776, cf388d91ac42 and 39d3e6c3348b only a step or a special case of the card is settled. Each `finding_<card>.txt` was posted on the card as a hub finding:
+
+**pjscruggs's origin-proposal statements, proved verbatim** ([verbatim/](verbatim/), Mathlib only, standard axioms, no sorry; definitions and statements copied from the proposals): `trigger_packing` (4c343f9fd7f0), `sharp_exit` (2ea9fdff6492), `fewExceptions` (7620bf258ea6, in namespace `FewExceptions`), the 21348faccb25 inequality (theorem X) and `truePath` (9f68797bed6f). With the earlier nine, all of his Lean statements on these cards except `reward` (5cfe17ebbb6e) are proved as written.
+
 
 | card | result | status |
 |---|---|---|
