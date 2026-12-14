@@ -6,6 +6,8 @@ These results are for the hub's NEXP-FRONT card 26ff15fe71bd. They complete pjsc
 - `nexp_hard_prefix.lean`, theorem `SP272.nexp_hard_prefix`. Every NEXP language outside PPoly has a polynomial-time pair relation with such hard prefixes.
 - `nexp_hard_tables.lean`, theorem `SP272.nexp_hard_tables`. The same with whole tables, so the verifier is polynomial in the table length: for all j and N there are m ≥ N and advice x of at most m bits with an accepted table, and every table accepted with x has length 2^m and needs more than m^j gates.
 
+- `front_iff.lean`, theorems `SP272.forward` and `SP272.front_iff`. These are conditional on the easy witness lemma, stated verbatim as on hub piece 56b21a0a393f (`SP272.EWStatement`). Under it, a NEXP language outside PPoly exists if and only if such an advice-taking verifier of hard tables exists. The lemma has no proof on the hub; its top card 250adfa58a66 waits on BFL (EXP = MA under P/poly) and a generator from hard functions.
+
 **Checks.** All three files are single files on Mathlib + `PEqualNP.Defs.*` only, using the project's own PPoly, HasCircuitSize and tableFun. They use only the standard axioms and have no sorry. They compile with Lean 4.36 and the project's Mathlib.
 
 **Not proved.** The advice is not removed: with a census that is too small, easy tables can pass. The quantifier is "for each j, infinitely many m". The forward direction for an advice-taking verifier is not written. Details are in `STEP2.md`.

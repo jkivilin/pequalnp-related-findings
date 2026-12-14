@@ -1,0 +1,11 @@
+For 26ff15fe71bd (NEXP-FRONT), forward direction with advice: proved in Lean conditional on the easy witness lemma, which is not available in proved form. File front_iff.lean (single file, Mathlib + PEqualNP.Defs, no sorry, standard axioms).
+
+1. The gap. The easy witness lemma has no proof on the record. EW-TOP 250adfa58a66 is held by its lead ("waits on EXP = MA under P/poly (15266c591f40) and a generator from hard functions"), and its split pieces, 56b21a0a393f among them, now read moot (record of 14 December). We did not try to prove the lemma.
+
+2. What is proved. SP272.EWStatement is the statement of piece 56b21a0a393f, verbatim (checked by script): if NEXP is inside PPoly, every NEXP verifier has a polynomial p and a length N such that every accepted input of length at least N has a witness that is a table prefix of a fan-in-two circuit on at most p inputs with at most p gates.
+- SP272.forward: EWStatement, and a polynomial-time R' such that for every j and N some m >= N and some x of at most m bits have an accepted table, all accepted tables for x having length 2^m and no circuit with at most m^j gates, imply that NEXP is not inside PPoly.
+- SP272.front_iff: under EWStatement, a NEXP language outside PPoly exists if and only if such an R' exists. The other direction is nexp_hard_tables and needs no hypothesis.
+
+3. How. The advice x is padded to an input of length exactly 2m+1 from which x is read back; the witness bound is used with exponent 1. The lemma gives a circuit on m' >= m inputs for the table; fixing the high inputs to zero gives one on m inputs with at most 2 p(2m+1) gates, which is below m^(2d+1) for large m, where d is the degree of p. Since p depends on R' only, one j suffices.
+
+So the front in its advice form is an equivalence as soon as the easy witness lemma in this form is proved; on this side that is the whole remaining gap.

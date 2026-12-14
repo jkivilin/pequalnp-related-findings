@@ -64,9 +64,7 @@ C: the padded transcript is itself the table.
 ## What is missing
 1. **Advice.** The census x (n + 1 bits, where m = (n+1)^(k+2) + k + 2) is not computed. With a census that is
    too small the relation accepts tables of proper subsets of the slice, which can be easy. So C does not give
-   a verifier of tables alone. I know no way to remove the advice; I know no way to remove the advice.
-   (Williams 2016, Theorem 3.1 as cited on the card) also carries logarithmic advice. I did not read the paper
-   in this project.
+   a verifier of tables alone. I know no way to remove the advice.
 2. **Quantifier shape.** C says: for each j, infinitely many m. The front's wording "every accepted table
    needing more than n^k gates for each k" at "unboundedly many n" reads the same way if "for each k" is
    outermost; if the front wants one infinite set of n good for all k at once, C does not give it.
@@ -80,3 +78,29 @@ has an accepted table and all its accepted tables have length 2^m and need more 
 a polynomial-time language V of tables alone accepting some table of length 2^m at arbitrarily large m, all of
 them needing more than m^j gates. The obvious attempt, V = {T | some x has (x, T) in R'}, is in NP in the
 table length rather than P, and also accepts tables for bad x.
+
+## Step 4 (added): the forward direction with advice, conditional on the easy witness lemma
+`SP272/Forward.lean` (first compile), `handin/front_iff.lean` (7,135 lines, compiled standalone, standard axioms).
+The easy witness lemma is **not** available in proved form: 250adfa58a66 is settled by splits, and each of its
+four splits has an open piece (read from the record on 2026-12-14). `SP272.EWStatement` is the statement of the
+open piece 56b21a0a393f, verbatim (checked by script), taken as a hypothesis.
+
+```lean
+theorem forward (hEW : EWStatement) (R' : Set (List Bool × List Bool))
+    (hV : HardTableVerifier R') :
+    ¬ PEqualNP.Library.NEXP ⊆ PEqualNP.CircuitLowerBounds.PPoly
+```
+
+```lean
+theorem front_iff (hEW : EWStatement) :
+    (∃ L : Language Bool, L ∈ PEqualNP.Library.NEXP ∧ L ∉ PEqualNP.CircuitLowerBounds.PPoly) ↔
+    ∃ R' : Set (List Bool × List Bool),
+      PEqualNP.Library.DecidableInPolyTime PEqualNP.Library.encodePair R' ∧
+      ∀ j N : ℕ, ∃ m : ℕ, N ≤ m ∧ ∃ x : List Bool, x.length ≤ m ∧
+        (∃ T : List Bool, (x, T) ∈ R') ∧
+        ∀ T : List Bool, (x, T) ∈ R' → T.length = 2 ^ m ∧
+          ¬ PEqualNP.MetaComplexity.HasCircuitSize m (PEqualNP.MetaComplexity.tableFun m T) (m ^ j)
+```
+
+`HardTableVerifier R'` is the conjunction written out in `front_iff`. Item 3 of "What is missing" above is
+thereby done conditionally; items 1 (advice) and 2 (quantifier shape) stand.
