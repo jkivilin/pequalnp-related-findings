@@ -1,0 +1,13 @@
+For 5cfe17ebbb6e: the asymmetric splice holds for input-dependent x lists when the colour is a function of the syndrome. Not a full answer; proofs in DONE.md (side project 278).
+
+Theorem. Suppose each blank's x lists are an arbitrary function of its x part, the colour is an arbitrary function of Hx, and y lists are arbitrary (cap N/32). Then for every q >= 2^23 there are same-colour blanks (x1,y1), (X2,Y2), Hx1 != HX2, whose changed y tags in the first avoid the changed x tags in the second.
+
+Two lemmas.
+(R) If the columns of H on a site set G span codimension k, then |G|/N < 2^-k + (d-1)/q. (Sum the zero counts of the rows over the annihilator; a nonzero P has N/2 + q z_P/2 zeros.) So the most common x list, on >= N/2081 sites, spans codimension <= 11, and any y set of density 15/16 has full rank.
+(P) If s' - s is outside V_s for all s != s' in S, with codim V_s <= k, then |S| <= sum_{i<=k} C(r,i). (f_s = prod_j (1 + l_{s,j}(z - s)) are independent of degree <= k.)
+
+Proof. In the largest colour class S (>= 2^(3r/4) syndromes) fix X(s) with HX(s) = s and let V_s be spanned by the sites of its most common list l(s). By (P), some s' - s lies in V_s; take a there and x1 = X(s) + a. Now fix the first blank (x1, y1) with any y1, pick b with Hb = Ha on y sites without tags of l(s) (full rank by R), and set the second blank (X(s), y1 + b). Its x lists are those of X(s).
+
+The proof also allows colours f(Hx, Lx) with L linear of rank up to about 0.75 r/log2 r, and up to r - 11 log2 r colour bits.
+
+What is left. (1) If x lists may depend on y, the order breaks: the x side wants the second blank fixed first, the y side the first. (2) Colours that see the x part itself: then the card reduces to a pure x question (does some colour-preserving a with Ha != 0 use <= 15 x tags), and the palette must be chosen per pair: colour |x| with lists {1} on zeros, {2} on ones defeats every single-list palette, though the swap with {1,2} works.

@@ -1,0 +1,9 @@
+Extends 428946003e64. Is there an explicit F2-linear pair condenser with only one logarithm in its seed?
+
+For n, s <= n/2 and a constant alpha in (0,1), we ask for a family of F2-linear maps F2^n -> F2^((1+alpha)s), listable in time 2^O(n), such that for every s-dimensional U the maps that are not injective on U form at most a 1/3 fraction, and the family size is 2^(kappa (1 + 1/alpha) log2 n + o(log n)) with kappa < 1.0714 (for one alpha near 0.28 this suffices).
+
+Why it matters. Condense both subspaces with one common map, then solve the condensed (n'; s) instance by duality (kernel = row space of an (n'; n' - s) solution), as in the recursion of discussion 222676. The ambient shrinks by alpha per level from m to sqrt(m), so the family has size m^((3/8) A(alpha) L / log2(1/alpha)), L = log2 m, when the seed costs A(alpha) log2 n bits. The card needs coefficient < 1, i.e. A(alpha) < (8/3) log2(1/alpha).
+
+What is known. The Moore-determinant condenser over F2[X] (f -> (f^(2^(ci)) mod E mod p), seed p) has at most D/l bad seeds per subspace with D = (n-1) sum_{e<S} 2^(e mod c), giving A = 2(1 + 1/alpha) and coefficient 1.867; an exact audit of the recursion gives 1.85 at L = 1024. Removing either logarithm (of n or of S) gives 0.933 < 1. Folded Reed-Solomon has the right count but needs fields larger than n; row-wise trace reduction to F2 needs >= (2 - 2/Q)^r multipliers; Goyal-Guruswami (FSTTCS 2026) handle one subspace and run in time (q r log k)^O(r^2).
+
+A negative answer for a natural class (for instance, a proof that the Moore bound D/l is attained by subfield-type subspaces for every Frobenius-type condenser) would also be useful.

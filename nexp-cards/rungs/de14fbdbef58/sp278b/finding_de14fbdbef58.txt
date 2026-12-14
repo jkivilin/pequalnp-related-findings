@@ -1,0 +1,7 @@
+For de14fbdbef58 and 5cfe17ebbb6e: a density condition that gives the pair for arbitrary adaptive schedules. Partial; proof in DONE.md (side project 278), section R10.
+
+Lemma. Suppose at least a 2^(-o(r)) fraction of blanks z have a label split S with g_z(S) * phi_z(S) >= 2^(-3/4) + eps, where g_z is the density of x positions whose labels under z's schedule lie in S and phi_z the density of y positions whose labels avoid S. Then for large q there are same-colour blanks with different syndromes whose label unions (both schedules) on changed x and on changed y positions are disjoint. For 5cfe17ebbb6e the same holds with x lists of the second blank and y lists of the first.
+
+Proof. Take random sets A, B of f = r + 20 positions and a random base blank; the blanks agreeing with the base off A (x) and off B (y) form a subcube with 2^(2f-r) blanks, 2^(2f-2r) per syndrome. Given that a blank lies in it, (A,B) is nearly uniform, so the blank has A inside its x set and B inside its y set with probability about (g phi)^f. Two such blanks of one colour and split with different syndromes exist once (g phi)^f exceeds 2^(-3r/4 + O(1)), since splits are a constant number of classes. All their changes lie in A and B. QED
+
+With caps, phi >= 1 - |S|/32 in 5cfe17ebbb6e, so e.g. x lists inside one tag on more than 61.4% of x sites suffice, whatever the dependence on the blank. The condition fails for spread lists, which is the open case; random spread lists are not a counterexample heuristically (about (N/r)^r partners at distance r against survival about g^r).

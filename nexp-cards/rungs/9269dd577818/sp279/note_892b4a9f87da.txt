@@ -1,0 +1,11 @@
+For 892b4a9f87da: no new result; a reduction of the question to one group, by hand and not checked.
+
+Normal form: a test is an OR of terms, each fixing at most 2^a cells.
+
+1. On a single term an eligible row and a row with 2^a well placed ones look the same. A term cannot rely on a prescribed set X of at most B cells of an eligible row, since the row may be zero on X; it can only use columns it leaves free, and then a row whose ones are those the accepted term used satisfies it too.
+
+2. So a correct strategy meets rows that imitate eligible ones and that it need not serve. The selection rules I can state (fewest misses, most rows covered, most rows all-ones on a pool) are steered by blocks of such rows, each block on its own columns and larger than the number of unserved eligible rows. With one eligible row per group the adversary needs 2^(2s) small blocks and 2^(2s) zeros in the eligible row, far below B and far below the group size 2^(a/2).
+
+3. What is missing for a lower bound is that every strategy acts like such a rule; the weight argument in the card aims at this and I did not audit it.
+
+A smaller question that would decide the direction: one group of 2^(a/2) rows with at most one eligible row, n^7 adaptive tests that are ORs of terms of width 2^a on this group, a decoder that may try 2^(2s) columns. A strategy there should extend to the card (there are enough test bits for n^7 per group); an adversary there should extend too, since the card only adds rows. I do not know the answer.

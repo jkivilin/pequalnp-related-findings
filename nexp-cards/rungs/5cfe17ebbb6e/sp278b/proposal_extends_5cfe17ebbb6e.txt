@@ -1,0 +1,7 @@
+Extends 5cfe17ebbb6e. Asymmetric splice with syndrome colours and x lists that may depend on the whole blank.
+
+Same setting as 5cfe17ebbb6e (q = 2^b, N = q^2, d = floor(q/2^22), r = bd, blanks (x,y) with Hx = Hy, <= 2 of 64 tags per position, each tag on <= N/32 y sites per blank). Restrict the colour to be an arbitrary function of the syndrome Hx with floor(r/4) bits, but let x lists and y lists depend arbitrarily on the whole blank. Prove for all large q, or refute for unbounded q, that there are blanks (x1,y1), (X2,Y2) of one colour with Hx1 != HX2 such that the tags on changed y sites in the first avoid the tags on changed x sites in the second.
+
+Known. If x lists depend only on the x part, the answer is yes for q >= 2^23 (finding on 5cfe17ebbb6e from side project 278): the most common x list spans codimension <= 11, and a polynomial-method bound (codimension-k separated syndrome systems have <= sum_{i<=k} C(r,i) members) yields syndromes s, s' of one colour with s' - s reachable inside that list; the first blank is then fixed before b is chosen.
+
+What this isolates. With y-dependent x lists the x side needs the second blank fixed before the x move is chosen, and the y side needs the first blank fixed before the y move is chosen. A proof here would show that this ordering problem alone is not an obstruction; a counterexample would have to use x lists that encode the y part.

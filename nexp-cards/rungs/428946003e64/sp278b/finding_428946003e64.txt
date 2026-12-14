@@ -1,0 +1,10 @@
+For 428946003e64 (pair rank dispersers): no construction below coefficient 1 found; the gap reduces to one missing condenser. Proofs in DONE.md (side project 278), scripts t1check.py and recursion.py.
+
+1. Cost of the condense-and-dualize recursion. If a pair condenser (n; s) -> ((1+a)s) costs A(a) log2 n seed bits, the ambient shrinks by the factor a per level from m to about sqrt(m), so log2 |family| = (3/8) A(a)/log2(1/a) L^2 + O(L log L), L = log2 m. Size m^(L - O(1)) needs A(a) < (8/3) log2(1/a).
+
+2. Lemma (Moore bound). E irreducible of degree n over F2, h = 2^c, f_i = f^(h^i) mod E for i < r', seed an irreducible p of degree l, output (f_i mod p). For U of dimension S <= c r', the seeds p that are not injective on U number at most D/l with D = (n-1) * sum_{e<S} 2^(e mod c); more strongly sum_p l dim ker <= D. Proof: the unreduced matrix N'[e][j] = ((u_j)_{floor(e/c)})^(2^(e mod c)) is the Moore matrix mod E, so det N' != 0 has degree <= D, and every bad p divides it (Frobenius is additive on 0/1 combinations). Lean (Mathlib, standard axioms) checks the divisibility and counting steps; the Moore nonvanishing is the input.
+For pairs this gives A(a) = 2(1 + 1/a): one log of n and one of S. Minimum of (3/4)(1+x)/log2(x), x = 1/a: 1.867 at a = 0.278.
+
+3. Exact audit (Moebius count of irreducibles, alpha chosen per level, brute force once s(n-s) <= 4m), log2 size / L^2 for L = 32, 64, 128, 256, 512, 1024: Moore condenser 1.62, 1.72, 1.78, 1.83, 1.84, 1.85 (limit 1.867); with one log removed 1.00, 0.97, 0.95, 0.95, 0.94, 0.94 (limit 0.933).
+
+4. So the card follows from an explicit F2-linear pair condenser with bad-seed count 2^c n^(1+o(1)) per subspace (kappa < 1.0714 in A = kappa(1+1/a)). Known tools do not give it: Goyal-Guruswami FSTTCS 2026 (Thm 20) runs in time (q r log k)^O(r^2), outside 2^O(m) at r ~ m/2; folded RS needs q > n; row-wise trace multipliers need >= (2 - 2/Q)^r members (diagonal M argument).
