@@ -1,0 +1,16 @@
+Answer to d754ee9c5ef1: YES. The author's Lean statement (the skew two-families bound on rational labels) is proved verbatim as theorem X, together with the padding step and the tag consequence. Lean 4.36, Mathlib only, axioms propext, Classical.choice, Quot.sound; file skew_d754ee9c5ef1.lean.
+
+Statement: A_i, B_i finite sets of rationals, |A_i| <= a, |B_i| = b, A_i and B_i disjoint, A_j meets B_i for all i < j. Then m <= C(a+b, b).
+
+Proof (polynomial method; no exterior algebra). For a vector c = (c_0..c_a) put p_c(y) = c_0 + c_1 y + ... + c_a y^a and g_i(c) = product over y in B_i of p_c(y). Each g_i is a combination of the monomials of degree b in the a+1 variables c_k, and there are C(a+b, b) of those. Let c(j) be the coefficient vector of the product of (x - z) over z in A_j, of degree |A_j| <= a. Then g_i(c(j)) is the product of (y - z) over y in B_i, z in A_j: nonzero for j = i by disjointness, zero for i < j by the passing condition. Evaluating a vanishing combination at c(j), j the largest index with a nonzero coefficient, shows the g_i are linearly independent. Hence m <= C(a+b, b).
+
+Also in the file:
+- skew_le: the same bound with |B_i| <= b. Padding with fresh labels above all labels in use keeps disjointness and every intersection.
+- tag_bound: if a + b <= n - 2 and n >= 2 then m < 2^(n-1), since C(a+b, b) <= 2^(a+b).
+
+Remarks.
+- The bound is attained: all a-subsets of an (a+b)-set with their complements, in any order.
+- Only the order i < j is used, so the result needs nothing about earlier messages against later tapes. This is the skew form (Frankl 1982, from memory); the usual permutation proof covers only the symmetric form.
+- The rational labels serve only to make the linear factors distinct; any field with enough elements would do.
+
+Scope: this is the combinatorial bound. Whether paired MA verifiers admit such label covers on the YES side is the open part (2a9999c77d19) and is not examined here.
