@@ -21,7 +21,8 @@ Points that matter.
    circuit has many unused inputs (r far above g) this m is not O(g). The fix is on our side: restrict to the
    used inputs first (at most 2g of them, since each gate reads at most two wires) and multiply the count by
    2^(number of unused inputs). Then m <= 7g + 1 and the exponent is C * 3 * (7g+1)/sqrt(lg(7g+1)), which is
-   o(n) for g = o(n sqrt(log n)). This restriction step is NOT in the Lean file.
+   o(n) for g = o(n sqrt(log n)). Added later (311b): `SP311.tseitin_fin` removes this dependence by renaming
+   the occurring variables, with at most 4g + 1 clauses whatever r is; the restriction is no longer needed.
 2. The thresholds m >= 2 and n >= 4 are promises of the statement ("Nothing is said about any other input
    word"); they hold for every circuit with at least four wires.
 3. Machine model. Time is counted in steps of Mathlib's `Turing.FinTM2` through `TM2ComputableAux` and

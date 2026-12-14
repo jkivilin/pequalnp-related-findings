@@ -25,3 +25,17 @@ Answer in short:
 - Audit: AUDIT.md. No mismatch with the Anthropic statement for the direct route, with one gap on our side:
   the per-variable tautology clauses make the clause count depend on r, so unused inputs must be removed
   first (not in Lean).
+
+## Added 23:23: 311b done
+- `SP311.tseitin_fin` (same file, now 653 lines): for a hub circuit with fan-in at most two on r inputs there
+  are n' <= r + C.size and a clause list over `Fin n' × Bool` with no repeated clause, at most 4 C.size + 1
+  clauses whatever r is, each of at most 3 literals, every variable occurring, and
+  (number of accepting inputs) = 2^(r + C.size - n') * (number of satisfying assignments). The last factor is
+  written exactly like `numSat` of the Anthropic statement file. Standard axioms.
+  Method: no change to the circuit; the variables that occur in the formula without tautologies are renamed
+  to `Fin n'` (`SP311.rename_count`), and the other variables are free, which gives the power of two.
+- handin/tseitin_fin.lean: 652 lines, 29,543 bytes, imports Mathlib and PEqualNP.Defs.CircuitLowerBounds,
+  no #print; theorem X = stmt_tseitin_fin.txt (507 bytes). One run under fate: 1.69 s, peak RSS 6,014,908 kB.
+- This closes point 1 of AUDIT.md (the clause count no longer depends on r). Still not in Lean: the two
+  thresholds 4 <= n' and 2 <= number of clauses (they hold for circuits with enough used wires and gates but
+  are not derived), and the machine that writes the input word (P2).

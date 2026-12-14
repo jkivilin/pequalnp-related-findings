@@ -212,3 +212,4 @@ The watermark changed the files' sha256. Earlier posts quote the hashes in the l
 | pequalnp-related-findings/nexp-cards/rungs/c5426dc2713a/sp306/census_barrier_bits.lean | `89a1b74e18b8badfd4edcdfd1bf29d1c9b9e17a93ebc1869f71e1b460cc5e15e` | `891a40d8ecfc890eddcdc8823224b40a48f17ab449e89e6752d05d281bd2f7ca` |
 | pequalnp-related-findings/nexp-cards/rungs/96f94a62b563/sp310/lean/Feedback.lean | `2a1aadd5176bdfdf319ec0f5a2092b25e19c546d890f7b3ae6919d0ccfa41d88` | `d0023eac83d86c813e5cab14d84e3b2d29bc70f1b5f2fb50acae70d7c675b94a` |
 | pequalnp-related-findings/nexp-cards/rungs/e3ff69199c03/sp311/Tseitin.lean | `8db0c71aa0c9c64698278cc8a3823209f0c3079aa1ce85abec02cb1f06f2d8a0` | `a6d68964d8e7ada16dc1ef9e05319bec6dfd0aea3d5c25702d25f76944ee8e18` |
+| pequalnp-related-findings/nexp-cards/rungs/e3ff69199c03/sp311/Tseitin.lean | `4f7eecde011ebf3b2fcdbf2c019db1551917cbe369c3e0ef4629bcfe357b24e7` | `9d8994474b5e6716a0910894aad7541d34169cff672ec1830799b9f07ab952e6` |

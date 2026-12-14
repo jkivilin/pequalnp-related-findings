@@ -26,6 +26,8 @@ abbrev Clause := List (ℕ × Bool)
 /-- `a` satisfies every clause. -/
 def SatN (a : ℕ → Bool) (φ : List Clause) : Prop := ∀ cl ∈ φ, ∃ l ∈ cl, a l.1 = l.2
 
+instance (a : ℕ → Bool) (φ : List Clause) : Decidable (SatN a φ) := by unfold SatN; infer_instance
+
 theorem satN_append (a : ℕ → Bool) (φ ψ : List Clause) : SatN a (φ ++ ψ) ↔ SatN a φ ∧ SatN a ψ := by
   unfold SatN
   constructor
@@ -253,9 +255,9 @@ theorem gateClauses_shape (off : ℕ) (g : Gate) (hg : g.inputs.length ≤ 2) :
   intro cl hcl
   obtain ⟨t, -, rfl⟩ := List.mem_map.mp hcl
   have h1 := srcs_filter_length off g
+-- github.com/jkivilin/pequalnp-related-findings · nexp-cards/rungs/e3ff69199c03/sp311/Tseitin.lean · wm__gh_jkivilin_3768e9af_1
   refine ⟨?_, ?_⟩
   · unfold forbid
--- github.com/jkivilin/pequalnp-related-findings · nexp-cards/rungs/e3ff69199c03/sp311/Tseitin.lean · wm__gh_jkivilin_3768e9af_1
     rw [List.length_zip, List.length_cons]
     omega
   · intro l hl
@@ -456,9 +458,211 @@ theorem tseitin_count (C : Circuit) (hC : ∀ g ∈ C.gates, g.inputs.length ≤
       rw [h1]
       simp [List.getD_eq_getElem?_getD]
 
+/-! ### Variables in `Fin n`, every variable occurring, clause count independent of the number of inputs -/
+
+/-- The semantic count: assignments that are the wire values of an accepting input. -/
+theorem card_sem (C : Circuit) (r : ℕ) :
+    Fintype.card {a : Fin (r + C.size) → Bool //
+        C.wires (List.ofFn fun i : Fin r => a (Fin.castAdd C.size i)) = List.ofFn a ∧
+        C.eval (List.ofFn fun i : Fin r => a (Fin.castAdd C.size i)) = true} =
+      Fintype.card {x : Fin r → Bool // C.eval (List.ofFn x) = true} := by
+  classical
+  have e : ∀ (y : Fin r → Bool) (i : Fin r),
+      (C.wires (List.ofFn y)).getD (Fin.castAdd C.size i).val false = y i := by
+    intro y i
+    show (C.gates.foldl wstep (List.ofFn y)).getD i.val false = y i
+    rw [foldl_getD _ _ _ (by simp)]
+    simp [List.getD_eq_getElem?_getD]
+  refine Fintype.card_congr (Equiv.symm (Equiv.ofBijective
+    (fun x : {x : Fin r → Bool // C.eval (List.ofFn x) = true} =>
+      (⟨fun i => (C.wires (List.ofFn x.1)).getD i.val false, ?_⟩ :
+        {a : Fin (r + C.size) → Bool //
+          C.wires (List.ofFn fun i : Fin r => a (Fin.castAdd C.size i)) = List.ofFn a ∧
+          C.eval (List.ofFn fun i : Fin r => a (Fin.castAdd C.size i)) = true})) ⟨?_, ?_⟩))
+  · have hpre : (fun i : Fin r => (C.wires (List.ofFn x.1)).getD (Fin.castAdd C.size i).val false) = x.1 :=
+      funext fun i => e x.1 i
+    rw [hpre]
+    refine ⟨?_, x.2⟩
+    apply List.ext_getElem
+    · show (C.gates.foldl wstep (List.ofFn x.1)).length = _
+      rw [foldl_length]; simp; rfl
+    · intro i h1 h2
+      simp [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h1]
+  · intro x x' hxx
+    have h := congrArg Subtype.val hxx
+    apply Subtype.ext
+    funext i
+    have hi := congrFun h (Fin.castAdd C.size i)
+    simp only at hi
+    rw [e x.1, e x'.1] at hi
+    exact hi
+  · rintro ⟨a, h1, h2⟩
+    refine ⟨⟨fun i : Fin r => a (Fin.castAdd C.size i), h2⟩, ?_⟩
+    apply Subtype.ext
+    funext i
+    show (C.wires (List.ofFn fun i : Fin r => a (Fin.castAdd C.size i))).getD i.val false = a i
+    rw [h1]
+    simp [List.getD_eq_getElem?_getD]
+
+/-- The formula without the tautologies. -/
+def core (C : Circuit) (r : ℕ) : List Clause :=
+  (cls C.gates r ++ [outClause (r + C.size) C.output]).dedup
+
+-- github.com/jkivilin/pequalnp-related-findings · nexp-cards/rungs/e3ff69199c03/sp311/Tseitin.lean · wm__gh_jkivilin_3768e9af_2
+private theorem wm__gh_jkivilin_3768e9af_2 : True := trivial
+
+theorem sat_core (C : Circuit) (r : ℕ) (a : Fin (r + C.size) → Bool) :
+    SatN (ext a) (core C r) ↔
+      C.wires (List.ofFn fun i : Fin r => a (Fin.castAdd C.size i)) = List.ofFn a ∧
+      C.eval (List.ofFn fun i : Fin r => a (Fin.castAdd C.size i)) = true := by
+  have hd : SatN (ext a) (core C r) ↔
+      SatN (ext a) (cls C.gates r ++ [outClause (r + C.size) C.output]) := by
+    unfold SatN core
+    simp only [List.mem_dedup]
+  rw [hd, satN_append, sat_cls, sat_out, ext_range_pre]
+  have hsz : r + C.gates.length = r + C.size := rfl
+  rw [hsz, ext_range]
+  constructor
+  · rintro ⟨h1, h2⟩
+    refine ⟨h1, ?_⟩
+    unfold Circuit.eval
+    rw [show C.wires (List.ofFn fun i : Fin r => a (Fin.castAdd C.size i)) = List.ofFn a from h1]
+    exact h2
+  · rintro ⟨h1, h2⟩
+    refine ⟨h1, ?_⟩
+    unfold Circuit.eval at h2
+    rw [h1] at h2
+    exact h2
+
+theorem core_shape (C : Circuit) (hC : ∀ g ∈ C.gates, g.inputs.length ≤ 2) (r : ℕ) :
+    ∀ cl ∈ core C r, cl.length ≤ 3 ∧ ∀ l ∈ cl, l.1 < r + C.size := by
+  intro cl hcl
+  unfold core at hcl
+  rw [List.mem_dedup, List.mem_append] at hcl
+  rcases hcl with h | h
+  · exact cls_shape C.gates r hC cl h
+  · have : cl = outClause (r + C.size) C.output := by simpa using h
+    rw [this]
+    unfold outClause
+    split_ifs with ho
+    · exact ⟨by simp, fun l hl => by have : l = (C.output, true) := by simpa using hl
+                                     rw [this]; exact ho⟩
+    · exact ⟨by simp, fun l hl => by simp at hl⟩
+
+theorem core_length (C : Circuit) (hC : ∀ g ∈ C.gates, g.inputs.length ≤ 2) (r : ℕ) :
+    (core C r).length ≤ 4 * C.size + 1 := by
+  unfold core
+  refine (List.dedup_sublist _).length_le.trans ?_
+  have := cls_length C.gates r hC
+  simp only [List.length_append, List.length_cons, List.length_nil]
+  have hs : C.gates.length = C.size := rfl
+  omega
+
+/-- **Renaming the occurring variables.** A clause list over variables below `N` becomes a clause list over
+`Fin n'`, `n'` the number of variables that occur, with every variable occurring; the count over `Fin N`
+is `2^(N - n')` times the count over `Fin n'`. -/
+theorem rename_count (N : ℕ) (ψ : List Clause) (hb : ∀ cl ∈ ψ, ∀ l ∈ cl, l.1 < N) :
+    ∃ (n' : ℕ) (φ : List (List (Fin n' × Bool))), n' ≤ N ∧ φ.Nodup ∧ φ.length ≤ ψ.length ∧
+      (∀ cl ∈ φ, ∃ cl0 ∈ ψ, cl.length = cl0.length) ∧
+      (∀ i : Fin n', ∃ cl ∈ φ, ∃ l ∈ cl, l.1 = i) ∧
+      Fintype.card {a : Fin N → Bool // SatN (ext a) ψ} =
+        2 ^ (N - n') * (Finset.univ.filter fun b : Fin n' → Bool => ∀ cl ∈ φ, ∃ l ∈ cl, b l.1 = l.2).card := by
+  classical
+  let U : Finset (Fin N) := Finset.univ.filter fun v => ∃ cl ∈ ψ, ∃ l ∈ cl, l.1 = v.val
+  let eU : {v // v ∈ U} ≃ Fin U.card := U.equivFin
+  have hmem : ∀ (cl : Clause) (hcl : cl ∈ ψ) (l : ℕ × Bool) (hl : l ∈ cl),
+      (⟨l.1, hb cl hcl l hl⟩ : Fin N) ∈ U := by
+    intro cl hcl l hl
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, cl, hcl, l, hl, rfl⟩
+  let ren : (cl : Clause) → cl ∈ ψ → List (Fin U.card × Bool) := fun cl hcl =>
+    cl.attach.map fun l => (eU ⟨⟨l.1.1, hb cl hcl l.1 l.2⟩, hmem cl hcl l.1 l.2⟩, l.1.2)
+  let φ0 : List (List (Fin U.card × Bool)) := ψ.attach.map fun cl => ren cl.1 cl.2
+  refine ⟨U.card, φ0.dedup, ?_, List.nodup_dedup _, ?_, ?_, ?_, ?_⟩
+  · calc U.card ≤ (Finset.univ : Finset (Fin N)).card := Finset.card_le_univ _
+      _ = N := by simp
+  · refine (List.dedup_sublist _).length_le.trans ?_
+    simp [φ0]
+  · intro cl hcl
+    rw [List.mem_dedup] at hcl
+    obtain ⟨cl0, -, rfl⟩ := List.mem_map.mp hcl
+    exact ⟨cl0.1, cl0.2, by simp [ren]⟩
+  · intro i
+    obtain ⟨cl, hcl, l, hl, hv⟩ := (Finset.mem_filter.mp (eU.symm i).2).2
+    refine ⟨ren cl hcl, List.mem_dedup.mpr (List.mem_map.mpr ⟨⟨cl, hcl⟩, List.mem_attach _ _, rfl⟩),
+      (eU ⟨⟨l.1, hb cl hcl l hl⟩, hmem cl hcl l hl⟩, l.2),
+      List.mem_map.mpr ⟨⟨l, hl⟩, List.mem_attach _ _, rfl⟩, ?_⟩
+    show eU ⟨⟨l.1, hb cl hcl l hl⟩, hmem cl hcl l hl⟩ = i
+    have : (⟨⟨l.1, hb cl hcl l hl⟩, hmem cl hcl l hl⟩ : {v // v ∈ U}) = eU.symm i :=
+      Subtype.ext (Fin.ext hv)
+    rw [this, Equiv.apply_symm_apply]
+  · -- the count
+    let E : (Fin N → Bool) ≃ (Fin U.card → Bool) × ({v : Fin N // ¬ v ∈ U} → Bool) :=
+      (Equiv.piEquivPiSubtypeProd (fun v : Fin N => v ∈ U) (fun _ => Bool)).trans
+        (Equiv.prodCongr (Equiv.arrowCongr eU (Equiv.refl Bool)) (Equiv.refl _))
+    have hE : ∀ (a : Fin N → Bool) (u : {v // v ∈ U}), (E a).1 (eU u) = a u.1 := by
+      intro a u
+      simp [E, Equiv.arrowCongr]
+    have hsat : ∀ a : Fin N → Bool,
+        SatN (ext a) ψ ↔ ∀ cl ∈ φ0.dedup, ∃ l ∈ cl, (E a).1 l.1 = l.2 := by
+      intro a
+      unfold SatN
+      constructor
+      · intro h cl hcl
+        rw [List.mem_dedup] at hcl
+        obtain ⟨cl0, -, rfl⟩ := List.mem_map.mp hcl
+        obtain ⟨l, hl, he⟩ := h cl0.1 cl0.2
+        refine ⟨(eU ⟨⟨l.1, hb cl0.1 cl0.2 l hl⟩, hmem cl0.1 cl0.2 l hl⟩, l.2),
+          List.mem_map.mpr ⟨⟨l, hl⟩, List.mem_attach _ _, rfl⟩, ?_⟩
+        show (E a).1 (eU _) = l.2
+        rw [hE]
+        simpa [ext, hb cl0.1 cl0.2 l hl] using he
+      · intro h cl hcl
+        obtain ⟨l', hl', he⟩ := h (ren cl hcl)
+          (List.mem_dedup.mpr (List.mem_map.mpr ⟨⟨cl, hcl⟩, List.mem_attach _ _, rfl⟩))
+        obtain ⟨l, -, rfl⟩ := List.mem_map.mp hl'
+        refine ⟨l.1, l.2, ?_⟩
+        have he' : (E a).1 (eU ⟨⟨l.1.1, hb cl hcl l.1 l.2⟩, hmem cl hcl l.1 l.2⟩) = l.1.2 := he
+        rw [hE] at he'
+        simpa [ext, hb cl hcl l.1 l.2] using he'
+    have h1 : Fintype.card {a : Fin N → Bool // SatN (ext a) ψ} =
+        Fintype.card {p : (Fin U.card → Bool) × ({v : Fin N // ¬ v ∈ U} → Bool) //
+          ∀ cl ∈ φ0.dedup, ∃ l ∈ cl, p.1 l.1 = l.2} :=
+      Fintype.card_congr (E.subtypeEquiv (fun a => hsat a))
+    have h2 : Fintype.card {p : (Fin U.card → Bool) × ({v : Fin N // ¬ v ∈ U} → Bool) //
+          ∀ cl ∈ φ0.dedup, ∃ l ∈ cl, p.1 l.1 = l.2} =
+        Fintype.card ({b : Fin U.card → Bool // ∀ cl ∈ φ0.dedup, ∃ l ∈ cl, b l.1 = l.2} ×
+          ({v : Fin N // ¬ v ∈ U} → Bool)) :=
+      Fintype.card_congr (Equiv.prodSubtypeFstEquivSubtypeProd
+        (p := fun b : Fin U.card → Bool => ∀ cl ∈ φ0.dedup, ∃ l ∈ cl, b l.1 = l.2))
+    have h3 : Fintype.card ({v : Fin N // ¬ v ∈ U} → Bool) = 2 ^ (N - U.card) := by
+      rw [Fintype.card_fun, Fintype.card_bool, Fintype.card_subtype_compl, Fintype.card_fin]
+      congr 2
+      simp
+    rw [h1, h2, Fintype.card_prod, h3, Fintype.card_subtype, Nat.mul_comm]
+
+/-- **Count identity with variables in `Fin n`**, in the form of the hypotheses of a `#k`-SAT counting
+theorem: clauses of width at most 3, none repeated, every variable occurring, at most `4 * C.size + 1` clauses
+whatever the number `r` of inputs. -/
+theorem tseitin_fin (C : Circuit) (hC : ∀ g ∈ C.gates, g.inputs.length ≤ 2) (r : ℕ) :
+    ∃ (n' : ℕ) (φ : List (List (Fin n' × Bool))), n' ≤ r + C.size ∧ φ.Nodup ∧
+      φ.length ≤ 4 * C.size + 1 ∧ (∀ cl ∈ φ, cl.length ≤ 3) ∧
+      (∀ i : Fin n', ∃ cl ∈ φ, ∃ l ∈ cl, l.1 = i) ∧
+      Fintype.card {x : Fin r → Bool // C.eval (List.ofFn x) = true} =
+        2 ^ (r + C.size - n') *
+          (Finset.univ.filter fun b : Fin n' → Bool => ∀ cl ∈ φ, ∃ l ∈ cl, b l.1 = l.2).card := by
+  obtain ⟨n', φ, h1, h2, h3, h4, h5, h6⟩ :=
+    rename_count (r + C.size) (core C r) (fun cl hcl l hl => (core_shape C hC r cl hcl).2 l hl)
+  refine ⟨n', φ, h1, h2, h3.trans (core_length C hC r), ?_, h5, ?_⟩
+  · intro cl hcl
+    obtain ⟨cl0, hcl0, he⟩ := h4 cl hcl
+    rw [he]; exact (core_shape C hC r cl0 hcl0).1
+  · rw [← h6, ← card_sem C r]
+    exact (Fintype.card_congr (Equiv.subtypeEquivRight (fun a => sat_core C r a))).symm
+
 end SP311
 
 #print axioms SP311.sat_cls
 #print axioms SP311.tseitin_count
+#print axioms SP311.tseitin_fin
 
 -- End of nexp-cards/rungs/e3ff69199c03/sp311/Tseitin.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_3768e9af
