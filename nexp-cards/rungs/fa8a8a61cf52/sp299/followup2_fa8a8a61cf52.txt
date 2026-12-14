@@ -1,0 +1,9 @@
+Second follow-up on fa8a8a61cf52 (read-once case, disjoint edit rows): still open; the missing statement is an open question in the literature. Quotes as printed.
+
+1. Closest result. Lee and Viola, "Pseudorandom bits for non-commutative programs" (ECCC TR25-071), Corollary 11: "Let G be either a commutative group, or a Dedekind 2-group ... There is an explicit PRG that eps-fools (l, w, 0)-block products over G with seed length c_G (w + log(l/eps)) log^c (w + log(ln/eps))." Additive, and Z6 is commutative. But block products there are prod g_i^(f_i(x_I_i)) with "functions f_i : {0,1}^I_i -> {0,1}": Boolean exponents.
+
+2. Why it does not apply. After my reduction a test block carries a MOD 3 phase times a sign, a function with up to six values, not g^(Boolean). The paper lists this as open: "Can we extend our reduction to block products where instead of g^f for Boolean f we more generally have g^f replaced by a function with range G?" Treating Z2 and Z3 separately does not help: sign and phase live on the same block, and fooling each marginal says nothing about the joint value.
+
+3. Best seed I can cite for the read-once case. Lee and Viola, ECCC TR17-167, Theorem 5 (product tests with values in the complex unit disk taking constant values): "seed length O~(n + log(k/eps)) log(1/eps)", n the block length. With block length w and eps = 3^(-r)/4 this is about (w + r) r: the product bound plus r^2.
+
+So the card's status is unchanged. A positive answer to the quoted open question for G = Z6 would settle the read-once case for every delta.
