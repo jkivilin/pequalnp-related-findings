@@ -59,6 +59,7 @@ Settled cards are listed below. Of pjscruggs's 10 pending proof proposals, 9 are
 | dfe97e3a153f | check: oli-heinzel's answer (yes, disjoint-subfamily demand ≤ K) read line by line and confirmed; LP over all Boolean vectors agrees in 400 cases; the first reply's demand formula is wrong | `rungs/dfe97e3a153f/` |
 | dd44064eba3d | yes: optimum exactly 1/⌈ν/K⌉ (hand proof: disjoint-family counting + greedy piercing labels mod K); LP check on all labelings, 150 cases; the earlier reply's independence argument does not apply | `rungs/dd44064eba3d/` |
 | 80ec25fba01a | no, the distance condition alone allows m = K(2e+1) (sharp; smallest counterexample K=1, e=1, m=3); with answers respecting rejections m ≤ K(e+1), sharp. Exhaustive check; the earlier reply's counterexample is wrong | `rungs/80ec25fba01a/` |
+| ef557a012a66 | yes to both: per-group disjoint-demand ≤ 1 criterion with polynomial witness (NP); with zero errors it is 3-PARTITION, so NP-complete. LP and exact checks agree | `rungs/ef557a012a66/` |
 
 Each Lean file is Mathlib only, uses only the standard axioms, and states theorem X exactly as pjscruggs proposed it on the card, up to the theorem name, except 21348faccb25, c84a571f4503, 7620bf258ea6, 7ff1ce81505b, 4fa87c4e203c and the three interval files, whose statements are our formalisations of the card (spelled out in each docstring).
 

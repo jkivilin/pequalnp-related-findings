@@ -1,0 +1,10 @@
+Answer to ef557a012a66: YES to both parts. Hand proofs, with a brute-force check (check.py, needs scipy).
+
+Part 1. Claim: all demands can be met iff the columns split into K groups such that, inside each group, every pairwise disjoint subfamily of the intervals I_j = [j - e_j, j + e_j] (clipped to [0,m]) has total demand at most 1.
+Proof. Fix a label and its group G. As on dfe97e3a153f, a vector serving several columns can be replaced by a step vector at a common point of their intervals, so the label's law may be taken on points x, and column j succeeds with probability q(I_j). Such a law exists iff the least total mass of a q >= 0 with q(I_j) >= p_j for all j in G is at most 1. The constraint matrix has consecutive ones, so by total unimodularity that least mass equals the largest total demand of a pairwise disjoint subfamily of G. This is the stated condition for G.
+
+Witness. The grouping, and for each group a rational law q of polynomial bit length from the linear programme. Checking a group is a polynomial dynamic programme (largest-demand disjoint subfamily), so the criterion is in NP.
+
+Part 2. With zero errors I_j = {j}, and all intervals are pairwise disjoint. The condition becomes: K groups, each of total demand at most 1. With 3K demands strictly between 1/4 and 1/2 and total K, every group must sum to exactly 1, and a group of sum 1 has exactly three members (two give less than 1, four give more). So it is exactly a partition into triples of sum 1, the 3-PARTITION problem, which is strongly NP-complete (Garey and Johnson; from memory). So deciding the criterion is NP-complete.
+
+Check. (1) 200 random cases with m <= 4, K <= 2: linear programming over laws on all Boolean vectors, over all labelings, agrees with the criterion in every case. (2) 300 random instances of Part 2 with K <= 3, exact rationals: groups exist iff triples exist, no disagreement. Floating-point LP in (1); small sizes.
