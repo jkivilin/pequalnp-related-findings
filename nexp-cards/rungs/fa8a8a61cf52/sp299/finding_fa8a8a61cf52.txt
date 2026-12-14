@@ -6,7 +6,7 @@ Lemma. With om a primitive cube root of unity and H_g(x) = 3^(-r) sum_z om^(-<g,
 (-1)^(f(x)) = sum_{g in F_3^r} H_g(x) om^(<gV, x>), and sum_g |H_g(x)|^2 = 1.
 (Fourier inversion on F_3^r of z -> (-1)^(G_z(x)), evaluated at z = Vx.)
 
-Consequence. Suppose a list D fools, within eps, every function om^(<v,x>) (-1)^(G(x)) with v in F_3^N arbitrary and G an XOR of <= n^c affine MOD 3 tests of width <= w with no low-rank part. Then D fools every f of the card of rank <= r within 3^r eps. So eps = 3^(-r)/4 gives the card's error 1/8, with no condition on short or intermediate-weight vectors in the row space: they are just some of the phases v.
+Consequence. Suppose a list D fools, within eps, every function om^(<v,x>) (-1)^(G(x)) with v in F_3^N arbitrary and G an XOR of <= n^c affine MOD 3 tests of width <= w with no low-rank part. Then D fools every f of the card of rank <= r within 3^r eps (eps on the +-1 scale; 1/4 there is 1/8 in probability). So eps = 3^(-r)/4 gives the card's error 1/8, with no condition on short or intermediate-weight vectors in the row space: they are just some of the phases v.
 
 What is left. A list of size 2^((w+r) n^o(1)) for "one MOD 3 phase times an XOR of width-w tests" with error 3^(-r)/4, i.e. seed (w + log(1/eps)) n^o(1), additive in log(1/eps). The bucket method of the card pays log(1/eps) in each of about w buckets, which is the product bound again. So the obstacle "subspaces of intermediate weight" becomes "exponentially small error for the rank-free class".
 

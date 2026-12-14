@@ -6,6 +6,6 @@ Can the hub row L-pcx-042 (degree to size for dag-like Res(⊕)) exclude Res(⊕
 
 3. The parameters cannot meet. Circuit_t(f_n) has F2 PC degree O(t log(t n)): a decision tree learns the encoded circuit with O(log t + log n) queries per gate input (binary search on the prefix variables INPUTNODE, INPUTVAR), then reads the 3t values on one input where that circuit errs; decision depth bounds resolution width, which bounds PC degree (standard, from memory). So D <= c t log(t n), and the exponent is at most c^2 t log^2(t n) / (3072 * 2^n): below 1 for t = poly(n), and O(n) for t near 2^n / n, i.e. polynomial in the formula size. A superpolynomial bound would need D^2 larger by a factor of about n 2^n / (t log^2 t).
 
-4. With only the circuit description as variables (about t log t bits) the width condition fails instead: the constraint for one input mentions almost all variables, so w is about v and 32 w <= D is impossible.
+4. With only the circuit description as variables (about t log t bits) the width condition fails instead: a CNF for it needs clauses as wide as a minimal certificate that the circuit errs on an input, Theta(t log t) bits for chain-like circuits, so 32 w <= D <= v + 1 fails (constant not checked).
 
 So Res(⊕) is not excluded by this route. Whether it has short refutations of Circuit_t(f_n) stays open here. Not read: [AR03] and Krajicek's papers.

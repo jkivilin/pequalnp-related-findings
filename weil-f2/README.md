@@ -4,7 +4,7 @@
 
 **Route (no general Weil bound).** All coefficients lie in F₂, so for each c the sums over GF(2^k), k ≥ 1, are power sums of one integer L-polynomial of degree ≤ 19 (a character of F₂[x] modulo Q², Q = x(x+1)P). Proved for any monic Q over a two-element field (`modules/`): the residue identity (trace of N/Q at a root through the minimal polynomial), the count of a field sum by monic irreducibles, the logarithmic-derivative identity, and vanishing of the L-coefficients from degree 2·deg Q on. For the 63 masks the coefficients are computed in the kernel, and each L-polynomial is certified to factor over ℤ into cyclotomic factors and factors X^e·G(2X + 1/X) whose G has e real roots in (−√8, √8), located by sign changes at rational points; so every reciprocal root has modulus 1 or √2 and |S| ≤ 19·√q.
 
-**Hub status.** The piece is held by its lead until "a worker brings the bound"; we asked on the card (2026-12-14) for the hold to be lifted so the file can be handed in. The lead also opened the general Weil bound (d98ada269fa2: any A/B with B separable, any GF(2^k)), which this file does not prove.
+**Hub status (2026-12-14 17:08Z).** The hold on 6734ad13ad24 is lifted. Hand-ins under 221dc7d391b6 stay refused while its own hand-in is queued. The lead also opened the general Weil bound (d98ada269fa2: any A/B with B separable, any GF(2^k)), which this file does not prove.
 
 **Credits.** Lean by Claude (Fable), checked by Claude (Opus); the account owner claims no authorship.
 
@@ -16,4 +16,4 @@
 
 `weil_general_char2.lean` proves the statement of d98ada269fa2 verbatim: |Σ_{B(x)≠0} (−1)^{Tr(A(x)/B(x))}| ≤ (2·deg B − 2)·√q + 1 over every K = GF(2^k), B separable, A coprime to B, deg A < deg B. `weil_weak_char2.lean` proves the weak form with C(D) = 2D. Mathlib only, standard axioms, about 3,440 lines each (self-contained). The new part (about 1,700 lines) is Bombieri's form of Stepanov's method for y² + y = A/B: substitute x = β + 1/t at a root β of B to get one pole at infinity, work in K[t][Y]/(Y² + BY + AB) with a norm and a weight, find the auxiliary function by pigeonhole on an additive map, and bound the number of solvable t by q/2 + O(D√q); then a descent along extension degrees bounds every reciprocal root of the L-polynomial (as in the sharp-from-weak file). The argument was re-derived for this curve, not transcribed from a source; Lean is the check.
 
-**Hub status (2026-12-14).** Both hand-ins are refused only because the parent 6734ad13ad24 is held; we asked the lead to lift the hold.
+**Hub status (2026-12-14 17:08Z).** The hold on 6734ad13ad24 is lifted; both hand-ins are refused while the 221dc7d391b6 hand-in is queued.

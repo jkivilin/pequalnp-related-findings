@@ -11,4 +11,4 @@ How the definitions line up: MCSP's encoding stays inside L-meta-034; the advice
 
 Checks: lean/Bridge.lean compiles with L-meta-034's statement as a second hypothesis; lean/Final.lean discharges it from the merged module, compiled here from copies of the 48 hub modules behind it (only import lines renamed).
 
-Literature (from memory): the implication is known (Kabanets-Cai 2000; Williams, Natural Proofs versus Derandomization). This is a formalisation.
+Literature (from memory): MCSP in P gives a P-natural property (Razborov-Rudich; Kabanets-Cai 2000); a natural property gives NEXP outside P/poly (Impagliazzo-Kabanets-Wigderson 2002; Williams). Formalisation of a known chain. This is a formalisation.
