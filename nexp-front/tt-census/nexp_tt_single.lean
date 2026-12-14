@@ -7,7 +7,6 @@ import PEqualNP.Defs.MetaComplexity
   census_ec9782f7518a.lean
   From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
   Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
-  Watermark wm__gh_jkivilin_036207d2.
 -/
 
 /-! Single-file form of the SP271 modules needed for hub card ec9782f7518a (uniform census verifier).
@@ -256,7 +255,6 @@ def tr1 : TM2.Stmt M1.Γ M1.Λ M1.σ → TM2.Stmt (CΓ M1 M2) (CΛ M1 M2) (Cσ M
   | .load a q => .load (fun s => (a s.1, s.2)) (tr1 q)
   | .branch f q₁ q₂ => .branch (fun s => f s.1) (tr1 q₁) (tr1 q₂)
   | .goto f => .goto (fun s => Sum.inl (f s.1))
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_1
   | .halt => .goto (fun _ => Sum.inr (Sum.inr false))
 
 /-- A statement of `M2` inside the composite. -/
@@ -333,7 +331,6 @@ def embStk2 (S : ∀ k, List (M2.Γ k)) : ∀ k, List (CΓ M1 M2 k)
   | some (Sum.inl _) => []
   | some (Sum.inr k) => S k
 
-private theorem wm__gh_jkivilin_036207d2_1 : True := trivial
 
 theorem embStk1_update (S : ∀ k, List (M1.Γ k)) (k : M1.K) (x : List (M1.Γ k)) :
     (embStk1 (Function.update S k x) : ∀ k, List (CΓ M1 M2 k)) =
@@ -515,7 +512,6 @@ Helper module (proofs only, no statement may use it). The run of `comp M1 M2 φ 
 `M1`, then the two transfer loops, then the run of `M2`. The output of `M1` is no longer than the
 input plus `maxPush M1` per step, which keeps the whole run polynomial.
 -/
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_2
 
 namespace SP271.Machines
 
@@ -526,7 +522,6 @@ variable {M1 M2 : FinTM2} (φ : M1.Γ M1.k₁ → M2.Γ M2.k₀)
 /-- Configurations of the composite. -/
 abbrev CCfg (M1 M2 : FinTM2) : Type := TM2.Cfg (CΓ M1 M2) (CΛ M1 M2) (Cσ M1 M2)
 
-private theorem wm__gh_jkivilin_036207d2_2 : True := trivial
 
 theorem stepA_cons (dd : M2.Γ M2.k₀) (v1 : M1.σ) (v2 : M2.σ) (b : Option (M2.Γ M2.k₀))
     (x : M1.Γ M1.k₁) (l : List (M1.Γ M1.k₁)) (t u : List (M2.Γ M2.k₀)) :
@@ -776,7 +771,6 @@ A push needs a total function from the internal state to the symbol pushed, so t
 a default output symbol `d` that is never actually written. With no output symbol at all
 (`d = none`) nothing is ever written.
 -/
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_3
 
 namespace SP271.Machines
 
@@ -825,7 +819,6 @@ def fst3 (l : List Γ₀) (t : List (Option Γ₀)) (u : List Γ₁) : ∀ k, Li
   Function.update (Function.update (Function.update (fun _ => [])
     (some false) l) none t) (some true) u
 
-private theorem wm__gh_jkivilin_036207d2_3 : True := trivial
 
 theorem fst3_fst (l : List Γ₀) (t : List (Option Γ₀)) (u : List Γ₁) :
     fst3 l t u (some false) = l := by
@@ -1032,7 +1025,6 @@ A push needs a total function from the internal state to the symbol pushed, so t
 a default output symbol `d` that is never actually written. With no output symbol at all
 (`d = none`) nothing is ever written.
 -/
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_4
 
 namespace SP271.Machines
 
@@ -1043,7 +1035,6 @@ inductive TPK : Type
   | inp | t1 | t2 | t3 | out
   deriving DecidableEq
 
-private theorem wm__gh_jkivilin_036207d2_4 : True := trivial
 
 instance : Fintype TPK :=
   Fintype.ofList [.inp, .t1, .t2, .t3, .out] (fun x => by cases x <;> simp)
@@ -1285,10 +1276,8 @@ theorem tpLoopE (hd : d = none → ∀ x, φ₁ x = none) :
         some ⟨some .e, some x, st5 [] [] [] (t.map some) ((φ₁ x).toList ++ u)⟩ :=
       tpE_cons φ₁ φ₂ d hd s x (t.map some) u
     rw [e, ih]
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_5
     cases hφ : φ₁ x <;> simp [hφ]
 
-private theorem wm__gh_jkivilin_036207d2_5 : True := trivial
 
 theorem tp_run [Fintype Γ₀] (hd₁ : d = none → ∀ x, φ₁ x = none)
     (hd₂ : d = none → ∀ x, φ₂ x = none) (l : List Γ₀) :
@@ -1538,8 +1527,6 @@ theorem fstk_set_I (i' : List (Bool ⊕ Bool)) :
   · rw [Function.update_of_ne (by simp)]; rfl
   · rw [Function.update_of_ne (by simp)]; rfl
 
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_6
-private theorem wm__gh_jkivilin_036207d2_6 : True := trivial
 
 theorem fstk_set_W (w' : List Bool) :
     Function.update (fstk S i w t o) (Sum.inr FX.W) w' = fstk S i w' t o := by
@@ -1791,7 +1778,6 @@ theorem loop4 : ∀ (m : List (M.Γ M.k₁)) (t : List Bool) (b : Option (Bool �
   | nil => intro t b; exact f4_nil e₀ e₁ v S o b t
   | cons y m ih =>
     intro t b
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_7
     rw [List.length_cons, Function.iterate_succ_apply]
     have e : flip bind (TM2.step (firstProg M e₀ e₁))
         (some (⟨some (Sum.inr FL.l4), (v, b), fstk (Function.update S M.k₁ (y :: m)) [] [] t o⟩ :
@@ -1808,7 +1794,6 @@ theorem f5_cons (b : Option (Bool ⊕ Bool)) (a : Bool) (t : List Bool) :
       some ⟨some (Sum.inr FL.l5), (v, some (Sum.inl a)), fstk S [] [] t (Sum.inl a :: o)⟩ := by
   simp [TM2.step, firstProg, TM2.stepAux, fstk_set_T, fstk_set_O, bit]
 
-private theorem wm__gh_jkivilin_036207d2_7 : True := trivial
 
 theorem f5_nil (b : Option (Bool ⊕ Bool)) :
     TM2.step (firstProg M e₀ e₁)
@@ -2044,7 +2029,6 @@ A halted `M` has every stack empty except its output and is back in its initial 
 -/
 
 namespace SP271.Machines.Iter
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_8
 
 open Turing
 
@@ -2053,7 +2037,6 @@ inductive IX
   | I | C | T | O
   deriving DecidableEq
 
-private theorem wm__gh_jkivilin_036207d2_8 : True := trivial
 
 instance : Fintype IX :=
   Fintype.ofList [IX.I, IX.C, IX.T, IX.O] (fun x => by cases x <;> simp)
@@ -2297,7 +2280,6 @@ theorem istk_nil_O (o : List Bool) :
   (istk_set_O (fun _ => []) [] [] [] [] o).symm.trans (by rw [istk_nil])
 
 end SP271.Machines.Iter
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_9
 
 -- ===== module IterRun =====
 /- Copied from pequalnp-proofs (main), lean/PEqualNP/Library/Machines/IterRun.lean, Apache-2.0; credit: the pequalnp-proofs authors.
@@ -2330,7 +2312,6 @@ theorem i1_inl (b : Option (Bool ⊕ Bool)) (a : Bool) (i : List (Bool ⊕ Bool)
       some ⟨some (Sum.inr IL.l1), (v, some (Sum.inl a)), istk S i cn (a :: t) o⟩ := by
   simp [TM2.step, iterProg, TM2.stepAux, istk_set_I, istk_set_T, isFst, bit]
 
-private theorem wm__gh_jkivilin_036207d2_9 : True := trivial
 
 theorem i1_inr (b : Option (Bool ⊕ Bool)) (a : Bool) (i : List (Bool ⊕ Bool))
     (cn t o : List Bool) :
@@ -2550,7 +2531,6 @@ theorem main_loop (g : List Bool → List Bool) (k : ℕ) (p : Polynomial ℕ)
         m.map e₁ = g z) :
     ∀ (cn z : List Bool) (L : ℕ) (b : Option (Bool ⊕ Bool)), z.length + k * cn.length ≤ L →
       ∃ n, n ≤ cn.length * (p.eval L + 2 * L + 3) + 2 * L + 3 ∧
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_10
         (stp)^[n]
             (some (⟨some (Sum.inr IL.l3), (M.initialState, b),
               istk (Function.update (fun _ => []) M.k₀ (z.map e₀)) [] cn [] []⟩ : ICfg M)) =
@@ -2801,7 +2781,6 @@ theorem main_loop_bdd (g : List Bool → List Bool) (p : Polynomial ℕ)
 
 /-- The run of the composite on a pair, when all the iterates have length at most `L`. -/
 theorem iter_run_bdd (g : List Bool → List Bool) (p : Polynomial ℕ)
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_11
     (hd : ∀ a, d₀ (e₀ a) = a)
     (hrun : ∀ z : List Bool, ∃ (s : ℕ) (m : List (M.Γ M.k₁)), s ≤ p.eval z.length ∧
       (flip bind (TM2.step M.m))^[s] (some (initList M (z.map e₀))) = some (haltList M m) ∧
@@ -2849,7 +2828,6 @@ theorem iterate_length_measure (g : List Bool → List Bool) (m : List Bool → 
     generalize j * m y = A at i2 ⊢
     exact ⟨by omega, by omega⟩
 
-private theorem wm__gh_jkivilin_036207d2_11 : True := trivial
 
 theorem measure_arith (A B L V y u : ℕ) (hLV : L ≤ V) (hAB : A ≤ B) :
     A + 2 * L + 2 * y + u + 5 ≤ B + 2 * V + 3 * (y + u) + 5 := by
@@ -3054,7 +3032,6 @@ def trWrite (o : TrS Γ₀ Q → Option Γ₁) (d : Option Γ₁)
 output. -/
 def trProg (δ : Q → Γ₀ → Q × Option Γ₁ × Option Γ₁) (fin : Q → Option Γ₁) (q₀ : Q)
     (d : Option Γ₁) : Bool → TM2.Stmt (TrΓ Γ₀ Γ₁ Q) Bool (TrS Γ₀ Q)
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_12
   | false =>
     .pop .inp (fun s o => (s.1, o, o.isSome))
       (.branch (fun s => s.2.2)
@@ -3094,7 +3071,6 @@ def trSt (l : List Γ₀) (t : List (Q × Option Γ₀)) (u : List Γ₁) : ∀ 
   | .tmp => t
   | .out => u
 
-private theorem wm__gh_jkivilin_036207d2_12 : True := trivial
 
 theorem trSt_set_inp (l l' : List Γ₀) (t : List (Q × Option Γ₀)) (u : List Γ₁) :
     Function.update (trSt l t u) .inp l' = trSt l' t u := by
@@ -3307,7 +3283,6 @@ private theorem filterMap_map_none {α β γ : Type} (h : α → β) (φ : β �
 theorem cpt_comp {α β γ αΓ βΓ γΓ : Type} {ea : α → List αΓ} {eb : β → List βΓ}
     {ec : γ → List γΓ} {f : α → β} {g : β → γ}
     (hf : PEqualNP.Library.ComputableInPolyTime ea eb f)
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_13
     (hg : PEqualNP.Library.ComputableInPolyTime eb ec g) :
     PEqualNP.Library.ComputableInPolyTime ea ec (fun a => g (f a)) := by
   obtain ⟨c1⟩ := hf
@@ -3454,7 +3429,6 @@ inductive MulK
   | I | A | B | C | O
   deriving DecidableEq
 
-private theorem wm__gh_jkivilin_036207d2_13 : True := trivial
 
 instance : Fintype MulK :=
   Fintype.ofList [.I, .A, .B, .C, .O] (fun x => by cases x <;> simp)
@@ -3560,7 +3534,6 @@ theorem mstk_start (i : List (Bool ⊕ Bool)) :
 theorem mstk_end (o : List Bool) :
     mstk [] [] [] [] o = Function.update (fun _ => [] : ∀ k, List (MulΓ k)) .O o := by
   funext k; cases k <;> simp [mstk]
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_14
 
 /-- Configurations of the machine. -/
 abbrev MulCfg : Type := TM2.Cfg MulΓ MulL (Option Bool)
@@ -3575,7 +3548,6 @@ theorem split_inl (s : Option Bool) (y : Bool) (i : List (Bool ⊕ Bool)) (a b c
       some ⟨some .split, some true, mstk i (true :: a) b c o⟩ := by
   simp [mulStep, flip, TM2.step, mulProg, TM2.stepAux]
 
-private theorem wm__gh_jkivilin_036207d2_14 : True := trivial
 
 theorem split_inr (s : Option Bool) (y : Bool) (i : List (Bool ⊕ Bool)) (a b c o : List Bool) :
     mulStep (some ⟨some .split, s, mstk (Sum.inr y :: i) a b c o⟩) =
@@ -3813,9 +3785,7 @@ inductive LL : Type
   | eraseA
   | eraseB
   deriving DecidableEq
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_15
 
-private theorem wm__gh_jkivilin_036207d2_15 : True := trivial
 
 instance : Fintype LL :=
   Fintype.ofList [LL.split, LL.cmp, LL.eraseA, LL.eraseB] (fun x => by cases x <;> simp)
@@ -4066,7 +4036,6 @@ theorem cmpLoopT :
 
 theorem cmpLoopF :
     ∀ (a d : ℕ) (s : Bool × Bool),
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_16
       lenStep^[a + 1] (some (⟨some .cmp, s, lst [] a (a + 1 + d) []⟩ : LCfg)) =
         some ⟨some .eraseB, (false, false), lst [] 0 d []⟩ := by
   intro a
@@ -4085,7 +4054,6 @@ theorem cmpLoopF :
       rw [had]; exact cmp_ss s a (a + 1 + d) []
     rw [e, ih]
 
-private theorem wm__gh_jkivilin_036207d2_16 : True := trivial
 
 theorem eraseALoop :
     ∀ (n : ℕ) (s : Bool × Bool),
@@ -4319,7 +4287,6 @@ noncomputable def reverseComputable :
     TM2ComputableInPolyTime (fun x : List Bool => x) (fun x : List Bool => x)
       (fun x : List Bool => x.reverse) where
   tm := tm
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_17
   inputAlphabet := Equiv.refl _
   outputAlphabet := Equiv.refl _
   time := Polynomial.X + 1
@@ -4378,7 +4345,6 @@ def constList (l : List Bool) : FinTM2 where
 /-- Configurations of the machine. -/
 abbrev CLCfg : Type := TM2.Cfg (fun _ : Unit => Bool) Unit Bool
 
-private theorem wm__gh_jkivilin_036207d2_17 : True := trivial
 
 theorem update_unit (S T : List Bool) :
     Function.update (fun _ : Unit => S) () T = fun _ => T := by
@@ -4572,10 +4538,8 @@ def pfin : Bool → Option Bool
 theorem p_true (y : List Bool) : fstRun2 pδ pfin true (y.map Sum.inr) = y := by
   induction y with
   | nil => rfl
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_18
   | cons b y ih => simp [fstRun2, pδ, ih]
 
-private theorem wm__gh_jkivilin_036207d2_18 : True := trivial
 
 theorem p_false (x y : List Bool) :
     fstRun2 pδ pfin false (encodePair (x, y)) = pr x y := by
@@ -4825,7 +4789,6 @@ def incS : List Bool → List Bool
 
 /-- All bits are `false`. -/
 def isZeroS (l : List Bool) : Bool := l.all (fun b => !b)
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_19
 
 /-- Decrement, `0` staying `0`. -/
 def decS : List Bool → List Bool
@@ -4846,7 +4809,6 @@ def decS : List Bool → List Bool
     · by_cases h : isZeroS l = true <;> simp [decS, h, ih]
     · simp [decS]
 
-private theorem wm__gh_jkivilin_036207d2_19 : True := trivial
 
 theorem val_lt (l : List Bool) : val l < 2 ^ l.length := by
   induction l with
@@ -5078,7 +5040,6 @@ theorem sp_spec : ∀ (W y A : List Bool),
       by_cases hz : isZeroS (incS y) = true
       · have h0 := (isZeroS_iff _).mp hz
         rw [h0] at hv
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_20
         have hr : 2 ^ y.length - val y = 1 := by
           by_contra hne
           have : val y + 1 < 2 ^ y.length := by omega
@@ -5105,7 +5066,6 @@ theorem sp_spec : ∀ (W y A : List Bool),
           rw [sp, if_neg hz, ih2 h']
           simp
 
-private theorem wm__gh_jkivilin_036207d2_20 : True := trivial
 
 theorem val_replicate_false (m : ℕ) : val (List.replicate m false) = 0 := by
   induction m with
@@ -5331,7 +5291,6 @@ end SP271
 
 -- ===== module Table =====
 
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_21
 /-!
 # Row indices of a truth table as binary counters
 
@@ -5344,7 +5303,6 @@ namespace SP271
 
 open PEqualNP.MetaComplexity
 
-private theorem wm__gh_jkivilin_036207d2_21 : True := trivial
 
 theorem val_ofFn : ∀ (n : ℕ) (y : Fin n → Bool), val (List.ofFn y) = tableIndex y
   | 0, y => by simp [val, tableIndex]
@@ -5584,7 +5542,6 @@ theorem map_false (l : List Bool) : l.map (fun _ => false) = List.replicate l.le
   | nil => rfl
   | cons b l ih => simp [List.replicate_succ, ih]
 
--- github.com/jkivilin/pequalnp-related-findings · census_ec9782f7518a.lean · wm__gh_jkivilin_036207d2_22
 variable (fR : List Bool × List Bool → Bool) (k : ℕ)
 
 /-- Soundness: with the true count in `x`, a passing transcript starts with the membership table. -/
@@ -5624,7 +5581,6 @@ theorem census_sound (L : Language Bool)
   · intro y
     simp [tableFun]
 
-private theorem wm__gh_jkivilin_036207d2_22 : True := trivial
 
 theorem foldr_pr_length_le (B : ℕ) : ∀ ws : List (List Bool), (∀ u ∈ ws, u.length ≤ B) →
     (ws.foldr pr []).length ≤ ws.length * (2 * B + 1)
@@ -5767,10 +5723,6 @@ theorem census_card :
   exact ⟨x, hx, ⟨w, hw, hR⟩, fun w' hR' => census_sound f k L hL' n S hS x w' hx hv hR'⟩
 
 end SP271
-
-
-
--- End of census_ec9782f7518a.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_036207d2
 
 -- ===== SP307 part Subst =====
 /-!
@@ -6287,6 +6239,690 @@ theorem lower_bound_iff :
 
 end SP307
 
+-- ===== SP307 part Guard =====
+/-!
+# A polynomial-time map followed by a time-bounded machine
+
+If `f` is polynomial-time and `g` is computed within `c2.time` steps, and `c2.time` at the length of the
+output of `f` is bounded by a polynomial in the length of the input, then `g ∘ f` is polynomial-time. This is
+how an exponential-time function is run on padded input.
+-/
+
+namespace SP271.Machines
+
+open Turing
+
+theorem comp_guard {α β γ αΓ βΓ γΓ : Type} (ea : α → List αΓ) (eb : β → List βΓ)
+    (ec : γ → List γΓ) (f : α → β) (g : β → γ) (c1 : TM2ComputableInPolyTime ea eb f)
+    (c2 : TM2ComputableInTime eb ec g) (Q : Polynomial ℕ)
+    (hQ : ∀ a, c2.time (eb (f a)).length ≤ Q.eval (ea a).length) :
+    Nonempty (TM2ComputableInPolyTime ea ec (fun a => g (f a))) := by
+  classical
+  let φ : c1.tm.Γ c1.tm.k₁ → c2.tm.Γ c2.tm.k₀ :=
+    fun x => c2.inputAlphabet.invFun (c1.outputAlphabet x)
+  let d : Option (c2.tm.Γ c2.tm.k₀) :=
+    if h : Nonempty (c2.tm.Γ c2.tm.k₀) then some (Classical.choice h) else none
+  have hd : d = none → IsEmpty (c2.tm.Γ c2.tm.k₀) := by
+    intro h
+    by_cases hn : Nonempty (c2.tm.Γ c2.tm.k₀)
+    · simp [d, hn] at h
+    · exact not_nonempty_iff.mp hn
+  let T : Polynomial ℕ :=
+    c1.time + (Polynomial.C 2 * (Polynomial.X + Polynomial.C (maxPush c1.tm) * c1.time) +
+      Polynomial.C 2) + Q
+  have key : ∀ a, ∃ n, n ≤ T.eval (ea a).length ∧
+      (flip bind (TM2.step (prog c1.tm c2.tm φ d)))^[n]
+          (some (initList (comp c1.tm c2.tm φ d) (List.map c1.inputAlphabet.invFun (ea a)))) =
+        some (haltList (comp c1.tm c2.tm φ d)
+          (List.map c2.outputAlphabet.invFun (ec (g (f a))))) := by
+    intro a
+    have r1 := c1.outputsFun a
+    have r2 := c2.outputsFun (f a)
+    have hφ : (List.map c1.outputAlphabet.invFun (eb (f a))).map φ =
+        List.map c2.inputAlphabet.invFun (eb (f a)) := by
+      rw [List.map_map]
+      refine List.map_congr_left fun y _ => ?_
+      show c2.inputAlphabet.invFun (c1.outputAlphabet (c1.outputAlphabet.invFun y)) = _
+      exact congrArg _ (c1.outputAlphabet.right_inv y)
+    have h2 : (flip bind (TM2.step c2.tm.m))^[r2.steps]
+        (some (initList c2.tm ((List.map c1.outputAlphabet.invFun (eb (f a))).map φ))) =
+        some (haltList c2.tm (List.map c2.outputAlphabet.invFun (ec (g (f a))))) := by
+      rw [hφ]; exact r2.evals_in_steps
+    obtain ⟨n, hn, hlen, hrun⟩ := comp_run φ d hd _ _ _ r1.steps r2.steps r1.evals_in_steps h2
+    refine ⟨n, hn.trans ?_, hrun⟩
+    have b1 := r1.steps_le_m
+    have b2 := r2.steps_le_m
+    have b3 := hQ a
+    simp only [List.length_map] at hlen b2
+    have hmul : maxPush c1.tm * r1.steps ≤
+        maxPush c1.tm * Polynomial.eval (ea a).length c1.time := Nat.mul_le_mul_left _ b1
+    simp only [T, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C,
+      Polynomial.eval_X, List.length_map]
+    omega
+  exact ⟨{
+    tm := comp c1.tm c2.tm φ d
+    inputAlphabet := c1.inputAlphabet
+    outputAlphabet := c2.outputAlphabet
+    time := T
+    outputsFun := fun a =>
+      ⟨⟨Classical.choose (key a), (Classical.choose_spec (key a)).2⟩,
+        (Classical.choose_spec (key a)).1⟩ }⟩
+
+end SP271.Machines
+
+-- ===== SP307 part Gen1 =====
+/-!
+# Helpers for the query-generator form: more string functions, output length, witness-length arithmetic
+-/
+
+namespace SP271.Machines
+
+open Turing
+
+/-- The output of a time-bounded machine is at most the input length plus `maxPush` per step. -/
+theorem out_length {α β αΓ βΓ : Type} {ea : α → List αΓ} {eb : β → List βΓ} {g : α → β}
+    (c : TM2ComputableInTime ea eb g) (a : α) :
+    (eb (g a)).length ≤ (ea a).length + maxPush c.tm * c.time (ea a).length := by
+  have r := c.outputsFun a
+  have hs := r.evals_in_steps
+  have hle : r.steps ≤ c.time (ea a).length := by simpa using r.steps_le_m
+  generalize r.steps = st at hs hle
+  have h := run_length c.tm c.tm.k₁ st _ _ hs
+  rw [haltList_eq, initList_eq] at h
+  simp only [Function.update_self, List.length_map] at h
+  have hm : maxPush c.tm * st ≤ maxPush c.tm * c.time (ea a).length := Nat.mul_le_mul_left _ hle
+  refine h.trans (Nat.add_le_add ?_ hm)
+  by_cases hk : c.tm.k₁ = c.tm.k₀
+  · rw [hk, Function.update_self]; simp
+  · rw [Function.update_of_ne hk]; simp
+
+end SP271.Machines
+
+namespace SP307
+
+open PEqualNP.Library PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity SP271 SP271.Machines
+
+/-! ## More polynomial-time string functions -/
+
+theorem tail_iter (m : ℕ) (l : List Bool) : List.tail^[m] l = l.drop m := by
+  induction m generalizing l with
+  | zero => rfl
+  | succ m ih =>
+    rw [Function.iterate_succ_apply, ih, ← List.drop_one, List.drop_drop, Nat.add_comm]
+
+theorem PT_drop {fy fu : List Bool → List Bool} (hy : PT fy) (hu : PT fu) :
+    PT (fun z => (fy z).drop (fu z).length) :=
+  (PT.iter₂ PT.tail (fun y => by simp) hy hu).congr (fun z => tail_iter _ _)
+
+theorem take_eq (m : ℕ) (y : List Bool) : (y.reverse.drop (y.drop m).length).reverse = y.take m := by
+  rw [List.drop_reverse, List.reverse_reverse, List.length_drop]
+  by_cases h : m ≤ y.length
+  · congr 1; omega
+  · rw [List.take_of_length_le (by omega), List.take_of_length_le (by omega)]
+
+theorem PT_take {fy fu : List Bool → List Bool} (hy : PT fy) (hu : PT fu) :
+    PT (fun z => (fy z).take (fu z).length) :=
+  (PT.reverse.comp (PT_drop (PT.reverse.comp hy) (PT_drop hy hu))).congr (fun z => take_eq _ _)
+
+theorem PT_reach {fc fw : List Bool → List Bool} (hc : PT fc) (hw : PT fw) :
+    PT (fun z => [(splitPow (fc z).length (fw z)).1]) := by
+  have h1 := PT.split hc hw
+  refine (PT.head.comp (PT.fst.comp h1)).congr (fun z => ?_)
+  obtain ⟨y', hy⟩ := split_run (fc z) (fw z)
+  show [(fstS (step1^[(fw z).length] (pr [false] (pr ((fc z).map (fun _ => false)) (pr (fw z) []))))).headD
+    false] = _
+  rw [hy]
+  simp
+
+theorem PT_rest {fc fw : List Bool → List Bool} (hc : PT fc) (hw : PT fw) :
+    PT (fun z => (splitPow (fc z).length (fw z)).2.1) := by
+  have h1 := PT.split hc hw
+  refine (PT.fst.comp (PT.snd.comp (PT.snd.comp h1))).congr (fun z => ?_)
+  obtain ⟨y', hy⟩ := split_run (fc z) (fw z)
+  show fstS (sndS (sndS (step1^[(fw z).length] (pr [false] (pr ((fc z).map (fun _ => false))
+    (pr (fw z) [])))))) = _
+  rw [hy]
+  simp
+
+/-- Whether `2^|c| + k ≤ |w|`. -/
+def geq (k : ℕ) (c w : List Bool) : Bool :=
+  (splitPow c.length w).1 && decide (k ≤ (splitPow c.length w).2.1.length)
+
+theorem geq_iff (k : ℕ) (c w : List Bool) : geq k c w = true ↔ 2 ^ c.length + k ≤ w.length := by
+  unfold geq
+  by_cases h : 2 ^ c.length ≤ w.length
+  · rw [splitPow_ge _ _ h]
+    simp
+    omega
+  · rw [splitPow_lt _ _ (by omega)]
+    simp
+    omega
+
+theorem PT_geq (k : ℕ) {fc fw : List Bool → List Bool} (hc : PT fc) (hw : PT fw) :
+    PT (fun z => [geq k (fc z) (fw z)]) := by
+  have hle : PT (fun z => [decide (k ≤ (splitPow (fc z).length (fw z)).2.1.length)]) :=
+    (PT.lenLE (PT_rest hc hw) (PT.const (List.replicate k true))).congr (fun z => by simp)
+  exact PT.and (PT_reach hc hw) hle
+
+/-- The value of a polynomial at a length, in unary. -/
+theorem PT_polyEval {f : List Bool → List Bool} (hf : PT f) (p : Polynomial ℕ) :
+    PT (fun z => List.replicate (p.eval (f z).length) true) := by
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq =>
+    refine (PT.append hp hq).congr (fun z => ?_)
+    rw [Polynomial.eval_add, List.replicate_append_replicate]
+  | monomial n a =>
+    refine (PT.mul (PT.const (List.replicate a true)) (PT.pow hf n)).congr (fun z => ?_)
+    simp [Polynomial.eval_monomial]
+
+/-! ## Arithmetic for witness lengths -/
+
+/-- A polynomial is below a power of `m + 2`. -/
+theorem poly_le_pow (p : Polynomial ℕ) : ∃ d : ℕ, ∀ m : ℕ, p.eval m ≤ (m + 2) ^ d := by
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq =>
+    obtain ⟨d1, h1⟩ := hp
+    obtain ⟨d2, h2⟩ := hq
+    refine ⟨d1 + d2 + 1, fun m => ?_⟩
+    rw [Polynomial.eval_add]
+    have b : 2 ≤ m + 2 := by omega
+    have e1 : (m + 2) ^ d1 ≤ (m + 2) ^ (d1 + d2) := Nat.pow_le_pow_right (by omega) (by omega)
+    have e2 : (m + 2) ^ d2 ≤ (m + 2) ^ (d1 + d2) := Nat.pow_le_pow_right (by omega) (by omega)
+    have e3 : (m + 2) ^ (d1 + d2 + 1) = (m + 2) ^ (d1 + d2) * (m + 2) := pow_succ _ _
+    have e4 : (m + 2) ^ (d1 + d2) * 2 ≤ (m + 2) ^ (d1 + d2) * (m + 2) := Nat.mul_le_mul_left _ b
+    have := h1 m
+    have := h2 m
+    omega
+  | monomial n a =>
+    refine ⟨a + n, fun m => ?_⟩
+    rw [Polynomial.eval_monomial, pow_add]
+    have e1 : a ≤ (m + 2) ^ a := (Nat.lt_pow_self (by omega : 1 < m + 2)).le
+    have e2 : m ^ n ≤ (m + 2) ^ n := Nat.pow_le_pow_left (by omega) n
+    exact Nat.mul_le_mul e1 e2
+
+/-- An exponent that is linear in `N^k + N` fits under `N^a`, up to an additive constant. -/
+theorem exp_fit (K k : ℕ) : ∃ a : ℕ, ∀ N : ℕ, 2 ^ (K * (N ^ k + N + 1)) ≤ 2 ^ (N ^ a) + a := by
+  obtain ⟨c, hc⟩ : ∃ c : ℕ, c = 2 ^ (3 * K) := ⟨_, rfl⟩
+  refine ⟨c + 3 * K + k + 1, fun N => ?_⟩
+  by_cases hN : N ≤ 1
+  · have h1 : N ^ k + N + 1 ≤ 3 := by
+      have : N ^ k ≤ 1 := by
+        calc N ^ k ≤ 1 ^ k := Nat.pow_le_pow_left hN k
+          _ = 1 := one_pow k
+      omega
+    have h2 : 2 ^ (K * (N ^ k + N + 1)) ≤ c := by
+      rw [hc]
+      exact Nat.pow_le_pow_right (by norm_num) (by rw [Nat.mul_comm 3 K]; exact Nat.mul_le_mul_left K h1)
+    exact h2.trans (le_trans (by omega : c ≤ c + 3 * K + k + 1) (Nat.le_add_left _ _))
+  · have hN2 : 2 ≤ N := by omega
+    refine le_trans (Nat.pow_le_pow_right (by norm_num) ?_) (Nat.le_add_right _ _)
+    have e1 : N ^ k ≤ N ^ (k + 1) := Nat.pow_le_pow_right (by omega) (by omega)
+    have e2 : N ≤ N ^ (k + 1) := by
+      calc N = N ^ 1 := (pow_one N).symm
+        _ ≤ N ^ (k + 1) := Nat.pow_le_pow_right (by omega) (by omega)
+    have e3 : 1 ≤ N ^ (k + 1) := Nat.one_le_pow _ _ (by omega)
+    have h1 : N ^ k + N + 1 ≤ 3 * N ^ (k + 1) := by omega
+    have h2 : 3 * K ≤ N ^ (3 * K) := (Nat.lt_pow_self (by omega : 1 < N)).le
+    calc K * (N ^ k + N + 1) ≤ K * (3 * N ^ (k + 1)) := Nat.mul_le_mul_left K h1
+      _ = (3 * K) * N ^ (k + 1) := by ring
+      _ ≤ N ^ (3 * K) * N ^ (k + 1) := Nat.mul_le_mul_right _ h2
+      _ = N ^ (3 * K + (k + 1)) := (pow_add N _ _).symm
+      _ ≤ N ^ (c + 3 * K + k + 1) := Nat.pow_le_pow_right (by omega) (by omega)
+
+theorem val_append (a b : List Bool) : val (a ++ b) = val a + 2 ^ a.length * val b := by
+  induction a with
+  | nil => simp [val]
+  | cons x a ih =>
+    simp only [List.cons_append, val, ih, List.length_cons, pow_succ]
+    ring
+
+theorem ofFn_getD (l : List Bool) (N : ℕ) (h : N = l.length) :
+    List.ofFn (fun i : Fin N => l.getD i.val false) = l := by
+  subst h
+  apply List.ext_getElem
+  · simp
+  · intro i h1 h2
+    simp [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h2]
+
+end SP307
+
+-- ===== SP307 part Gen2 =====
+/-!
+# The query-generator form: definition, and the query language is in NEXP
+-/
+
+namespace SP307
+
+open PEqualNP.Library PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity SP271 SP271.Machines
+
+/-! ## NEW DEFINITION: EXP^NP with parallel queries, query-generator form -/
+
+/-- An exponential-time query generator `q` (the `j`-th query of `x`, for `j` of length `|x|^k`), an NP oracle
+`A` in verifier form, and a polynomial-time evaluator `D` on `x` and the vector `T` of the `2^(|x|^k)` answers
+(so exponential-time in `|x|`). -/
+def EXPNPpar : Set (Language Bool) :=
+  {L | ∃ A ∈ NP, ∃ (k : ℕ) (q : List Bool × List Bool → List Bool) (D : Set (List Bool × List Bool)),
+    ComputableInTime encodePair (fun x : List Bool => x) q (fun m => 2 ^ (m ^ k) + k) ∧
+    DecidableInPolyTime encodePair D ∧
+    ∀ x T : List Bool, T.length = 2 ^ (x.length ^ k) →
+      (∀ j : Fin (x.length ^ k) → Bool,
+        (tableFun (x.length ^ k) T j = true ↔ q (x, List.ofFn j) ∈ A)) →
+      (x ∈ L ↔ (x, T) ∈ D)}
+
+/-- The questions as one language on short inputs: `j ++ x` with `|j| = |x|^k` and `q (x, j) ∈ A`. -/
+def Bq (A : Language Bool) (k : ℕ) (q : List Bool × List Bool → List Bool) : Language Bool :=
+  {y | ∃ x j : List Bool, y = j ++ x ∧ j.length = x.length ^ k ∧ q (x, j) ∈ A}
+
+/-! ## The verifier, as string functions of `s = pr y (pr u (pr v pad))` -/
+
+def vY (s : List Bool) : List Bool := fstS s
+def vU (s : List Bool) : List Bool := fstS (sndS s)
+def vV (s : List Bool) : List Bool := fstS (sndS (sndS s))
+def vP (s : List Bool) : List Bool := sndS (sndS (sndS s))
+def vJu (k : ℕ) (s : List Bool) : List Bool := List.replicate ((vU s).length ^ k) true
+def chk1 (k : ℕ) (s : List Bool) : Bool :=
+  decide ((vY s).length ≤ (vJu k s ++ vU s).length) && decide ((vJu k s ++ vU s).length ≤ (vY s).length)
+def vX (k : ℕ) (s : List Bool) : List Bool := (vY s).drop (vJu k s).length
+def vJ (k : ℕ) (s : List Bool) : List Bool := (vY s).take (vJu k s).length
+def vC (k : ℕ) (s : List Bool) : List Bool := List.replicate ((vY s).length ^ k) true
+def okS (k : ℕ) (s : List Bool) : Bool := chk1 k s && geq k (vC k s) (vP s)
+def gx (k : ℕ) (s : List Bool) : List Bool := if okS k s = true then vX k s else []
+def gj (k : ℕ) (s : List Bool) : List Bool := if okS k s = true then vJ k s else []
+def vQ (k : ℕ) (q : List Bool × List Bool → List Bool) (s : List Bool) : List Bool := q (gx k s, gj k s)
+def dB (k : ℕ) (q : List Bool × List Bool → List Bool) (fA : List Bool × List Bool → Bool) (pA : Polynomial ℕ)
+    (s : List Bool) : Bool :=
+  okS k s && (fA (vQ k q s, vV s) && decide ((vV s).length ≤ pA.eval (vQ k q s).length))
+
+theorem PT_vY : PT vY := PT.fst
+theorem PT_vU : PT vU := PT.fst.comp PT.snd
+theorem PT_vV : PT vV := PT.fst.comp (PT.snd.comp PT.snd)
+theorem PT_vP : PT vP := PT.snd.comp (PT.snd.comp PT.snd)
+theorem PT_vJu (k : ℕ) : PT (vJu k) := PT.pow PT_vU k
+theorem PT_vC (k : ℕ) : PT (vC k) := PT.pow PT_vY k
+theorem PT_vX (k : ℕ) : PT (vX k) := PT_drop PT_vY (PT_vJu k)
+theorem PT_vJ (k : ℕ) : PT (vJ k) := PT_take PT_vY (PT_vJu k)
+
+theorem PT_chk1 (k : ℕ) : PT (fun s => [chk1 k s]) :=
+  PT.and (b := fun s => decide ((vY s).length ≤ (vJu k s ++ vU s).length))
+    (c := fun s => decide ((vJu k s ++ vU s).length ≤ (vY s).length))
+    (PT.lenLE (PT.append (PT_vJu k) PT_vU) PT_vY) (PT.lenLE PT_vY (PT.append (PT_vJu k) PT_vU))
+
+theorem PT_okS (k : ℕ) : PT (fun s => [okS k s]) :=
+  PT.and (b := chk1 k) (c := fun s => geq k (vC k s) (vP s)) (PT_chk1 k) (PT_geq k (PT_vC k) PT_vP)
+
+theorem PT_gx (k : ℕ) : PT (gx k) := PT.ite (b := okS k) (PT_okS k) (PT_vX k) (PT.const [])
+theorem PT_gj (k : ℕ) : PT (gj k) := PT.ite (b := okS k) (PT_okS k) (PT_vJ k) (PT.const [])
+
+theorem enc_length (a b : List Bool) : (encodePair (a, b)).length = a.length + b.length := by
+  simp [encodePair]
+
+theorem sndS3_length (s : List Bool) : (vP s).length ≤ s.length :=
+  (sndS_length _).trans ((sndS_length _).trans (sndS_length _))
+
+/-- When the checks pass, `gx`, `gj` split `y` and the padding covers the generator's time. -/
+theorem ok_facts (k : ℕ) (s : List Bool) (h : okS k s = true) :
+    (vY s).length = (vU s).length ^ k + (vU s).length ∧
+    (vX k s).length = (vU s).length ∧ (vJ k s).length = (vU s).length ^ k ∧
+    vJ k s ++ vX k s = vY s ∧ 2 ^ ((vY s).length ^ k) + k ≤ (vP s).length := by
+  unfold okS chk1 at h
+  simp only [Bool.and_eq_true, decide_eq_true_eq, List.length_append, vJu, List.length_replicate] at h
+  obtain ⟨⟨h1, h2⟩, h3⟩ := h
+  have h4 := (geq_iff k _ _).mp h3
+  simp only [vC, List.length_replicate] at h4
+  refine ⟨by omega, ?_, ?_, ?_, h4⟩
+  · simp only [vX, vJu, List.length_drop, List.length_replicate]; omega
+  · simp only [vJ, vJu, List.length_take, List.length_replicate]; omega
+  · simp only [vJ, vX]; exact List.take_append_drop _ _
+
+theorem PT_vQ (k : ℕ) (q : List Bool × List Bool → List Bool)
+    (hq : ComputableInTime encodePair (fun x : List Bool => x) q (fun m => 2 ^ (m ^ k) + k)) :
+    PT (vQ k q) := by
+  obtain ⟨c2, hc2⟩ := hq
+  obtain ⟨c1⟩ := cpt_pair (PT_gx k) (PT_gj k)
+  refine comp_guard _ _ _ _ q c1 c2 (Polynomial.X + Polynomial.C (k + 2)) (fun s => ?_)
+  rw [enc_length]
+  simp only [Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_C]
+  refine (hc2 _).trans ?_
+  by_cases h : okS k s = true
+  · obtain ⟨f1, f2, f3, -, f5⟩ := ok_facts k s h
+    have e : (gx k s).length + (gj k s).length = (vY s).length := by
+      simp only [gx, gj, h, if_true]; omega
+    rw [e]
+    show 2 ^ ((vY s).length ^ k) + k ≤ s.length + (k + 2)
+    have := sndS3_length s
+    omega
+  · have e : (gx k s).length + (gj k s).length = 0 := by simp [gx, gj, h]
+    rw [e]
+    have h0 : (0 : ℕ) ^ k ≤ 1 := by
+      cases k with
+      | zero => simp
+      | succ k => simp
+    have : 2 ^ ((0 : ℕ) ^ k) ≤ 2 ^ 1 := Nat.pow_le_pow_right (by norm_num) h0
+    show 2 ^ ((0 : ℕ) ^ k) + k ≤ s.length + (k + 2)
+    omega
+
+theorem PT_dB (k : ℕ) (q : List Bool × List Bool → List Bool)
+    (hq : ComputableInTime encodePair (fun x : List Bool => x) q (fun m => 2 ^ (m ^ k) + k))
+    (fA : List Bool × List Bool → Bool) (pA : Polynomial ℕ)
+    (hcA : ComputableInPolyTime encodePair Computability.encodeBool fA) :
+    PT (fun s => [dB k q fA pA s]) := by
+  have hQ := PT_vQ k q hq
+  have h1 : PT (fun s => [fA (vQ k q s, vV s)]) :=
+    PT.of_pair₂ (H := fun p => [fA p]) (cpt_of_bool hcA) hQ PT_vV
+  have h2 : PT (fun s => [decide ((vV s).length ≤ pA.eval (vQ k q s).length)]) :=
+    (PT.lenLE (PT_polyEval hQ pA) PT_vV).congr (fun s => by simp)
+  exact PT.and (b := okS k)
+    (c := fun s => fA (vQ k q s, vV s) && decide ((vV s).length ≤ pA.eval (vQ k q s).length))
+    (PT_okS k) (PT.and (b := fun s => fA (vQ k q s, vV s))
+      (c := fun s => decide ((vV s).length ≤ pA.eval (vQ k q s).length)) h1 h2)
+
+end SP307
+
+-- ===== SP307 part Gen3 =====
+/-!
+# The query language `Bq` is in NEXP
+-/
+
+namespace SP307
+
+open PEqualNP.Library PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity SP271 SP271.Machines
+
+/-- The honest witness `pr u (pr v pad)` is short enough. -/
+theorem wit_bound (mp k d : ℕ) : ∃ K : ℕ, ∀ N L v : ℕ, L ≤ N + mp * (2 ^ (N ^ k) + k) → v ≤ (L + 2) ^ d →
+    2 * N + 1 + (2 * v + 1 + (2 ^ (N ^ k) + k)) ≤ 2 ^ (K * (N ^ k + N + 1)) := by
+  obtain ⟨c0, hc0⟩ : ∃ c0 : ℕ, c0 = mp + mp * k + 3 := ⟨_, rfl⟩
+  obtain ⟨A, hA⟩ : ∃ A : ℕ, A = (c0 + 1) * d := ⟨_, rfl⟩
+  refine ⟨A + k + 5, fun N L v hL hv => ?_⟩
+  obtain ⟨E, hE⟩ : ∃ E : ℕ, E = N ^ k + N + 1 := ⟨_, rfl⟩
+  rw [← hE]
+  have hE1 : 1 ≤ E := by omega
+  obtain ⟨P, hP⟩ : ∃ P : ℕ, P = 2 ^ E := ⟨_, rfl⟩
+  have pw : ∀ {a b : ℕ}, a ≤ b → 2 ^ a ≤ 2 ^ b := fun h => Nat.pow_le_pow_right (by norm_num) h
+  have hNP : N ≤ P := by
+    rw [hP]; exact (Nat.lt_two_pow_self).le.trans (pw (by omega))
+  have hJP : 2 ^ (N ^ k) ≤ P := by rw [hP]; exact pw (by omega)
+  have hP1 : 1 ≤ P := by rw [hP]; exact Nat.one_le_two_pow
+  -- L + 2 ≤ c0 * P
+  have hL2 : L + 2 ≤ c0 * P := by
+    have a1 : mp * 2 ^ (N ^ k) ≤ mp * P := Nat.mul_le_mul_left _ hJP
+    have a2 : mp * k ≤ mp * k * P := Nat.le_mul_of_pos_right _ hP1
+    have e : c0 * P = mp * P + mp * k * P + 3 * P := by rw [hc0]; ring
+    rw [Nat.mul_add] at hL
+    omega
+  have hc0' : c0 ≤ 2 ^ c0 := (Nat.lt_two_pow_self).le
+  have hv2 : v ≤ 2 ^ (A * E) := by
+    refine hv.trans ?_
+    calc (L + 2) ^ d ≤ (2 ^ c0 * 2 ^ E) ^ d :=
+          Nat.pow_le_pow_left (hL2.trans (by rw [hP]; exact Nat.mul_le_mul_right _ hc0')) d
+      _ = 2 ^ ((c0 + E) * d) := by rw [← pow_add, ← pow_mul]
+      _ ≤ 2 ^ (A * E) := by
+          refine pw ?_
+          have h1 : c0 + E ≤ (c0 + 1) * E := by
+            have : c0 ≤ c0 * E := Nat.le_mul_of_pos_right _ hE1
+            rw [Nat.add_mul]; omega
+          calc (c0 + E) * d ≤ (c0 + 1) * E * d := Nat.mul_le_mul_right d h1
+            _ = A * E := by rw [hA]; ring
+  have e2 : (A + k + 3) * E = A * E + k * E + 3 * E := by ring
+  have e3 : (A + k + 5) * E = A * E + k * E + 5 * E := by ring
+  obtain ⟨M, hM⟩ : ∃ M : ℕ, M = 2 ^ ((A + k + 3) * E) := ⟨_, rfl⟩
+  have t1 : 2 * N + 2 ≤ M := by
+    have h1 : 2 * N + 2 ≤ 4 * P := by omega
+    have h2 : 4 * P = 2 ^ (E + 2) := by rw [hP, pow_add]; ring
+    rw [hM]
+    exact h1.trans (h2 ▸ pw (by rw [e2]; omega))
+  have t2 : 2 * v ≤ M := by
+    have h1 : 2 * v ≤ 2 ^ (A * E + 1) := by rw [pow_succ]; omega
+    rw [hM]
+    exact h1.trans (pw (by rw [e2]; omega))
+  have t3 : 2 ^ (N ^ k) + k ≤ M := by
+    have h1 : k ≤ 2 ^ (k * E) := (Nat.lt_two_pow_self).le.trans (pw (Nat.le_mul_of_pos_right _ hE1))
+    have h2 : P ≤ 2 ^ (k * E + E) := by rw [hP]; exact pw (by omega)
+    have h3 : 2 ^ (k * E) ≤ 2 ^ (k * E + E) := pw (by omega)
+    have h4 : 2 ^ (k * E + E) + 2 ^ (k * E + E) = 2 ^ (k * E + E + 1) := by rw [pow_succ]; ring
+    have h5 : 2 ^ (k * E + E + 1) ≤ M := by rw [hM]; exact pw (by rw [e2]; omega)
+    omega
+  have t4 : 4 * M = 2 ^ ((A + k + 3) * E + 2) := by rw [hM, pow_add]; ring
+  have t5 : 2 ^ ((A + k + 3) * E + 2) ≤ 2 ^ ((A + k + 5) * E) := pw (by rw [e2, e3]; omega)
+  omega
+
+/-- **The query language is in NEXP.** -/
+theorem Bq_NEXP {A : Language Bool} (hA : A ∈ NP) (k : ℕ) (q : List Bool × List Bool → List Bool)
+    (hq : ComputableInTime encodePair (fun x : List Bool => x) q (fun m => 2 ^ (m ^ k) + k)) :
+    Bq A k q ∈ NEXP := by
+  obtain ⟨RA, pA, ⟨fA, hfA, hcA⟩, hAm⟩ := hA
+  have hPT := PT_dB k q hq fA pA hcA
+  obtain ⟨c2, hc2⟩ := hq
+  obtain ⟨d, hd⟩ := poly_le_pow pA
+  obtain ⟨K, hK⟩ := wit_bound (maxPush c2.tm) k d
+  obtain ⟨a, ha⟩ := exp_fit K k
+  refine ⟨{p | dB k q fA pA (pr p.1 p.2) = true}, a, dec_of_PT _ hPT, fun y => ?_⟩
+  constructor
+  · rintro ⟨x, j, rfl, hj, hmem⟩
+    obtain ⟨v, hv, hRv⟩ := (hAm _).mp hmem
+    obtain ⟨u, hu⟩ : ∃ u : List Bool, u = List.replicate x.length true := ⟨_, rfl⟩
+    obtain ⟨pad, hpad⟩ : ∃ pad : List Bool, pad = List.replicate (2 ^ ((j ++ x).length ^ k) + k) true :=
+      ⟨_, rfl⟩
+    obtain ⟨s, hs⟩ : ∃ s : List Bool, s = pr (j ++ x) (pr u (pr v pad)) := ⟨_, rfl⟩
+    have eY : vY s = j ++ x := by rw [hs]; simp [vY]
+    have eU : vU s = u := by rw [hs]; simp [vU]
+    have eV : vV s = v := by rw [hs]; simp [vV]
+    have eP : vP s = pad := by rw [hs]; simp [vP]
+    have eJu : (vJu k s).length = j.length := by simp [vJu, eU, hu, hj]
+    have hok : okS k s = true := by
+      unfold okS chk1
+      rw [Bool.and_eq_true, geq_iff, Bool.and_eq_true]
+      simp only [decide_eq_true_eq, List.length_append, eJu, eY, eU, eP, hu, hpad, vC,
+        List.length_replicate]
+      omega
+    have eX : gx k s = x := by
+      simp only [gx, hok, if_true, vX, eY, eJu]
+      exact List.drop_left' rfl
+    have eJ : gj k s = j := by
+      simp only [gj, hok, if_true, vJ, eY, eJu]
+      exact List.take_left' rfl
+    have eQ : vQ k q s = q (x, j) := by simp only [vQ, eX, eJ]
+    refine ⟨pr u (pr v pad), ?_, ?_⟩
+    · -- the length of the witness
+      have hL : (q (x, j)).length ≤ (j ++ x).length +
+          maxPush c2.tm * (2 ^ ((j ++ x).length ^ k) + k) := by
+        have h1 := out_length c2 (x, j)
+        rw [enc_length] at h1
+        have h2 := hc2 (x.length + j.length)
+        have h3 : maxPush c2.tm * c2.time (x.length + j.length) ≤
+            maxPush c2.tm * (2 ^ ((x.length + j.length) ^ k) + k) := Nat.mul_le_mul_left _ h2
+        have h4 : (j ++ x).length = x.length + j.length := by simp; omega
+        rw [h4]
+        exact h1.trans (Nat.add_le_add_left h3 _)
+      have hv' : v.length ≤ ((q (x, j)).length + 2) ^ d := hv.trans (hd _)
+      have hb := hK (j ++ x).length (q (x, j)).length v.length hL hv'
+      have hux : u.length ≤ (j ++ x).length := by simp [hu]
+      rw [pr_length, pr_length, hpad, List.length_replicate]
+      refine le_trans ?_ ((hb.trans (ha _)))
+      omega
+    · show dB k q fA pA (pr (j ++ x) (pr u (pr v pad))) = true
+      rw [← hs]
+      unfold dB
+      rw [Bool.and_eq_true, Bool.and_eq_true, eQ, eV]
+      exact ⟨hok, (hfA _).mp hRv, by simpa using hv⟩
+  · rintro ⟨w, -, hw⟩
+    have hdB : dB k q fA pA (pr y w) = true := hw
+    unfold dB at hdB
+    rw [Bool.and_eq_true, Bool.and_eq_true] at hdB
+    obtain ⟨hok, hf, hlen⟩ := hdB
+    obtain ⟨f1, f2, f3, f4, f5⟩ := ok_facts k _ hok
+    refine ⟨vX k (pr y w), vJ k (pr y w), ?_, by rw [f3, f2], ?_⟩
+    · rw [f4]; simp [vY]
+    · have hQ : vQ k q (pr y w) = q (vX k (pr y w), vJ k (pr y w)) := by simp [vQ, gx, gj, hok]
+      rw [← hQ]
+      exact (hAm _).mpr ⟨vV (pr y w), by simpa using hlen, (hfA _).mpr hf⟩
+
+end SP307
+
+-- ===== SP307 part Gen4 =====
+/-!
+# The evaluator's block of answers, and `EXPNPpar ⊆ EXPttNP`
+-/
+
+namespace SP307
+
+open PEqualNP.Library PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity SP271 SP271.Machines
+
+theorem rest_len (m : ℕ) (w : List Bool) : (splitPow m w).2.1.length ≤ w.length := by
+  by_cases h : 2 ^ m ≤ w.length
+  · rw [splitPow_ge _ _ h]; simp
+  · rw [splitPow_lt _ _ (by omega)]; simp
+
+/-- One step on `pr counter table`: stop at zero, else decrement and drop `2^(|counter|^k)` entries. -/
+def bstep (k : ℕ) (s : List Bool) : List Bool :=
+  if isZeroS (fstS s) = true then s
+  else pr (decS (fstS s)) (splitPow ((fstS s).length ^ k) (sndS s)).2.1
+
+theorem PT_bstep (k : ℕ) : PT (bstep k) := by
+  have hr : PT (fun s => (splitPow ((fstS s).length ^ k) (sndS s)).2.1) :=
+    (PT_rest (PT.pow PT.fst k) PT.snd).congr (fun s => by simp)
+  exact PT.ite (b := fun s => isZeroS (fstS s)) (PT.isZeroS.comp PT.fst) PT.id
+    (PT.pair (PT.decS.comp PT.fst) hr)
+
+theorem bstep_length (k : ℕ) (s : List Bool) : (bstep k s).length ≤ s.length + 1 := by
+  unfold bstep
+  split_ifs
+  · omega
+  · have := fst_decomp s
+    have := rest_len ((fstS s).length ^ k) (sndS s)
+    rw [pr_length, decS_length]
+    omega
+
+theorem bstep_iter (k : ℕ) : ∀ (i : ℕ) (c t : List Bool), val c * 2 ^ (c.length ^ k) ≤ t.length →
+    ∃ c' : List Bool, (bstep k)^[i] (pr c t) = pr c' (t.drop (min i (val c) * 2 ^ (c.length ^ k))) := by
+  intro i
+  induction i with
+  | zero => intro c t _; exact ⟨c, by simp⟩
+  | succ i ih =>
+    intro c t ht
+    rw [Function.iterate_succ_apply]
+    by_cases hz : isZeroS c = true
+    · have h0 : val c = 0 := (isZeroS_iff c).mp hz
+      have hs : bstep k (pr c t) = pr c t := by simp [bstep, hz]
+      obtain ⟨c', hc'⟩ := ih c t ht
+      rw [hs, hc', h0]
+      exact ⟨c', by simp⟩
+    · have h0 : val c ≠ 0 := fun h => hz ((isZeroS_iff c).mpr h)
+      obtain ⟨P, hP⟩ : ∃ P : ℕ, P = 2 ^ (c.length ^ k) := ⟨_, rfl⟩
+      rw [← hP] at ht ⊢
+      have hPt : P ≤ t.length := by
+        have : 1 * P ≤ val c * P := Nat.mul_le_mul_right P (by omega)
+        omega
+      have hs : bstep k (pr c t) = pr (decS c) (t.drop P) := by
+        simp [bstep, hz, splitPow_ge _ _ (hP ▸ hPt), ← hP]
+      have hsub : (val c - 1) * P = val c * P - P := by rw [Nat.sub_mul, Nat.one_mul]
+      obtain ⟨c', hc'⟩ := ih (decS c) (t.drop P) (by
+        rw [val_decS, decS_length, ← hP, List.length_drop, hsub]; omega)
+      rw [hs, hc', val_decS, decS_length, ← hP]
+      refine ⟨c', ?_⟩
+      congr 1
+      rw [List.drop_drop]
+      congr 1
+      have hm : min (i + 1) (val c) = min i (val c - 1) + 1 := by omega
+      rw [hm, Nat.succ_mul]
+      omega
+
+/-- The block of `2^(|x|^k)` table entries that belongs to `x`. -/
+def blk (k : ℕ) (x T : List Bool) : List Bool :=
+  tk (List.replicate (x.length ^ k) true) (sndS ((bstep k)^[T.length] (pr x T)))
+
+theorem blk_eq (k : ℕ) (x T : List Bool) (hT : T.length = 2 ^ (x.length ^ k) * 2 ^ x.length) :
+    blk k x T = (T.drop (val x * 2 ^ (x.length ^ k))).take (2 ^ (x.length ^ k)) := by
+  obtain ⟨P, hP⟩ : ∃ P : ℕ, P = 2 ^ (x.length ^ k) := ⟨_, rfl⟩
+  rw [← hP] at hT ⊢
+  have hP1 : 1 ≤ P := by rw [hP]; exact Nat.one_le_two_pow
+  have hv := val_lt x
+  have h1 : (val x + 1) * P ≤ T.length := by
+    rw [hT, Nat.mul_comm P]; exact Nat.mul_le_mul_right P hv
+  rw [Nat.succ_mul] at h1
+  have h2 : val x ≤ T.length := by
+    have : val x * 1 ≤ val x * P := Nat.mul_le_mul_left _ hP1
+    omega
+  obtain ⟨c', hc'⟩ := bstep_iter k T.length x T (by rw [← hP]; omega)
+  unfold blk
+  rw [hc', sndS_pr, min_eq_right h2, ← hP, tk_ge _ _ (by
+    rw [List.length_replicate, ← hP, List.length_drop]; omega), List.length_replicate, ← hP]
+
+/-- The evaluator on coded pairs. -/
+def dE (k : ℕ) (fD : List Bool × List Bool → Bool) (u : List Bool) : Bool :=
+  fD (fstS u, tk (List.replicate ((fstS u).length ^ k) true) (sndS ((bstep k)^[(sndS u).length] u)))
+
+theorem PT_dE (k : ℕ) (fD : List Bool × List Bool → Bool)
+    (hcD : ComputableInPolyTime encodePair Computability.encodeBool fD) : PT (fun u => [dE k fD u]) :=
+  PT.of_pair₂ (H := fun p => [fD p]) (cpt_of_bool hcD) PT.fst
+    (PT_tk (PT.pow PT.fst k) (PT.snd.comp (PT.iter_const (PT_bstep k) 1 (bstep_length k) PT.id PT.snd)))
+
+theorem dE_pr (k : ℕ) (fD : List Bool × List Bool → Bool) (x T : List Bool) :
+    dE k fD (pr x T) = fD (x, blk k x T) := by
+  simp [dE, blk]
+
+theorem pow_add_inj (k : ℕ) {a b : ℕ} (h : a ^ k + a = b ^ k + b) : a = b := by
+  rcases Nat.lt_trichotomy a b with hlt | heq | hgt
+  · have := Nat.pow_le_pow_left hlt.le k; omega
+  · exact heq
+  · have := Nat.pow_le_pow_left hgt.le k; omega
+
+/-- **The query-generator form is contained in the truth-table form.** -/
+theorem EXPNPpar_sub_EXPttNP : EXPNPpar ⊆ EXPttNP := by
+  rintro L ⟨A, hA, k, q, D, hq, ⟨fD, hfD, hcD⟩, hL⟩
+  refine ⟨Bq A k q, Bq_NEXP hA k q hq, Polynomial.X ^ k + Polynomial.X,
+    {p | dE k fD (pr p.1 p.2) = true}, dec_of_PT _ (PT_dE k fD hcD), ?_⟩
+  intro x T hT
+  have hN : (Polynomial.X ^ k + Polynomial.X : Polynomial ℕ).eval x.length = x.length ^ k + x.length := by
+    simp
+  rw [hN] at hT
+  obtain ⟨hlen, htab⟩ := hT
+  show x ∈ L ↔ dE k fD (pr x T) = true
+  rw [dE_pr, blk_eq k x T (by rw [hlen, pow_add]), ← hfD]
+  obtain ⟨P, hP⟩ : ∃ P : ℕ, P = 2 ^ (x.length ^ k) := ⟨_, rfl⟩
+  rw [← hP]
+  have hv := val_lt x
+  have hTP : T.length = P * 2 ^ x.length := by rw [hlen, pow_add, hP]
+  have hroom : (val x + 1) * P ≤ T.length := by
+    rw [hTP, Nat.mul_comm P]; exact Nat.mul_le_mul_right P hv
+  rw [Nat.succ_mul] at hroom
+  refine hL x _ (by rw [List.length_take, List.length_drop, ← hP]; omega) (fun j => ?_)
+  -- the entry of the block at `j` is the entry of `T` at `j ++ x`
+  obtain ⟨l, hl⟩ : ∃ l : List Bool, l = List.ofFn j ++ x := ⟨_, rfl⟩
+  have hll : x.length ^ k + x.length = l.length := by rw [hl]; simp
+  have hy := ofFn_getD l _ hll
+  have hidx : tableIndex (fun i : Fin (x.length ^ k + x.length) => l.getD i.val false) =
+      tableIndex j + P * val x := by
+    rw [← val_ofFn, hy, hl, val_append, val_ofFn, List.length_ofFn, hP]
+  have hjlt : tableIndex j < P := by rw [hP]; exact SP271.tableIndex_lt j
+  have h := htab (fun i : Fin (x.length ^ k + x.length) => l.getD i.val false)
+  rw [hy] at h
+  unfold tableFun at h ⊢
+  rw [hidx] at h
+  have hget : ((T.drop (val x * P)).take P).getD (tableIndex j) false =
+      T.getD (tableIndex j + P * val x) false := by
+    simp only [List.getD_eq_getElem?_getD, List.getElem?_take, if_pos hjlt, List.getElem?_drop]
+    congr 2
+    rw [Nat.mul_comm P]; omega
+  rw [hget, h]
+  constructor
+  · rintro ⟨x', j', hl', hj', hm⟩
+    have hlen' : j'.length + x'.length = x.length ^ k + x.length := by
+      have := congrArg List.length hl'
+      rw [List.length_append] at this
+      omega
+    have hx' : x'.length = x.length := pow_add_inj k (by omega)
+    have hjj : (List.ofFn j).length = j'.length := by rw [List.length_ofFn, hj', hx']
+    obtain ⟨e1, e2⟩ := List.append_inj (hl ▸ hl') hjj
+    rw [e1, e2]; exact hm
+  · intro hm
+    exact ⟨x, List.ofFn j, hl, by simp, hm⟩
+
+/-- **If NEXP has polynomial-size circuits, so does EXP^NP with parallel queries (query-generator form).** -/
+theorem main_gen (hNP : NEXP ⊆ PPoly) : EXPNPpar ⊆ PPoly :=
+  fun _ hL => main hNP (EXPNPpar_sub_EXPttNP hL)
+
+end SP307
+
 -- ===== SP307 part Final =====
 /-!
 # Final statements with all definitions written out (hub Defs and Mathlib only)
@@ -6315,3 +6951,8 @@ theorem SP307.nexp_iff_tt : (∃ L : Language Bool, L ∈ PEqualNP.Library.NEXP 
     exact ⟨L, (SP307.mem_iff L).mp hL, hn⟩
   · rintro ⟨L, hL, hn⟩
     exact ⟨L, (SP307.mem_iff L).mpr hL, hn⟩
+
+/-- **If NEXP has polynomial-size circuits, so does every language decided by an exponential-time evaluator from
+the answers to the parallel queries of an exponential-time query generator to an NP oracle.** -/
+theorem SP307.nexp_ppoly_gen : PEqualNP.Library.NEXP ⊆ PEqualNP.CircuitLowerBounds.PPoly → ∀ L : Language Bool, (∃ A : Language Bool, A ∈ PEqualNP.Library.NP ∧ ∃ (k : ℕ) (q : List Bool × List Bool → List Bool) (D : Set (List Bool × List Bool)), PEqualNP.Library.ComputableInTime PEqualNP.Library.encodePair (fun x : List Bool => x) q (fun m => 2 ^ (m ^ k) + k) ∧ PEqualNP.Library.DecidableInPolyTime PEqualNP.Library.encodePair D ∧ ∀ x T : List Bool, T.length = 2 ^ (x.length ^ k) → (∀ j : Fin (x.length ^ k) → Bool, (PEqualNP.MetaComplexity.tableFun (x.length ^ k) T j = true ↔ q (x, List.ofFn j) ∈ A)) → (x ∈ L ↔ (x, T) ∈ D)) → L ∈ PEqualNP.CircuitLowerBounds.PPoly :=
+  fun h _ hL => SP307.main_gen h hL
