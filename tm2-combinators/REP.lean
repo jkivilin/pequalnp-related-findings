@@ -1,6 +1,13 @@
 import Mathlib
 import PEqualNP.Library.Machines.Run
 
+/-
+  tm2-combinators/REP.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_f42cc985.
+-/
+
 /-!
 # Repeating a machine
 
@@ -248,6 +255,7 @@ theorem bstk_nil_I (i : List Bool) :
   (bstk_set_I (fun _ => []) [] [] [] [] i).symm.trans (by rw [bstk_nil])
 
 theorem bstk_nil_O (o : List Bool) :
+-- github.com/jkivilin/pequalnp-related-findings · tm2-combinators/REP.lean · wm__gh_jkivilin_f42cc985_1
     (bstk (fun _ => []) [] [] [] o : ∀ k, List (BΓ M k)) =
       Function.update (fun _ => [] : ∀ k, List (BΓ M k)) (Sum.inr BX.O) o :=
   (bstk_set_O (fun _ => []) [] [] [] [] o).symm.trans (by rw [bstk_nil])
@@ -258,6 +266,8 @@ theorem iter_trans {σ : Type} (f : σ → Option σ) {a b : ℕ} {x y z : σ}
     (h₁ : (flip bind f)^[a] (some x) = some y) (h₂ : (flip bind f)^[b] (some y) = some z) :
     (flip bind f)^[b + a] (some x) = some z := by
   rw [Function.iterate_add_apply, h₁, h₂]
+
+private theorem wm__gh_jkivilin_f42cc985_1 : True := trivial
 
 theorem upd_nil (k : M.K) :
     Function.update (fun _ => [] : ∀ k, List (M.Γ k)) k [] = fun _ => [] := by
@@ -498,6 +508,7 @@ end run
 section main
 
 variable (e₀ : Bool → M.Γ M.k₀) (d₀ : M.Γ M.k₀ → Bool) (e₁ : M.Γ M.k₁ → Bool)
+-- github.com/jkivilin/pequalnp-related-findings · tm2-combinators/REP.lean · wm__gh_jkivilin_f42cc985_2
 
 local notation "stp" => flip bind (TM2.step (repProg M e₀ d₀ e₁))
 
@@ -748,6 +759,7 @@ theorem repeatE {α : Type} (enc : α → List Bool) (f : α → α) (tG : α �
     obtain ⟨r⟩ := hc a
     refine ⟨r.steps, List.map c.outputAlphabet.invFun (enc (f a)), r.steps_le_m,
       r.evals_in_steps, ?_⟩
+-- github.com/jkivilin/pequalnp-related-findings · tm2-combinators/REP.lean · wm__gh_jkivilin_f42cc985_3
     rw [List.map_map]
     conv_rhs => rw [← List.map_id (enc (f a))]
     exact List.map_congr_left fun y _ => c.outputAlphabet.right_inv y
@@ -772,3 +784,5 @@ end SP84.REP
 #print axioms SP84.REP.rloop6
 #print axioms SP84.REP.repeatM
 #print axioms SP84.REP.repeatE
+
+-- End of tm2-combinators/REP.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_f42cc985

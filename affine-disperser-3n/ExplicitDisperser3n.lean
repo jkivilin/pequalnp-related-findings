@@ -1,6 +1,13 @@
 import Mathlib
 import PEqualNP.Defs.CircuitLowerBounds
 
+/-
+  affine-disperser-3n/ExplicitDisperser3n.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_c83d445e.
+-/
+
 set_option autoImplicit false
 
 namespace SP91
@@ -248,6 +255,9 @@ theorem sub_val {n : ℕ} {C : Ckt n} (hW : WF C) {s t : Src n} (b : Bool) (ht :
     simp only [Gate.sub]
     rw [← ha, ← hb]
     by_cases h1 : (C.gate k).a = s <;> by_cases h2 : (C.gate k).b = s <;> simp [h1, h2]
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/ExplicitDisperser3n.lean · wm__gh_jkivilin_c83d445e_1
+
+private theorem wm__gh_jkivilin_c83d445e_1 : True := trivial
 
 theorem sub_outv {n : ℕ} {C : Ckt n} (hW : WF C) {s t : Src n} (b : Bool) (ht : TOk C s t)
     (x : Pt n) (hv : sv x (val C x) s = xor (sv x (val C x) t) b) :
@@ -498,6 +508,7 @@ theorem byp_red2 {C : Ckt n} (hW : WF C) {g : ℕ} (hg : g ∈ C.G) {t : Src n} 
     (ht : TOk C (.g g) t) (hv : ∀ x, val C x g = xor (sv x (val C x) t) b) :
     Red2 C (C.byp g t b) := by
   have hs := byp_sz hg t b
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/ExplicitDisperser3n.lean · wm__gh_jkivilin_c83d445e_2
   have hp : (C.byp g t b).np ≤ C.np + 1 := by
     apply np_le_succ t
     intro s hs
@@ -593,6 +604,8 @@ def StepOn (C : Ckt n) (m : Pt n) (e : Bool) (k : ℕ) : Prop :=
   (∃ c, ∀ x, dot m x = e → C.outv x = c) ∨
   ∃ C' : Ckt n, WF C' ∧ (∀ x, dot m x = e → C'.outv x = C.outv x) ∧
     C'.mu + k ≤ C.mu ∧ C'.sz < C.sz
+
+private theorem wm__gh_jkivilin_c83d445e_2 : True := trivial
 
 theorem out_gate_outv {C : Ckt n} {k : ℕ} (h : C.out = .g k) (x : Pt n) :
     C.outv x = xor (val C x k) C.neg := by
@@ -748,6 +761,7 @@ theorem ctrl2 {C : Ckt n} (hW : WF C)
       have hR2 : R ∈ ((C.sub (.p mσ) (.c e) false).byp P (.c c0) false).G := by
         rw [hG2]; exact Finset.mem_erase.mpr ⟨hRP, hR⟩
       have hvR : ∀ x, val ((C.sub (.p mσ) (.c e) false).byp P (.c c0) false) x R =
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/ExplicitDisperser3n.lean · wm__gh_jkivilin_c83d445e_3
           (((C.gate R).sub (.p mσ) (.c e) false).sub (.g P) (.c c0) false).op ca cb := by
         intro x
         rw [val_eq]
@@ -985,6 +999,8 @@ variable {n : ℕ}
 /-- The solution set of a list of linear constraints `dot m x = c`. -/
 def Sol (K : List (Pt n × Bool)) : Set (Pt n) := {x | ∀ q ∈ K, dot q.1 x = q.2}
 
+private theorem wm__gh_jkivilin_c83d445e_3 : True := trivial
+
 theorem mem_Sol_cons {q : Pt n × Bool} {K : List (Pt n × Bool)} {x : Pt n} :
     x ∈ Sol (q :: K) ↔ dot q.1 x = q.2 ∧ x ∈ Sol K := by
   unfold Sol
@@ -998,6 +1014,7 @@ def Disp (n d : ℕ) (f : Pt n → Bool) : Prop :=
 /-- The bound for port circuits that compute `f` on the solution set of `K`. -/
 theorem port_bound {d : ℕ} {f : Pt n → Bool} (hf : Disp n d f) :
     ∀ (T : ℕ) (C : Ckt n) (K : List (Pt n × Bool)), C.mu + C.sz < T → WF C →
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/ExplicitDisperser3n.lean · wm__gh_jkivilin_c83d445e_4
       (∃ x, x ∈ Sol K) → (∀ x ∈ Sol K, C.outv x = f x) →
       4 * n ≤ C.mu + 4 * d + 4 * K.length := by
   intro T
@@ -1052,6 +1069,8 @@ theorem port_bound {d : ℕ} {f : Pt n → Bool} (hf : Disp n d f) :
 end SP91
 
 namespace SP91
+
+private theorem wm__gh_jkivilin_c83d445e_4 : True := trivial
 
 abbrev HGate := PEqualNP.CircuitLowerBounds.Gate
 abbrev HCircuit := PEqualNP.CircuitLowerBounds.Circuit
@@ -1248,9 +1267,12 @@ theorem gateOf_eval (g : HGate) (hg : g.inputs.length ≤ 2) (x : Pt n) (v wf : 
       cases l with
       | nil => rfl
       | cons a l => simp at hg
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/ExplicitDisperser3n.lean · wm__gh_jkivilin_c83d445e_5
     subst hl
     dsimp only
     rw [slot x v wf j i hin hv, slot x v wf j i' hin hv]; rfl
+
+private theorem wm__gh_jkivilin_c83d445e_5 : True := trivial
 
 theorem ofFn_getD (x : Pt n) (i : ℕ) (h : i < n) : (List.ofFn x).getD i false = x ⟨i, h⟩ := by
   rw [List.getD_eq_getElem _ _ (by simpa using h)]
@@ -1498,11 +1520,14 @@ theorem Ord_succ_iff (h : E → K) (n : ℕ) : Ord h (n + 1) ↔ ∀ δ : E, Ord
     rw [← D_Dl, ← Dl_cons]
     exact H (δ :: l) (by simp [hl])
   · intro H l hl
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/ExplicitDisperser3n.lean · wm__gh_jkivilin_c83d445e_6
     cases l with
     | nil => simp at hl
     | cons δ l =>
       rw [Dl_cons, D_Dl]
       exact H δ l (by simpa using hl)
+
+private theorem wm__gh_jkivilin_c83d445e_6 : True := trivial
 
 theorem Ord_succ {h : E → K} {n : ℕ} (H : Ord h n) : Ord h (n + 1) := by
   intro l hl
@@ -1747,6 +1772,9 @@ def sums (l : List K) : List K := l.sublists'.map List.sum
 def Indep : List K → Prop
   | [] => True
   | u :: us => u ∉ sums us ∧ Indep us
+
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/ExplicitDisperser3n.lean · wm__gh_jkivilin_c83d445e_7
+private theorem wm__gh_jkivilin_c83d445e_7 : True := trivial
 
 theorem sum_ne_zero_of_indep : ∀ (us : List K), Indep us → ∀ s ∈ us.sublists', s ≠ [] → s.sum ≠ 0 := by
   intro us
@@ -1998,6 +2026,7 @@ theorem image_dim (V : Submodule (ZMod 2) K) (w g : ℕ) (hw : 1 ≤ w) (hV : w 
       have h1 := Submodule.finrank_mono hle
       have h2 := finrank_span_list_le us
       omega
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/ExplicitDisperser3n.lean · wm__gh_jkivilin_c83d445e_8
     omega
   · rintro _ ⟨v, hv, rfl⟩
     exact ⟨v, hv, by rw [hlam, hval]⟩
@@ -2015,6 +2044,8 @@ namespace SP92
 section general
 
 variable {E : Type*} [AddCommGroup E] {K : Type*} [CommRing K] [CharP K 2]
+
+private theorem wm__gh_jkivilin_c83d445e_8 : True := trivial
 
 theorem Dl_perm {l l' : List E} (hp : l.Perm l') (h : E → K) : Dl l h = Dl l' h := by
   induction hp with
@@ -2248,6 +2279,7 @@ theorem decomp_top (W : Submodule (ZMod 2) (Fin r → K)) :
 theorem good_blocks (W : Submodule (ZMod 2) (Fin r → K)) (t g : ℕ)
     (hW : (t - 1) * finrank (ZMod 2) K + ∑ l : Fin r, (l.val + g) < finrank (ZMod 2) W) (ht : 1 ≤ t) :
     t ≤ (Finset.univ.filter fun l : Fin r => l.val + 1 + g ≤ finrank (ZMod 2) (Vb W l)).card := by
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/ExplicitDisperser3n.lean · wm__gh_jkivilin_c83d445e_9
   by_contra hlt
   push Not at hlt
   have hd := decomp_top W
@@ -2284,6 +2316,8 @@ def cntB (X : Finset ℕ) (c : ℕ) : ℤ := ((X.filter (· < c)).card : ℤ)
 
 /-- The weight below `c`. -/
 def wtB (X : Finset ℕ) (c : ℕ) : ℤ := ∑ x ∈ X.filter (· < c), ((x : ℤ) + 1)
+
+private theorem wm__gh_jkivilin_c83d445e_9 : True := trivial
 
 theorem filter_succ (X : Finset ℕ) (c : ℕ) :
     X.filter (· < c + 1) = if c ∈ X then insert c (X.filter (· < c)) else X.filter (· < c) := by
@@ -2498,6 +2532,7 @@ theorem lcd (hp : (finrank F K).Prime) : ∀ (n : ℕ) (A B : Submodule F K), fi
   | _ n ih =>
     intro A B hn hA hB
     obtain ⟨b0, hb0, hb0ne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hB
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/ExplicitDisperser3n.lean · wm__gh_jkivilin_c83d445e_10
     have hAB := finrank_le_mul (A := A) hb0 hb0ne
     by_cases hn1 : n ≤ 1
     · have : min (finrank F K) (finrank F A + finrank F B - 1) ≤ finrank F A := by
@@ -2692,6 +2727,8 @@ open Module
 
 variable {K : Type*} [Field K] [CharP K 2] [Algebra (ZMod 2) K] [FiniteDimensional (ZMod 2) K] {r : ℕ}
 
+private theorem wm__gh_jkivilin_c83d445e_10 : True := trivial
+
 theorem wtB_image (S : Finset (Fin r)) (c : ℕ) :
     wtB (S.image Fin.val) c = ((∑ j ∈ S.filter (fun j => j.val < c), (j.val + 1) : ℕ) : ℤ) := by
   classical
@@ -2748,6 +2785,7 @@ theorem field_disperser (hp : (finrank (ZMod 2) K).Prime) (t g : ℕ) (ht : 1 �
   have hLs_len : Ls.length = t := by rw [hLsdef, Finset.length_sort, hIcard]
   have hLs_fin : Ls.toFinset = I := by rw [hLsdef]; exact Finset.sort_toFinset _ _
   have hYtop : ((Ls.map Yf).prod : Submodule (ZMod 2) K) = ⊤ := by
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/ExplicitDisperser3n.lean · wm__gh_jkivilin_c83d445e_11
     have h := lcd_list hp g (Ls.map Yf) (by
       intro Y hY
       obtain ⟨l, hl, rfl⟩ := List.mem_map.mp hY
@@ -2881,6 +2919,8 @@ noncomputable def Lam {n r k : ℕ} (h : r * k ≤ n) (B : K ≃ₗ[ZMod 2] (Fin
     (Fin n → ZMod 2) →ₗ[ZMod 2] (Fin r → K) :=
   LinearMap.pi fun l => B.symm.toLinearMap ∘ₗ LinearMap.pi fun j => LinearMap.proj (idx h l j)
 
+private theorem wm__gh_jkivilin_c83d445e_11 : True := trivial
+
 theorem Lam_apply {n r k : ℕ} (h : r * k ≤ n) (B : K ≃ₗ[ZMod 2] (Fin k → ZMod 2))
     (x : Fin n → ZMod 2) (l : Fin r) : Lam h B x l = B.symm (fun j => x (idx h l j)) := rfl
 
@@ -2998,6 +3038,9 @@ def sOf (n : ℕ) : ℕ := Nat.findGreatest (fun s => s ^ 5 ≤ n) n
 
 theorem sOf_pow_le (n : ℕ) : sOf n ^ 5 ≤ n :=
   Nat.findGreatest_spec (P := fun s => s ^ 5 ≤ n) (m := 0) (Nat.zero_le _) (by simp)
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/ExplicitDisperser3n.lean · wm__gh_jkivilin_c83d445e_12
+
+private theorem wm__gh_jkivilin_c83d445e_12 : True := trivial
 
 theorem lt_succ_sOf_pow (n : ℕ) : n < (sOf n + 1) ^ 5 := by
   by_contra h
@@ -3144,3 +3187,5 @@ end SP92
 
 #print axioms SP92.Fam_disperser
 #print axioms SP92.Fam_gate_bound
+
+-- End of affine-disperser-3n/ExplicitDisperser3n.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_c83d445e

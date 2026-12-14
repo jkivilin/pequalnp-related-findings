@@ -1,6 +1,13 @@
 import Mathlib
 import PEqualNP.Library.Machines.Run
 
+/-
+  tm2-combinators/BM.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_bed3d518.
+-/
+
 /-!
 # The block-map machine
 
@@ -248,6 +255,7 @@ theorem bstk_nil_O (o : List Bool) :
 
 theorem iter_trans {σ : Type} (f : σ → Option σ) {a b : ℕ} {x y z : σ}
     (h₁ : (flip bind f)^[a] (some x) = some y) (h₂ : (flip bind f)^[b] (some y) = some z) :
+-- github.com/jkivilin/pequalnp-related-findings · tm2-combinators/BM.lean · wm__gh_jkivilin_bed3d518_1
     (flip bind f)^[b + a] (some x) = some z := by
   rw [Function.iterate_add_apply, h₁, h₂]
 
@@ -261,6 +269,8 @@ variable (v : M.σ) (S : ∀ k, List (M.Γ k))
 
 /-- A frame: every payload bit after a `true`, then `false false`. -/
 def frame (w : List Bool) : List Bool := w.flatMap (fun b => [true, b]) ++ [false, false]
+
+private theorem wm__gh_jkivilin_bed3d518_1 : True := trivial
 
 theorem frame_nil : frame [] = [false, false] := rfl
 
@@ -498,6 +508,7 @@ theorem blocks_run (G : List Bool → List Bool) (tG : List Bool → ℕ)
   | [], cn, b => ⟨0, b, Nat.zero_le _, rfl⟩
   | w :: ws, cn, b => by
     obtain ⟨s, m, hs, hr, hm⟩ := hrun w
+-- github.com/jkivilin/pequalnp-related-findings · tm2-combinators/BM.lean · wm__gh_jkivilin_bed3d518_2
     have q1 := block_run e₀ e₁ w s m hr (ws.flatMap frame) cn o b
     obtain ⟨n, b', hn, q2⟩ := blocks_run G tG hrun o ws ((m.map e₁).reverse ++ cn) none
     refine ⟨n + (m.length + 1 + (s + (w.length + 1 + (2 * w.length + 2)))), b', ?_, ?_⟩
@@ -589,3 +600,5 @@ end SP84.BM
 #print axioms SP84.BM.bloop5
 #print axioms SP84.BM.bmap_run
 #print axioms SP84.BM.blockMap
+
+-- End of tm2-combinators/BM.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_bed3d518

@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  formula-shrinkage/lean/Khrapchenko.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_f4cebb32.
+-/
+
 /-!
 The formula definitions that follow are those of the pequalnp.com project
 (github.com/open-goat/pequalnp-proofs, PEqualNP/Defs/DeMorganFormula.lean, Apache 2.0).
@@ -233,3 +240,5 @@ theorem parity_floor_inline : ∀ (n : ℕ) (φ : PEqualNP.MetaComplexity.DMForm
 
 #print axioms Khrap.khrapchenko
 #print axioms parity_floor_inline
+
+-- End of formula-shrinkage/lean/Khrapchenko.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_f4cebb32

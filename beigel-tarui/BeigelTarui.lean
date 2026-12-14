@@ -1,6 +1,13 @@
 import Mathlib
 import PEqualNP.Defs.CircuitLowerBounds
 
+/-
+  beigel-tarui/BeigelTarui.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_5392a172.
+-/
+
 /-!
 # Side project 84: the conversion on the house circuits
 
@@ -248,6 +255,7 @@ theorem isolate (T : Finset (Fin w → ZMod 2)) (hT : ∀ t ∈ T, t ≠ 0) (j :
     rw [← Finset.card_biUnion hdisj]
     exact Finset.card_le_card hsub
   -- the two exact counts
+-- github.com/jkivilin/pequalnp-related-findings · beigel-tarui/BeigelTarui.lean · wm__gh_jkivilin_5392a172_1
   obtain ⟨zc, hzc⟩ : ∃ zc, ∀ t ∈ T, (surv j t).card = zc ∧ 2 ^ j * zc = (2 ^ w) ^ j := by
     rcases T.eq_empty_or_nonempty with h | ⟨t0, ht0⟩
     · exact ⟨0, fun t ht => by rw [h] at ht; simp at ht⟩
@@ -328,6 +336,8 @@ end isolate
 abbrev Form (ι : Type) := List (ℤ × List ι)
 
 variable {ι κ : Type}
+
+private theorem wm__gh_jkivilin_5392a172_1 : True := trivial
 
 theorem ifp {c : Prop} [Decidable c] {β : Sort _} (a b : β) (h : c) : (if c then a else b) = a := by
   simp [h]
@@ -498,6 +508,7 @@ theorem degLe_prodF (l : List (Form ι)) (E : ℕ) (h : ∀ F ∈ l, F.degLe E) 
       (ih (fun G hG => h G (List.mem_cons_of_mem _ hG)))
 
 theorem length_prodF (l : List (Form ι)) (Lb : ℕ) (h : ∀ F ∈ l, F.length ≤ Lb) :
+-- github.com/jkivilin/pequalnp-related-findings · beigel-tarui/BeigelTarui.lean · wm__gh_jkivilin_5392a172_2
     (prodF l).length ≤ Lb ^ l.length := by
   induction l with
   | nil => simp [prodF, Form.one]
@@ -510,6 +521,8 @@ theorem length_prodF (l : List (Form ι)) (Lb : ℕ) (h : ∀ F ∈ l, F.length 
 /-- Replace every wire by a form. -/
 def substF (ρ : ι → Form κ) (F : Form ι) : Form κ :=
   F.flatMap (fun p => Form.smul p.1 (prodF (p.2.map ρ)))
+
+private theorem wm__gh_jkivilin_5392a172_2 : True := trivial
 
 theorem substF_cons (ρ : ι → Form κ) (p : ℤ × List ι) (F : Form ι) :
     substF ρ (p :: F) = Form.smul p.1 (prodF (p.2.map ρ)) ++ substF ρ F := rfl
@@ -748,6 +761,7 @@ theorem degLe_QF (F : Form ι) (E : ℕ) (h : F.degLe E) : (QF F).degLe (3 * E) 
       (degLe_mul _ _ _ _ h (degLe_mul _ _ _ _ h h)) (by omega)))
 
 theorem length_QF (F : Form ι) :
+-- github.com/jkivilin/pequalnp-related-findings · beigel-tarui/BeigelTarui.lean · wm__gh_jkivilin_5392a172_3
     (QF F).length = F.length * F.length + F.length * (F.length * F.length) := by
   simp [QF, Form.smul, length_mul]
 
@@ -755,6 +769,8 @@ theorem length_QF (F : Form ι) :
 def QtF : ℕ → Form ι → Form ι
   | 0, F => F
   | t + 1, F => QF (QtF t F)
+
+private theorem wm__gh_jkivilin_5392a172_3 : True := trivial
 
 theorem val_QtF (t : ℕ) (F : Form ι) (u : ι → Bool) :
     Form.val (QtF t F) u = Qt t (Form.val F u) := by
@@ -997,6 +1013,9 @@ theorem degLe_var (i : ι) : (Form.var i).degLe 1 := by
 /-- One step, on the triple (norm, monomial size, number of monomials). -/
 def bstep (nb db lb : ℕ → ℕ) (s : ℕ × ℕ × ℕ) : ℕ × ℕ × ℕ :=
   (s.1 * nb (tOf s.1) ^ s.2.1, s.2.1 * db (tOf s.1), s.2.2 * lb (tOf s.1) ^ s.2.1)
+
+-- github.com/jkivilin/pequalnp-related-findings · beigel-tarui/BeigelTarui.lean · wm__gh_jkivilin_5392a172_4
+private theorem wm__gh_jkivilin_5392a172_4 : True := trivial
 
 theorem step_bounds (nb db lb : ℕ → ℕ) (hnb : Monotone nb) (hdb : Monotone db)
     (hlb : Monotone lb) (hnb1 : ∀ t, 1 ≤ nb t) (hdb1 : ∀ t, 1 ≤ db t) (hlb1 : ∀ t, 1 ≤ lb t)
@@ -1248,6 +1267,7 @@ theorem ppFactor_bounds (q t : ℕ) (I : List ι) (i m : ℕ) (hqi : q ^ i ≤ m
     exact Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (by omega))
   · have h1 := length_QtF t (Form.sub1 (Form.pow (binomForm (q ^ i) I) (q - 1)))
     have h2 : (Form.sub1 (Form.pow (binomForm (q ^ i) I) (q - 1))).length
+-- github.com/jkivilin/pequalnp-related-findings · beigel-tarui/BeigelTarui.lean · wm__gh_jkivilin_5392a172_5
         ≤ 1 + (I.length + 1) ^ (m * m) := by
       rw [length_sub1]
       exact Nat.add_le_add_left ((length_pow _ _).trans (hpw _ hB2)) 1
@@ -1299,6 +1319,8 @@ def orApprox (u : ι → Bool) (Ss : List (List ι)) : Bool :=
 /-- The random AND: every set has an even number of false wires. -/
 def andApprox (u : ι → Bool) (Ss : List (List ι)) : Bool :=
   Ss.all (fun S => decide (2 ∣ (S.filter (fun i => !u i)).length))
+
+private theorem wm__gh_jkivilin_5392a172_5 : True := trivial
 
 def orForm (t : ℕ) (Ss : List (List ι)) : Form ι := Form.sub1 (prodF (Ss.map (modForm 2 t)))
 
@@ -1498,6 +1520,7 @@ theorem bin_bits (w i k : ℕ) (hi : i + 1 < 2 ^ w) (hk : k + 1 < 2 ^ w) (h : bi
   omega
 
 theorem bin_ne_zero (w i : ℕ) (hi : i + 1 < 2 ^ w) : bin w i ≠ 0 := by
+-- github.com/jkivilin/pequalnp-related-findings · beigel-tarui/BeigelTarui.lean · wm__gh_jkivilin_5392a172_6
   intro h
   have key : ∀ b, (i + 1).testBit b = (0 : ℕ).testBit b := by
     intro b
@@ -1675,6 +1698,8 @@ variable {ι : Type}
 /-- Every wire of the form satisfies `S`. -/
 def Form.wiresIn (F : Form ι) (S : ι → Prop) : Prop := ∀ p ∈ F, ∀ k ∈ p.2, S k
 
+private theorem wm__gh_jkivilin_5392a172_6 : True := trivial
+
 theorem wiresIn_nil (S : ι → Prop) : Form.wiresIn ([] : Form ι) S := by
   intro p hp
   simp at hp
@@ -1747,6 +1772,9 @@ theorem wiresIn_sumVars (S : ι → Prop) (I : List ι) (h : ∀ i ∈ I, S i) :
 theorem wiresIn_modForm (S : ι → Prop) (q t : ℕ) (I : List ι) (h : ∀ i ∈ I, S i) :
     (modForm q t I).wiresIn S :=
   wiresIn_QtF S t _ (wiresIn_sub1 S _ (wiresIn_pow S _ _ (wiresIn_sumVars S I h)))
+
+-- github.com/jkivilin/pequalnp-related-findings · beigel-tarui/BeigelTarui.lean · wm__gh_jkivilin_5392a172_7
+private theorem wm__gh_jkivilin_5392a172_7 : True := trivial
 
 theorem wiresIn_binomForm (S : ι → Prop) (k : ℕ) (I : List ι) (h : ∀ i ∈ I, S i) :
     (binomForm k I).wiresIn S := by
@@ -1998,10 +2026,13 @@ end primepowers
 
 section depths
 
+-- github.com/jkivilin/pequalnp-related-findings · beigel-tarui/BeigelTarui.lean · wm__gh_jkivilin_5392a172_8
 open PEqualNP.CircuitLowerBounds
 
 /-- The depth of a new gate from the depths so far. -/
 def depF (g : Gate) (D : List ℕ) : ℕ := (g.inputs.map fun i => D.getD i 0).foldr max 0 + 1
+
+private theorem wm__gh_jkivilin_5392a172_8 : True := trivial
 
 theorem depths_eq (C : Circuit) (n : ℕ) :
     C.depths n = C.gates.foldl (fun D g => D ++ [depF g D]) (List.replicate n 0) := rfl
@@ -2248,6 +2279,7 @@ theorem and_bad (ins : List ℕ) (W : List Bool) (hw : ∀ i ∈ ins, i < W.leng
           rw [hall i ((mem_effIn _ _ _).mp (List.mem_filter.mp hi).1).1]
           rfl)
       rw [h0]
+-- github.com/jkivilin/pequalnp-related-findings · beigel-tarui/BeigelTarui.lean · wm__gh_jkivilin_5392a172_9
       simp
   · apply hempty_of
     intro σ
@@ -2348,6 +2380,8 @@ variable (m n : ℕ) (C : Circuit) {w r : ℕ}
 
 /-- The gate at a wire. -/
 def gAt (v : ℕ) : Gate := C.gates.getD (v - n) ⟨GateOp.maj, []⟩
+
+private theorem wm__gh_jkivilin_5392a172_9 : True := trivial
 
 theorem gAt_eq (k : ℕ) (hk : k < C.gates.length) : gAt n C (n + k) = C.gates[k] := by
   unfold gAt
@@ -2498,6 +2532,7 @@ theorem gForm_val_sub (x : List Bool) (σ : Seed w r) (v s t : ℕ) :
       rw [ifn _ _ (by rw [decide_eq_false hd]; simp)]
       exact h
   · have e1 : gForm m n C t (σ, v, s + 1) = [] := by
+-- github.com/jkivilin/pequalnp-related-findings · beigel-tarui/BeigelTarui.lean · wm__gh_jkivilin_5392a172_10
       show (if _ then _ else _) = _
       rw [ifn _ _ hc]
     have e3 : uAll m n C x (σ, v, s + 1) = false := by
@@ -2631,6 +2666,8 @@ def kOff (P : ℕ) : GateOp → ℕ
   | GateOp.not => P + 2
   | GateOp.maj => P + 2
 
+private theorem wm__gh_jkivilin_5392a172_10 : True := trivial
+
 theorem kOff_bounds (P : ℕ) (op : GateOp) : P ≤ kOff P op ∧ kOff P op ≤ P + 2 := by
   cases op <;> simp [kOff]
 
@@ -2748,6 +2785,7 @@ theorem gForm_rank (t : ℕ) (i : Wr w r) :
         | and =>
           show Form.wiresIn (if ∀ k' ∈ ins, k' < n + k then andForm t (setsW σ ins (n + k))
             else []) _
+-- github.com/jkivilin/pequalnp-related-findings · beigel-tarui/BeigelTarui.lean · wm__gh_jkivilin_5392a172_11
           by_cases hall : ∀ k' ∈ ins, k' < n + k
           · rw [ifp _ _ hall]
             refine wiresIn_andForm _ t _ (fun T hT j hj => ?_)
@@ -2856,6 +2894,8 @@ variable (m n : ℕ) (C : Circuit) (w r : ℕ)
 /-- The number of seeds whose random circuit accepts: one monomial per seed. -/
 noncomputable def topForm : Form (Wr w r) :=
   (Finset.univ : Finset (Seed w r)).toList.map (fun σ => ((1 : ℤ), [((σ, C.output, 0) : Wr w r)]))
+
+private theorem wm__gh_jkivilin_5392a172_11 : True := trivial
 
 theorem toList_filter_len {α : Type} [DecidableEq α] (s : Finset α) (p : α → Bool) :
     (s.toList.filter p).length = (s.filter (fun a => p a = true)).card := by
@@ -2998,7 +3038,10 @@ theorem nbW_mono (m s ρ0 : ℕ) : Monotone (nbW m s ρ0) := by
 theorem dbW_mono (m ρ0 P : ℕ) : Monotone (dbW m ρ0 P) := by
   intro a b hab
   unfold dbW
+-- github.com/jkivilin/pequalnp-related-findings · beigel-tarui/BeigelTarui.lean · wm__gh_jkivilin_5392a172_12
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by norm_num) hab)
+
+private theorem wm__gh_jkivilin_5392a172_12 : True := trivial
 
 theorem nbW_ge (m s ρ0 t : ℕ) : 2 ≤ nbW m s ρ0 t := by
   unfold nbW
@@ -3248,6 +3291,7 @@ theorem rk_zero (m n : ℕ) (C : Circuit) {w r : ℕ} (k : Wr w r) (h : rkW m n 
     refine ⟨rfl, ?_⟩
     by_contra hv
     have : rkW m n C ((σ, v, 0) : Wr w r)
+-- github.com/jkivilin/pequalnp-related-findings · beigel-tarui/BeigelTarui.lean · wm__gh_jkivilin_5392a172_13
         = (if v < n + C.gates.length then
             (dep C n v - 1) * ((qsL m).length + 3) + kOff (qsL m).length (gAt n C v).op + 1
           else (qsL m).length + 1) := by
@@ -3384,6 +3428,8 @@ end core
 
 section numbers
 
+private theorem wm__gh_jkivilin_5392a172_13 : True := trivial
+
 theorem three_pow_tOf (N a : ℕ) (h : N ≤ 2 ^ a) : 3 ^ tOf N ≤ 4 * (a + 2) ^ 2 := by
   have h1 : tOf N ≤ Nat.clog 2 (a + 2) := by
     unfold tOf
@@ -3497,6 +3543,9 @@ theorem iter_bound (m s ρ0 P β L c1 : ℕ) (hL : 2 ≤ L) (hB : Bb m s ≤ 2 ^
     exact iter_bound m s ρ0 P β L c1 hL hB hK R _ _
       (a.trans (Nat.pow_le_pow_right (by norm_num) hg)) (b.trans hg)
       (c.trans (Nat.pow_le_pow_right (by norm_num) hg))
+
+-- github.com/jkivilin/pequalnp-related-findings · beigel-tarui/BeigelTarui.lean · wm__gh_jkivilin_5392a172_14
+private theorem wm__gh_jkivilin_5392a172_14 : True := trivial
 
 theorem seed_card_le (w r : ℕ) : Fintype.card (Seed w r) ≤ 2 ^ (w * (w + 1) * r * (w + 2)) := by
   rw [Fintype.card_pi]
@@ -3694,3 +3743,5 @@ end SP84
 
 
 #print axioms SP84.beigel_tarui_statement
+
+-- End of beigel-tarui/BeigelTarui.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_5392a172

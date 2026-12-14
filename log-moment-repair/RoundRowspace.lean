@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  log-moment-repair/RoundRowspace.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_48f08650.
+-/
+
 /-!
 # The rounding step
 
@@ -140,3 +147,5 @@ end SP94
 #print axioms SP94.mem_rowspace_of_orth_ker
 #print axioms SP94.mem_rowspace_of_relations
 #print axioms SP94.round_mem_rowspace
+
+-- End of log-moment-repair/RoundRowspace.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_48f08650

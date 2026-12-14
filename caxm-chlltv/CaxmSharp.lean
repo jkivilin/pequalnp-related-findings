@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  caxm-chlltv/CaxmSharp.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_bdaa2d30.
+-/
+
 /-! Unit 3, step 1a: every function on the Hamming ball of radius `m` is a polynomial of degree ≤ `m` there
 (over F₂).  With `l = 2m + 1` the ball is the set where Majority is 0. -/
 namespace SP264T
@@ -248,6 +255,7 @@ theorem central (m : ℕ) : (2 * m + 1).choose m ^ 2 * (2 * m + 1) ≤ 4 ^ (2 * 
 
 /-- The set of ones of a block. -/
 def ones {l : ℕ} (y : Fin l → Bool) : Finset (Fin l) := Finset.univ.filter fun a => y a = true
+-- github.com/jkivilin/pequalnp-related-findings · caxm-chlltv/CaxmSharp.lean · wm__gh_jkivilin_bdaa2d30_1
 
 /-- The monomial `∏_{a ∈ B} y_a` on one block. -/
 def bm {l : ℕ} (B : Finset (Fin l)) (y : Fin l → Bool) : ZMod 2 := if B ⊆ ones y then 1 else 0
@@ -263,6 +271,8 @@ def hS {k l : ℕ} (S : Finset (Fin k)) (x : Fin k → Fin l → Bool) : ZMod 2 
 /-- The basis function `x^A h_S`. -/
 def T {k l : ℕ} (A : Fin k → Finset (Fin l)) (S : Finset (Fin k)) (x : Fin k → Fin l → Bool) : ZMod 2 :=
   (∏ i, bm (A i) (x i)) * hS S x
+
+private theorem wm__gh_jkivilin_bdaa2d30_1 : True := trivial
 
 theorem T_split {k l : ℕ} (i : Fin k) (A : Fin k → Finset (Fin l)) (S : Finset (Fin k))
     (x : Fin k → Fin l → Bool) : T A S x = bm (A i) (x i) * rest i A x * hS S x := by
@@ -498,6 +508,7 @@ theorem inv_step (m d : ℕ) {k l : ℕ} (j i : Fin k) (A A' A'' : Fin k → Fin
     · right; push_cast; linarith
 
 /-- The value of the variable `v = (block, position)`. -/
+-- github.com/jkivilin/pequalnp-related-findings · caxm-chlltv/CaxmSharp.lean · wm__gh_jkivilin_bdaa2d30_2
 def zf {k l : ℕ} (v : Fin k × Fin l) (x : Fin k → Fin l → Bool) : ZMod 2 :=
   if x v.1 v.2 = true then 1 else 0
 
@@ -536,6 +547,8 @@ theorem monomial_mul {k m : ℕ} (d : ℕ) (j : Fin k) (A : Fin k → Finset (Fi
 
 /-- The majority of block `i` as an element of F₂. -/
 def mj {k l : ℕ} (i : Fin k) (x : Fin k → Fin l → Bool) : ZMod 2 := if maj (x i) = true then 1 else 0
+
+private theorem wm__gh_jkivilin_bdaa2d30_2 : True := trivial
 
 theorem T_insert {k l : ℕ} (i : Fin k) (A : Fin k → Finset (Fin l)) (S : Finset (Fin k))
     (x : Fin k → Fin l → Bool) : T A (insert i S) x = mj i x * T A S x := by
@@ -748,6 +761,9 @@ theorem all_poly {k l : ℕ} (f : (Fin k → Fin l → Bool) → ZMod 2) (x : Fi
   rw [hset]
   unfold anf
   rw [mobiusV (fun B => f (indV B)), indV_suppV]
+-- github.com/jkivilin/pequalnp-related-findings · caxm-chlltv/CaxmSharp.lean · wm__gh_jkivilin_bdaa2d30_3
+
+private theorem wm__gh_jkivilin_bdaa2d30_3 : True := trivial
 
 theorem mon_mul_valid {k m : ℕ} (A : Fin k → Finset (Fin (2 * m + 1))) (S : Finset (Fin k))
     (hA : Valid m A) (M : Finset (Fin k × Fin (2 * m + 1))) :
@@ -998,6 +1014,7 @@ def xorMaj {k l : ℕ} (x : Fin k → Fin l → Bool) : Bool := decide ((∑ i, 
 /-- The correlation bound on `k` blocks of `2m + 1` bits: for `g` whose algebraic normal form has degree ≤ `d`,
 `|Σ_x (-1)^(g(x) + XOR of majorities)| ≤ (2N)^k`, with `N` the number of high block index sets. -/
 theorem corr_blocks {k m : ℕ} (d : ℕ) (g : (Fin k → Fin (2 * m + 1) → Bool) → Bool)
+-- github.com/jkivilin/pequalnp-related-findings · caxm-chlltv/CaxmSharp.lean · wm__gh_jkivilin_bdaa2d30_4
     (hdeg : ∀ M : Finset (Fin k × Fin (2 * m + 1)), d < M.card →
       anf (fun x => if g x = true then (1 : ZMod 2) else 0) M = 0) :
     |∑ x, sg (g x) * sg (xorMaj x)| ≤ ((2 ^ k * (highB m d).card ^ k : ℕ) : ℤ) := by
@@ -1118,6 +1135,8 @@ theorem corr_blocks_c {k m : ℕ} (d : ℕ) (g : (Fin k → Fin (2 * m + 1) → 
 
 /-- The set of `true` variables of an input on a general variable set. -/
 def suppG {V : Type} [Fintype V] (x : V → Bool) : Finset V := Finset.univ.filter fun v => x v = true
+
+private theorem wm__gh_jkivilin_bdaa2d30_4 : True := trivial
 
 theorem mem_suppG {V : Type} [Fintype V] (x : V → Bool) (v : V) : v ∈ suppG x ↔ x v = true := by
   simp [suppG]
@@ -1248,6 +1267,7 @@ theorem restrict_poly {V : Type} [Fintype V] [DecidableEq V] {k l : ℕ} (d : �
     · by_cases h2 : pull C ⊆ suppV y
       · have h3 : C ⊆ suppG (comb ε y u) := by
           intro v hv
+-- github.com/jkivilin/pequalnp-related-findings · caxm-chlltv/CaxmSharp.lean · wm__gh_jkivilin_bdaa2d30_5
           rw [mem_suppG]
           rcases h1 v hv with ⟨p, rfl⟩ | ⟨h, hu⟩
           · rw [comb_eps ε hε]
@@ -1310,6 +1330,8 @@ theorem sg_xorMaj {k l : ℕ} (y : Fin k → Fin l → Bool) : sg (xorMaj y) = �
       generalize (∑ i ∈ T, if maj (y i) = true then (1 : ZMod 2) else 0) = v
       cases maj (y a) <;> revert v <;> decide
   exact gen Finset.univ
+
+private theorem wm__gh_jkivilin_bdaa2d30_5 : True := trivial
 
 theorem cond_bound {V : Type} [Fintype V] [DecidableEq V] {k m : ℕ} (d : ℕ)
     (ε : Fin k × Fin (2 * m + 1) → V) (hε : Function.Injective ε) (g : (V → Bool) → Bool)
@@ -1498,6 +1520,7 @@ theorem corr_blocks_sharp {k m : ℕ} (d : ℕ) (g : (Fin k → Fin (2 * m + 1) 
   have hpi := Real.pi_pos
   calc ((∑ x, sg (g x) * sg (xorMaj x) : ℤ) : ℝ) ^ 2 * (2 * (m : ℝ) + 1) ^ k * Real.pi ^ k
       ≤ ((4 * (d : ℝ) * ((2 * m + 1).choose m : ℝ)) ^ k) ^ 2 * (2 * (m : ℝ) + 1) ^ k * Real.pi ^ k := by
+-- github.com/jkivilin/pequalnp-related-findings · caxm-chlltv/CaxmSharp.lean · wm__gh_jkivilin_bdaa2d30_6
         gcongr
     _ = (4 * (d : ℝ)) ^ (2 * k) * (((2 * m + 1).choose m : ℝ) ^ 2 * (2 * (m : ℝ) + 1) * Real.pi) ^ k := by
         exact alg_pow _ _ _ _ k
@@ -1593,8 +1616,12 @@ def Thm1G_sharp : Prop :=
           * (l : ℝ) ^ (Fintype.card K) * Real.pi ^ (Fintype.card K)
         ≤ 2 ^ (Fintype.card K) * (4 * (d : ℝ)) ^ (2 * Fintype.card K) * 4 ^ (Fintype.card V)
 
+private theorem wm__gh_jkivilin_bdaa2d30_6 : True := trivial
+
 theorem X : Thm1G_sharp := by
   intro V K _ _ _ l d e he hl g hdeg
   exact SP264T.thm1G_sharp V K l d e he hl g hdeg
 
 #print axioms X
+
+-- End of caxm-chlltv/CaxmSharp.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_bdaa2d30

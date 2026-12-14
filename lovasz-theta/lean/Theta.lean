@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  lovasz-theta/lean/Theta.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_bea1a3b3.
+-/
+
 /-!
 # The Lovász theta number and Tardos's function
 
@@ -159,3 +166,5 @@ end SP61
 #print axioms SP61.indep_le_theta
 #print axioms SP61.theta_le_colour
 #print axioms SP61.tardos_mono
+
+-- End of lovasz-theta/lean/Theta.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_bea1a3b3

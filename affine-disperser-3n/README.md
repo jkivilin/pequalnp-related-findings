@@ -1,6 +1,6 @@
 # Affine dispersers need 3n − 4d gates (Demenkov–Kulikov 2011): gate elimination in Lean
 
-[AffineDisperser.lean](AffineDisperser.lean) imports only Mathlib and `PEqualNP.Defs.CircuitLowerBounds`. It has no `sorry`, and its axioms are propext, Classical.choice and Quot.sound. sha256 `48c69adaa8293a137f38e35a55f6a214ccb4da0573d0a05f747e0d04408508cf`.
+[AffineDisperser.lean](AffineDisperser.lean) imports only Mathlib and `PEqualNP.Defs.CircuitLowerBounds`. It has no `sorry`, and its axioms are propext, Classical.choice and Quot.sound. sha256 `56f22703c26bd8d37139dee32e9a71cd98f9f180bd59b5140e81a984f0e3123b`.
 
 ```lean
 def IsAffineDisperser (n d : ℕ) (f : (Fin n → ZMod 2) → Bool) : Prop :=
@@ -39,7 +39,7 @@ This file contains AffineDisperser.lean plus the transfer. Imports, axioms and `
 
 ## Unconditional: an explicit family needs 3n − o(n) gates
 
-[ExplicitDisperser3n.lean](ExplicitDisperser3n.lean) is self-contained: it contains the file above, followed by the disperser. It imports only Mathlib and `PEqualNP.Defs.CircuitLowerBounds`. It has no `sorry`, `native_decide` or `axiom`, and its axioms are propext, Classical.choice and Quot.sound. sha256 `0206bf6c28982b74c7c063f50f2dd861716e70afb5a901fc637d95626d35d5d2`.
+[ExplicitDisperser3n.lean](ExplicitDisperser3n.lean) is self-contained: it contains the file above, followed by the disperser. It imports only Mathlib and `PEqualNP.Defs.CircuitLowerBounds`. It has no `sorry`, `native_decide` or `axiom`, and its axioms are propext, Classical.choice and Quot.sound. sha256 `d58059a326908aa87d100e62babe0537f01d75c7b20172695f40356210febf8d`.
 
 ```lean
 theorem Fam_disperser (n : ℕ) (hn : 1 ≤ n) : SP91.IsAffineDisperser n (dOf n hn) (Fam n hn)
@@ -79,7 +79,7 @@ An AI subagent of ours read that repository's code (it did not build it). The +1
 
 ## The +1: 3n + 1 ≤ size + 4d
 
-[ExplicitDisperser3nPlus1.lean](ExplicitDisperser3nPlus1.lean) imports only Mathlib and `PEqualNP.Defs.CircuitLowerBounds`. It has no sorry and uses only the standard axioms. sha256 `131cfd0fa955e2f11beb0b41ceab4c6f8571973c40c2e4e6b77b540f69805d48`.
+[ExplicitDisperser3nPlus1.lean](ExplicitDisperser3nPlus1.lean) imports only Mathlib and `PEqualNP.Defs.CircuitLowerBounds`. It has no sorry and uses only the standard axioms. sha256 `e800e15da2838922c2785f8052b33cf07d04814b48f3d44de9a3122ba6b2ddf6`.
 
 - `SP91.dk_house1`: 3n + 1 ≤ size + 4d, with the same hypotheses as `dk_house`.
 - `SP92.Fam_gate_bound1`: the explicit family needs at least 3n + 1 − 4252·n^(4/5) gates.
@@ -88,7 +88,7 @@ An AI subagent of ours read that repository's code (it did not build it). The +1
 
 ## A concrete family, with no chosen basis
 
-[ExplicitDisperser3nConcrete.lean](ExplicitDisperser3nConcrete.lean) imports only Mathlib and the Defs. It has no sorry and uses only the standard axioms. sha256 `620b0436e37ef96aa7eec29296c56f429369998a3a0325e3db919d739464e623`.
+[ExplicitDisperser3nConcrete.lean](ExplicitDisperser3nConcrete.lean) imports only Mathlib and the Defs. It has no sorry and uses only the standard axioms. sha256 `b31af24ec348a8a1c160ed8964e15dc0b5bd29dc373f05752d57134daa96eef8`.
 
 `FamC n` is the same construction over K = F₂[X]/(p), read in the power basis 1, x, …, x^(k−1), with φ = the constant coefficient. p is the least irreducible polynomial X^k + Σ m_i X^i of degree k = kOf n, ordered by m as a binary number. Every ingredient is determined, with no basis chosen by `Classical.choice`.
 
@@ -102,7 +102,7 @@ The disperser theorem holds for every irreducible p of degree k, so a polynomial
 
 ## Full binary basis B₂
 
-[ExplicitDisperser3nB2.lean](ExplicitDisperser3nB2.lean) is the concrete file plus about 200 lines. It has no sorry and uses only the standard axioms. sha256 `c55f034f91bf21c06547fe2884cefb3f469183913b9bcf622d594da53b5c85a7`.
+[ExplicitDisperser3nB2.lean](ExplicitDisperser3nB2.lean) is the concrete file plus about 200 lines. It has no sorry and uses only the standard axioms. sha256 `52862211f89d7d4404c5d0e0df6bfb51eaf928eb87be35cb66173bceb0c37e0b`.
 - **The model:** `SP91.BCircuit` is a plain circuit whose gates apply an arbitrary `op : Bool → Bool → Bool` to two wires. Its size is the number of gates. A read of a missing wire gives `false`, which only makes the model stronger.
 - `SP91.dk_house1_B2`: 3n + 1 ≤ size + 4d for every B₂ circuit computing an affine disperser of dimension d.
 - `SP92.FamC_gate_bound_B2`: the same bound for the concrete family, with dOf n ≤ 1063·sOf n⁴ and sOf n⁵ ≤ n. That is at least 3n + 1 − 4252·n^(4/5) gates; the n^(4/5) form itself is arithmetic, not stated in Lean.
@@ -114,7 +114,7 @@ The disperser theorem holds for every irreducible p of degree k, so a polynomial
 - The resulting lower bound is about 0.75n at n = 10³, 1.5n at 10⁴, 2.0n at 10⁵ and 2.4n at 10⁶.
 - **It beats the trivial n − 1 only from n = 2121, and 2n only from about n = 81750.**
 
-[ExplicitDisperser3nTight.lean](ExplicitDisperser3nTight.lean) has no sorry and uses only the standard axioms. sha256 `259e295dcd330558c504c5de5b4b45622e9d81dcd19d8fe32636fe48f8df2faf`.
+[ExplicitDisperser3nTight.lean](ExplicitDisperser3nTight.lean) has no sorry and uses only the standard axioms. sha256 `2399f307dbb47202b69812a21327216d0cbe36690e84f91da8abdf6372bf8be6`.
 - **The parameter rule** ([rule.py](rule.py)): t = 3, m = ⌊3⌊√n⌋/2⌋, k = the least prime in (m, 2m], g = ⌊(k+1)/3⌋, r = ⌊n/k⌋.
 - **`FamT`** is the concrete construction with these parameters. `FamT_gate_bound` (project model) and `FamT_gate_bound_B2` (B₂) give 3n + 1 ≤ size + 4·dT n, with `dT_lt`: 4·dT n < 3n + 1 for n ≥ 1764. The rule's true threshold is 256, computed to 200000 but not proved; the gap comes from Bertrand's postulate.
 
@@ -122,7 +122,7 @@ The disperser theorem holds for every irreducible p of degree k, so a polynomial
 
 ## Toward beating 3n: Find–Golovnev–Hirsch–Kulikov, conditional on their step lemma
 
-[FGHKConditional.lean](FGHKConditional.lean) (5093 lines: the B₂ base plus about 1450 new) has no sorry and uses only the standard axioms. sha256 `9b815e59d4e5c217000951d638f7a55abf7181411727db84f5486d7419a4f1f6`. It follows ECCC TR15-166, (3 + 1/86)n − o(n).
+[FGHKConditional.lean](FGHKConditional.lean) (5093 lines: the B₂ base plus about 1450 new) has no sorry and uses only the standard axioms. sha256 `824df6dadc11cccea8517f60af80114d2483bb9f76054e65937c0ce6ef5f60ba`. It follows ECCC TR15-166, (3 + 1/86)n − o(n).
 - **rdq-sources:** `SP91.RDQ` (Definition 1), `RDQ.contains_affine` (Proposition 4), and `rdq_of_disp`: an affine disperser for dimension d is an rdq-disperser for dimension 2d (Corollary 2). `SP92.FamC_rdq`.
 - **Lemma 3:** `SP101.lemma3`. For a well-formed circuit with no xor part computing an affine disperser of dimension d, 2·(troubled gates) < n + 5d.
 - **The open hypothesis:** `SP101.Step n d f`, which is FGHK Theorem 2 for circuits of least measure mu43 = 43g + 65q + t + 260i. It is stated as a hypothesis and **not proved**: it is the paper's long case analysis.
@@ -144,7 +144,7 @@ So the 3n + 1 bound here and the FGHK-conditional file are superseded as bounds.
 
 ## Power basis and a computable evaluator
 
-[ExplicitDisperser3nEval.lean](ExplicitDisperser3nEval.lean) is the self-contained file above plus about 300 lines. It imports only Mathlib and `PEqualNP.Defs.CircuitLowerBounds`. It has no sorry, `native_decide` or `axiom`, and its axioms are propext, Classical.choice and Quot.sound. sha256 `a7fd76e53e7cea45c2be420e84254cdaf15713bab8ed1722a0b15aa2e6b020ef`.
+[ExplicitDisperser3nEval.lean](ExplicitDisperser3nEval.lean) is the self-contained file above plus about 300 lines. It imports only Mathlib and `PEqualNP.Defs.CircuitLowerBounds`. It has no sorry, `native_decide` or `axiom`, and its axioms are propext, Classical.choice and Quot.sound. sha256 `48532144c601254cfa84ce2d3194743b071b4033754cee14fe29bfdff174c2b9`.
 - `FamP_disperser`, `FamP_gate_bound`: the same bounds hold for every irreducible p over F₂ with deg p = k(n). The field is F₂[X]/(p), the coordinates are the power basis and the functional is the constant coefficient.
 - `evalBits` is an ordinary computable definition. Its inputs are the coefficients of p and the n input bits, and it uses only polynomial arithmetic on coefficient vectors. `evalBits_eq` proves that it equals the family, and `evalBits_disperser` and `evalBits_gate_bound` restate the two theorems for it. The file evaluates one GF(4) example with `#eval`.
 

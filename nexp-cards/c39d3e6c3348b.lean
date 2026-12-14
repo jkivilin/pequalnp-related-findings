@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/c39d3e6c3348b.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_ba07737c.
+-/
+
 /-! Card 39d3e6c3348b, in a formalisation of the model of the parent 90f4fe32bd3f.
 Columns are `0, …, m-1`; `A j` is the support of column `j`, assumed inside `{j, …, m-1}`.
 A set `G` of columns sharing one answer is feasible at error `e` when
@@ -125,3 +132,5 @@ theorem X (m e : ℕ) (A : ℕ → Finset ℕ) (hA : ∀ j < m, A j ⊆ Finset.I
       ⟨a, by omega, feas_mono hpre (by omega), htail1⟩⟩
 
 #print axioms X
+
+-- End of nexp-cards/c39d3e6c3348b.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_ba07737c

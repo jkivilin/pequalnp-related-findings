@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/verbatim/charge_21348faccb25.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_7eb50628.
+-/
+
 theorem SP268V.charge_lemma (n h b r : ℕ) (hn : 2 ≤ n) (hh : n ≤ 2 ^ h) (hb : 2 * n + 10 * h ≤ b + r) :
     6 * ∑ i ∈ Finset.range (n + 1), 4 * i ^ 3 * 4 ^ i < 2 ^ (b + r) := by
   have hS : ∀ m : ℕ, ∑ i ∈ Finset.range (m + 1), 4 * i ^ 3 * 4 ^ i ≤ 8 * m ^ 3 * 4 ^ m := by
@@ -43,3 +50,5 @@ theorem X : ∀ n h r b : ℕ, 2 ≤ n → n ≤ 2 ^ h → 2 * n + 10 * h ≤ r 
   intro n h r b hn hh hb
   rw [← pow_add]
   exact SP268V.charge_lemma n h b r hn hh (by omega)
+
+-- End of nexp-cards/verbatim/charge_21348faccb25.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_7eb50628

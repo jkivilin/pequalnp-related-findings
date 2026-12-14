@@ -1,6 +1,13 @@
 import Mathlib
 import PEqualNP.Defs.CircuitLowerBounds
 
+/-
+  prefix-circuits/Adder.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_f4386c79.
+-/
+
 /-!
 # A linear-size, logarithmic-depth adder on the project's circuits
 
@@ -248,6 +255,7 @@ theorem outP_spec (f : α → α → α) (d : α) (w : List α) (ins ps : List �
       (outP w.length ins ps G).1 = G ++ E ∧ E = []) ∧
     (∀ y ∈ (outP w.length ins ps G).2, y < w.length + (outP w.length ins ps G).1.length) ∧
     (outP w.length ins ps G).2.map (val f d w (outP w.length ins ps G).1)
+-- github.com/jkivilin/pequalnp-related-findings · prefix-circuits/Adder.lean · wm__gh_jkivilin_f4386c79_1
       = outVf f (ins.map (val f d w G)) (ps.map (val f d w G)) := by
   rcases ins with _ | ⟨a0, _ | ⟨a1, rest⟩⟩
   · refine ⟨⟨[], Or.inr ⟨by simp [outP], rfl⟩⟩, by simp [outP], by simp [outP, outVf]⟩
@@ -284,6 +292,8 @@ theorem outP_spec (f : α → α → α) (d : α) (w : List α) (ins ps : List �
         · congr 1
           rw [hE]
           exact val_stable f d w G E p0 (hps p0 (by simp))
+
+private theorem wm__gh_jkivilin_f4386c79_1 : True := trivial
 
 theorem pfx_spec (f : α → α → α) (d : α) (w : List α) : ∀ (k : ℕ) (ins : List ℕ)
     (G : List (ℕ × ℕ)), (∀ a ∈ ins, a < w.length + G.length) →
@@ -498,6 +508,7 @@ theorem prefix_program (n : ℕ) : ∃ (G : List (ℕ × ℕ)) (outs : List ℕ)
     G.length ≤ 2 * n ∧ outs.length = n ∧ (∀ o ∈ outs, o < n + G.length) ∧
     (∀ o ∈ outs, (grun fD 0 G (List.replicate n 0)).getD o 0 ≤ 2 * Nat.log 2 n) ∧
     ∀ (S : Type u) [Semigroup S] (d : S) (x : List S), x.length = n →
+-- github.com/jkivilin/pequalnp-related-findings · prefix-circuits/Adder.lean · wm__gh_jkivilin_f4386c79_2
       outs.map (fun o => (grun (fun a b => a * b) d G x).getD o d) = px x := by
   refine ⟨(pfx n n (List.range n) []).1, (pfx n n (List.range n) []).2, ?_⟩
   have hr : ∀ a ∈ List.range n, a < n + ([] : List (ℕ × ℕ)).length := by
@@ -554,6 +565,8 @@ structure Carry where
 
 /-- A lower block followed by a higher block. -/
 instance : Mul Carry := ⟨fun lo hi => ⟨hi.g || (hi.p && lo.g), lo.p && hi.p⟩⟩
+
+private theorem wm__gh_jkivilin_f4386c79_2 : True := trivial
 
 instance : Semigroup Carry where
   mul_assoc := by
@@ -748,6 +761,7 @@ theorem AvD.gate {n s : ℕ} {S : Set (Fn n × ℕ)} (h : AvD n s S) (op : GateO
             have := w3 q (hlS q hq1)
             have := hD q hq1
             have := ih (fun q' hq' => hq q' (by simp [hq']))
+-- github.com/jkivilin/pequalnp-related-findings · prefix-circuits/Adder.lean · wm__gh_jkivilin_f4386c79_3
             simp only [List.map_cons, List.foldr_cons, Function.comp]
             omega
         have := this l (fun q hq => hq)
@@ -762,6 +776,8 @@ theorem AvD.gate {n s : ℕ} {S : Set (Fn n × ℕ)} (h : AvD n s S) (op : GateO
         show (_ ++ [_]).getD _ 0 ≤ _
         rw [gd_left _ _ _ _ (by rw [drun_length]; simpa using hw)]
         exact w3 p hp
+
+private theorem wm__gh_jkivilin_f4386c79_3 : True := trivial
 
 theorem AvD.and2 {n s : ℕ} {S : Set (Fn n × ℕ)} (h : AvD n s S) (f g : Fn n) (df dg D : ℕ)
     (hf : (f, df) ∈ S) (hg : (g, dg) ∈ S) (h1 : df ≤ D) (h2 : dg ≤ D) :
@@ -998,6 +1014,7 @@ theorem stepP (G : List (ℕ × ℕ)) (a b s : ℕ) (h : AvD (n + n) s (SA n G))
     (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ mpa))
     (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ mpb)) (by omega) (by omega)
   refine a3.weaken le_rfl ?_
+-- github.com/jkivilin/pequalnp-related-findings · prefix-circuits/Adder.lean · wm__gh_jkivilin_f4386c79_4
   rintro q (rfl | ⟨w, hw, hq⟩)
   · exact Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Or.inl rfl)))
   · rw [List.length_append, List.length_singleton] at hw
@@ -1107,6 +1124,8 @@ theorem progA (G : List (ℕ × ℕ)) : AvD (n + n) (1 + 5 * n + 3 * G.length) (
 
 /-- The two numbers. -/
 def XN (x : Fin (n + n) → Bool) : ℕ := Nat.ofBits (aB n x)
+
+private theorem wm__gh_jkivilin_f4386c79_4 : True := trivial
 
 def YN (x : Fin (n + n) → Bool) : ℕ := Nat.ofBits (bB n x)
 
@@ -1248,6 +1267,7 @@ theorem sumA : AvD (n + n) (15 * n + 1)
       exact (this n h0).symm
     · obtain ⟨k, hk⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
       obtain ⟨ho, hd⟩ := outw k (by omega)
+-- github.com/jkivilin/pequalnp-related-findings · prefix-circuits/Adder.lean · wm__gh_jkivilin_f4386c79_5
       refine ⟨fun x => (V n G x (outs.getD k 0)).g, _,
         Or.inl (Or.inr ⟨_, ho, Or.inl rfl⟩), by omega, fun x => ?_⟩
       rw [sum_top]
@@ -1292,3 +1312,5 @@ end SP67
 #print axioms SP67.adder
 
 #print axioms SP67.adder
+
+-- End of prefix-circuits/Adder.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_f4386c79

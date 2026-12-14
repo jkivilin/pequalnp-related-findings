@@ -1,6 +1,6 @@
 # CHLR Lemma 4.2 (the selector), semantically, in Lean, with a gap in the proof's descent step
 
-[CHLR42.lean](CHLR42.lean) is 1,658 lines: [chlr-lemma39](../chlr-lemma39)'s file unchanged (pjscruggs's two gadgets plus our Lemma 3.9), followed by [Selector.lean](Selector.lean) (`NexpSelector`, 626 lines). It imports only `Init` and builds with Lean 4.36.0: 0 errors, no sorry, no native_decide; axioms propext, Classical.choice, Quot.sound. sha256 `c182d1b22be3c289b8a979b111f751ed2b925da35d9e906a99889e3bf887dad5`. Paper: [Chen–Hirahara–Li–Ren](https://hanlin-ren.github.io/files/pdf/CHLR_S2E_journal.pdf), §4.2.
+[CHLR42.lean](CHLR42.lean) is 1,658 lines: [chlr-lemma39](../chlr-lemma39)'s file unchanged (pjscruggs's two gadgets plus our Lemma 3.9), followed by [Selector.lean](Selector.lean) (`NexpSelector`, 626 lines). It imports only `Init` and builds with Lean 4.36.0: 0 errors, no sorry, no native_decide; axioms propext, Classical.choice, Quot.sound. sha256 `5c4c47eceba7f1b445e1c63828a574d93b4fc1576e8a9cd26755ea4193b9e5e8`. Paper: [Chen–Hirahara–Li–Ren](https://hanlin-ren.github.io/files/pdf/CHLR_S2E_journal.pdf), §4.2.
 
 ```lean
 theorem lemma42 (hs : LeastSpec lt g inv) (ht : Tri lt) (t : Leaves α) (d1 d2 : Path × List α)

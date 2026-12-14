@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  ma-in-p/Lautemann.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_6a17cbd9.
+-/
+
 /-!
 # covering by shifts, and the numbers
 
@@ -248,11 +255,14 @@ theorem xop_injL (r : Fin t → Fin n → Bool) : Function.Injective (fun s => x
   cases hr : r j k <;> rw [hr] at this <;> simpa using this
 
 theorem xop_injR (s : Fin t → Fin n → Bool) : Function.Injective (fun r => xop n t r s) := by
+-- github.com/jkivilin/pequalnp-related-findings · ma-in-p/Lautemann.lean · wm__gh_jkivilin_6a17cbd9_1
   intro r r' h
   funext j k
   have := congrFun (congrFun h j) k
   simp only [xop] at this
   cases hs : s j k <;> rw [hs] at this <;> simpa using this
+
+private theorem wm__gh_jkivilin_6a17cbd9_1 : True := trivial
 
 theorem card_G : Fintype.card (Fin t → Fin n → Bool) = (2 ^ n) ^ t := by
   simp [Fintype.card_pi]
@@ -289,3 +299,5 @@ end SP87
 
 #print axioms SP87.ma_core
 #print axioms SP87.param_num
+
+-- End of ma-in-p/Lautemann.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_6a17cbd9

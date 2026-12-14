@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/c21348faccb25.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_b8aa9a44.
+-/
+
 /-- Card 21348faccb25: for `2 ≤ n ≤ 2^h` and `b + r ≥ 2n + 10h`, the cumulative charge `Σ_{i ≤ n} 4 i³ 4^i` is
 strictly below one sixth of `2^(b+r)`. -/
 theorem X (n h b r : ℕ) (hn : 2 ≤ n) (hh : n ≤ 2 ^ h) (hb : 2 * n + 10 * h ≤ b + r) :
@@ -41,3 +48,5 @@ theorem X (n h b r : ℕ) (hn : 2 ≤ n) (hh : n ≤ 2 ^ h) (hb : 2 * n + 10 * h
     _ ≤ 2 ^ (b + r) := Nat.pow_le_pow_right (by norm_num) hb
 
 #print axioms X
+
+-- End of nexp-cards/c21348faccb25.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_b8aa9a44

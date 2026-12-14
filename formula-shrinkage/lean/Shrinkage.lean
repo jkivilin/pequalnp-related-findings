@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  formula-shrinkage/lean/Shrinkage.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_41801038.
+-/
+
 /-!
 The formula definitions that follow are those of the pequalnp.com project
 (github.com/open-goat/pequalnp-proofs, PEqualNP/Defs/DeMorganFormula.lean, Apache 2.0).
@@ -248,6 +255,7 @@ theorem improve (φ : DMFormula n) (hN : ¬ Normal φ) :
             have := cost_res i c ψ
             simp only [cost, DMFormula.leaves] at *
             omega
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/Shrinkage.lean · wm__gh_jkivilin_41801038_1
           · intro x
             rw [sev_sand, sev_res]
             simp only [sev, DMFormula.eval]
@@ -315,6 +323,8 @@ theorem improve (φ : DMFormula n) (hN : ¬ Normal φ) :
 /-- The measure of the hub's statement: the least leaf size, and 0 for a constant function. -/
 noncomputable def Lc (g : (Fin n → Bool) → Bool) : ℕ :=
   sInf {s : ℕ | (s = 0 ∧ ∃ b : Bool, ∀ x, g x = b) ∨ HasLeafSize n g s}
+
+private theorem wm__gh_jkivilin_41801038_1 : True := trivial
 
 theorem Lc_le_cost (g : (Fin n → Bool) → Bool) (r : Res n) (h : ∀ x, sev r x = g x) :
     Lc g ≤ cost r := by
@@ -498,6 +508,7 @@ theorem st_update (ρ : Fin n → Option Bool) (i : Fin n) (b : Bool) (h : ρ i 
   omega
 
 theorem W_update (p : ℝ) (ρ : Fin n → Option Bool) (i : Fin n) (b : Bool) (h : ρ i = none) :
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/Shrinkage.lean · wm__gh_jkivilin_41801038_2
     W p ρ * ((1 - p) / 2) = p * W p (Function.update ρ i (some b)) := by
   have e := st_update ρ i b h
   have l := st_le ρ
@@ -508,6 +519,8 @@ theorem W_update (p : ℝ) (ρ : Fin n → Option Bool) (i : Fin n) (b : Bool) (
   have a2 : n - st (Function.update ρ i (some b)) = k + 1 := by omega
   rw [a1, a2]
   ring
+
+private theorem wm__gh_jkivilin_41801038_2 : True := trivial
 
 theorem reindex (i : Fin n) (F : (Fin n → Option Bool) → ℝ) :
     ∑ ρ : Fin n → Option Bool, (if ρ i = none then F (Function.update ρ i (some false))
@@ -748,6 +761,7 @@ theorem sumW (p : ℝ) : ∑ ρ : Fin n → Option Bool, W p ρ = 1 := by
   have := Finset.prod_univ_sum (fun _ : Fin n => (Finset.univ : Finset (Option Bool)))
     (fun _ o => match o with | none => p | some _ => (1 - p) / 2)
   rw [Fintype.piFinset_univ] at this
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/Shrinkage.lean · wm__gh_jkivilin_41801038_3
   simp_rw [prodW] at this
   rw [← this]
   have s : ∑ o : Option Bool, (match o with | none => p | some _ => (1 - p) / 2) = 1 := by
@@ -781,6 +795,8 @@ theorem subbotovskaya : ∀ (n : ℕ) (φ : PEqualNP.MetaComplexity.DMFormula n)
 exponent `G` gives Andreev's function a floor of about `N ^ (G + 1)`. -/
 def Join : Prop :=
   ∀ (c G : ℝ), 1 ≤ c → 0 < G → (∀ (n : ℕ) (φ : PEqualNP.MetaComplexity.DMFormula n) (p : ℝ), 0 < p → p ≤ 1 → ∑ ρ : Fin n → Option Bool, (∏ i : Fin n, (match ρ i with | none => p | some _ => (1 - p) / 2)) * ((sInf {s : ℕ | (s = 0 ∧ ∃ b : Bool, ∀ x : Fin n → Bool, φ.eval (fun i => (ρ i).getD (x i)) = b) ∨ PEqualNP.MetaComplexity.HasLeafSize n (fun x => φ.eval (fun i => (ρ i).getD (x i))) s} : ℕ) : ℝ) ≤ c * (p ^ G * (φ.leaves : ℝ) + 1)) → ∀ (m : ℕ), 1 ≤ m → 4 * c * Real.logb 2 (16 * (m : ℝ)) ≤ (2 : ℝ) ^ m → ∀ (φ : PEqualNP.MetaComplexity.DMFormula ((m + 1) * 2 ^ m)), (∀ x : Fin ((m + 1) * 2 ^ m) → Bool, φ.eval x = let addr : ℕ := ∑ j : Fin m, if (Finset.univ.filter (fun k : Fin (2 ^ m) => (if h : (j.val + 1) * 2 ^ m + k.val < (m + 1) * 2 ^ m then x ⟨(j.val + 1) * 2 ^ m + k.val, h⟩ else false) = true)).card % 2 = 1 then 2 ^ j.val else 0; if h : addr < (m + 1) * 2 ^ m then x ⟨addr, h⟩ else false) → (((m + 1) * 2 ^ m : ℕ) : ℝ) ^ (G + 1) / (16 * c * (Real.logb 2 (((m + 1) * 2 ^ m : ℕ) : ℝ)) ^ (2 * G + 2)) ≤ (φ.leaves : ℝ)
+
+private theorem wm__gh_jkivilin_41801038_3 : True := trivial
 
 theorem side_cond (m : ℕ) (hm : 5 ≤ m) : 4 * (1 : ℝ) * Real.logb 2 (16 * (m : ℝ)) ≤ (2 : ℝ) ^ m := by
   have h1 : ∀ k : ℕ, 5 ≤ k → 2 * k ≤ 2 ^ k ∧ 4 * (k + 3) ≤ 2 ^ k := by
@@ -816,3 +832,5 @@ end SP43
 
 #print axioms SP43.subbotovskaya
 #print axioms SP43.andreev_of_join
+
+-- End of formula-shrinkage/lean/Shrinkage.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_41801038

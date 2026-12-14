@@ -5,6 +5,13 @@ import PEqualNP.Library.Machines.ComposeTime
 import PEqualNP.Library.Helpers.PadMap
 import PEqualNP.Library.Helpers.PadTest
 
+/-
+  template-in-p/TemplateInP.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_56c4f491.
+-/
+
 /-!
 # A template's answer is decided in time `c (len + 2)^(a r + b) + c`, with `a`, `b` absolute
 
@@ -248,6 +255,7 @@ theorem adj_eq (m len : ℕ) (hm : m < 2 ^ len) (u v : ℕ) :
 theorem wEdge {x : α → Word} {u v : α → ℕ} (hx : W e x) (hu : N e u) (hv : N e v) :
     B e (fun y => edgeW (x y) (u y) (v y)) := by
   have hp : N e (fun y => pairIdx (u y) (v y)) :=
+-- github.com/jkivilin/pequalnp-related-findings · template-in-p/TemplateInP.lean · wm__gh_jkivilin_56c4f491_1
     wEq (nAdd (nDiv (nMul (nMax hu hv) (nSub (nMax hu hv) (nK 1))) (nK 2)) (nMin hu hv))
       (fun _ => rfl)
   exact bAnd (bNot (nEq hu hv)) (bGet hx hp)
@@ -498,6 +506,7 @@ theorem wIterS {cnt : α → ℕ} {arg : α → Word} (hc : N e cnt) (ha : W e a
       cpt_unpairB1 cpt_unpairB2
     · intro y
       show 3 * (pc (stp y)).length + 4 ≤ _
+-- github.com/jkivilin/pequalnp-related-findings · template-in-p/TemplateInP.lean · wm__gh_jkivilin_56c4f491_2
       rw [stp_pc]
     · intro y
       have h := unpairB_length y
@@ -748,6 +757,7 @@ theorem prepend_time (w : Word) : ∀ b : Bool, ∃ c : ℕ,
     ComputableInTime (fun x : List Bool => x) (fun x : List Bool => x)
       (fun x : List Bool => b :: (w ++ x)) (fun n => c * n + c) := by
   have hcons : ∀ b : Bool, ComputableInTime (fun x : List Bool => x) (fun x : List Bool => x)
+-- github.com/jkivilin/pequalnp-related-findings · template-in-p/TemplateInP.lean · wm__gh_jkivilin_56c4f491_3
       (fun y : List Bool => b :: y) (fun n => 2 * n + 3) := by
     intro b
     cases b
@@ -960,3 +970,5 @@ theorem X : ∃ a b : ℕ, ∀ (r : ℕ) (ordered : Bool) (T : List PEqualNP.Uni
 
 
 #print axioms SP73.X
+
+-- End of template-in-p/TemplateInP.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_56c4f491

@@ -11,6 +11,13 @@ import PEqualNP.Library.Machines.ExpPad
 import PEqualNP.Library.Machines.ComposeTime
 import PEqualNP.Library.Universal.ExpHierarchy
 
+/-
+  exp-in-ma/CUT.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_699c34d3.
+-/
+
 /-!
 # EXP ⊆ MA when NEXP ⊆ P/poly (hub 19f700f5b349)
 
@@ -248,6 +255,7 @@ theorem relOfB (S : Set (Word × Word)) (χ : Word × Word → Bool) (hS : ∀ q
   have e : g (pairB y.1 y.2) = [χ y] := hc y
   rw [e] at this
   exact this
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_1
 
 /-! ## The hierarchy -/
 
@@ -498,6 +506,7 @@ theorem three_parts (a t : ℕ) (y y1 w : List Bool) (hy : y.length = a) (hy1 : 
   · exact List.drop_left' (by simp [hy, hy1])
 
 /-- If a level equals its complements, the next level is contained in it. -/
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_2
 theorem sigma_step (k : ℕ) (h : SigmaP (k + 1) = PiP (k + 1)) :
     SigmaP (k + 2) ⊆ SigmaP (k + 1) := by
   rintro L ⟨R, p, hR, hL⟩
@@ -748,6 +757,7 @@ theorem code_exists (C : Circuit) (hfan : FanInTwo C) (N S : ℕ) (hS : C.size �
     have h2 := encNat_len (clampC (N + S) C).output
     have h3 : (clampC (N + S) C).output ≤ N + S := Nat.min_le_right _ _
     have h4 : (clampC (N + S) C).gates.length = C.gates.length := List.length_map _
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_3
     have h5 : C.gates.length * (4 * (N + S) + 7 + 1) ≤ S * (4 * (N + S) + 7 + 1) :=
       Nat.mul_le_mul_right _ hS'
     rw [h4] at h1
@@ -998,6 +1008,7 @@ theorem pi2_sub_sigma2 (hNP : NP ⊆ PEqualNP.CircuitLowerBounds.PPoly) : PiP 2 
       ∃ y2 : List Bool, y2.length = p.eval x.length ∧ r (x, y1 ++ y2) = false := by
     have h := hL x
     rw [alt2] at h
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_4
     have h' : x ∈ L ↔ ¬ x ∈ Lᶜ := by
       show x ∈ L ↔ ¬ ¬ x ∈ L
       rw [not_not]
@@ -1248,6 +1259,7 @@ theorem bot_step (H : ℕ) (S S' : List ℕ)
   · unfold bot
     rw [List.length_cons, show S.length + 1 - H = (S.length - H) + 1 by omega,
       List.drop_succ_cons]
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_5
 
 theorem persist (c : Code) (input : List ℕ) (k H a : ℕ) : ∀ b, a ≤ b →
     (∀ u, a ≤ u → u ≤ b → H ≤ (stk c input k u).length) →
@@ -1498,6 +1510,7 @@ noncomputable def realQ (c : Code) (input : List ℕ) (t : ℕ) : Option ℕ :=
 /-- The certificate of the real run. -/
 noncomputable def realC (c : Code) (input : List ℕ) : Cert where
   pcF t := (R c input t).pc
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_6
   stF t := (R c input t).state
   hF t k := (stk c input k t).length
   tiF t k := topIndex (stk c input k t)
@@ -1748,6 +1761,7 @@ theorem valid2_inv (c : Code) (input : List ℕ) (T : ℕ) (C : Cert2) (hV : Val
 def realC2 (c : Code) (input : List ℕ) : Cert2 where
   pcF t := (R c input t).pc
   stF t := (R c input t).state
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_7
   hF t k := (stk c input k t).length
   symF t k j := el (stk c input k t) j
 
@@ -1998,6 +2012,7 @@ def ChkStep (c : Code) (β : ℕ → List Bool → ℕ → List Bool → ℕ →
     sv β Bc 1 (succW t) 0 [] = (astep c.prog (decPc (sv β Bc 0 t 0 [])) (sv β Bc 1 t 0 [])
       (tiW β W2 Bc c.nstk t)).2.1 ∧
     ∀ k, k < c.nstk →
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_8
       match (astep c.prog (decPc (sv β Bc 0 t 0 [])) (sv β Bc 1 t 0 [])
         (tiW β W2 Bc c.nstk t)).2.2 with
       | none => wv β W2 2 (succW t) k = wv β W2 2 t k ∧
@@ -2248,6 +2263,7 @@ theorem chk_sound (c : Code) (input : List ℕ)
     rw [ifp _ _ hF.2.1]
     exact hF.2.2.2
 
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_9
 /-! ## Completeness of the check: the oracle of the real run -/
 
 /-- The oracle of a certificate. -/
@@ -2498,6 +2514,7 @@ theorem aex_bound (i : Instr) (B v : ℕ) (ti : ℕ → ℕ) (hN : ∀ a ∈ num
     injection hm with hm; rw [← hm]; exact hN _ (by simp [nums])
   | load tbl next =>
     refine ⟨fun m hm => ?_, getD_le _ _ (fun a ha => hN a (by simp [nums, ha])) _,
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_10
       fun k' s hs => absurd hs (by simp [aex])⟩
     injection hm with hm; rw [← hm]; exact hN _ (by simp [nums])
   | branch tbl n1 n2 =>
@@ -2748,6 +2765,7 @@ theorem chkStepB_iff (c : Code) (β : ℕ → List Bool → ℕ → List Bool �
       rw [stackB_pop]
       by_cases hkk : k0 = k
       · simp only []
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_11
         rw [ifp _ _ hkk, ifp _ _ hkk, popB_iff]
       · simp only []
         rw [ifn _ _ hkk, ifn _ _ hkk, sameB_iff]
@@ -2998,6 +3016,7 @@ theorem wSucc {w : α → Word} (hw : W e w) : W e (fun y => succW (w y)) := by
   have hl := nLead hw
   refine wEq (wApp (wRepeat hl false) (propIf (nLt hl (wLen hw))
     (wApp (wK [true]) (wDrop (nAdd hl (nK 1)) hw)) (wK []))) (fun y => ?_)
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_12
   rw [succW_eq]
   rfl
 
@@ -3248,6 +3267,7 @@ theorem chkInit_B (c : Code) (Bc : ℕ) {cd' xi : α → Word} {nq wt w2 u : α 
       else decide (wv (βq (cd' y) (xi y) (nq y)) (w2 y) 2 (binW (wt y) 0) k = binW (w2 y) 0)) := by
     intro k
     by_cases hkk : k = c.kin
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_13
     · refine wEq (bAnd (wSame (wWv hcode hx hNq k hW2 hz) (wBin hW2 hn))
         (dImp (nLt hu hn) (nEq (nSv hcode hx hNq 3 k Bc hz (wBin hW2 hu)) hel))) (fun y => ?_)
       dsimp only
@@ -3498,6 +3518,7 @@ noncomputable def gsim (c : Code) (y : Word) : Word :=
           (tiT (unpairB (unpairB y).2).2)).2.2)
         (actS (astep c.prog (decPc (unpairB y).1.length) (unpairB (unpairB y).2).1.length
           (tiT (unpairB (unpairB y).2).2)).2.2)
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_14
         (unpairB (unpairB y).2).2))
 
 theorem gsim_enc (c : Code) (cfg : Cfg) (h : cfg.stk.length = c.nstk) :
@@ -3748,6 +3769,7 @@ theorem parse_inner (x : Word) (f : ℕ) (t : Word) (k : ℕ) (j : Word) (i : �
 
 /-- The bit of the real certificate asked for by the inside `w` of a query, with powers of two
 cut at `cap`. -/
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_15
 noncomputable def Gin (c : Code) (pW : Polynomial ℕ) (cap : ℕ) (w : Word) : Bool :=
   if pf w = 0 then
     decide (pii w < (unpairB ((gcut c)^[numU cap (pt w)] (encC (c.init (xsOf (px w)))))).1.length)
@@ -3998,6 +4020,7 @@ theorem chk_complete' (c : Code) (input : List ℕ) (β : ℕ → List Bool → 
       j'.length = W2 → sv β Bc 3 t' k' j' = el (stk c input k' (num t')) (num j'))
     (hh : ∀ t k, t < 2 ^ W → (stk c input k t).length + 1 < 2 ^ W2)
     (hout : c.outputsWithin input (2 ^ W - 1) [1])
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_16
     (t j : List Bool) (u : ℕ) (ht : t.length = W) (hj : j.length = W2) :
     ChkInit c input β W W2 Bc u ∧ ChkStep c β W2 Bc t j ∧ ChkFinal c β W W2 Bc := by
   have hpos : 0 < 2 ^ W := Nat.pow_pos (by norm_num)
@@ -4248,6 +4271,7 @@ theorem meyer (hE : EXP ⊆ PEqualNP.CircuitLowerBounds.PPoly) :
   have hcp (n : ℕ) : cp.eval n = cb (pN.eval n) (sp.eval (pN.eval n)) := by
     simp only [cp, sp1, cb, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C,
       Polynomial.eval_comp]
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_17
   have hpS (n : ℕ) : pS.eval n = 2 * cp.eval n + 1 + pW.eval n + (pW.eval n + n + 2) + n := by
     simp only [pS, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X]
   refine ⟨{q | chiM c pW pN pS q = true}, pS,
@@ -4498,6 +4522,7 @@ theorem nchk_complete (c : Code) (input : List ℕ)
   unfold nchkB
   rw [Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true, hτ, ← chkStepB_eq]
   refine ⟨⟨⟨(chkInitB_iff _ _ _ _ _ _ _).mpr h1, ?_⟩, (chkStepB_iff _ _ _ _ _ _).mpr h2⟩,
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_18
     (chkFinalB_iff _ _ _ _ _).mpr h3⟩
   unfold consB
   rw [List.all_eq_true]
@@ -4748,6 +4773,7 @@ theorem jc_le (P : Par) (j : List Bool) (h : j = [] ∨ j.length = P.W2) : jc j 
 theorem jc_inj (P : Par) (j j' : List Bool) (h : j = [] ∨ j.length = P.W2)
     (h' : j' = [] ∨ j'.length = P.W2) (he : jc j = jc j') : j = j' := by
   unfold jc at he
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_19
   by_cases hj : j = []
   · by_cases hj' : j' = []
     · rw [hj, hj']
@@ -4998,6 +5024,7 @@ theorem sound [Fintype F] [DecidableEq F] (S : List F → F) (Φ : List F → F[
     -- the part where the claim stays false
     have h2 : (A.filter (fun r => r 0 ∉ Rt)).card ≤ Fintype.card F * B := by
       rw [Finset.card_eq_sum_card_fiberwise (f := fun r : Fin (k + 1) → F => r 0)
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_20
         (t := Finset.univ) (fun _ _ => Finset.mem_univ _)]
       refine (Finset.sum_le_card_nsmul _ _ B (fun t _ => ?_)).trans (by
         rw [Finset.card_univ, smul_eq_mul])
@@ -5248,6 +5275,7 @@ against any prover `P` the verifier (round check `p(0) + p(1) = claim`, degree a
 final check against `g` at the challenges, `Sg_full`) accepts for at most `m d |F|^(m-1)` of
 the `|F|^m` challenge vectors. -/
 theorem sumcheck_sound [Fintype F] [DecidableEq F] (g : MvPolynomial ℕ F) (m d : ℕ) (hdeg : ∀ i, i < m → g.degreeOf i ≤ d)
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_21
     (P : List F → F[X]) (c : F) (hc : c ≠ Sg g m []) :
     (Finset.univ.filter (fun r : Fin m → F =>
         acc (Sg g m) (Φg m) (fun _ => d) P [] c (List.ofFn r))).card
@@ -5498,6 +5526,7 @@ theorem opL_eval (i : ℕ) (g : MvPolynomial ℕ F) (x : ℕ → F) (hx : x i = 
   · rw [h, zero_mul, zero_add, sub_zero, one_mul, ← h, Function.update_eq_self]
   · rw [h, one_mul, sub_self, zero_mul, add_zero, ← h, Function.update_eq_self]
 
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_22
 /-- After linearization the degree in the variable is at most one. -/
 theorem opL_deg (i : ℕ) (g : MvPolynomial ℕ F) : (opL i g).degreeOf i ≤ 1 := by
   unfold opL
@@ -5749,6 +5778,7 @@ theorem pt_bool (l : List Bool) : ptF (l.map (b2f : Bool → F)) = bpt (sigOf l)
 
 /-- The sum of a polynomial over the Boolean cube is the count of the points where it is 1,
 when its values on the cube are 0 or 1 as `G` says. -/
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_23
 theorem sum_cnt (g : MvPolynomial ℕ F) (m : ℕ) (G : List Bool → Bool)
     (h : ∀ l : List Bool, l.length = m → eval (bpt (sigOf l)) g = b2f (G l)) :
     ∀ (k : ℕ) (pre : List Bool), pre.length + k = m →
@@ -5999,6 +6029,7 @@ theorem Good_dep (P : Par) (c : Code) (Bc : ℕ) (x y1 : Word) (σ σ' : ℕ →
 
 /-- The count of passing assignments is not zero exactly when some universal block makes the
 code accept. -/
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_24
 theorem count_iff (P : Par) (c : Code) (Bc : ℕ) (x y1 : Word)
     (hn : P.nstk = c.nstk) (hB : bnd c + 1 ≤ Bc) (hI1 : Bc ≤ P.I) (hI2 : P.W2 ≤ P.I)
     (hW2 : 1 ≤ P.W2) (hin : 2 * x.length + y1.length + P.s0 + 1 + 2 ^ P.Wt + 1 < 2 ^ P.W2) :
@@ -6249,6 +6280,7 @@ theorem nProd {n p : α → ℕ} {f : ℕ → α → ℕ} (hn : N e n) (hp : N e
       wFst (wSnd (wSnd wId))
     have ACC : W (id : Word → Word) (fun y => (unpairB (unpairB (unpairB y).2).2).2) :=
       wSnd (wSnd (wSnd wId))
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_25
     have val := wOne (wPair IW C) hgf
     exact realize (wEq (wPair A (wPair C (wPair (wApp IW (wK [true]))
       (nMin (nMod (nMul (wLen ACC) (wLen val)) (wLen A)) (wLen A))))) (fun _ => rfl))
@@ -6499,6 +6531,7 @@ theorem bAsg {S : α → List ℕ} {a v : α → ℕ} (hS : L e un S) (ha : N e 
   have ha' : N (extended e) (fun z : ℕ × α => a z.2) := wLift ha
   have hv' : N (extended e) (fun z : ℕ × α => v z.2) := wLift hv
   have hS' : L (extended e) un (fun z : ℕ × α => S z.2) := wLift hS
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_26
   have htb : B (extended e) (fun z : ℕ × α => (a z.2).testBit z.1) := by
     refine wEq (nEq (nMod (nDivPow ha' (nK 2) (wIndex (e := e))) (nK 2)) (nK 1)) (fun z => ?_)
     dsimp only
@@ -6749,6 +6782,7 @@ theorem nMleN (c : Code) (Bc : ℕ) {x y1 : α → Word} {r : α → List ℕ}
     refine nchkB_congr_dom c _ _ _ _ _ _ (fun f t' k j' i ht' hj' => ?_) _ _ _
       (binW_length _ _) (binW_length _ _)
     have hb := bC_eq ⟨s0 z.2, wt z.2, w2 z.2, c.nstk, I z.2⟩ (cap z.2)
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_27
       (asg (SchkN c Bc (s0 z.2) (A z.2) (E2 z.2) (I z.2) (w2 z.2) c.nstk (tn z.2) (jn z.2)
         (u z.2)) z.1) f t' k j' i
       (by rw [ht']; exact hc1 z.2)
@@ -6999,6 +7033,7 @@ theorem nLagN {p d t : α → ℕ} {vals : α → List ℕ} (hp : N e p) (hd : N
           (fun l => if l = j then 1 else (j + p y - l % p y) % p y))))) hd1 term) hp
 
 /-- Primality by trial division. -/
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_28
 def primeB (p : ℕ) : Bool :=
   decide (2 ≤ p) && (List.range p).all (fun m => !decide (p % m = 0) || decide (m = 1))
 
@@ -7249,6 +7284,7 @@ theorem exp_dropN (O : Language Bool) (hO : O ∈ EXP) :
   obtain ⟨k, f, hf, hcomp⟩ := hO
   obtain ⟨p, hp⟩ := PEqualNP.Library.Machines.time_of_polyTime cpt_dropN
   obtain ⟨j, hj⟩ := PEqualNP.Library.Helpers.polynomial_le_pow_add p
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_29
   obtain ⟨K, hK⟩ := final_bound (j + k + 6) (j + k + 1)
   have h := PEqualNP.Library.Machines.comp_time (fun x : List Bool => x) (fun x : List Bool => x)
     Computability.encodeBool dropN f (fun n => p.eval n) (fun n => 2 ^ (n ^ k) + k) (fun n => n)
@@ -7499,6 +7535,7 @@ theorem acc_of_local {F : Type} [Field F] (S : List F → F) (Φ : List F → F[
     (hfin : cl ts.length = S ts) : acc S Φ d P [] (cl 0) ts := by
   have key : ∀ (rest pre : List F), pre ++ rest = ts → acc S Φ d P pre (cl pre.length) rest := by
     intro rest
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_30
     induction rest with
     | nil =>
       intro pre h
@@ -7749,6 +7786,7 @@ theorem nClaim (Y : Sys) {x r ans : α → Word} {p rd : α → ℕ} (hx : W e x
     (nLagN hp (qD Y hx) (lValsP Y hx hans hp (nSub hrd (nK 1)))
       (nMod (nRho (qKb Y hx) (qK2 Y hx) hr (nSub hrd (nK 1))) hp))
 
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_31
 theorem bRound (Y : Sys) {x r ans : α → Word} {p rd : α → ℕ} (hx : W e x) (hr : W e r)
     (hans : W e ans) (hp : N e p) (hrd : N e rd) :
     B e (fun y => roundP Y (x y) (r y) (ans y) (p y) (rd y)) :=
@@ -7999,6 +8037,7 @@ theorem hon_exp : ({q | HonQ Y rf (2 ^ q.length) q = true} : Language Bool) ∈ 
   rw [hd_expPad', dropN_expPad', un_length]
   exact Iff.rfl
 
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_32
 end honest
 
 /-! # The polynomial of an input and a first block; the count -/
@@ -8249,6 +8288,7 @@ theorem take_rho (Y : Sys) (x r : Word) (p : ℕ) [Fact p.Prime] (i : ℕ) (hi :
 the sense of the sum-check soundness theorem. -/
 theorem acc_of_Vf (Y : Sys) (A : Language Bool) (x r : Word) (qq p : ℕ) [Fact p.Prime]
     (hpU : p < uP Y x) (hb0 : b0P Y x ≤ p)
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_33
     (hqq : s1 Y x + uP Y x * mP Y x * (dP Y x + 1) * kbP Y x ≤ qq)
     (hV : Vf Y x r (answers A (Qfun Y) x r qq) = true) :
     acc (Sg (gY Y x (y1A Y A x) p) (mP Y x)) (Φg (mP Y x)) (fun _ => dP Y x)
@@ -8499,6 +8539,7 @@ theorem valA_hon (Y : Sys) (rf : Word × Word → Bool) (x : Word) (p rd j : ℕ
     (hrd : rd < mP Y x) (hj : j < dP Y x + 1) (hp : 0 < p) (hpk : p ≤ 2 ^ kbP Y x) :
     valA Y (honO Y rf) x p rd prl j
       = vHon Y rf x (prl.flatMap (binW (kbP Y x))) p rd j := by
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_34
   unfold valA
   have hb : (List.range (kbP Y x)).map (fun b => decide
       (encQ Y x (offP Y x p rd + j * kbP Y x + b) (prl.flatMap (binW (kbP Y x))) ∈ honO Y rf))
@@ -8749,6 +8790,7 @@ theorem cut3 : ∀ L : Language Bool, Sigma2Form L → HasProtocol L := by
     (Polynomial.C 2 * Polynomial.X + Polynomial.C 2 * pR + Polynomial.C 1) + Polynomial.C d
   have htT (n : ℕ) : tT.eval n = d * cM.time.eval (2 * n + 2 * pR.eval n + 1) + d := by
     simp only [tT, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C,
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_35
       Polynomial.eval_comp, Polynomial.eval_X]
   let Y : Sys := ⟨pR, tT, c⟩
   -- the machine decides the complement within the clock
@@ -8999,6 +9041,7 @@ theorem cut4 : EXP ⊆ PPoly → ∀ L : Language Bool, HasProtocol L → InMA L
       ({z | evq ((unpairB (List.ofFn w)).1, padq (pNq.eval x.length) z) = true} : Language Bool)
       (S'.image (preF hab)) (by
         intro r hr
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/CUT.lean · wm__gh_jkivilin_699c34d3_36
         obtain ⟨r', hr', rfl⟩ := Finset.mem_image.mp hr
         have h2 : chi (x, List.ofFn w ++ List.ofFn r') = true := hS' r' hr'
         rw [key] at h2
@@ -9027,3 +9070,5 @@ end SP83
 theorem hub_check_19f700f5b349 : PEqualNP.Library.NEXP ⊆ PEqualNP.CircuitLowerBounds.PPoly → ∀ (R : Set (List Bool × List Bool)) (k : ℕ), PEqualNP.Library.DecidableInPolyTime PEqualNP.Library.encodePair R → ∀ L : Language Bool, L ∈ PEqualNP.Library.EXP → (∃ (V : Set (List Bool × List Bool)) (q : Polynomial ℕ), PEqualNP.Library.DecidableInPolyTime PEqualNP.Library.encodePair V ∧ ∀ x : List Bool, (x ∈ L → ∃ w : Fin (q.eval x.length) → Bool, ∃ S : Finset (Fin (q.eval x.length) → Bool), (∀ r ∈ S, (x, List.ofFn w ++ List.ofFn r) ∈ V) ∧ 2 * 2 ^ q.eval x.length ≤ 3 * S.card) ∧ (x ∉ L → ∀ w : Fin (q.eval x.length) → Bool, ∀ S : Finset (Fin (q.eval x.length) → Bool), (∀ r ∈ S, (x, List.ofFn w ++ List.ofFn r) ∈ V) → 3 * S.card ≤ 2 ^ q.eval x.length)) := SP83.target
 
 #print axioms hub_check_19f700f5b349
+
+-- End of exp-in-ma/CUT.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_699c34d3

@@ -1,6 +1,13 @@
 import Mathlib
 import PEqualNP.Defs.CircuitLowerBounds
 
+/-
+  affine-disperser-3n/EssentialTransfer.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_abed91af.
+-/
+
 set_option autoImplicit false
 
 namespace SP91
@@ -248,6 +255,9 @@ theorem sub_val {n : ℕ} {C : Ckt n} (hW : WF C) {s t : Src n} (b : Bool) (ht :
     simp only [Gate.sub]
     rw [← ha, ← hb]
     by_cases h1 : (C.gate k).a = s <;> by_cases h2 : (C.gate k).b = s <;> simp [h1, h2]
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/EssentialTransfer.lean · wm__gh_jkivilin_abed91af_1
+
+private theorem wm__gh_jkivilin_abed91af_1 : True := trivial
 
 theorem sub_outv {n : ℕ} {C : Ckt n} (hW : WF C) {s t : Src n} (b : Bool) (ht : TOk C s t)
     (x : Pt n) (hv : sv x (val C x) s = xor (sv x (val C x) t) b) :
@@ -498,6 +508,7 @@ theorem byp_red2 {C : Ckt n} (hW : WF C) {g : ℕ} (hg : g ∈ C.G) {t : Src n} 
     (ht : TOk C (.g g) t) (hv : ∀ x, val C x g = xor (sv x (val C x) t) b) :
     Red2 C (C.byp g t b) := by
   have hs := byp_sz hg t b
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/EssentialTransfer.lean · wm__gh_jkivilin_abed91af_2
   have hp : (C.byp g t b).np ≤ C.np + 1 := by
     apply np_le_succ t
     intro s hs
@@ -593,6 +604,8 @@ def StepOn (C : Ckt n) (m : Pt n) (e : Bool) (k : ℕ) : Prop :=
   (∃ c, ∀ x, dot m x = e → C.outv x = c) ∨
   ∃ C' : Ckt n, WF C' ∧ (∀ x, dot m x = e → C'.outv x = C.outv x) ∧
     C'.mu + k ≤ C.mu ∧ C'.sz < C.sz
+
+private theorem wm__gh_jkivilin_abed91af_2 : True := trivial
 
 theorem out_gate_outv {C : Ckt n} {k : ℕ} (h : C.out = .g k) (x : Pt n) :
     C.outv x = xor (val C x k) C.neg := by
@@ -748,6 +761,7 @@ theorem ctrl2 {C : Ckt n} (hW : WF C)
       have hR2 : R ∈ ((C.sub (.p mσ) (.c e) false).byp P (.c c0) false).G := by
         rw [hG2]; exact Finset.mem_erase.mpr ⟨hRP, hR⟩
       have hvR : ∀ x, val ((C.sub (.p mσ) (.c e) false).byp P (.c c0) false) x R =
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/EssentialTransfer.lean · wm__gh_jkivilin_abed91af_3
           (((C.gate R).sub (.p mσ) (.c e) false).sub (.g P) (.c c0) false).op ca cb := by
         intro x
         rw [val_eq]
@@ -985,6 +999,8 @@ variable {n : ℕ}
 /-- The solution set of a list of linear constraints `dot m x = c`. -/
 def Sol (K : List (Pt n × Bool)) : Set (Pt n) := {x | ∀ q ∈ K, dot q.1 x = q.2}
 
+private theorem wm__gh_jkivilin_abed91af_3 : True := trivial
+
 theorem mem_Sol_cons {q : Pt n × Bool} {K : List (Pt n × Bool)} {x : Pt n} :
     x ∈ Sol (q :: K) ↔ dot q.1 x = q.2 ∧ x ∈ Sol K := by
   unfold Sol
@@ -998,6 +1014,7 @@ def Disp (n d : ℕ) (f : Pt n → Bool) : Prop :=
 /-- The bound for port circuits that compute `f` on the solution set of `K`. -/
 theorem port_bound {d : ℕ} {f : Pt n → Bool} (hf : Disp n d f) :
     ∀ (T : ℕ) (C : Ckt n) (K : List (Pt n × Bool)), C.mu + C.sz < T → WF C →
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/EssentialTransfer.lean · wm__gh_jkivilin_abed91af_4
       (∃ x, x ∈ Sol K) → (∀ x ∈ Sol K, C.outv x = f x) →
       4 * n ≤ C.mu + 4 * d + 4 * K.length := by
   intro T
@@ -1052,6 +1069,8 @@ theorem port_bound {d : ℕ} {f : Pt n → Bool} (hf : Disp n d f) :
 end SP91
 
 namespace SP91
+
+private theorem wm__gh_jkivilin_abed91af_4 : True := trivial
 
 abbrev HGate := PEqualNP.CircuitLowerBounds.Gate
 abbrev HCircuit := PEqualNP.CircuitLowerBounds.Circuit
@@ -1248,9 +1267,12 @@ theorem gateOf_eval (g : HGate) (hg : g.inputs.length ≤ 2) (x : Pt n) (v wf : 
       cases l with
       | nil => rfl
       | cons a l => simp at hg
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/EssentialTransfer.lean · wm__gh_jkivilin_abed91af_5
     subst hl
     dsimp only
     rw [slot x v wf j i hin hv, slot x v wf j i' hin hv]; rfl
+
+private theorem wm__gh_jkivilin_abed91af_5 : True := trivial
 
 theorem ofFn_getD (x : Pt n) (i : ℕ) (h : i < n) : (List.ofFn x).getD i false = x ⟨i, h⟩ := by
   rw [List.getD_eq_getElem _ _ (by simpa using h)]
@@ -1498,6 +1520,7 @@ theorem indep {C : Ckt n} {ρ : Fin n → Option Bool} (hW : WF C) (hP : PlainOn
   cases ho : C.out with
   | c b' => rfl
   | p m =>
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/EssentialTransfer.lean · wm__gh_jkivilin_abed91af_6
     obtain ⟨j, hj, _⟩ := hP.2 (by rw [ho]; rfl)
     rw [ho] at hj hout
     cases hj
@@ -1586,6 +1609,8 @@ def Chain (g : Pt n → Bool) :
     (Fin n → Option Bool) → List (Fin n × Bool) → (Fin n → Option Bool) → Prop
   | ρ, [], ρ' => ρ' = ρ
   | ρ, q :: l, ρ' => ρ q.1 = none ∧ Ess g ρ q.1 ∧ Chain g (Function.update ρ q.1 (some q.2)) l ρ'
+
+private theorem wm__gh_jkivilin_abed91af_6 : True := trivial
 
 theorem chain_sub {g : Pt n → Bool} : ∀ (l : List (Fin n × Bool)) (ρ ρ' : Fin n → Option Bool),
     Chain g ρ l ρ' → Restr ρ' ⊆ Restr ρ := by
@@ -1748,10 +1773,13 @@ theorem conv_plain (C : HCircuit) : PlainOn (conv n C) (fun _ => none) := by
     · rw [h] at hsp; exact absurd hsp (by simp [Src.isP])
     · rw [h] at hsp ⊢
       obtain ⟨t, ht⟩ := srcOf_p hsp
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/EssentialTransfer.lean · wm__gh_jkivilin_abed91af_7
       exact ⟨t, ht, rfl⟩
   · intro hsp
     obtain ⟨t, ht⟩ := srcOf_p (j := C.gates.length) (i := C.output) hsp
     exact ⟨t, ht, rfl⟩
+
+private theorem wm__gh_jkivilin_abed91af_7 : True := trivial
 
 theorem conv_comp (C : HCircuit) (h2 : ∀ g ∈ C.gates, g.inputs.length ≤ 2) (g : Pt n → Bool)
     (hC : ∀ x : Pt n, C.eval (List.ofFn x) = g x) : Comp (conv n C) g (fun _ => none) :=
@@ -1927,3 +1955,5 @@ end SP91
 #print axioms SP91.essential_transfer_house
 #print axioms SP91.essential_transfer_affine
 #print axioms SP91.essential_transfer_U
+
+-- End of affine-disperser-3n/EssentialTransfer.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_abed91af

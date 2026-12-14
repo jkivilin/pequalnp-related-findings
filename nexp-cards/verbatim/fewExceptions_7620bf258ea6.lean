@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/verbatim/fewExceptions_7620bf258ea6.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_4f12cac9.
+-/
+
 theorem SP268V.count_lemma (T : ℕ) (s : ℕ → ℕ) (B : ℝ) (hB : 0 < B) (hmono : ∀ t < T, s (t + 1) ≤ s t) (hreal : 1 ≤ s T) :
     (((Finset.range T).filter fun t => (s t : ℝ) ≤ B * ((s t : ℝ) - (s (t + 1) : ℝ))).card : ℝ)
       ≤ B * Real.log (s 0) := by
@@ -109,3 +116,5 @@ theorem fewExceptions (realizable : ∃ c, ∀ i, word c i = y i)
     nlinarith
 
 end FewExceptions
+
+-- End of nexp-cards/verbatim/fewExceptions_7620bf258ea6.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_4f12cac9

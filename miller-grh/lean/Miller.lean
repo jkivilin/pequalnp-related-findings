@@ -2,6 +2,13 @@ import Mathlib
 import PEqualNP.Defs.Base
 import PEqualNP.Defs.CircuitLowerBounds
 
+/-
+  miller-grh/lean/Miller.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_24afba18.
+-/
+
 /-!
 # Miller's primality test from Bach's bound
 
@@ -248,6 +255,7 @@ theorem liars_proper (n : ℕ) (hn : 1 < n) (hodd : Odd n) (hc : ¬ n.Prime) :
   · rw [Nat.squarefree_iff_prime_squarefree] at hsq
     push Not at hsq
     obtain ⟨p, hp, hpp⟩ := hsq
+-- github.com/jkivilin/pequalnp-related-findings · miller-grh/lean/Miller.lean · wm__gh_jkivilin_24afba18_1
     exact square_case n p hn hp hpp
 
 /-- Bach's bound, as a statement: every proper subgroup of the units mod `n` misses the residue
@@ -299,3 +307,5 @@ end SP53
 
 #print axioms SP53.miller_correct
 #print axioms SP53.liars_proper
+
+-- End of miller-grh/lean/Miller.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_24afba18

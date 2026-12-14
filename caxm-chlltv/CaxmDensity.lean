@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  caxm-chlltv/CaxmDensity.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_823ea8df.
+-/
+
 namespace SP264
 
 /-- Majority of `l` bits: more than half are `true`. -/
@@ -102,3 +109,5 @@ theorem X (n k l : ℕ) (hl : Odd l) (hk : 0 < k) :
   SP264.density_main n k l hl hk
 
 #print axioms X
+
+-- End of caxm-chlltv/CaxmDensity.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_823ea8df

@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  slice-functions/lean/Slice.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_c3e1319c.
+-/
+
 /-!
 The circuit definitions that follow are those of the pequalnp.com project
 (github.com/open-goat/pequalnp-proofs, Apache 2.0).
@@ -248,6 +255,7 @@ theorem Avail.thr (h : Avail B n s S) (ha : GateOp.and ∈ B) (ho : GateOp.or �
       · exact Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Or.inl hg))
       · rcases Nat.lt_or_ge k j with hj | hj
         · have e1 : j = k + 1 := by omega
+-- github.com/jkivilin/pequalnp-related-findings · slice-functions/lean/Slice.lean · wm__gh_jkivilin_c3e1319c_1
           subst e1
           left
           funext x
@@ -269,6 +277,8 @@ theorem Avail.thr (h : Avail B n s S) (ha : GateOp.and ∈ B) (ho : GateOp.or �
 
 /-- The n inputs, as functions. -/
 def ins (n : ℕ) : List (Fn n) := (List.finRange n).map fun i => fun x => x i
+
+private theorem wm__gh_jkivilin_c3e1319c_1 : True := trivial
 
 theorem count_ins (x : Fin n → Bool) : count (ins n) x = (Finset.univ.filter fun i => x i = true).card := by
   rw [count, ins, List.countP_map]
@@ -498,6 +508,7 @@ theorem base_avail (k : ℕ) : ∀ m ≤ n, ∃ S : Set (Fn n), Avail Bm n (2 + 
         rw [this]
         exact Or.inr ⟨k, le_rfl, rfl⟩
 
+-- github.com/jkivilin/pequalnp-related-findings · slice-functions/lean/Slice.lean · wm__gh_jkivilin_c3e1319c_2
 /-- **Slices.** A circuit with NOT gates becomes, for every `k`, a monotone circuit of at most twice the
 size plus `14 n ^ 3` gates that agrees with it on weight `k`, is false below and true above. -/
 theorem slice_mono (n k : ℕ) (C : Circuit) (hC : FanInTwo C) :
@@ -634,3 +645,5 @@ theorem slice_mono_inline : ∀ (n k : ℕ) (C : PEqualNP.CircuitLowerBounds.Cir
 #print axioms slice_mono_inline
 #print axioms SliceFn.slice_circuit
 #print axioms SliceFn.slice_lower
+
+-- End of slice-functions/lean/Slice.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_c3e1319c

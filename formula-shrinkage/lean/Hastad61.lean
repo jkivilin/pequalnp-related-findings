@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  formula-shrinkage/lean/Hastad61.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_e6f8a8ea.
+-/
+
 /-!
 The formula definitions that follow are those of the pequalnp.com project
 (github.com/open-goat/pequalnp-proofs, PEqualNP/Defs/DeMorganFormula.lean, Apache 2.0).
@@ -248,6 +255,7 @@ theorem improve (φ : DMFormula n) (hN : ¬ Normal φ) :
             have := cost_res i c ψ
             simp only [cost, DMFormula.leaves] at *
             omega
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/Hastad61.lean · wm__gh_jkivilin_e6f8a8ea_1
           · intro x
             rw [sev_sand, sev_res]
             simp only [sev, DMFormula.eval]
@@ -315,6 +323,8 @@ theorem improve (φ : DMFormula n) (hN : ¬ Normal φ) :
 /-- The measure of the hub's statement: the least leaf size, and 0 for a constant function. -/
 noncomputable def Lc (g : (Fin n → Bool) → Bool) : ℕ :=
   sInf {s : ℕ | (s = 0 ∧ ∃ b : Bool, ∀ x, g x = b) ∨ HasLeafSize n g s}
+
+private theorem wm__gh_jkivilin_e6f8a8ea_1 : True := trivial
 
 theorem Lc_le_cost (g : (Fin n → Bool) → Bool) (r : Res n) (h : ∀ x, sev r x = g x) :
     Lc g ≤ cost r := by
@@ -498,6 +508,7 @@ theorem st_update (ρ : Fin n → Option Bool) (i : Fin n) (b : Bool) (h : ρ i 
   omega
 
 theorem W_update (p : ℝ) (ρ : Fin n → Option Bool) (i : Fin n) (b : Bool) (h : ρ i = none) :
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/Hastad61.lean · wm__gh_jkivilin_e6f8a8ea_2
     W p ρ * ((1 - p) / 2) = p * W p (Function.update ρ i (some b)) := by
   have e := st_update ρ i b h
   have l := st_le ρ
@@ -508,6 +519,8 @@ theorem W_update (p : ℝ) (ρ : Fin n → Option Bool) (i : Fin n) (b : Bool) (
   have a2 : n - st (Function.update ρ i (some b)) = k + 1 := by omega
   rw [a1, a2]
   ring
+
+private theorem wm__gh_jkivilin_e6f8a8ea_2 : True := trivial
 
 theorem reindex (i : Fin n) (F : (Fin n → Option Bool) → ℝ) :
     ∑ ρ : Fin n → Option Bool, (if ρ i = none then F (Function.update ρ i (some false))
@@ -748,6 +761,7 @@ theorem sumW (p : ℝ) : ∑ ρ : Fin n → Option Bool, W p ρ = 1 := by
   have := Finset.prod_univ_sum (fun _ : Fin n => (Finset.univ : Finset (Option Bool)))
     (fun _ o => match o with | none => p | some _ => (1 - p) / 2)
   rw [Fintype.piFinset_univ] at this
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/Hastad61.lean · wm__gh_jkivilin_e6f8a8ea_3
   simp_rw [prodW] at this
   rw [← this]
   have s : ∑ o : Option Bool, (match o with | none => p | some _ => (1 - p) / 2) = 1 := by
@@ -779,6 +793,8 @@ theorem subbotovskaya : ∀ (n : ℕ) (φ : PEqualNP.MetaComplexity.DMFormula n)
 
 /-- The input `x` with the bit `i` flipped. -/
 def flip (x : Fin n → Bool) (i : Fin n) : Fin n → Bool := Function.update x i (!x i)
+
+private theorem wm__gh_jkivilin_e6f8a8ea_3 : True := trivial
 
 theorem flip_flip (x : Fin n → Bool) (i : Fin n) : flip (flip x i) i = x := by
   funext j
@@ -998,6 +1014,7 @@ theorem avgR (p : ℝ) (i : Fin n) (F : (Fin n → Bool) → ℝ) :
     · cases y j <;> simp [c]
   have key : ∀ y : Fin n → Bool, ∑ ρ : Fin n → Option Bool, ∑ x : Fin n → Bool,
       W p ρ * (if ρ i = none then 1 else 0) * (if (fun j => (ρ j).getD (x j)) = y then 1 else 0)
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/Hastad61.lean · wm__gh_jkivilin_e6f8a8ea_4
         = p := by
     intro y
     have h1 := Finset.prod_univ_sum (fun _ : Fin n => (Finset.univ : Finset (Option Bool)))
@@ -1037,6 +1054,8 @@ theorem avgR (p : ℝ) (i : Fin n) (F : (Fin n → Bool) → ℝ) :
         simp_rw [key]
         rw [Finset.mul_sum]
         exact Finset.sum_congr rfl (fun y _ => by ring)
+
+private theorem wm__gh_jkivilin_e6f8a8ea_4 : True := trivial
 
 theorem lit_struct (g : (Fin n → Bool) → Bool) (h : Lc g = 1) :
     ∃ i c, ∀ x, g x = (DMFormula.lit i c).eval x := by
@@ -1248,6 +1267,7 @@ theorem combR (e1 e2 l1 l2 a1 a2 b : ℝ) (he1 : 0 ≤ e1) (he2 : 0 ≤ e2) (hl1
     (hl2 : 0 ≤ l2) (ha1 : 0 ≤ a1) (ha2 : 0 ≤ a2) (hb : 0 ≤ b)
     (h1 : e1 ^ 2 ≤ l1 * (a1 * b)) (h2 : e2 ^ 2 ≤ l2 * (a2 * b)) :
     (e1 + e2) ^ 2 ≤ (l1 + l2) * ((a1 + a2) * b) := by
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/Hastad61.lean · wm__gh_jkivilin_e6f8a8ea_5
   have hu : 0 ≤ l1 * (a2 * b) := by positivity
   have hv : 0 ≤ l2 * (a1 * b) := by positivity
   have h3 : (e1 * e2) ^ 2 ≤ (l1 * (a2 * b)) * (l2 * (a1 * b)) := by
@@ -1389,6 +1409,8 @@ theorem khrW (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (φ : DMFormula n) :
 def IsFilter (Δ : Finset (Fin n → Option Bool)) : Prop :=
   ∀ ρ ∈ Δ, ∀ i, ρ i = none → ∀ u : Bool, Function.update ρ i (some u) ∈ Δ
 
+private theorem wm__gh_jkivilin_e6f8a8ea_5 : True := trivial
+
 theorem lit_data (f : (Fin n → Bool) → Bool) (ρ : Fin n → Option Bool) (h : Lc (rf f ρ) = 1) :
     ∃ i c, ρ i = none ∧ ∀ x, rf f ρ x = (DMFormula.lit i c).eval x := by
   obtain ⟨i, c, hg⟩ := lit_struct _ h
@@ -1498,6 +1520,7 @@ theorem litProb (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (φ : DMFormula n)
       rw [ifp h1, ifn h2]; linarith
     · rw [ifn h1]; split_ifs <;> linarith
   have nA := mu_nonneg p hp0 hp1 A
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/Hastad61.lean · wm__gh_jkivilin_e6f8a8ea_6
   have nB := mu_nonneg p hp0 hp1 B
   have nS := SnW_nonneg p hp0 hp1 A B
   have nL : (0 : ℝ) ≤ φ.leaves := Nat.cast_nonneg _
@@ -1522,6 +1545,8 @@ def depth : DMFormula n → ℕ
 
 /-- OR when `b` is true, AND when `b` is false. -/
 def bop (b u v : Bool) : Bool := if b then (u || v) else (u && v)
+
+private theorem wm__gh_jkivilin_e6f8a8ea_6 : True := trivial
 
 theorem bop_comm (b u v : Bool) : bop b u v = bop b v u := by
   cases b <;> cases u <;> cases v <;> rfl
@@ -1748,6 +1773,7 @@ theorem litProbS (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (φ : DMFormula n)
     · rw [ifp h]; exact Gnn i ρ
     · rw [ifn h]
   have fin := le_trans s (mul_le_mul_of_nonneg_left r hp0)
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/Hastad61.lean · wm__gh_jkivilin_e6f8a8ea_7
   have h1 : (1 - p) * P1 p φ Δ ≤ 2 * p * SnW p A B := by
     unfold P1
     linarith
@@ -1998,7 +2024,10 @@ theorem sideGen (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hp : p < 1) (b : Bool
 
 /-- The weight of the restrictions in `Δ` that leave a function of size at least 2. -/
 noncomputable def N2 (p : ℝ) (φ : DMFormula n) (Δ : Finset (Fin n → Option Bool)) : ℝ :=
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/Hastad61.lean · wm__gh_jkivilin_e6f8a8ea_8
   ∑ ρ ∈ Δ, W p ρ * (if 2 ≤ Lc (rf φ.eval ρ) then (1 : ℝ) else 0)
+
+private theorem wm__gh_jkivilin_e6f8a8ea_8 : True := trivial
 
 theorem N2_nonneg (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (φ : DMFormula n)
     (Δ : Finset (Fin n → Option Bool)) : 0 ≤ N2 p φ Δ :=
@@ -2248,6 +2277,7 @@ theorem sl_gap (L1 L2 : ℕ) (h1 : 1 ≤ L1) (h12 : L1 ≤ L2) (h2 : 2 ≤ L2) :
         linarith
       · have : ((2 * L1 : ℕ) : ℝ) ≤ ((L1 + L2 : ℕ) : ℝ) := by exact_mod_cast (by omega : 2 * L1 ≤ L1 + L2)
         push_cast at this ⊢
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/Hastad61.lean · wm__gh_jkivilin_e6f8a8ea_9
         linarith
     linarith
   have hx2 : Real.logb 2 ((L1 + L2 : ℕ) : ℝ) ≤ 4 * Real.logb 2 (L2 : ℝ) := by
@@ -2281,6 +2311,8 @@ theorem sl_gap (L1 L2 : ℕ) (h1 : 1 ≤ L1) (h12 : L1 ≤ L2) (h2 : 2 ≤ L2) :
 /-- The smallness condition of Lemma 6.1: `q ≤ 1 / (2 sqrt (L log₂ L))` with
 `q = 2p / (1 - p)`. -/
 def Small (p : ℝ) (L : ℕ) : Prop := 4 * p * (Real.sqrt L * sl L) ≤ 1 - p
+
+private theorem wm__gh_jkivilin_e6f8a8ea_9 : True := trivial
 
 theorem Small.mono {p : ℝ} (hp0 : 0 ≤ p) {m k : ℕ} (hm : 1 ≤ m) (hmk : m ≤ k) (h : Small p k) :
     Small p m := by
@@ -2498,6 +2530,7 @@ theorem kw_rect (φ : DMFormula n) : ∀ (x x' y y' : Fin n → Bool) (j : ℕ),
       exact iha x x' y y' j hx.1 hx'.1 e e' h1 h2
     · rw [ifp e] at h1
       rw [ifn e'] at h2
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/Hastad61.lean · wm__gh_jkivilin_e6f8a8ea_10
       have := kw_lt a x y
       omega
     · rw [ifn e] at h1
@@ -2512,6 +2545,8 @@ theorem kw_rect (φ : DMFormula n) : ∀ (x x' y y' : Fin n → Bool) (j : ℕ),
       have hc' : c.eval y' = true := by rw [hay'] at hy'; simpa using hy'
       have := ihc x x' y y' (kw c x y) hx.2 hx'.2 hc hc' rfl (by omega)
       omega
+
+private theorem wm__gh_jkivilin_e6f8a8ea_10 : True := trivial
 
 theorem fill_update (ρ : Fin n → Option Bool) (d : Fin n) (v : Bool) :
     fill (Function.update ρ d (some v)) = Function.update (fill ρ) d v := by
@@ -2748,6 +2783,7 @@ theorem case4_cover (b : Bool) (a c : DMFormula n) (ρ : Fin n → Option Bool)
   | true =>
     have ex : a.eval (fill (Function.update ρ d (some (!v)))) = false := by
       rw [litAt_eval hL]; simp
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/Hastad61.lean · wm__gh_jkivilin_e6f8a8ea_11
     have ey : a.eval (fill (Function.update ρ d (some v))) = true := by
       rw [litAt_eval hL]; simp
     obtain ⟨j, hj⟩ : ∃ j, j = kw a (fill (Function.update ρ d (some (!v))))
@@ -2885,3 +2921,5 @@ end SP57
 #print axioms SP57.litProbS
 #print axioms SP57.lemma61_all
 #print axioms SP57.lemma74
+
+-- End of formula-shrinkage/lean/Hastad61.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_e6f8a8ea

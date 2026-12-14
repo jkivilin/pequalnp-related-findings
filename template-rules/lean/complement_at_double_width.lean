@@ -1,6 +1,13 @@
 import Mathlib
 import PEqualNP.Defs.UniformTemplate
 
+/-
+  template-rules/lean/complement_at_double_width.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_c90bc2c1.
+-/
+
 /-!
 # The complement inside the template model (work in progress)
 
@@ -248,6 +255,7 @@ lemma iterB_succ (n r : ℕ) (A : ℕ → ℕ → Bool) (T : List Rule) : ∀ (k
   | succ k ih =>
     intro s
     show iterB n r A T (k + 1) (roundB n r A T s) = _
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/complement_at_double_width.lean · wm__gh_jkivilin_c90bc2c1_1
     rw [ih]; rfl
 
 /-- The state after `t` rounds, from the empty start. -/
@@ -256,6 +264,8 @@ def st (n R : ℕ) (A : ℕ → ℕ → Bool) (Tl : List Rule) (t : ℕ) : List 
 
 /-- Relation number `p` after `t` rounds. -/
 def X (n R : ℕ) (A : ℕ → ℕ → Bool) (Tl : List Rule) (t p : ℕ) : Rel := getB (st n R A Tl t) p
+
+private theorem wm__gh_jkivilin_c90bc2c1_1 : True := trivial
 
 lemma X_zero (n R : ℕ) (A : ℕ → ℕ → Bool) (Tl : List Rule) (p : ℕ) :
     X n R A Tl 0 p = fun _ => false := by
@@ -498,6 +508,7 @@ lemma eq_full (w N : ℕ) (hb : ∀ t, w.testBit t = true → t < N) :
     rw [h, Nat.testBit_two_pow_sub_one]; simpa using ht
   · intro h
     apply Nat.eq_of_testBit_eq
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/complement_at_double_width.lean · wm__gh_jkivilin_c90bc2c1_2
     intro i
     rw [Nat.testBit_two_pow_sub_one]
     by_cases hi : i < N
@@ -586,6 +597,8 @@ def chk (r d : ℕ) (ordered : Bool) (j : ℕ) : Rule → Bool
   | .not i => decide (1 ≤ i ∧ i ≤ j)
   | .ex a i => decide (1 ≤ a ∧ a ≤ r) && decide (1 ≤ i ∧ i ≤ j)
   | .prev i => decide (1 ≤ i ∧ i ≤ d)
+
+private theorem wm__gh_jkivilin_c90bc2c1_2 : True := trivial
 
 lemma wfAux_cons (r d : ℕ) (o : Bool) (j : ℕ) (rl : Rule) (rest : List Rule) :
     wfAux r d o j (rl :: rest) = (chk r d o j rl && wfAux r d o (j + 1) rest) := by
@@ -748,6 +761,7 @@ theorem cyl (n r : ℕ) (hn : 1 ≤ n) (A : ℕ → ℕ → Bool) (T : List Rule
             constructor
             · rintro ⟨w, hw, h⟩
               have hw' := List.mem_range.1 hw
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/complement_at_double_width.lean · wm__gh_jkivilin_c90bc2c1_3
               have h1 := ihi a (by omega) hchk.2.1 (by omega) (setDig n u (e + 1) w)
               unfold X at h1
               rw [h1, Bool.and_eq_true, sd_mod n r u e w hn (by omega) hw'] at h
@@ -773,6 +787,8 @@ theorem cyl (n r : ℕ) (hn : 1 ≤ n) (A : ℕ → ℕ → Bool) (T : List Rule
 
 lemma tail_blk1 (r l k : ℕ) (h : k < 4 * r) : tail r l k = tLT r l k := by
   simp only [tail]; rw [if_pos h]
+
+private theorem wm__gh_jkivilin_c90bc2c1_3 : True := trivial
 
 lemma tail_blk2 (r l k : ℕ) (h : k < 2 * r) : tail r l (4 * r + k) = tEQ r l k := by
   simp only [tail]
@@ -998,6 +1014,9 @@ lemma cmp_lt (P a b x y : ℕ) (hx : x < P) (hy : y < P) :
       rw [Nat.mul_succ] at this
       omega
     · omega
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/complement_at_double_width.lean · wm__gh_jkivilin_c90bc2c1_4
+
+private theorem wm__gh_jkivilin_c90bc2c1_4 : True := trivial
 
 lemma cmp_eq (P a b x y : ℕ) (hx : x < P) (hy : y < P) :
     x + P * a = y + P * b ↔ a = b ∧ x = y := by
@@ -1248,6 +1267,7 @@ theorem clock_step (t c : ℕ) (hc : c ≤ n ^ r)
     intro u hu
     have := za n r hn hr A T t (7 * r + 4) (T.length + 6 * r + 1) (T.length + 7 * r + 4) (by omega)
       (tail_c5 r T.length) ⟨⟨by omega, by omega⟩, ⟨by omega, by omega⟩⟩ u
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/complement_at_double_width.lean · wm__gh_jkivilin_c90bc2c1_5
     rw [show T.length + 7 * r + 5 = T.length + (7 * r + 4) + 1 by omega, this, pA u, hC u hu, pNF u hu]
   have pCE : ∀ u, u < n ^ (2 * r) →
       (X n (2 * r) A (compl r T) (t + 1) (T.length + 7 * r + 6) u = true ↔
@@ -1345,6 +1365,8 @@ end clock
 
 /-- The number of `lo` in the clock after `t` rounds, with `N` tuples in all. -/
 def cl (N t : ℕ) : ℕ := if t = 0 then 0 else if t % N = 0 then N else t % N
+
+private theorem wm__gh_jkivilin_c90bc2c1_5 : True := trivial
 
 lemma cl_le (N t : ℕ) (hN : 0 < N) : cl N t ≤ N := by
   unfold cl
@@ -1498,6 +1520,7 @@ theorem inv : ∀ t,
           decide (T.length * n ^ r + 1 ≤ t + 1) := by
         rw [Bool.eq_iff_iff, decide_eq_true_eq]
         have := hP' T.length le_rfl u hu
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/complement_at_double_width.lean · wm__gh_jkivilin_c90bc2c1_6
         rw [show T.length + 9 * r + 10 + 4 * T.length = 5 * T.length + 9 * r + 10 by omega] at this
         exact this
       have hLr := cyl n r hn A T hwf (t + 1) T.length hL le_rfl u
@@ -1560,6 +1583,8 @@ lemma chk_mono (r r' d d' : ℕ) (o : Bool) (j : ℕ) (rl : Rule) (h : chk r d o
     (hr : r ≤ r') (hd : d ≤ d') : chk r' d' o j rl = true := by
   cases rl <;> simp only [chk, Bool.and_eq_true, decide_eq_true_eq] at h ⊢ <;>
     first | (refine ⟨⟨?_, ?_⟩, ?_⟩ <;> first | exact h.1.1 | omega) | omega
+
+private theorem wm__gh_jkivilin_c90bc2c1_6 : True := trivial
 
 lemma chk_tail (r l k : ℕ) (hr : 1 ≤ r) (hl : 1 ≤ l) (hk : k < 4 * l + 11 * r + 16) :
     chk (2 * r) (5 * l + 11 * r + 16) true (l + k) (tail r l k) = true := by
@@ -1722,3 +1747,5 @@ theorem complement_at_double_width : ∀ (r : ℕ) (T : List PEqualNP.UniformTem
   exact ⟨_, Direct.complement_inside r hr T hw⟩
 
 #print axioms complement_at_double_width
+
+-- End of template-rules/lean/complement_at_double_width.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_c90bc2c1

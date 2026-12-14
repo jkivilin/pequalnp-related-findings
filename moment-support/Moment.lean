@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  moment-support/Moment.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_abb83513.
+-/
+
 /-!
 # Moment-preserving changes of a table have support at least `2^(t+1)`
 
@@ -248,6 +255,7 @@ theorem parity_moments (k : ℕ) (S : Finset (Fin k)) (hS : S.card < k) :
     rw [this, Finset.card_univ, Fintype.card_fin] at hS
     exact lt_irrefl _ hS
   apply Finset.sum_involution (fun x _ => Function.update x j (!x j))
+-- github.com/jkivilin/pequalnp-related-findings · moment-support/Moment.lean · wm__gh_jkivilin_abb83513_1
   · intro x _
     have hind : (∀ i ∈ S, Function.update x j (!x j) i = true) ↔ ∀ i ∈ S, x i = true := by
       constructor
@@ -289,3 +297,5 @@ end SP89
 #print axioms SP89.bool_tables_differ
 #print axioms SP89.parity_moments
 #print axioms SP89.parity_support
+
+-- End of moment-support/Moment.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_abb83513

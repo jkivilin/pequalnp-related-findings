@@ -2,6 +2,13 @@ import Mathlib
 import PEqualNP.Defs.TimeAlt
 import PEqualNP.Outside.L_lib_25639
 
+/-
+  ph-collapse/PHGeneral.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_97cbf3e3.
+-/
+
 /-!
 # The collapse of the polynomial hierarchy, on the house machines
 
@@ -248,6 +255,7 @@ theorem collapse (hPNP : P = NP) :
       exact hL x
     rw [e]
     exact this
+-- github.com/jkivilin/pequalnp-related-findings · ph-collapse/PHGeneral.lean · wm__gh_jkivilin_97cbf3e3_1
   | succ k ih =>
     rintro L ⟨R, p, hR, hL⟩
     set L' : Language Bool := {z | Alt k (p.eval z.length)
@@ -358,6 +366,8 @@ theorem level_down (k : ℕ) (R : Set (List Bool × List Bool)) (p : Polynomial 
 /-- The block length of the merged relation. -/
 noncomputable def tt (p p2 : Polynomial ℕ) (x : List Bool) : ℕ :=
   p2.eval (pairB x (List.replicate (p.eval x.length) true)).length
+
+private theorem wm__gh_jkivilin_97cbf3e3_1 : True := trivial
 
 theorem tt_eq (p p2 : Polynomial ℕ) (x y : List Bool) (hy : y.length = p.eval x.length) :
     p2.eval (pairB x y).length = tt p p2 x := by
@@ -498,6 +508,7 @@ theorem ph_collapse (k : ℕ) (h : SigmaP (k + 1) = PiP (k + 1)) : PH = SigmaP (
     rcases Nat.le_total j (k + 1) with hle | hle
     · exact sigma_mono_le hle hj
     · rw [← collapse_general k h j hle]
+-- github.com/jkivilin/pequalnp-related-findings · ph-collapse/PHGeneral.lean · wm__gh_jkivilin_97cbf3e3_2
       exact hj
   · intro hL
     exact ⟨k + 1, hL⟩
@@ -509,3 +520,5 @@ end SP74
 
 #print axioms SP74.collapse
 #print axioms SP74.ph_collapse
+
+-- End of ph-collapse/PHGeneral.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_97cbf3e3

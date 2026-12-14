@@ -1,4 +1,11 @@
 
+/-
+  chlr-lemma39/History.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_ca01d20e.
+-/
+
 /-!
 # CHLR Lemma 3.9: the canonical-history verifier (semantic content)
 
@@ -248,6 +255,7 @@ theorem rev_ok {lt : α → α → Prop} {g : α → α × α} {inv : α × α �
     have eb : b' = b := by
       have : some b' = some b := hb'.symm.trans hb
       exact Option.some.inj this
+-- github.com/jkivilin/pequalnp-related-findings · chlr-lemma39/History.lean · wm__gh_jkivilin_ca01d20e_1
     subst ea; subst eb
     refine ⟨v, hv, ?_⟩
     have hp := hs (a', b')
@@ -498,6 +506,7 @@ theorem desc_of_accepts {lt : α → α → Prop} {g : α → α × α} {inv : �
     | leaf x => simp [sub_leaf_cons] at hsf
     | fork l r =>
       rw [sub_fork_cons] at hsf
+-- github.com/jkivilin/pequalnp-related-findings · chlr-lemma39/History.lean · wm__gh_jkivilin_ca01d20e_2
       cases c with
       | false =>
         have hacc : Accepts g lt l stop vals := by
@@ -748,6 +757,7 @@ theorem evalD_roots (g : α → α × α) : ∀ (stop : Path) (vals : List α),
         have := ih vals' (by simpa [roots] using hw)
         simpa [roots, List.map_map, Function.comp_def, evalD, follow] using this
 
+-- github.com/jkivilin/pequalnp-related-findings · chlr-lemma39/History.lean · wm__gh_jkivilin_ca01d20e_3
 /-- The evaluated history is coherent in the gadget's sense, at every height. -/
 theorem evalD_coherent (g : α → α × α) (height : Nat) : ∀ (stop : Path) (vals : List α),
     Coherent g height (evalD g stop vals) := by
@@ -819,3 +829,5 @@ end NexpHistory
 #print axioms NexpHistory.evalD_roots
 #print axioms NexpHistory.evalD_coherent
 #print axioms NexpHistory.accepts_run
+
+-- End of chlr-lemma39/History.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_ca01d20e

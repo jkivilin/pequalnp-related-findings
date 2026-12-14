@@ -1,6 +1,13 @@
 import Mathlib
 import PEqualNP.Defs.CircuitLowerBounds
 
+/-
+  ppoly-undecidable/lean/Undec.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_4aa8b02d.
+-/
+
 /-!
 # P/poly contains an undecidable language
 
@@ -248,7 +255,10 @@ theorem ppoly_undecidable :
   ⟨tally haltSet, tally_ppoly haltSet, tally_halt_undecidable⟩
 
 end SP62
+-- github.com/jkivilin/pequalnp-related-findings · ppoly-undecidable/lean/Undec.lean · wm__gh_jkivilin_4aa8b02d_1
 
 #print axioms SP62.ppoly_undecidable
 
 #print axioms SP62.ppoly_undecidable
+
+-- End of ppoly-undecidable/lean/Undec.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_4aa8b02d

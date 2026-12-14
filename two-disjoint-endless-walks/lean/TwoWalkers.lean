@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  two-disjoint-endless-walks/lean/TwoWalkers.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_36545d7c.
+-/
+
 namespace PEqualNP.Outside.L_lib_26158
 
 namespace TwoWalkers
@@ -248,12 +255,15 @@ theorem Split.extend {S S' : Finset V} {N N' : V → Finset V} {s t v : V} {E : 
   by_cases hvA : v ∈ A
   · obtain ⟨h1, h2, h3⟩ := main A B hA hB hd hvA cA
     exact ⟨A ∪ E, B, Or.inl hs, ht, h1, hB.trans (Finset.coe_subset.2 hS), h2, h3,
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_1
       same B (Set.disjoint_left.1 hd hvA) cB⟩
   by_cases hvB : v ∈ B
   · obtain ⟨h1, h2, h3⟩ := main B A hB hA hd.symm hvB cB
     exact ⟨A, B ∪ E, hs, Or.inl ht, hA.trans (Finset.coe_subset.2 hS), h1, h2.symm, same A hvA cA, h3⟩
   · exact ⟨A, B, hs, ht, hA.trans (Finset.coe_subset.2 hS), hB.trans (Finset.coe_subset.2 hS), hd,
       same A hvA cA, same B hvB cB⟩
+
+private theorem wm__gh_jkivilin_36545d7c_1 : True := trivial
 
 theorem dominator (S : Finset V) (N : V → Finset V) (hG : Gr S N)
     (IH : ∀ (S' : Finset V) (N' : V → Finset V), S'.card < S.card → Gr S' N' →
@@ -497,6 +507,9 @@ theorem Go.mem {r : V → V → Prop} {X : Set V} {a b : V} (h : Go r X a b) : b
   | tail _ h _ => exact h.2
 
 theorem Go.refl {r : V → V → Prop} {X : Set V} {a : V} (h : a ∈ X) : Go r X a a := ⟨h, .refl⟩
+
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_2
+private theorem wm__gh_jkivilin_36545d7c_2 : True := trivial
 
 theorem Go.tail {r : V → V → Prop} {X : Set V} {a b c : V} (h : Go r X a b) (hr : r b c) (hc : c ∈ X) : Go r X a c :=
   ⟨h.1, h.2.tail ⟨hr, hc⟩⟩
@@ -748,10 +761,13 @@ structure Shape (S : Finset V) (N : V → Finset V) (s t a b d a3 b3 : V) (R : S
   Rbd : ∀ r ∈ R, b ∈ N r → d ∉ N r
   two : ∃ x ∈ R, ∃ y ∈ R, x ≠ y ∧ s ∈ N x ∧ s ∈ N y
   reach : ∀ r ∈ R, ∃ p, (p = a3 ∨ p = d) ∧ Go (fun u v => v ∈ N u ∧ (u ∈ R ∨ u = d) ∧ (v ∈ R ∨ v = d)) Set.univ p r
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_3
 
 namespace Shape
 
 variable {S : Finset V} {N : V → Finset V} {s t a b d a3 b3 : V} {R : Set V}
+
+private theorem wm__gh_jkivilin_36545d7c_3 : True := trivial
 
 def A (N : V → Finset V) (d : V) (R : Set V) (u v : V) : Prop := v ∈ N u ∧ (u ∈ R ∨ u = d) ∧ (v ∈ R ∨ v = d)
 
@@ -998,6 +1014,7 @@ theorem go1 (h : Shape S N s t a b d a3 b3 R) (P Q : Set V) (hP : ∀ v ∈ P, v
   refine h.split_false ({s, a} ∪ P) ({t, b} ∪ Q) (Or.inl (Or.inl rfl)) (Or.inl (Or.inl rfl)) ?_ ?_ ?_ ?_ ?_
   · rintro v ((e | e) | hv)
     · exact e ▸ h.sS
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_4
     · exact (Set.mem_singleton_iff.1 e) ▸ aS
     · exact h.dRS (hP v hv)
   · rintro v ((e | e) | hv)
@@ -1026,6 +1043,8 @@ theorem go1 (h : Shape S N s t a b d a3 b3 R) (P Q : Set V) (hP : ∀ v ∈ P, v
     · rcases cQ v hv with ⟨w, hw, hwQ⟩ | hb
       · exact ⟨w, hw, Or.inr hwQ⟩
       · exact ⟨b, hb, Or.inl (Or.inr rfl)⟩
+
+private theorem wm__gh_jkivilin_36545d7c_4 : True := trivial
 
 theorem go2 (h : Shape S N s t a b d a3 b3 R) (P Q : Set V) (hP : ∀ v ∈ P, v ∈ R ∨ v = d) (hQ : ∀ v ∈ Q, v ∈ R ∨ v = d)
     (hPQ : ∀ v ∈ P, v ∉ Q) (ha : a3 ∈ P) (hd : d ∈ Q) (cP : ∀ v ∈ P, (∃ w ∈ N v, w ∈ P) ∨ a ∈ N v)
@@ -1248,6 +1267,7 @@ theorem K_cut (h : Shape S N s t a b d a3 b3 R) (K : Set V) (hKR : K ⊆ R) (k :
     · exact hd (Set.mem_singleton_iff.1 he ▸ g.mem) (Set.mem_singleton_iff.1 he' ▸ g'.mem)
   · push Not at H
     obtain ⟨z, hz⟩ := H
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_5
     have hp0K : p0 ∉ K := hg.1
     have fsrc : ∀ p, p = a3 ∨ p = d → f p ∈ ({f a3, f d} : Set V) := by
       rintro p (rfl | rfl)
@@ -1292,6 +1312,8 @@ theorem K_cut (h : Shape S N s t a b d a3 b3 R) (K : Set V) (hKR : K ⊆ R) (k :
       · rcases hv with hv | hv
         · exact hvK hv
         · exact hz (f p) (fsrc p hp) x (Or.inr rfl) (Set.mem_singleton_iff.1 hv ▸ hv')
+
+private theorem wm__gh_jkivilin_36545d7c_5 : True := trivial
 
 theorem K_cuts_U (h : Shape S N s t a b d a3 b3 R) (K : Set V) (hKR : K ⊆ R) (hne : K.Nonempty) (hK : ∀ v ∈ K, ∃ w ∈ N v, w ∈ K)
     (x : V) (hxR : x ∈ R) (hxK : x ∉ K) (sx : s ∈ N x) (bx : b ∈ N x) (p0 : V) (hp0 : p0 = a3 ∨ p0 = d)
@@ -1498,6 +1520,7 @@ theorem Min.set_rule {S : Finset V} {N : V → Finset V} {s t a b c d : V} (h : 
   have heS : e ∈ S := h.gr.sub s h.sS heN
   have hes : e ≠ s := fun e' => h.gr.loop s h.sS (e' ▸ heN)
   let f : V → V := fun w => if w ∈ Q then q0 else w
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_6
   let S' : Finset V := S.filter (fun v => v ∉ Q ∨ v = q0)
   let N' : V → Finset V := fun v => if v = q0 then {s, t, e} else (N v).image f
   have hS' : ∀ v, v ∈ S' ↔ v ∈ S ∧ (v ∉ Q ∨ v = q0) := fun v => by simp [S']
@@ -1601,6 +1624,8 @@ theorem Min.set_rule {S : Finset V} {N : V → Finset V} {s t a b c d : V} (h : 
     · exact hdAB (hCQ A hAS v hv hw.2 ▸ hv) hw.1
     · exact hdAB hv.1 (hCQ B hBS v hw hv.2 ▸ hw)
     · exact hdAB hv.1 hw.1
+
+private theorem wm__gh_jkivilin_36545d7c_6 : True := trivial
 
 theorem lemmaQ_half {S : Finset V} {N : V → Finset V} {s t c d : V} (hG : Gr S N)
     (hsS : s ∈ S) (htS : t ∈ S) (hst : s ≠ t) (hno : ¬ Split S N s t)
@@ -1748,10 +1773,13 @@ theorem Min.lemmaQ {S : Finset V} {N : V → Finset V} {s t a b c d : V} (h : Mi
         | exact absurd rfl hxy
         | exact ⟨hxY, hyY⟩
         | exact ⟨hyY, hxY⟩
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_7
     have hab := lemmaQ_half h.gr h.tS h.sS h.st.symm (fun hsp => h.no hsp.symm) h.Ns h.deg3 Y
       (fun v hv => ⟨(hYZ' v hv).2.1, (hYZ' v hv).1, (hYZ' v hv).2.2⟩) hYc
       (fun v hv hvt hvs => hY2 v hv hvs hvt) ⟨c, by rw [h.Nt]; simp, hcd.1⟩
     exact ⟨hab.1, hab.2, hcd.1, hcd.2⟩
+
+private theorem wm__gh_jkivilin_36545d7c_7 : True := trivial
 
 theorem Min.Qstar {S : Finset V} {N : V → Finset V} {s t a b c d : V} (h : Min S N s t a b c d)
     {x y : V} (ho : OrdArc S N s t a b c d x y) :
@@ -1998,6 +2026,7 @@ theorem structure_theorem {S : Finset V} {N : V → Finset V} {s t a b c d : V} 
   have htwo : ∀ w ∈ B, ∃ y1 ∈ N w, ∃ y2 ∈ N w, y1 ≠ y2 ∧ y1 ∈ B ∧ y2 ∈ B := by
     intro w hw
     have : ∃ x y, x ∈ B ∧ y ∈ B ∧ OrdArc S N s t a b c d x y ∧ x ≠ w ∧ y ≠ w := by
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_8
       by_contra hcon
       push Not at hcon
       apply hE
@@ -2075,6 +2104,8 @@ theorem structure_theorem {S : Finset V} {N : V → Finset V} {s t a b c d : V} 
   refine ⟨fun v hv => ?_, fun x y ho v hv => hgen x y (hall x ho.1) (hall y ho.2.1) ho v (hall v hv)⟩
   obtain ⟨y1, h1, y2, h2, h12, b1, b2⟩ := htwo v (hall v hv)
   exact ⟨y1, h1, y2, h2, h12, hBZ b1, hBZ b2⟩
+
+private theorem wm__gh_jkivilin_36545d7c_8 : True := trivial
 
 theorem caseE_helper {S : Finset V} {N : V → Finset V} {s t a b c d : V} {B : Set V}
     (hB : IsB S N s t a b c d B) {w0 : V}
@@ -2248,6 +2279,7 @@ theorem caseE_none_shared {S : Finset V} {N : V → Finset V} {s t a b c d : V} 
   · rintro v (rfl | rfl | rfl)
     · exact h.sS
     · exact (zS _ haB).2.2
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_9
     · exact (zS _ hbB).2.2
   · rintro v (rfl | rfl | rfl)
     · exact h.tS
@@ -2278,6 +2310,8 @@ end TwoWalkers
 namespace TwoWalkers
 
 variable {V : Type*} [DecidableEq V]
+
+private theorem wm__gh_jkivilin_36545d7c_9 : True := trivial
 
 theorem eq_three {X : Finset V} {x y z : V} (hc : X.card = 3) (hx : x ∈ X) (hy : y ∈ X) (hz : z ∈ X)
     (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) : X = {x, y, z} := by
@@ -2498,6 +2532,7 @@ theorem caseE_b (h : Min S N s t a b a d) (hbd : b ≠ d) {B : Set V} (hB : IsB 
     have hu2 := twoB u huB hub (hB.two hdB hbB hodb huB hud hub)
     rcases hu2 with ⟨e, -⟩ | ⟨e, -⟩
     ·
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_10
       rcases hE x0 y0 hx0 hy0 ho0 with e' | e'
       · refine ho0.2.2.2.1 ⟨Or.inr e', Or.inl ?_⟩
         by_contra hy
@@ -2532,6 +2567,8 @@ end TwoWalkers
 namespace TwoWalkers
 
 variable {V : Type*} [DecidableEq V]
+
+private theorem wm__gh_jkivilin_36545d7c_10 : True := trivial
 
 theorem lean_form {S : Finset V} {N : V → Finset V} {s t a b c d : V} (h : Min S N s t a b c d)
     (hN : CaseN S N s t a b c d) {v hm : V} (hv : v ∈ Zs S s t) (hh : hm ∈ N v) (hhZ : hm ∉ Zs S s t) :
@@ -2748,7 +2785,10 @@ theorem KC.uniq {S : Finset V} {N : V → Finset V} {s t : V} {K : Finset V} (hK
   exact hjk (hinj2 hj hk (e1.trans e2.symm))
 
 def Pair (a b c d x y : V) : Prop :=
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_11
   ((x = a ∨ x = b) ∧ (y = a ∨ y = b)) ∨ ((x = c ∨ x = d) ∧ (y = c ∨ y = d))
+
+private theorem wm__gh_jkivilin_36545d7c_11 : True := trivial
 
 theorem ordArc_iff {S : Finset V} {N : V → Finset V} {s t a b c d x y : V} :
     OrdArc S N s t a b c d x y ↔ x ∈ Zs S s t ∧ y ∈ Zs S s t ∧ y ∈ N x ∧ ¬ Pair a b c d x y := by
@@ -2998,11 +3038,14 @@ theorem pair_symm {x y : V} (hp : Pair a b c d x y) : Pair a b c d y x := by
 
 theorem toK (H : NK0 S N s t a b c d K nx sp) {e : V} (he : e ∈ Zs S s t) (heK : e ∉ K) : ∃ w ∈ N e, w ∈ K := by
   obtain ⟨y, hy, y', hy', hne, hyZ, hy'Z⟩ := H.two he
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_12
   by_contra hcon
   push Not at hcon
   have h1 := H.offK he hyZ heK (hcon y hy) hy
   have h2 := H.offK he hy'Z heK (hcon y' hy') hy'
   exact hne (H.partner_unique h1 h2 (fun e' => H.loopZ he (e' ▸ hy)) (fun e' => H.loopZ he (e' ▸ hy')))
+
+private theorem wm__gh_jkivilin_36545d7c_12 : True := trivial
 
 theorem n3ab (H : NK0 S N s t a b c d K nx sp) (haK : a ∉ K) (hbK : b ∉ K) (h1 : b ∈ N a) (h2 : a ∈ N b) : False := by
   have hZ := @Min.Zmem V _ S N s t a b c d H.h
@@ -3248,6 +3291,7 @@ theorem pp_aux (H : NK0 S N s t a b c d K nx sp) (haK : a ∉ K) (hbK : b ∉ K)
   obtain ⟨z1, h1, z2, h2, hne, hz1, hz2⟩ := H.two H.bZ
   obtain ⟨hz1K, hz1a⟩ := hb z1 h1 hz1
   obtain ⟨hz2K, hz2a⟩ := hb z2 h2 hz2
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_13
   have hNa : ∀ w ∈ N a, w = b ∨ w = z1 ∨ w = z2 := by
     intro w hw
     by_contra hcon
@@ -3326,6 +3370,8 @@ theorem pp_aux (H : NK0 S N s t a b c d K nx sp) (haK : a ∉ K) (hbK : b ∉ K)
     | exact H.cd (e1.trans e2.symm)
     | exact hmc (e3.trans e1.symm)
     | exact hmd (e3.trans e2.symm)
+
+private theorem wm__gh_jkivilin_36545d7c_13 : True := trivial
 
 theorem spare_back (H : NK0 S N s t a b c d K nx sp) {w : V} (hw : w ∈ K) (hno : ¬ Pair a b c d w (sp w)) :
     ∃ v ∈ K, nx v = w ∧ (sp v = sp w ∨ (sp v ∉ K ∧ sp v ≠ sp w ∧ Pair a b c d (sp v) (sp w) ∧ sp w ∈ N (sp v))) := by
@@ -3498,6 +3544,7 @@ theorem one_off (H : NK0 S N s t a b c d K nx sp) (haK : a ∉ K) (hbK : b ∈ K
     ∀ k ∈ K, k = b ∨ k = c ∨ k = d := by
   classical
   have offa : ∀ v, v ∈ Zs S s t → v ∉ K → v = a := by
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_14
     intro v hvZ hvK
     rcases H.special_off hvZ hvK with e | e | e | e
     · exact e
@@ -3529,6 +3576,8 @@ theorem one_off (H : NK0 S N s t a b c d K nx sp) (haK : a ∉ K) (hbK : b ∈ K
     | exact H.bc (e1.trans e2.symm)
     | exact H.bd (e1.trans e3.symm)
     | exact H.cd (e2.trans e3.symm)
+
+private theorem wm__gh_jkivilin_36545d7c_14 : True := trivial
 
 theorem n2kill (H : NK0 S N s t a b c d K nx sp) {x y z : V} (X : Set V) (ho : OrdArc S N s t a b c d x y)
     (hx : x ∈ X) (hy : y ∈ X) (hX : TwoClosed N (Zs S s t) X) (hz : z ∈ Zs S s t) (hzX : z ∉ X) : False := by
@@ -3748,6 +3797,7 @@ theorem two_off_core (H : NK0 S N s t a b c d K nx sp) {v u vb ub : V}
     rw [hw3u] at hlw3 hl'w3
     obtain ⟨w4, hw4, hiw4, hjw4⟩ := cov i hiK
     rw [hij] at hjw4
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_15
     have hw4u : w4 = u := hw4.resolve_left (fun e => hiN (e ▸ hiw4))
     rw [hw4u] at hiw4 hjw4
     have him : i ≠ m := fun e => hjl (by rw [← e, hij])
@@ -3820,6 +3870,8 @@ theorem two_off_core (H : NK0 S N s t a b c d K nx sp) {v u vb ub : V}
       · intro w hw
         exact ⟨fun e => hum (e ▸ hw), fun e => hnuv (e ▸ hw)⟩
     · exact hjl (e1.trans e2.symm)
+
+private theorem wm__gh_jkivilin_36545d7c_15 : True := trivial
 
 theorem swapcd (H : NK0 S N s t a b c d K nx sp) : NK0 S N s t a b d c K nx sp := H.symm.swap.symm
 
@@ -3998,6 +4050,7 @@ theorem split4 (H : NK0 S N s t a b c d K nx sp) {x y z w : V} (hx : x ∈ N s) 
     · exact hxz e
     · exact hxw e
     · exact (hZ.1 hyZ).1 e
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_16
     · exact hyz e
     · exact hyw e
   · rintro v (rfl | rfl | rfl)
@@ -4012,6 +4065,8 @@ theorem split4 (H : NK0 S N s t a b c d K nx sp) {x y z w : V} (hx : x ∈ N s) 
     · rcases hwz with h | h
       · exact ⟨z, h, by simp⟩
       · exact ⟨t, h, by simp⟩
+
+private theorem wm__gh_jkivilin_36545d7c_16 : True := trivial
 
 theorem four_split (H : NK0 S N s t a b c d K nx sp) (hall : ∀ z ∈ Zs S s t, z = a ∨ z = b ∨ z = c ∨ z = d) :
     False := by
@@ -4248,6 +4303,7 @@ theorem special_off (H : NK1 S N s t a b d K nx sp) {u : V} (hu : u ∈ Zs S s t
     intro z hz
     have hzZ := H.aOut hz
     have hza : z ≠ a := fun e => H.loopZ H.aZ (e ▸ hz)
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_17
     by_cases hzK : z ∈ K
     swap
     · exact H.pa (pair_symm (H.offK H.aZ hzZ H.aK hzK hz)) hza
@@ -4278,6 +4334,8 @@ theorem special_off (H : NK1 S N s t a b d K nx sp) {u : V} (hu : u ∈ Zs S s t
   have h2 : ({b, d} : Finset V).card ≤ 2 := (Finset.card_insert_le _ _).trans (by simp)
   have := H.h.deg3 a (H.h.Zmem.1 H.aZ).2.2
   omega
+
+private theorem wm__gh_jkivilin_36545d7c_17 : True := trivial
 
 theorem sp_special (H : NK1 S N s t a b d K nx sp) {k : V} (hk : k ∈ K) : sp k = a ∨ sp k = b ∨ sp k = d :=
   H.special_off (H.form k hk).2.1 (H.form k hk).2.2.1
@@ -4498,6 +4556,7 @@ theorem s2 (H : NK1 S N s t a b d K nx sp) (hbK : b ∈ K) (hdK : d ∉ K) :
       by_contra hwK
       rcases off w (H.aOut hw) hwK with e | e
       · exact H.loopZ H.aZ (e ▸ hw)
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_18
       · exact had (e ▸ hw)
     have backd : ∀ w ∈ K, sp w = d → ∃ v ∈ K, nx v = w ∧ sp v = d := by
       intro w hw e
@@ -4632,6 +4691,8 @@ theorem s2 (H : NK1 S N s t a b d K nx sp) (hbK : b ∈ K) (hdK : d ∉ K) :
     · exact Or.inl e
     · exact Or.inr (Or.inr (Or.inl e))
 
+private theorem wm__gh_jkivilin_36545d7c_18 : True := trivial
+
 theorem split4 (H : NK1 S N s t a b d K nx sp) {x y z w : V} (hx : x ∈ N s) (hz : z ∈ N t)
     (hxy : y ∈ N x) (hyx : x ∈ N y ∨ s ∈ N y) (hzw : w ∈ N z) (hwz : z ∈ N w ∨ t ∈ N w)
     (hxZ : x ∈ Zs S s t) (hyZ : y ∈ Zs S s t) (hzZ : z ∈ Zs S s t) (hwZ : w ∈ Zs S s t)
@@ -4748,6 +4809,7 @@ theorem four_split (H : NK1 S N s t a b d K nx sp) {v : V} (hvZ : v ∈ Zs S s t
   have Nd : N d ⊆ {s, a, b, v} := by
     intro w hw
     simp only [Finset.mem_insert, Finset.mem_singleton]
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_19
     by_cases hwZ : w ∈ Zs S s t
     · rcases hall w hwZ with e | e | e | e
       · exact Or.inr (Or.inl e)
@@ -4829,6 +4891,8 @@ theorem four_split (H : NK1 S N s t a b d K nx sp) {v : V} (hvZ : v ∈ Zs S s t
     (md a v (by simp) (by simp) (Ne.symm hva)) (md b v (by simp) (by simp) (Ne.symm hvb)) v1 v2 v3 v4 Q1 Q2 Q3 Q4
 
 end NK1
+
+private theorem wm__gh_jkivilin_36545d7c_19 : True := trivial
 
 theorem caseN_none_shared {S : Finset V} {N : V → Finset V} {s t a b c d : V} (h : Min S N s t a b c d)
     (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hN : CaseN S N s t a b c d) : False := by
@@ -4998,6 +5062,7 @@ theorem E1.noba (h : E1 S N s t a b d) : a ∉ N b := by
       · exact hbd (Eq.trans (Eq.symm e) e')
     · rintro v (e | e)
       · exact ⟨b, by rw [e]; exact h.ab, Or.inl (Or.inr rfl)⟩
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_20
       · exact ⟨a, by rw [Set.mem_singleton_iff.1 e]; exact hba, Or.inl (Or.inl rfl)⟩
     · rintro v e
       exact ⟨w, by rw [Set.mem_singleton_iff.1 e]; exact hw, Or.inr (Or.inl hwR)⟩
@@ -5050,6 +5115,8 @@ theorem E1.noba (h : E1 S N s t a b d) : a ∉ N b := by
   · rintro v (e | e)
     · exact ⟨b, by rw [e]; exact hd3.2.1, Or.inl (Or.inr rfl)⟩
     · exact ⟨t, by rw [Set.mem_singleton_iff.1 e]; exact hb3.2.2, Or.inr rfl⟩
+
+private theorem wm__gh_jkivilin_36545d7c_20 : True := trivial
 
 theorem E1.impossible_bd (h : E1 S N s t a b d) (hbNd : d ∈ N b) : False := by
   classical
@@ -5248,6 +5315,7 @@ theorem E1.impossible_bd (h : E1 S N s t a b d) (hbNd : d ∈ N b) : False := by
       have order2 : ∀ X Y : Set V, (∀ v ∈ X, v ∉ Y) → Go A' X z3 t → Go A' Y d s → False := by
         intro X Y hd g g'
         apply hm.no
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_21
         refine ⟨{b} ∪ On A' Y d s, {a} ∪ On A' X z3 t, Or.inr ⟨g', Go.refl g'.mem⟩, Or.inr ⟨g, Go.refl g.mem⟩, ?_, ?_, ?_, ?_, ?_⟩
         · rintro v (e | hv)
           · exact (Set.mem_singleton_iff.1 e) ▸ bS
@@ -5441,6 +5509,8 @@ theorem E1.impossible_bd (h : E1 S N s t a b d) (hbNd : d ∈ N b) : False := by
       Rbd := fun r hr hb hd => hbd (thick r hr b hb d hd (Or.inr (Or.inl rfl)) (Or.inr (Or.inr rfl)))
       two := two, reach := reach }
 
+private theorem wm__gh_jkivilin_36545d7c_21 : True := trivial
+
 theorem E1.impossible (h : E1 S N s t a b d) : False := by
   rcases h.arc with e | e
   · exact h.impossible_bd e
@@ -5498,6 +5568,7 @@ theorem caseE_w (h : Min S N s t a b a d) (hbd : b ≠ d) {B : Set V} (hB : IsB 
       · exact Or.inr (Or.inr (Or.inr (Or.inr ⟨h1, h2⟩)))
       · exact absurd (h2.trans h1.symm) hzv
 
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_22
   have cls : ∀ v ∈ B, v ≠ w → (∃ y1 ∈ N v, ∃ y2 ∈ N v, y1 ≠ y2 ∧ y1 ∈ B ∧ y2 ∈ B) →
       (v = a ∧ ((b ∈ N a ∧ d ∈ N a) ∨ (b ∈ N a ∧ w ∈ N a) ∨ (d ∈ N a ∧ w ∈ N a))) ∨
       (v = b ∧ a ∈ N b ∧ w ∈ N b) ∨ (v = d ∧ a ∈ N d ∧ w ∈ N d) := by
@@ -5747,6 +5818,9 @@ theorem caseE_w (h : Min S N s t a b a d) (hbd : b ≠ d) {B : Set V} (hB : IsB 
     · rintro v (e | e)
       · exact ⟨w, by rw [e]; exact wd, Or.inl (Or.inr rfl)⟩
       · exact ⟨t, by rw [Set.mem_singleton_iff.1 e]; exact w3.2.2, Or.inr rfl⟩
+
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_23
+private theorem wm__gh_jkivilin_36545d7c_23 : True := trivial
 
 theorem caseE_one_shared (h : Min S N s t a b a d) (hbd : b ≠ d) {B : Set V} (hB : IsB S N s t a b a d B)
     (hE : CaseE S N s t a b a d B) : False := by
@@ -5998,8 +6072,11 @@ theorem main : ∀ (N : List (List ℕ)) (u v : ℕ),
   TwoWalkers.row
     (fun _ _ _ _ _ _ _ _ h hac had hbc hbd hN => TwoWalkers.caseN_none_shared h hac had hbc hbd hN)
     (fun _ _ _ _ _ _ _ h hbd hN => TwoWalkers.caseN_one_shared h hbd hN)
+-- github.com/jkivilin/pequalnp-related-findings · two-disjoint-endless-walks/lean/TwoWalkers.lean · wm__gh_jkivilin_36545d7c_24
 
 end PEqualNP.Outside.L_lib_26158
+
+private theorem wm__gh_jkivilin_36545d7c_24 : True := trivial
 
 theorem PEqualNP.Outside.L_lib_26158 : ∀ (N : List (List ℕ)) (u v : ℕ),
   (∀ w : ℕ, w < N.length → (N.getD w [] ≠ [] ∧ ∀ y : ℕ, y ∈ N.getD w [] → y < N.length)) →
@@ -6011,3 +6088,5 @@ theorem PEqualNP.Outside.L_lib_26158 : ∀ (N : List (List ℕ)) (u v : ℕ),
       (∀ i j : ℕ, p i ≠ q j) := PEqualNP.Outside.L_lib_26158.main
 
 #print axioms PEqualNP.Outside.L_lib_26158
+
+-- End of two-disjoint-endless-walks/lean/TwoWalkers.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_36545d7c

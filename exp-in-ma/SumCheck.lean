@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  exp-in-ma/SumCheck.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_cd07997e.
+-/
+
 /-!
 # Soundness of sum-check style protocols, as a counting statement
 
@@ -248,10 +255,13 @@ theorem hg_eval (g : MvPolynomial ℕ F) (m : ℕ) (pre : List F) (t : F) :
     have e1 : m - pre.length = 0 := by omega
     have e2 : m - (pre ++ [t]).length = 0 := by
       rw [List.length_append]; omega
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/SumCheck.lean · wm__gh_jkivilin_cd07997e_1
     rw [e1, e2]
     show gval g m pre = gval g m (pre ++ [t])
     unfold gval
     rw [List.take_append_of_le_length (by omega)]
+
+private theorem wm__gh_jkivilin_cd07997e_1 : True := trivial
 
 theorem hg_check (g : MvPolynomial ℕ F) (m : ℕ) (pre : List F) :
     Φg m pre (hg g m pre) = Sg g m pre := by
@@ -381,3 +391,5 @@ end SP83
 
 #print axioms SP83.sound
 #print axioms SP83.sumcheck_sound
+
+-- End of exp-in-ma/SumCheck.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_cd07997e

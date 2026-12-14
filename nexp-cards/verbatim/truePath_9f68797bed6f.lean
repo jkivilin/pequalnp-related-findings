@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/verbatim/truePath_9f68797bed6f.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_7c52cb07.
+-/
+
 /-! Card 9f68797bed6f, the author's definitions and statement verbatim (origin proposal). -/
 
 variable {C R : Type} [Fintype R] [Nonempty R] {r : ℕ}
@@ -79,3 +86,5 @@ theorem truePath (pass : C → R → Prop) (pre : C → R → Fin r → Bool)
       have h3 : bit c z = true := hlast.2
       rw [hzd, hdb, hb] at h3
       exact Bool.false_ne_true h3
+
+-- End of nexp-cards/verbatim/truePath_9f68797bed6f.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_7c52cb07

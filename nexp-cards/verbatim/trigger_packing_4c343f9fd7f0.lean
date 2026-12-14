@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/verbatim/trigger_packing_4c343f9fd7f0.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_642b735a.
+-/
+
 open Finset
 
 /-- Card 4c343f9fd7f0, the author's statement verbatim (origin proposal). The map `(S, e) ↦ Σ_S a + e` is
@@ -62,3 +69,5 @@ theorem trigger_packing {G : Type} [AddCommGroup G] {n h : ℕ}
   intro q hq
   have hq' : q.1 ∈ F ∧ q.2 ∈ E := by simpa using hq
   exact inside q.1 hq'.1 q.2 hq'.2
+
+-- End of nexp-cards/verbatim/trigger_packing_4c343f9fd7f0.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_642b735a

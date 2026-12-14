@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/cc84a571f4503.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_40b4484b.
+-/
+
 /-- Card c84a571f4503: with `m` touches (`touch i` is the row touched by the `i`-th touch) and a set `Exc` of at
 most `e` exceptional rows, any set of rows each of which is exceptional or touched at least `b` times has at most
 `e + ⌊m / b⌋` members. -/
@@ -41,3 +48,5 @@ theorem X {Row : Type} [DecidableEq Row] (m b e : ℕ) (hb : 0 < b) (touch : Fin
     _ ≤ e + m / b := Nat.add_le_add he hheavy
 
 #print axioms X
+
+-- End of nexp-cards/cc84a571f4503.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_40b4484b

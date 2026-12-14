@@ -1,4 +1,11 @@
 import Mathlib
+/-
+  nexp-cards/ccf388d91ac42_factorialTail.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_4eb65fa2.
+-/
+
 open Finset
 
 /-- Card cf388d91ac42, the author's statement `factorialTail`. -/
@@ -42,3 +49,5 @@ theorem X {ι : Type} [Fintype ι] (Z : ι → ℕ) (D m t : ℕ)
     _ ≤ Fintype.card ι * D.choose t := ind t (le_refl t)
 
 #print axioms X
+
+-- End of nexp-cards/ccf388d91ac42_factorialTail.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_4eb65fa2

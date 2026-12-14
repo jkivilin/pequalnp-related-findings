@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  caxm-chlltv/CaxmTheorem.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_00053b74.
+-/
+
 /-! Unit 3, step 1a: every function on the Hamming ball of radius `m` is a polynomial of degree ≤ `m` there
 (over F₂).  With `l = 2m + 1` the ball is the set where Majority is 0. -/
 namespace SP264T
@@ -248,6 +255,7 @@ theorem central (m : ℕ) : (2 * m + 1).choose m ^ 2 * (2 * m + 1) ≤ 4 ^ (2 * 
 
 /-- The set of ones of a block. -/
 def ones {l : ℕ} (y : Fin l → Bool) : Finset (Fin l) := Finset.univ.filter fun a => y a = true
+-- github.com/jkivilin/pequalnp-related-findings · caxm-chlltv/CaxmTheorem.lean · wm__gh_jkivilin_00053b74_1
 
 /-- The monomial `∏_{a ∈ B} y_a` on one block. -/
 def bm {l : ℕ} (B : Finset (Fin l)) (y : Fin l → Bool) : ZMod 2 := if B ⊆ ones y then 1 else 0
@@ -263,6 +271,8 @@ def hS {k l : ℕ} (S : Finset (Fin k)) (x : Fin k → Fin l → Bool) : ZMod 2 
 /-- The basis function `x^A h_S`. -/
 def T {k l : ℕ} (A : Fin k → Finset (Fin l)) (S : Finset (Fin k)) (x : Fin k → Fin l → Bool) : ZMod 2 :=
   (∏ i, bm (A i) (x i)) * hS S x
+
+private theorem wm__gh_jkivilin_00053b74_1 : True := trivial
 
 theorem T_split {k l : ℕ} (i : Fin k) (A : Fin k → Finset (Fin l)) (S : Finset (Fin k))
     (x : Fin k → Fin l → Bool) : T A S x = bm (A i) (x i) * rest i A x * hS S x := by
@@ -498,6 +508,7 @@ theorem inv_step (m d : ℕ) {k l : ℕ} (j i : Fin k) (A A' A'' : Fin k → Fin
     · right; push_cast; linarith
 
 /-- The value of the variable `v = (block, position)`. -/
+-- github.com/jkivilin/pequalnp-related-findings · caxm-chlltv/CaxmTheorem.lean · wm__gh_jkivilin_00053b74_2
 def zf {k l : ℕ} (v : Fin k × Fin l) (x : Fin k → Fin l → Bool) : ZMod 2 :=
   if x v.1 v.2 = true then 1 else 0
 
@@ -536,6 +547,8 @@ theorem monomial_mul {k m : ℕ} (d : ℕ) (j : Fin k) (A : Fin k → Finset (Fi
 
 /-- The majority of block `i` as an element of F₂. -/
 def mj {k l : ℕ} (i : Fin k) (x : Fin k → Fin l → Bool) : ZMod 2 := if maj (x i) = true then 1 else 0
+
+private theorem wm__gh_jkivilin_00053b74_2 : True := trivial
 
 theorem T_insert {k l : ℕ} (i : Fin k) (A : Fin k → Finset (Fin l)) (S : Finset (Fin k))
     (x : Fin k → Fin l → Bool) : T A (insert i S) x = mj i x * T A S x := by
@@ -748,6 +761,9 @@ theorem all_poly {k l : ℕ} (f : (Fin k → Fin l → Bool) → ZMod 2) (x : Fi
   rw [hset]
   unfold anf
   rw [mobiusV (fun B => f (indV B)), indV_suppV]
+-- github.com/jkivilin/pequalnp-related-findings · caxm-chlltv/CaxmTheorem.lean · wm__gh_jkivilin_00053b74_3
+
+private theorem wm__gh_jkivilin_00053b74_3 : True := trivial
 
 theorem mon_mul_valid {k m : ℕ} (A : Fin k → Finset (Fin (2 * m + 1))) (S : Finset (Fin k))
     (hA : Valid m A) (M : Finset (Fin k × Fin (2 * m + 1))) :
@@ -998,6 +1014,7 @@ def xorMaj {k l : ℕ} (x : Fin k → Fin l → Bool) : Bool := decide ((∑ i, 
 /-- The correlation bound on `k` blocks of `2m + 1` bits: for `g` whose algebraic normal form has degree ≤ `d`,
 `|Σ_x (-1)^(g(x) + XOR of majorities)| ≤ (2N)^k`, with `N` the number of high block index sets. -/
 theorem corr_blocks {k m : ℕ} (d : ℕ) (g : (Fin k → Fin (2 * m + 1) → Bool) → Bool)
+-- github.com/jkivilin/pequalnp-related-findings · caxm-chlltv/CaxmTheorem.lean · wm__gh_jkivilin_00053b74_4
     (hdeg : ∀ M : Finset (Fin k × Fin (2 * m + 1)), d < M.card →
       anf (fun x => if g x = true then (1 : ZMod 2) else 0) M = 0) :
     |∑ x, sg (g x) * sg (xorMaj x)| ≤ ((2 ^ k * (highB m d).card ^ k : ℕ) : ℤ) := by
@@ -1118,6 +1135,8 @@ theorem corr_blocks_c {k m : ℕ} (d : ℕ) (g : (Fin k → Fin (2 * m + 1) → 
 
 /-- The set of `true` variables of an input on a general variable set. -/
 def suppG {V : Type} [Fintype V] (x : V → Bool) : Finset V := Finset.univ.filter fun v => x v = true
+
+private theorem wm__gh_jkivilin_00053b74_4 : True := trivial
 
 theorem mem_suppG {V : Type} [Fintype V] (x : V → Bool) (v : V) : v ∈ suppG x ↔ x v = true := by
   simp [suppG]
@@ -1248,6 +1267,7 @@ theorem restrict_poly {V : Type} [Fintype V] [DecidableEq V] {k l : ℕ} (d : �
     · by_cases h2 : pull C ⊆ suppV y
       · have h3 : C ⊆ suppG (comb ε y u) := by
           intro v hv
+-- github.com/jkivilin/pequalnp-related-findings · caxm-chlltv/CaxmTheorem.lean · wm__gh_jkivilin_00053b74_5
           rw [mem_suppG]
           rcases h1 v hv with ⟨p, rfl⟩ | ⟨h, hu⟩
           · rw [comb_eps ε hε]
@@ -1310,6 +1330,8 @@ theorem sg_xorMaj {k l : ℕ} (y : Fin k → Fin l → Bool) : sg (xorMaj y) = �
       generalize (∑ i ∈ T, if maj (y i) = true then (1 : ZMod 2) else 0) = v
       cases maj (y a) <;> revert v <;> decide
   exact gen Finset.univ
+
+private theorem wm__gh_jkivilin_00053b74_5 : True := trivial
 
 theorem cond_bound {V : Type} [Fintype V] [DecidableEq V] {k m : ℕ} (d : ℕ)
     (ε : Fin k × Fin (2 * m + 1) → V) (hε : Function.Injective ε) (g : (V → Bool) → Bool)
@@ -1498,6 +1520,7 @@ theorem cover_main {α ι : Type} [Fintype α] [Fintype ι] [DecidableEq ι] (n 
   have hexp : ∀ x, ∏ i : Fin n, (-sg (h i x) + 1)
       = ∑ S ∈ (Finset.univ : Finset (Fin n)).powerset, (-1) ^ S.card * ∏ i ∈ S, sg (h i x) := by
     intro x
+-- github.com/jkivilin/pequalnp-related-findings · caxm-chlltv/CaxmTheorem.lean · wm__gh_jkivilin_00053b74_6
     have h1 := Finset.prod_add (fun i => -sg (h i x)) (fun _ => (1 : ℤ)) (Finset.univ : Finset (Fin n))
     simp only [Finset.prod_const_one, mul_one] at h1
     rw [h1]
@@ -1579,6 +1602,8 @@ def Thm1G : Prop :=
     Function.Injective e → Odd l → ∀ g : (V → Bool) → Bool, DegLE d g →
       (∑ x : V → Bool, sg (g x) * ∏ j : K, sg (maj fun a => x (e (j, a)))) ^ 2 * (l : ℤ) ^ (Fintype.card K)
         ≤ (4 * (d : ℤ)) ^ (2 * Fintype.card K) * 4 ^ (Fintype.card V)
+
+private theorem wm__gh_jkivilin_00053b74_6 : True := trivial
 
 theorem sg_xor (a b : Bool) : sg (xor a b) = sg a * sg b := by cases a <;> cases b <;> simp [sg]
 
@@ -1748,6 +1773,7 @@ theorem thm1G_holds : SP264.Thm1G := by
   intro V K _ _ _ l d e he hl g hdeg
   exact SP264T.thm1G_proved V K l d e he hl g hdeg
 
+-- github.com/jkivilin/pequalnp-related-findings · caxm-chlltv/CaxmTheorem.lean · wm__gh_jkivilin_00053b74_7
 /-- The C_AXM theorem, unconditional. `n ≥ 1`; inputs are `n` groups of `2n` blocks of `256n² + 1` bits; the
 circuit accepts when in every group the XOR of the block majorities is 1. Every finite family of Boolean
 functions of F₂-degree ≤ `2n` whose union of supports contains the accepting set has union density above
@@ -1763,3 +1789,5 @@ theorem X (n : ℕ) (hn : 1 ≤ n) (ι : Type) [Fintype ι] [DecidableEq ι]
 
 #print axioms thm1G_holds
 #print axioms X
+
+-- End of caxm-chlltv/CaxmTheorem.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_00053b74

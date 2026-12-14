@@ -1,6 +1,13 @@
 import Mathlib
 import PEqualNP.Defs.CircuitLowerBounds
 
+/-
+  affine-disperser-3n/FGHKConditional.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_e4363736.
+-/
+
 set_option autoImplicit false
 
 namespace SP91
@@ -248,6 +255,9 @@ theorem sub_val {n : ℕ} {C : Ckt n} (hW : WF C) {s t : Src n} (b : Bool) (ht :
     simp only [Gate.sub]
     rw [← ha, ← hb]
     by_cases h1 : (C.gate k).a = s <;> by_cases h2 : (C.gate k).b = s <;> simp [h1, h2]
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_1
+
+private theorem wm__gh_jkivilin_e4363736_1 : True := trivial
 
 theorem sub_outv {n : ℕ} {C : Ckt n} (hW : WF C) {s t : Src n} (b : Bool) (ht : TOk C s t)
     (x : Pt n) (hv : sv x (val C x) s = xor (sv x (val C x) t) b) :
@@ -498,7 +508,10 @@ theorem mem_ports_byp {C : Ckt n} {g : ℕ} {t s : Src n} {b : Bool}
 
 /-- A reduction that is valid at every point: same function, measure not larger, fewer gates. -/
 def Red2 (C C' : Ckt n) : Prop :=
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_2
   WF C' ∧ (∀ x, C'.outv x = C.outv x) ∧ C'.mu ≤ C.mu ∧ C'.sz < C.sz
+
+private theorem wm__gh_jkivilin_e4363736_2 : True := trivial
 
 theorem byp_sz {C : Ckt n} {g : ℕ} (hg : g ∈ C.G) (t : Src n) (b : Bool) :
     (C.byp g t b).sz + 1 = C.sz := by
@@ -748,6 +761,7 @@ theorem ctrl2 {C : Ckt n} (hW : WF C)
       refine ⟨C', hW', fun x hx => ((ho' x).trans (ho2 x)).trans (ho1 x hx), ?_, ?_⟩
       · unfold Ckt.mu; omega
       · omega
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_3
     · push Not at hex
       have hRg : (C.gate R).reads (.g P) := by
         have := hex Q0 hQ0 hQ0r
@@ -998,6 +1012,7 @@ theorem step (C : Ckt n) (hW : WF C) :
               intro k hk hrk
               by_contra hkP
               exact h2 ⟨k, hk, hkP, hrk⟩
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_4
 
 end SP91
 
@@ -1007,6 +1022,8 @@ variable {n : ℕ}
 
 /-- The solution set of a list of linear constraints `dot m x = c`. -/
 def Sol (K : List (Pt n × Bool)) : Set (Pt n) := {x | ∀ q ∈ K, dot q.1 x = q.2}
+
+private theorem wm__gh_jkivilin_e4363736_4 : True := trivial
 
 theorem mem_Sol_cons {q : Pt n × Bool} {K : List (Pt n × Bool)} {x : Pt n} :
     x ∈ Sol (q :: K) ↔ dot q.1 x = q.2 ∧ x ∈ Sol K := by
@@ -1248,6 +1265,7 @@ theorem dot_single' (i : Fin n) (x : Pt n) : dot (single i) x = x i := dot_singl
 /-- The value of a converted source, given the values of the earlier gates. -/
 theorem slot (x : Pt n) (v wf : ℕ → Bool) (j i : ℕ)
     (hin : ∀ i (h : i < n), wf i = x ⟨i, h⟩) (hv : ∀ k, k < j → v k = wf (n + k)) :
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_5
     rd x v j (srcOf n j i) = if i < n + j then wf i else false := by
   unfold srcOf
   by_cases h1 : i < n
@@ -1261,6 +1279,8 @@ theorem slot (x : Pt n) (v wf : ℕ → Bool) (j i : ℕ)
       rw [hv _ h3]
       congr 1; omega
     · rw [ifn h2, ifn h2]; rfl
+
+private theorem wm__gh_jkivilin_e4363736_5 : True := trivial
 
 theorem gateOf_eval (g : HGate) (hg : g.inputs.length ≤ 2) (x : Pt n) (v wf : ℕ → Bool) (j : ℕ)
     (hin : ∀ i (h : i < n), wf i = x ⟨i, h⟩) (hv : ∀ k, k < j → v k = wf (n + k)) :
@@ -1498,6 +1518,7 @@ theorem port_bound1 {d : ℕ} {f : Pt n → Bool} (hf : Disp n d f) :
       have : dot m y = dot m x0 := hy1
       rw [this]
     · have := ih C' K (by omega) hW' hKd ⟨x0, hx0⟩ (fun x hx => (ho' x).trans (hC x hx))
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_6
       omega
     · by_cases hx : ∃ x ∈ Sol K, dot m x = e
       · obtain ⟨x1, hx1, hx1e⟩ := hx
@@ -1568,6 +1589,8 @@ set_option linter.unusedSectionVars false
 namespace SP92
 
 variable {E : Type*} [AddCommGroup E] {K : Type*} [CommRing K] [CharP K 2]
+
+private theorem wm__gh_jkivilin_e4363736_6 : True := trivial
 
 theorem add_self (a : K) : a + a = 0 := CharTwo.add_self_eq_zero a
 
@@ -1748,12 +1771,15 @@ theorem Ord_comp_hom (φ : K →+* K) (h : E → K) (n : ℕ) (H : Ord h n) :
   rw [H l hl]
   simp
 
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_7
 /-- A difference of a product passes to the first factor when the second is invariant. -/
 theorem D_mul_inv (δ : E) (f g : E → K) (hg : ∀ x, g (x + δ) = g x) :
     D δ (f * g) = D δ f * g := by
   funext x
   simp only [D, Pi.mul_apply, hg]
   ring
+
+private theorem wm__gh_jkivilin_e4363736_7 : True := trivial
 
 theorem Dl_mul_inv (l : List E) (f g : E → K) (hg : ∀ δ ∈ l, ∀ x, g (x + δ) = g x) :
     Dl l (f * g) = Dl l f * g := by
@@ -1998,6 +2024,7 @@ theorem top_ne_zero (us : List K) (hI : Indep us) :
         have : 0 < 2 ^ w := Nat.pos_of_ne_zero (by positivity)
         omega)]
     rw [e, Dl_sum]
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_8
     simp only
     apply Finset.sum_congr rfl
     intro i _
@@ -2035,6 +2062,8 @@ variable {K : Type*} [Field K] [CharP K 2] [Algebra (ZMod 2) K] [FiniteDimension
 
 /-- The block function of weight `w`. -/
 def pw (w : ℕ) : K → K := fun x => x ^ (2 ^ w - 1)
+
+private theorem wm__gh_jkivilin_e4363736_8 : True := trivial
 
 theorem Ord_pw (w : ℕ) : Ord (pw (K := K) w) (w + 1) := by
   have hpos : 0 < 2 ^ w := by positivity
@@ -2248,6 +2277,7 @@ theorem pure_term (dirs : Fin r → List (Fin r → K)) : ∀ (Ls : List (Fin r)
         induction M with
         | nil => intro _; rfl
         | cons a M ihM =>
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_9
           intro hM
           rw [List.map_cons, List.prod_cons, Pi.mul_apply, Pi.mul_apply,
             ihM fun j hj => hM j (List.mem_cons_of_mem _ hj)]
@@ -2319,6 +2349,8 @@ def Low (K : Type*) [Field K] [Algebra (ZMod 2) K] (r m : ℕ) : Submodule (ZMod
 /-- The block-`l` projection of the vectors of `W` supported on the blocks up to `l`. -/
 def Vb (W : Submodule (ZMod 2) (Fin r → K)) (l : Fin r) : Submodule (ZMod 2) K :=
   (W ⊓ Low K r (l.val + 1)).map (LinearMap.proj l)
+
+private theorem wm__gh_jkivilin_e4363736_9 : True := trivial
 
 theorem filter_lt_succ (m : ℕ) (hm : m < r) :
     (Finset.univ.filter fun l : Fin r => l.val < m + 1)
@@ -2498,6 +2530,7 @@ theorem weight_lemma (I J : Finset ℕ) (hcard : I.card = J.card) (hne : I ≠ J
       have h2 := wtB_eq J c
       have hs : ∑ y ∈ Finset.range c, cntB I y ≤ ∑ y ∈ Finset.range c, cntB J y :=
         Finset.sum_le_sum fun y hy => ih y (Finset.mem_range.mp hy)
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_10
       have hc0 : 0 < c := by
         rcases Nat.eq_zero_or_pos c with h | h
         · subst h; simp [cntB] at hlt
@@ -2576,6 +2609,8 @@ noncomputable def mulEquiv (e : K) (he : e ≠ 0) : K ≃ₗ[F] K :=
 /-- `e • A`: the image of `A` under multiplication by `e`. -/
 noncomputable def sc (e : K) (he : e ≠ 0) (A : Submodule F K) : Submodule F K :=
   A.map (mulEquiv (F := F) e he).toLinearMap
+
+private theorem wm__gh_jkivilin_e4363736_10 : True := trivial
 
 theorem mem_sc {e : K} {he : e ≠ 0} {A : Submodule F K} {x : K} :
     x ∈ sc e he A ↔ e⁻¹ * x ∈ A := by
@@ -2748,6 +2783,7 @@ def Fd (K : Type*) [Field K] [CharP K 2] [Algebra (ZMod 2) K] [FiniteDimensional
   ∑ J ∈ Finset.powersetCard t (Finset.univ : Finset (Fin r)), ∏ j ∈ J, Hb (K := K) j
 
 /-- Products of subspaces of dimension at least `g + 1` grow by `g` each, in prime degree. -/
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_11
 theorem lcd_list (hp : (finrank (ZMod 2) K).Prime) (g : ℕ) :
     ∀ Ys : List (Submodule (ZMod 2) K), (∀ Y ∈ Ys, g + 1 ≤ finrank (ZMod 2) Y) →
       min (finrank (ZMod 2) K) (Ys.length * g + 1) ≤ finrank (ZMod 2) (Ys.prod : Submodule (ZMod 2) K) := by
@@ -2832,6 +2868,8 @@ namespace SP92
 open Module
 
 variable {K : Type*} [Field K] [CharP K 2] [Algebra (ZMod 2) K] [FiniteDimensional (ZMod 2) K] {r : ℕ}
+
+private theorem wm__gh_jkivilin_e4363736_11 : True := trivial
 
 theorem wtB_image (S : Finset (Fin r)) (c : ℕ) :
     wtB (S.image Fin.val) c = ((∑ j ∈ S.filter (fun j => j.val < c), (j.val + 1) : ℕ) : ℤ) := by
@@ -2998,6 +3036,7 @@ theorem field_disperser (hp : (finrank (ZMod 2) K).Prime) (t g : ℕ) (ht : 1 �
 
 end SP92
 
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_12
 
 
 /-!
@@ -3021,6 +3060,8 @@ def idx {n r k : ℕ} (h : r * k ≤ n) (l : Fin r) (j : Fin k) : Fin n :=
 noncomputable def Lam {n r k : ℕ} (h : r * k ≤ n) (B : K ≃ₗ[ZMod 2] (Fin k → ZMod 2)) :
     (Fin n → ZMod 2) →ₗ[ZMod 2] (Fin r → K) :=
   LinearMap.pi fun l => B.symm.toLinearMap ∘ₗ LinearMap.pi fun j => LinearMap.proj (idx h l j)
+
+private theorem wm__gh_jkivilin_e4363736_12 : True := trivial
 
 theorem Lam_apply {n r k : ℕ} (h : r * k ≤ n) (B : K ≃ₗ[ZMod 2] (Fin k → ZMod 2))
     (x : Fin n → ZMod 2) (l : Fin r) : Lam h B x l = B.symm (fun j => x (idx h l j)) := rfl
@@ -3248,6 +3289,7 @@ noncomputable def phigf (k : ℕ) (hk : 0 < finrank (ZMod 2) (GaloisField 2 k)) 
 theorem phigf_ne (k : ℕ) (hk : 0 < finrank (ZMod 2) (GaloisField 2 k)) : phigf k hk ≠ 0 := by
   intro h
   have := congrArg (fun f => f ((Bgf k).symm (fun _ => 1))) h
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_13
   simp [phigf] at this
 
 /-- **The family.** -/
@@ -3308,6 +3350,8 @@ open Module Polynomial
 /-- The monic polynomial of degree `k` over `F₂` whose lower coefficients are the bits of `m`. -/
 noncomputable def polyOf (k m : ℕ) : (ZMod 2)[X] :=
   X ^ k + ∑ i ∈ Finset.range k, C (if m.testBit i then (1 : ZMod 2) else 0) * X ^ i
+
+private theorem wm__gh_jkivilin_e4363736_13 : True := trivial
 
 theorem polyOf_lower_degree (k m : ℕ) :
     (∑ i ∈ Finset.range k, C (if m.testBit i then (1 : ZMod 2) else 0) * X ^ i).degree < (k : WithBot ℕ) := by
@@ -3498,6 +3542,7 @@ theorem bwires_in (C : BCircuit) (xs : List Bool) (i : ℕ) (h : i < xs.length) 
 
 theorem bwires_gate (C : BCircuit) (xs : List Bool) (j : ℕ) (hj : j < C.gates.length) :
     (C.wires xs).getD (xs.length + j) false =
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_14
       C.gates[j].op
         (if C.gates[j].a < xs.length + j then (C.wires xs).getD C.gates[j].a false else false)
         (if C.gates[j].b < xs.length + j then (C.wires xs).getD C.gates[j].b false else false) := by
@@ -3520,6 +3565,8 @@ theorem bwires_gate (C : BCircuit) (xs : List Bool) (j : ℕ) (hj : j < C.gates.
   rw [ht, es, ← hlen, getD_app_len]
 
 variable {n : ℕ}
+
+private theorem wm__gh_jkivilin_e4363736_14 : True := trivial
 
 def bgateOf (n j : ℕ) (g : BGate) : Gate n := ⟨g.op, srcOf n j g.a, srcOf n j g.b⟩
 
@@ -3748,7 +3795,10 @@ noncomputable def RDQ.K (R : RDQ n) : List (Pt n × Bool) :=
 theorem RDQ.K_length (R : RDQ n) : R.K.length = 2 * R.Q.card + R.L.card := by
   unfold RDQ.K
   simp only [List.length_append, List.length_map, Finset.length_toList]
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_15
   omega
+
+private theorem wm__gh_jkivilin_e4363736_15 : True := trivial
 
 theorem RDQ.mem_Sol_K (R : RDQ n) (x : Pt n) :
     x ∈ Sol R.K ↔ (∀ j ∈ R.Q, x (R.qa j) = false) ∧ (∀ j ∈ R.Q, dot (R.c2 j).1 x = (R.c2 j).2) ∧
@@ -3998,6 +4048,7 @@ def IsProtected (R : RDQ n) (i : Fin n) : Prop := ∃ j ∈ R.Q, R.qa j = i ∨ 
 /-- The number of influential inputs: those that feed a gate or are protected. -/
 noncomputable def Semi.infl (C : Semi n) (R : RDQ n) : ℕ :=
   (Finset.univ.filter (fun i : Fin n => 1 ≤ C.outdeg (.inp i) ∨ IsProtected R i)).card
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_16
 
 /-- `C` computes `f` on the source `R`: a fair, well-formed semicircuit that reads free variables
 only and agrees with `f` on the points of `R`. -/
@@ -4068,6 +4119,8 @@ def fullSrc (n : ℕ) : RDQ n where
   lm := fun _ _ => false
   lc := fun _ => false
   lm_supp := fun j hj => absurd hj (Finset.notMem_empty j)
+
+private theorem wm__gh_jkivilin_e4363736_16 : True := trivial
 
 theorem fullSrc_dim : (fullSrc n).dim = n := by simp [RDQ.dim, fullSrc]
 
@@ -4248,6 +4301,7 @@ theorem eval_congr (C : Semi n) (hW : C.WF) (hnx : C.nx = 0) (p p' : Pt n)
   unfold Semi.eval
   congr 1
   have ho := hW.out
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_17
   cases hs : C.out with
   | inp i => exact hout i hs
   | xg k =>
@@ -4274,6 +4328,8 @@ variable {n : ℕ}
 
 /-- Ordinary gate `j` reads input `i`. -/
 def Semi.rdI (C : Semi n) (j : ℕ) (i : Fin n) : Prop := (C.ogate j).a = .inp i ∨ (C.ogate j).b = .inp i
+
+private theorem wm__gh_jkivilin_e4363736_17 : True := trivial
 
 noncomputable def Semi.Readers (C : Semi n) (i : Fin n) : Finset ℕ :=
   (Finset.range C.ogates.length).filter (fun j => C.rdI j i)
@@ -4498,6 +4554,9 @@ theorem bk1 (u α β γ : Bool) : xor ((xor u α) && (xor β β)) γ = γ := by
 
 theorem bk2 (w α β γ : Bool) : xor ((xor α α) && (xor w β)) γ = γ := by
   cases w <;> cases α <;> cases β <;> cases γ <;> rfl
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_18
+
+private theorem wm__gh_jkivilin_e4363736_18 : True := trivial
 
 theorem bk3 (u w α β γ : Bool) (h : xor u w = !(xor α β)) : xor ((xor u α) && (xor w β)) γ = γ := by
   revert h
@@ -4748,6 +4807,7 @@ theorem cell {C : Semi n} (hW : C.WF) (x : Fin n) (hx : (C.Tg x).card = 2) :
       · rw [List.mem_singleton.mp e] at hi; exact Or.inr (Or.inr (hsingle _ _ hi))
     · intro c hc
       rcases List.mem_cons.mp hc with e | e
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_19
       · rw [e, dot_single']; simp [hy12]
       · rw [List.mem_singleton.mp e, dot_single']; simp [hy21]
     · have hsub : ({x, y1, y2} : Finset (Fin n)) ⊆ insert x (C.Nb x) := by
@@ -4791,6 +4851,8 @@ open SP91
 open scoped Classical
 
 variable {n : ℕ}
+
+private theorem wm__gh_jkivilin_e4363736_19 : True := trivial
 
 theorem mem_Sol_append {A B : List (Pt n × Bool)} {x : Pt n} : x ∈ Sol (A ++ B) ↔ x ∈ Sol A ∧ x ∈ Sol B := by
   unfold Sol
@@ -4998,6 +5060,9 @@ theorem toSemi_gate (B : BCircuit) (j : ℕ) (hj : j < B.gates.length) :
   rw [ogate_eq _ j (by rw [toSemi_len]; exact hj)]
   simp [toSemi]
 
+-- github.com/jkivilin/pequalnp-related-findings · affine-disperser-3n/FGHKConditional.lean · wm__gh_jkivilin_e4363736_20
+private theorem wm__gh_jkivilin_e4363736_20 : True := trivial
+
 theorem toSemi_WF (B : BCircuit) (hB : BWF n B) : (toSemi n B).WF := by
   refine ⟨fun k hk => absurd hk (Nat.not_lt_zero k), fun j hj => ?_, ?_⟩
   · have hj' : j < B.gates.length := by rw [toSemi_len] at hj; exact hj
@@ -5091,3 +5156,5 @@ end SP92
 #print axioms SP101.lemma3
 #print axioms SP101.fghk_B2_conditional
 #print axioms SP92.FamC_fghk_B2
+
+-- End of affine-disperser-3n/FGHKConditional.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_e4363736

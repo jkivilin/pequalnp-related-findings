@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  ma-advice-route/FixedCFree.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_d228a6e3.
+-/
+
 /-- S2 ("every fixed c is free"): for any family of orientations, some c-bit window pattern
 at positions n … n+c−1 recurs at infinitely many lengths n. -/
 theorem fixed_c_free (c : ℕ) (o : ℕ → ℕ → Bool) :
@@ -12,3 +19,5 @@ theorem fixed_c_free (c : ℕ) (o : ℕ → ℕ → Bool) :
   exact hi rfl
 
 #print axioms fixed_c_free
+
+-- End of ma-advice-route/FixedCFree.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_d228a6e3

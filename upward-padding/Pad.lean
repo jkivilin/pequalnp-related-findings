@@ -4,6 +4,13 @@ import PEqualNP.Library.Machines.ExpPad
 import PEqualNP.Library.Machines.ComposeTime
 import PEqualNP.Outside.L_lib_25639
 
+/-
+  upward-padding/Pad.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_39e4b694.
+-/
+
 /-!
 # Upward padding: if P = NP then NEXP ⊆ EXP
 
@@ -248,6 +255,7 @@ theorem gpad_length (k : ℕ) (x : Word) :
 
 theorem chiPad_gpad (r : Word × Word → Bool) (k : ℕ) (x w : Word) :
     chiPad r k (gpad k x, w) = true ↔ (r (x, w) = true ∧ w.length ≤ 2 ^ (x.length ^ k) + k) := by
+-- github.com/jkivilin/pequalnp-related-findings · upward-padding/Pad.lean · wm__gh_jkivilin_39e4b694_1
   unfold chiPad
   simp only [xz_gpad, Bool.and_eq_true, decide_eq_true_eq]
   refine and_congr_right (fun _ => ?_)
@@ -427,3 +435,5 @@ end SP75
 #print axioms SP75.nexp_sub_exp
 
 #print axioms SP75.nexp_sub_exp
+
+-- End of upward-padding/Pad.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_39e4b694

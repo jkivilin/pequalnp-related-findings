@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  valiant-rigidity/lean/Valiant.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_990073a1.
+-/
+
 /-!
 # Valiant 1977: depth reduction, linear circuits and rigidity
 
@@ -248,6 +255,7 @@ theorem depth_reduction [DecidableEq V] (E : Finset (V × V)) (k r : ℕ) (hr : 
         rw [Finset.card_sdiff_of_subset hJ, Finset.card_range, hJc]
       rwa [hc] at this
 
+-- github.com/jkivilin/pequalnp-related-findings · valiant-rigidity/lean/Valiant.lean · wm__gh_jkivilin_990073a1_1
 /-! ## Linear circuits of fan-in 2 -/
 
 /-- A linear circuit with `n` inputs on the nodes `V`: a node `w` is the input `i` when
@@ -419,6 +427,8 @@ noncomputable def nnz (C : Matrix (Fin m) (Fin n) F) : ℕ := {p : Fin m × Fin 
 def Rigid (A : Matrix (Fin m) (Fin n) F) (ρ t : ℕ) : Prop :=
   ∀ B C : Matrix (Fin m) (Fin n) F, A = B + C → B.rank ≤ ρ → t < nnz C
 
+private theorem wm__gh_jkivilin_990073a1_1 : True := trivial
+
 theorem nnz_le (C : Matrix (Fin m) (Fin n) F) (t : ℕ) (h : ∀ o, {j | C o j ≠ 0}.ncard ≤ t) :
     nnz C ≤ m * t := by
   classical
@@ -498,6 +508,7 @@ theorem valiant_explicit (c : LinCircuit F n V) (out : Fin n → V) (A : Matrix 
     exact Nat.le_of_mul_le_mul_left h1 hd0
   have hrig' : Rigid A (r * (2 * (cc * n)) / k) (n * 2 ^ (2 ^ (k - r))) := by
     refine hrig.mono (le_of_eq ?_) (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by norm_num) hD))
+-- github.com/jkivilin/pequalnp-related-findings · valiant-rigidity/lean/Valiant.lean · wm__gh_jkivilin_990073a1_2
     congr 1
     ring
   exact valiant c out A hA k r (cc * n) (by omega) hrk (hd.mono (by omega)) hrig'
@@ -521,3 +532,5 @@ end SP54
 
 #print axioms SP54.valiant
 #print axioms SP54.valiant_explicit
+
+-- End of valiant-rigidity/lean/Valiant.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_990073a1

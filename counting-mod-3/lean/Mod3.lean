@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  counting-mod-3/lean/Mod3.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_0f76ee98.
+-/
+
 /-!
 The definitions of circuits over all two-input gates that follow are those of the pequalnp.com project
 (github.com/open-goat/pequalnp-proofs, PEqualNP/Defs/BinaryCircuit.lean, Apache 2.0).
@@ -248,6 +255,7 @@ theorem toNet (gs : List BinaryGate) : ∃ l : List (Node n), Net l ∧ l.length
     by_cases hk : k < n
     · refine Or.inr ⟨⟨k, hk⟩, false, ?_⟩
       funext x
+-- github.com/jkivilin/pequalnp-related-findings · counting-mod-3/lean/Mod3.lean · wm__gh_jkivilin_0f76ee98_1
       simp [wf, run, List.getD_eq_getElem?_getD, hk]
     · refine Or.inl ⟨false, ?_⟩
       funext x
@@ -294,6 +302,8 @@ theorem toNet (gs : List BinaryGate) : ∃ l : List (Node n), Net l ∧ l.length
           exact Or.inr ⟨mkNode gs g, by simp, by show gs.length < gs.length + 1; omega, Twin.refl _⟩
         · refine Or.inl (Or.inl ⟨false, funext fun x => ?_⟩)
           rw [e, if_neg h1, if_neg h2]
+
+private theorem wm__gh_jkivilin_0f76ee98_1 : True := trivial
 
 theorem of_size {f : Fn n} {s : ℕ} (h : HasBinarySize n f s) :
     ∃ l : List (Node n), Net l ∧ Computes l f ∧ l.length ≤ s := by
@@ -498,6 +508,7 @@ theorem first_gate (hn : 2 ≤ n) (f : Fn n) (hsep : ∀ i j, i ≠ j → Sep f 
       rw [e]; exact hGu.post (fun t => G.op t b)
     · exact h
   obtain ⟨i, b, hb⟩ := hu
+-- github.com/jkivilin/pequalnp-related-findings · counting-mod-3/lean/Mod3.lean · wm__gh_jkivilin_0f76ee98_2
   obtain ⟨j, b', hb'⟩ := hw
   have hij : i ≠ j := by
     rintro rfl
@@ -627,6 +638,8 @@ theorem base : ∀ n, 2 ≤ n → ∀ v : ℕ → Bool, Cls n v → ∀ l : List
       intro l hl hf
       exact hstep _ l rfl hl hf
 
+private theorem wm__gh_jkivilin_0f76ee98_2 : True := trivial
+
 theorem cnt_eq_card (x : Fin n → Bool) : cnt x = (Finset.univ.filter (fun i => x i = true)).card := by
   rw [Finset.card_filter]
   apply Finset.sum_congr rfl
@@ -748,9 +761,12 @@ theorem pullc_fn {m : ℕ} (σ : (Fin m → Bool) → (Fin n → Bool)) (nd : No
 
 theorem pullc_const {m : ℕ} (σ : (Fin m → Bool) → (Fin n → Bool)) (nd : Node n)
     (h : ∃ c, (fun y => nd.fn (σ y)) = fun _ => c) : Triv (nd.pullc σ).u ∧ Triv (nd.pullc σ).w := by
+-- github.com/jkivilin/pequalnp-related-findings · counting-mod-3/lean/Mod3.lean · wm__gh_jkivilin_0f76ee98_3
   unfold Node.pullc
   rw [dif_pos h]
   exact ⟨Or.inl ⟨false, rfl⟩, Or.inl ⟨false, rfl⟩⟩
+
+private theorem wm__gh_jkivilin_0f76ee98_3 : True := trivial
 
 theorem pullc_pull {m : ℕ} (σ : (Fin m → Bool) → (Fin n → Bool)) (nd : Node n)
     (h : ¬ ∃ c, (fun y => nd.fn (σ y)) = fun _ => c) : nd.pullc σ = nd.pull σ := by
@@ -997,6 +1013,9 @@ theorem tau_i (i : Fin (n + 2)) (j' : Fin (n + 1)) (b : Bool) (y : Fin n → Boo
 theorem tau_j (i : Fin (n + 2)) (j' : Fin (n + 1)) (b : Bool) (y : Fin n → Bool) :
     tau i j' b y (i.succAbove j') = !b := by
   unfold tau; rw [ins_succAbove, ins_same]
+
+-- github.com/jkivilin/pequalnp-related-findings · counting-mod-3/lean/Mod3.lean · wm__gh_jkivilin_0f76ee98_4
+private theorem wm__gh_jkivilin_0f76ee98_4 : True := trivial
 
 theorem tau_other (i : Fin (n + 2)) (j' : Fin (n + 1)) (b b' : Bool) (y : Fin n → Bool) {q : Fin (n + 2)}
     (hqi : q ≠ i) (hqj : q ≠ i.succAbove j') : tau i j' b y q = tau i j' b' y q := by
@@ -1248,6 +1267,7 @@ theorem ext5 (v : ℕ → Bool) (hnc : ¬ ∃ d, (fun y : Fin n → Bool => v (c
     {l : List (Node (n + 2))} (hmin : Min l (fun x => v (cnt x)))
     (hnt : ¬ Triv (fun x : Fin (n + 2) → Bool => v (cnt x))) {A C : Node (n + 2)} (hA : A ∈ l)
     (hC : C ∈ l) (hAC : A.rk < C.rk) {σ : (Fin n → Bool) → (Fin (n + 2) → Bool)} (pk : Pack σ l A C)
+-- github.com/jkivilin/pequalnp-related-findings · counting-mod-3/lean/Mod3.lean · wm__gh_jkivilin_0f76ee98_5
     {x y : Node (n + 2)} (hx : x ∈ l) (hy : y ∈ l) (hxy : x ≠ y) (hxC : C.rk < x.rk) (hyA : y ≠ A)
     (hyC : y ≠ C) (hxc : ∃ d, (fun t => x.fn (σ t)) = fun _ => d)
     (hye : Avail (l.map (Node.pullc σ)) y.rk (y.pullc σ).fn)
@@ -1445,6 +1465,8 @@ theorem lit_unique {i j : Fin n} {s : Fn n} (h1 : Lit i s) (h2 : Lit j s) : i = 
   revert e0 e1
   cases b <;> cases b' <;> simp
 
+private theorem wm__gh_jkivilin_0f76ee98_5 : True := trivial
+
 theorem Min.nondeg {l : List (Node n)} {f : Fn n} (h : Min l f) {nd : Node n} (hnd : nd ∈ l) :
     ¬ (∀ a b, nd.op a b = nd.op false b) ∧ ¬ (∀ a b, nd.op a b = nd.op a false) := by
   constructor
@@ -1498,6 +1520,7 @@ theorem xor_user {l : List (Node n)} {f : Fn n} (h : Min l f) {H C : Node n} (hH
       generalize C.fn x = t; generalize H.w x = s
       cases t <;> cases s <;> cases b <;> cases γ <;> rfl
     · refine ⟨H.u, xor b γ, Or.inr ⟨⟨b, hb⟩, rfl⟩, fun x => ?_⟩
+-- github.com/jkivilin/pequalnp-related-findings · counting-mod-3/lean/Mod3.lean · wm__gh_jkivilin_0f76ee98_6
       show H.op (H.u x) (H.w x) = _
       rw [hγ, hb]; beta_reduce
       generalize C.fn x = t; generalize H.u x = s
@@ -1506,6 +1529,8 @@ theorem xor_user {l : List (Node n)} {f : Fn n} (h : Min l f) {H C : Node n} (hH
     rcases hu with hb | hb
     · exact hk (Or.inl ⟨hb, hL⟩)
     · exact hk (Or.inr ⟨hb, hR'⟩)
+
+private theorem wm__gh_jkivilin_0f76ee98_6 : True := trivial
 
 def dbl (nd : Node n) : Node n := ⟨nd.op, nd.u, nd.w, 2 * nd.rk⟩
 
@@ -1748,6 +1773,7 @@ theorem chain_step {l : List (Node n)} {f : Fn n} (hmin : Min l f) (hnt : ¬ Tri
           · rfl
           · obtain ⟨h1, h2⟩ := hlit p ⟨c, rfl⟩
             show xor (upd z i j false false p) c = xor (upd z i j true true p) c
+-- github.com/jkivilin/pequalnp-related-findings · counting-mod-3/lean/Mod3.lean · wm__gh_jkivilin_0f76ee98_7
             rw [upd_o z h1 h2 false false true true]
           · have haC : a ≠ C := fun h => hnt' ⟨c, by rw [h]⟩
             show xor (a.fn _) c = xor (a.fn _) c
@@ -1920,6 +1946,8 @@ theorem and_form (op : Bool → Bool → Bool) (h1 : ¬ ∀ a b, op a b = op fal
   revert p q r s
   decide
 
+private theorem wm__gh_jkivilin_0f76ee98_7 : True := trivial
+
 theorem not_out (v : ℕ → Bool) (hnc : ¬ ∃ d, (fun y : Fin n → Bool => v (cnt y + 1)) = fun _ => d)
     {l : List (Node (n + 2))} (hmin : Min l (fun x => v (cnt x))) {i j : Fin (n + 2)}
     {A C : Node (n + 2)} {E : Fn (n + 2)} {cA cC : Bool} (cfg : Cfg l i j A C E cA cC) :
@@ -1998,6 +2026,7 @@ theorem case3 {l : List (Node n)} {f : Fn n} (hmin : Min l f) (hnt : ¬ Triv f) 
     have inv : ∀ r, ∀ nd ∈ l, nd.rk = r → nd ≠ A → nd ≠ C →
         nd.fn x = nd.fn (Function.update x j (!(x j))) := by
       intro r
+-- github.com/jkivilin/pequalnp-related-findings · counting-mod-3/lean/Mod3.lean · wm__gh_jkivilin_0f76ee98_8
       induction r using Nat.strong_induction_on with
       | _ r ih =>
         intro nd hnd hr hnA hnC
@@ -2191,6 +2220,8 @@ def NoA (l : List (Node n)) : Prop :=
   ¬ ∃ p N N', N ∈ l ∧ N' ∈ l ∧ N ≠ N' ∧ Reads N p ∧ Reads N' p ∧
     ((∃ N'' ∈ l, N'' ≠ N ∧ N'' ≠ N' ∧ Reads N'' p) ∨ KillAt N p)
 
+private theorem wm__gh_jkivilin_0f76ee98_8 : True := trivial
+
 theorem NoA.three {l : List (Node n)} (h : NoA l) {p : Fin n} {N N' N'' : Node n} (hN : N ∈ l)
     (hN' : N' ∈ l) (hN'' : N'' ∈ l) (h1 : N ≠ N') (h2 : N'' ≠ N) (h3 : N'' ≠ N') (hR : Reads N p)
     (hR' : Reads N' p) (hR'' : Reads N'' p) : False :=
@@ -2248,6 +2279,7 @@ theorem mk_cfg {l : List (Node n)} {f : Fn n} (hmin : Min l f) (hno : NoA l) {i 
   obtain ⟨E, cC, hCsrc, hCfn⟩ := xor_reader hmin st.hC st.hCj
     (hno.kill st.hC st.hA st.hCA st.hCj hRAj)
   refine ⟨E, cA, cC, ⟨st.hij, st.hA, st.hC, Ne.symm st.hCA, st.hAmin, st.hAsrc, hAfn, hCsrc, hCfn,
+-- github.com/jkivilin/pequalnp-related-findings · counting-mod-3/lean/Mod3.lean · wm__gh_jkivilin_0f76ee98_9
     st.hRj, ?_⟩, ?_⟩
   · intro nd hnd hR
     rcases st.hRi nd hnd hR with h | h
@@ -2265,6 +2297,8 @@ theorem mk_cfg {l : List (Node n)} {f : Fn n} (hmin : Min l f) (hno : NoA l) {i 
       rw [List.mem_singleton] at h h'
       rw [h, h']
     | _ :: _ :: _, _, _, hlen => simp at hlen
+
+private theorem wm__gh_jkivilin_0f76ee98_9 : True := trivial
 
 theorem mk_state {l : List (Node n)} {f : Fn n} (hmin : Min l f) (hno : NoA l) {i j : Fin n}
     {A C : Node n} (hij : i ≠ j) (hA : A ∈ l) (hAmin : ∀ nd ∈ l, A.rk ≤ nd.rk)
@@ -2498,6 +2532,7 @@ theorem outer_all (v : ℕ → Bool) (n : ℕ) (hyp : Hyp v n) (L : ℕ) :
     have outer : ∀ l' : List (Node (n + 2)), Min l' (fun x => v (cnt x)) → l'.length = L →
         ve l' < V → Concl v n L := fun l' h1 h2 h3 => ihV (ve l') h3 l' h1 h2 rfl
     by_cases hno : NoA l
+-- github.com/jkivilin/pequalnp-related-findings · counting-mod-3/lean/Mod3.lean · wm__gh_jkivilin_0f76ee98_10
     swap
     · rw [← hL]; exact of_caseA hyp hmin hno
     obtain ⟨A, hA, hAmin, i, j, hij, hLi, hLj, nd2, hnd2, hnd2A, hnd2R⟩ :=
@@ -2520,6 +2555,8 @@ theorem outer_all (v : ℕ → Bool) (n : ℕ) (hyp : Hyp v n) (L : ℕ) :
       exact inner v n hyp L V outer _ l j i A C Bs hmin hL hV st rfl
     · obtain ⟨Bs, st⟩ := mk_state hmin hno hij hA hAmin (Or.inl ⟨hLi, hLj⟩) hCl hCp'.1 hCj hCmin'
       exact inner v n hyp L V outer _ l i j A C Bs hmin hL hV st rfl
+
+private theorem wm__gh_jkivilin_0f76ee98_10 : True := trivial
 
 theorem step (v : ℕ → Bool) (n : ℕ) (hyp : Hyp v n) (l : List (Node (n + 2))) (hl : Net l)
     (hf : Computes l (fun x => v (cnt x))) : Concl v n l.length := by
@@ -2664,3 +2701,5 @@ theorem mod3_floor' (n r s : ℕ) (hr : r < 3)
 end Mod3Floor
 
 #print axioms Mod3Floor.mod3_floor'
+
+-- End of counting-mod-3/lean/Mod3.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_0f76ee98

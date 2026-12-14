@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  prefix-circuits/lean/Prefix.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_d02e3503.
+-/
+
 /-!
 # Prefix circuits of linear size and logarithmic depth
 
@@ -248,6 +255,7 @@ theorem outP_spec (f : α → α → α) (d : α) (w : List α) (ins ps : List �
     (∀ y ∈ (outP w.length ins ps G).2, y < w.length + (outP w.length ins ps G).1.length) ∧
     (outP w.length ins ps G).2.map (val f d w (outP w.length ins ps G).1)
       = outVf f (ins.map (val f d w G)) (ps.map (val f d w G)) := by
+-- github.com/jkivilin/pequalnp-related-findings · prefix-circuits/lean/Prefix.lean · wm__gh_jkivilin_d02e3503_1
   rcases ins with _ | ⟨a0, _ | ⟨a1, rest⟩⟩
   · refine ⟨⟨[], Or.inr ⟨by simp [outP], rfl⟩⟩, by simp [outP], by simp [outP, outVf]⟩
   · refine ⟨⟨[], Or.inr ⟨by simp [outP], rfl⟩⟩, ?_, by simp [outP, outVf]⟩
@@ -283,6 +291,8 @@ theorem outP_spec (f : α → α → α) (d : α) (w : List α) (ins ps : List �
         · congr 1
           rw [hE]
           exact val_stable f d w G E p0 (hps p0 (by simp))
+
+private theorem wm__gh_jkivilin_d02e3503_1 : True := trivial
 
 theorem pfx_spec (f : α → α → α) (d : α) (w : List α) : ∀ (k : ℕ) (ins : List ℕ)
     (G : List (ℕ × ℕ)), (∀ a ∈ ins, a < w.length + G.length) →
@@ -498,6 +508,7 @@ theorem prefix_program (n : ℕ) : ∃ (G : List (ℕ × ℕ)) (outs : List ℕ)
     (∀ o ∈ outs, (grun fD 0 G (List.replicate n 0)).getD o 0 ≤ 2 * Nat.log 2 n) ∧
     ∀ (S : Type u) [Semigroup S] (d : S) (x : List S), x.length = n →
       outs.map (fun o => (grun (fun a b => a * b) d G x).getD o d) = px x := by
+-- github.com/jkivilin/pequalnp-related-findings · prefix-circuits/lean/Prefix.lean · wm__gh_jkivilin_d02e3503_2
   refine ⟨(pfx n n (List.range n) []).1, (pfx n n (List.range n) []).2, ?_⟩
   have hr : ∀ a ∈ List.range n, a < n + ([] : List (ℕ × ℕ)).length := by
     intro a ha
@@ -554,6 +565,8 @@ structure Carry where
 /-- A lower block followed by a higher block. -/
 instance : Mul Carry := ⟨fun lo hi => ⟨hi.g || (hi.p && lo.g), lo.p && hi.p⟩⟩
 
+private theorem wm__gh_jkivilin_d02e3503_2 : True := trivial
+
 instance : Semigroup Carry where
   mul_assoc := by
     rintro ⟨a, b⟩ ⟨c, d⟩ ⟨e, f⟩
@@ -589,3 +602,5 @@ end SP60
 
 #print axioms SP60.prefix_program
 #print axioms SP60.carry_prefix
+
+-- End of prefix-circuits/lean/Prefix.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_d02e3503

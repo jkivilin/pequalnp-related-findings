@@ -1,5 +1,12 @@
 import Init
 
+/-
+  chlr-lemma42/Gap3.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_8a810fa9.
+-/
+
 set_option autoImplicit false
 
 namespace NexpPostorder
@@ -248,6 +255,7 @@ def LeastSpec (lt : α → α → Prop) (g : α → α × α) (inv : α × α �
 def Tri (lt : α → α → Prop) : Prop := ∀ a b, lt a b ∨ a = b ∨ lt b a
 
 theorem LeastSpec.inverseSpec {lt : α → α → Prop} {g : α → α × α} {inv : α × α → Option α}
+-- github.com/jkivilin/pequalnp-related-findings · chlr-lemma42/Gap3.lean · wm__gh_jkivilin_8a810fa9_1
     (h : LeastSpec lt g inv) : InverseSpec g inv := by
   intro pair
   have := h pair
@@ -319,6 +327,8 @@ open NexpPostorder NexpFrontier
 
 universe u
 variable {α : Type u}
+
+private theorem wm__gh_jkivilin_8a810fa9_1 : True := trivial
 
 theorem before_nil (q : Path) : ¬ before [] q := by
   cases q <;> simp [before]
@@ -498,6 +508,7 @@ namespace NexpHistory
 
 open NexpPostorder NexpFrontier
 
+-- github.com/jkivilin/pequalnp-related-findings · chlr-lemma42/Gap3.lean · wm__gh_jkivilin_8a810fa9_2
 universe u
 variable {α : Type u}
 
@@ -748,6 +759,7 @@ theorem desc_of_accepts {lt : α → α → Prop} {g : α → α × α} {inv : �
             · intro q x hq hb
               have := hc.leaves (true :: q) x (by rw [sub_fork_cons]; simpa using hq)
                 ((before_tt _ _).mpr hb)
+-- github.com/jkivilin/pequalnp-related-findings · chlr-lemma42/Gap3.lean · wm__gh_jkivilin_8a810fa9_3
               simpa [evalD] using this
             · intro q l' r' hq hb
               obtain ⟨w, x, y, h1, h2, h3, h4, h5⟩ := hc.inner (true :: q) l' r'
@@ -868,6 +880,8 @@ open NexpPostorder NexpFrontier
 
 universe u
 variable {α : Type u}
+
+private theorem wm__gh_jkivilin_8a810fa9_3 : True := trivial
 
 theorem before_append (q' : Path) : ∀ (q stop : Path), before q stop → before (q ++ q') stop := by
   intro q
@@ -998,6 +1012,7 @@ theorem evalD_coherent (g : α → α × α) (height : Nat) : ∀ (stop : Path) 
       | cons v vals' =>
         cases p with
         | nil => simp [evalD] at h
+-- github.com/jkivilin/pequalnp-related-findings · chlr-lemma42/Gap3.lean · wm__gh_jkivilin_8a810fa9_4
         | cons d p' =>
           cases d with
           | false =>
@@ -1079,6 +1094,8 @@ structure Full (g : α → α × α) (lt : α → α → Prop) (s : Leaves α) (
 /-- A history in which an assigned vertex determines both children. -/
 def Coh (g : α → α × α) (k : Path → Option α) : Prop :=
   ∀ p b a, k p = some a → k (p ++ [b]) = some (if b then (g a).2 else (g a).1)
+
+private theorem wm__gh_jkivilin_8a810fa9_4 : True := trivial
 
 theorem Full.left {g : α → α × α} {lt : α → α → Prop} {l r : Leaves α} {h : Path → Option α}
     (hf : Full g lt (.fork l r) h) : Full g lt l (fun q => h (false :: q)) :=
@@ -1248,6 +1265,7 @@ theorem before_total : ∀ p q : Path, p ≠ q → before p q ∨ before q p := 
   | cons a p ih =>
     intro q h
     cases q with
+-- github.com/jkivilin/pequalnp-related-findings · chlr-lemma42/Gap3.lean · wm__gh_jkivilin_8a810fa9_5
     | nil => exact Or.inl (before_cons_nil _ _)
     | cons b q =>
       by_cases hab : a = b
@@ -1257,6 +1275,8 @@ theorem before_total : ∀ p q : Path, p ≠ q → before p q ∨ before q p := 
         · exact Or.inl (by simpa [before] using h1)
         · exact Or.inr (by simpa [before] using h1)
       · cases a <;> cases b <;> simp_all [before]
+
+private theorem wm__gh_jkivilin_8a810fa9_5 : True := trivial
 
 theorem before_child (c : Bool) : ∀ u : Path, before (u ++ [c]) u := by
   intro u
@@ -1498,6 +1518,7 @@ theorem pick_right [DecidableEq α] {g : α → α × α} {lt : α → α → Pr
     by_cases hs : s1 = s2
     · subst hs
       rw [start, ifp rfl]
+-- github.com/jkivilin/pequalnp-related-findings · chlr-lemma42/Gap3.lean · wm__gh_jkivilin_8a810fa9_6
       generalize hf : List.find? _ _ = o
       cases o with
       | none =>
@@ -1603,6 +1624,8 @@ namespace NexpSelector.Gap
 
 open NexpPostorder NexpFrontier NexpHistory
 
+private theorem wm__gh_jkivilin_8a810fa9_6 : True := trivial
+
 def g0 : Bool → Bool × Bool := fun _ => (false, false)
 
 def lt0 (a b : Bool) : Prop := a = false ∧ b = true
@@ -1685,3 +1708,5 @@ theorem gap3 :
 end Rev3
 #print axioms Rev3.gap3
 #print axioms Rev3.desc3
+
+-- End of chlr-lemma42/Gap3.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_8a810fa9

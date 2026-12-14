@@ -1,5 +1,12 @@
 import Init
 
+/-
+  chlr-lemma39/CHLR39.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_dbc968f3.
+-/
+
 set_option autoImplicit false
 
 namespace NexpPostorder
@@ -248,6 +255,7 @@ def LeastSpec (lt : α → α → Prop) (g : α → α × α) (inv : α × α �
 def Tri (lt : α → α → Prop) : Prop := ∀ a b, lt a b ∨ a = b ∨ lt b a
 
 theorem LeastSpec.inverseSpec {lt : α → α → Prop} {g : α → α × α} {inv : α × α → Option α}
+-- github.com/jkivilin/pequalnp-related-findings · chlr-lemma39/CHLR39.lean · wm__gh_jkivilin_dbc968f3_1
     (h : LeastSpec lt g inv) : InverseSpec g inv := by
   intro pair
   have := h pair
@@ -319,6 +327,8 @@ open NexpPostorder NexpFrontier
 
 universe u
 variable {α : Type u}
+
+private theorem wm__gh_jkivilin_dbc968f3_1 : True := trivial
 
 theorem before_nil (q : Path) : ¬ before [] q := by
   cases q <;> simp [before]
@@ -498,6 +508,7 @@ namespace NexpHistory
 
 open NexpPostorder NexpFrontier
 
+-- github.com/jkivilin/pequalnp-related-findings · chlr-lemma39/CHLR39.lean · wm__gh_jkivilin_dbc968f3_2
 universe u
 variable {α : Type u}
 
@@ -748,6 +759,7 @@ theorem desc_of_accepts {lt : α → α → Prop} {g : α → α × α} {inv : �
             · intro q x hq hb
               have := hc.leaves (true :: q) x (by rw [sub_fork_cons]; simpa using hq)
                 ((before_tt _ _).mpr hb)
+-- github.com/jkivilin/pequalnp-related-findings · chlr-lemma39/CHLR39.lean · wm__gh_jkivilin_dbc968f3_3
               simpa [evalD] using this
             · intro q l' r' hq hb
               obtain ⟨w, x, y, h1, h2, h3, h4, h5⟩ := hc.inner (true :: q) l' r'
@@ -868,6 +880,8 @@ open NexpPostorder NexpFrontier
 
 universe u
 variable {α : Type u}
+
+private theorem wm__gh_jkivilin_dbc968f3_3 : True := trivial
 
 theorem before_append (q' : Path) : ∀ (q stop : Path), before q stop → before (q ++ q') stop := by
   intro q
@@ -998,6 +1012,7 @@ theorem evalD_coherent (g : α → α × α) (height : Nat) : ∀ (stop : Path) 
       | cons v vals' =>
         cases p with
         | nil => simp [evalD] at h
+-- github.com/jkivilin/pequalnp-related-findings · chlr-lemma39/CHLR39.lean · wm__gh_jkivilin_dbc968f3_4
         | cons d p' =>
           cases d with
           | false =>
@@ -1030,3 +1045,5 @@ end NexpHistory
 #print axioms NexpHistory.evalD_roots
 #print axioms NexpHistory.evalD_coherent
 #print axioms NexpHistory.accepts_run
+
+-- End of chlr-lemma39/CHLR39.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_dbc968f3

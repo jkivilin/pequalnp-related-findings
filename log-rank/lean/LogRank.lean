@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  log-rank/lean/LogRank.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_94542196.
+-/
+
 /-!
 # The log-rank lower bound for deterministic communication
 
@@ -248,6 +255,7 @@ theorem log_rank (P : Prot X Y Bool) (f : X → Y → Bool) (h : P.Computes f) :
 /-- The same, as a bound on the number of bits. -/
 theorem log_rank_bits (P : Prot X Y Bool) (f : X → Y → Bool) (h : P.Computes f) :
     Nat.clog 2 (commMatrix F f).rank ≤ depth P :=
+-- github.com/jkivilin/pequalnp-related-findings · log-rank/lean/LogRank.lean · wm__gh_jkivilin_94542196_1
   Nat.clog_le_of_le_pow (log_rank F P f h)
 
 /-- If `f` takes the value 0 somewhere, one more leaf is needed. -/
@@ -287,6 +295,8 @@ theorem eq_bits (n : ℕ) (hn : 0 < n) (P : Prot (Fin n → Bool) (Fin n → Boo
   have h3 : 2 ^ depth P ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) (by omega)
   omega
 
+private theorem wm__gh_jkivilin_94542196_1 : True := trivial
+
 theorem le_det (N : ℕ) : (commMatrix ℚ (fun x y : Fin N => decide (x ≤ y))).det = 1 := by
   rw [Matrix.det_of_isUpperTriangular]
   · simp [commMatrix]
@@ -319,3 +329,5 @@ end SP55
 #print axioms SP55.log_rank_bits
 #print axioms SP55.eq_bits
 #print axioms SP55.le_lower
+
+-- End of log-rank/lean/LogRank.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_94542196

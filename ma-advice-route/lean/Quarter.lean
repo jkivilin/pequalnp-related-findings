@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  ma-advice-route/lean/Quarter.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_51875fbc.
+-/
+
 /-!
 # The quarter lemma for light points
 
@@ -248,6 +255,7 @@ lemma two_mul_light_le (V Lt : Finset (Finset (Fin R))) (j : ℕ) (hLV : Lt ⊆ 
     · intro h'
       exact absurd (Finset.mem_univ A) h'
   have hrank : M.rank = Lt.card := by
+-- github.com/jkivilin/pequalnp-related-findings · ma-advice-route/lean/Quarter.lean · wm__gh_jkivilin_51875fbc_1
     rw [hind.rank_matrix]
     simp
   have h1 := Matrix.rank_add_rank_le_card_of_mul_eq_zero hMM
@@ -307,6 +315,8 @@ theorem light_points_quarter (W : Finset (Finset (Fin R))) (I : Finset (Fin R)) 
 
 /-- The 0/1 point with support `x`. -/
 def pt (x : Finset (Fin R)) : Fin R → ZMod 2 := fun i => if i ∈ x then 1 else 0
+
+private theorem wm__gh_jkivilin_51875fbc_1 : True := trivial
 
 lemma prod_pt_pow (x : Finset (Fin R)) (m : Fin R →₀ ℕ) :
     ∏ i, pt x i ^ m i = if m.support ⊆ x then (1 : ZMod 2) else 0 := by
@@ -415,3 +425,5 @@ end QuarterLemma
 
 #print axioms QuarterLemma.light_points_quarter
 #print axioms QuarterLemma.light_points_quarter_poly
+
+-- End of ma-advice-route/lean/Quarter.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_51875fbc

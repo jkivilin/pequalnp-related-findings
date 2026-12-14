@@ -1,3 +1,10 @@
+/-
+  nexp-ppoly-p-ne-np/Composition.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_8110520a.
+-/
+
 /-!
 # NEXP ⊆ P/poly implies P ≠ NP
 
@@ -32,3 +39,5 @@ end SP90
 
 #print axioms SP90.nexp_ppoly_imp_p_ne_np
 #print axioms SP90.bridge
+
+-- End of nexp-ppoly-p-ne-np/Composition.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_8110520a

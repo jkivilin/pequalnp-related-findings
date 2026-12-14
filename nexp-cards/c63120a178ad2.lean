@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/c63120a178ad2.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_ebce8063.
+-/
+
 /-- Card 63120a178ad2, the author's statement: the filtered inverse keeps the true minimum `u`, admits nothing
 below it, and leaves at most `B + 1` labels. -/
 theorem X : ∀ (n B : ℕ) (F : Finset (Fin n)) (u : Fin n) (p : Fin n → ℕ), u ∈ F → (∀ v ∈ F, u ≤ v) → (∀ v ∈ F, p v ≤ p u + B) → let C := F.filter (fun v => ∃ S ∈ F.powerset, v ∈ S ∧ (∀ t ∈ S, v ≤ t) ∧ S.card + p v = F.card + p u)
@@ -41,3 +48,5 @@ u ∈ C ∧ (∀ v ∈ C, u ≤ v) ∧ C.card ≤ B + 1 := by
     simpa using this
 
 #print axioms X
+
+-- End of nexp-cards/c63120a178ad2.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_ebce8063

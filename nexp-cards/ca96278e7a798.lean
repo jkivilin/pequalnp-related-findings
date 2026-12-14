@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/ca96278e7a798.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_7aaa912a.
+-/
+
 /-- Card a96278e7a798, the author's statement: the exact deficit identity on a finite forest. -/
 theorem X : ∀ (n : ℕ) (I : Finset (Fin n)) (l r : Fin n → Fin n) (x u : Fin n → ℕ) (S F : Fin n → Finset ℕ) (p : ℕ → ℕ) (K : ℕ), Antitone p → Set.InjOn l (I : Set (Fin n)) → Set.InjOn r (I : Set (Fin n)) → Disjoint (I.image l) (I.image r) → (∀ i ∈ I, S i ⊆ F i ∧ x i ∈ S i ∧ (∀ t ∈ S i, x i ≤ t) ∧ u i ∈ F i ∧ (∀ t ∈ F i, u i ≤ t) ∧ (F i).card + p (u i) = K + (p (x (l i)) + p (x (r i)))) → let R := Finset.univ \ (I.image l ∪ I.image r)
 let A := (∑ i ∈ I, (S i).card) + ∑ j ∈ R, p (x j)
@@ -51,3 +58,5 @@ A + (∑ i ∈ I, (((F i) \ (S i)).card + (p (u i) - p (x i)))) = B ∧ (A = B �
     omega
 
 #print axioms X
+
+-- End of nexp-cards/ca96278e7a798.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_7aaa912a

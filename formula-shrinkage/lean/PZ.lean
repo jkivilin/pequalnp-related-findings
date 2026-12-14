@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  formula-shrinkage/lean/PZ.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_78ce5fa4.
+-/
+
 /-!
 The formula definitions that follow are those of the pequalnp.com project
 (github.com/open-goat/pequalnp-proofs, PEqualNP/Defs/DeMorganFormula.lean, Apache 2.0).
@@ -248,6 +255,7 @@ theorem improve (φ : DMFormula n) (hN : ¬ Normal φ) :
             have := cost_res i c ψ
             simp only [cost, DMFormula.leaves] at *
             omega
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/PZ.lean · wm__gh_jkivilin_78ce5fa4_1
           · intro x
             rw [sev_sand, sev_res]
             simp only [sev, DMFormula.eval]
@@ -315,6 +323,8 @@ theorem improve (φ : DMFormula n) (hN : ¬ Normal φ) :
 /-- The measure of the hub's statement: the least leaf size, and 0 for a constant function. -/
 noncomputable def Lc (g : (Fin n → Bool) → Bool) : ℕ :=
   sInf {s : ℕ | (s = 0 ∧ ∃ b : Bool, ∀ x, g x = b) ∨ HasLeafSize n g s}
+
+private theorem wm__gh_jkivilin_78ce5fa4_1 : True := trivial
 
 theorem Lc_le_cost (g : (Fin n → Bool) → Bool) (r : Res n) (h : ∀ x, sev r x = g x) :
     Lc g ≤ cost r := by
@@ -498,6 +508,7 @@ theorem st_update (ρ : Fin n → Option Bool) (i : Fin n) (b : Bool) (h : ρ i 
   omega
 
 theorem W_update (p : ℝ) (ρ : Fin n → Option Bool) (i : Fin n) (b : Bool) (h : ρ i = none) :
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/PZ.lean · wm__gh_jkivilin_78ce5fa4_2
     W p ρ * ((1 - p) / 2) = p * W p (Function.update ρ i (some b)) := by
   have e := st_update ρ i b h
   have l := st_le ρ
@@ -508,6 +519,8 @@ theorem W_update (p : ℝ) (ρ : Fin n → Option Bool) (i : Fin n) (b : Bool) (
   have a2 : n - st (Function.update ρ i (some b)) = k + 1 := by omega
   rw [a1, a2]
   ring
+
+private theorem wm__gh_jkivilin_78ce5fa4_2 : True := trivial
 
 theorem reindex (i : Fin n) (F : (Fin n → Option Bool) → ℝ) :
     ∑ ρ : Fin n → Option Bool, (if ρ i = none then F (Function.update ρ i (some false))
@@ -748,6 +761,7 @@ theorem sumW (p : ℝ) : ∑ ρ : Fin n → Option Bool, W p ρ = 1 := by
   have := Finset.prod_univ_sum (fun _ : Fin n => (Finset.univ : Finset (Option Bool)))
     (fun _ o => match o with | none => p | some _ => (1 - p) / 2)
   rw [Fintype.piFinset_univ] at this
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/PZ.lean · wm__gh_jkivilin_78ce5fa4_3
   simp_rw [prodW] at this
   rw [← this]
   have s : ∑ o : Option Bool, (match o with | none => p | some _ => (1 - p) / 2) = 1 := by
@@ -788,6 +802,8 @@ def wt : DMFormula n → ℕ
   | DMFormula.lit _ _ => 7
   | DMFormula.and a b => wt a + wt b + (isL a && isL b).toNat
   | DMFormula.or a b => wt a + wt b + (isL a && isL b).toNat
+
+private theorem wm__gh_jkivilin_78ce5fa4_3 : True := trivial
 
 theorem isL_and (a b : DMFormula n) : isL (DMFormula.and a b) = false := rfl
 theorem isL_or (a b : DMFormula n) : isL (DMFormula.or a b) = false := rfl
@@ -998,6 +1014,7 @@ theorem wres' (i : Fin n) (c : Bool) (φ : DMFormula n) : wR (res i c φ) + 7 * 
 theorem Om_rst_le (g : (Fin n → Bool) → Bool) (hr : Rep g) (i : Fin n) (c : Bool) :
     Om (rst g i c) ≤ Om g := by
   rcases Om_mem g hr with ⟨_, b, hb⟩ | ⟨φ, hl, he⟩
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/PZ.lean · wm__gh_jkivilin_78ce5fa4_4
   · rw [Om_const (rst g i c) b (fun x => hb _)]; exact Nat.zero_le _
   · have h1 := Om_le (rst g i c) (res i c φ) (fun x => by rw [sev_res]; exact he _)
     have h2 := wres' i c φ
@@ -1017,6 +1034,8 @@ theorem Om_rst_dep (g : (Fin n → Bool) → Bool) (hr : Rep g) (i : Fin n) (c :
     have h2 := wres' i c φ
     have : 1 ≤ occ i φ := Nat.one_le_iff_ne_zero.mpr ho
     omega
+
+private theorem wm__gh_jkivilin_78ce5fa4_4 : True := trivial
 
 theorem Om_lit (g : (Fin n → Bool) → Bool) (hr : Rep g) (h : Om g ≤ 14) :
     (∃ b : Bool, ∀ x, g x = b) ∨ ∃ j d, ∀ x, g x = (DMFormula.lit j d).eval x := by
@@ -1248,6 +1267,7 @@ theorem caseL (b : Bool) (g l h : (Fin n → Bool) → Bool) (rl : Rep l) (rh : 
       Om_congr (rst h j false) h (fun x => indep x false)]
     ring
   have Ai : ∀ i, i ≠ j → ∑ c : Bool, Om (rst g i c)
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/PZ.lean · wm__gh_jkivilin_78ce5fa4_5
       ≤ 14 + ∑ c : Bool, Om (rst h i c) + ∑ c : Bool, sp 7 (Om (rst h i c)) := by
     intro i hi
     have per : ∀ c, Om (rst g i c) ≤ 7 + Om (rst h i c) + sp 7 (Om (rst h i c)) := by
@@ -1310,6 +1330,8 @@ theorem caseL (b : Bool) (g l h : (Fin n → Bool) → Bool) (rl : Rep l) (rh : 
   rw [e2] at ih
   generalize n * Om h = X at *
   omega
+
+private theorem wm__gh_jkivilin_78ce5fa4_5 : True := trivial
 
 theorem lit_eq_kill (z : Fin n) (q b : Bool) (u : Fin n → Bool)
     (h : (DMFormula.lit z q).eval u = b) : u z = ckill b q := by
@@ -1498,6 +1520,7 @@ theorem caseN (b : Bool) (g f1 f2 : (Fin n → Bool) → Bool) (rg : Rep g) (r1 
     rw [a3]
     clear ih1 ih2 s per per2 hk7 hk' hO
     generalize n * Om g = X at s' ⊢
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/PZ.lean · wm__gh_jkivilin_78ce5fa4_6
     generalize k' * Om g = P at s' hP
     omega
   · have tot : Sg g ≤ Sg f1 + Sg f2 := by
@@ -1593,6 +1616,8 @@ theorem pz : ∀ m : ℕ, ∀ g : (Fin n → Bool) → Bool, Om g = m → Rep g 
 
 /-- The weight, with constants and literals counted as 0. -/
 noncomputable def Th (g : (Fin n → Bool) → Bool) : ℕ := if Om g ≤ 7 then 0 else Om g
+
+private theorem wm__gh_jkivilin_78ce5fa4_6 : True := trivial
 
 theorem Th_le (g : (Fin n → Bool) → Bool) : Th g ≤ Om g := by unfold Th; split_ifs <;> omega
 
@@ -1748,9 +1773,12 @@ theorem keyPZ (φ : DMFormula n) (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl (fun ρ _ => by ring)
   have e4 : Hth φ p = ∑ ρ, G ρ := rfl
+-- github.com/jkivilin/pequalnp-related-findings · formula-shrinkage/lean/PZ.lean · wm__gh_jkivilin_78ce5fa4_7
   rw [e1, e3] at Am
   rw [e2, e4]
   linarith
+
+private theorem wm__gh_jkivilin_78ce5fa4_7 : True := trivial
 
 theorem Hth_le (φ : DMFormula n) (p : ℝ) (hp0 : 0 < p) (hp1 : p ≤ 1) :
     Hth φ p ≤ p ^ (23 / 15 : ℝ) * Hth φ 1 := by
@@ -1917,3 +1945,5 @@ end SP47
 
 #print axioms SP47.shrinkage_pz
 #print axioms SP47.andreev_of_join
+
+-- End of formula-shrinkage/lean/PZ.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_78ce5fa4

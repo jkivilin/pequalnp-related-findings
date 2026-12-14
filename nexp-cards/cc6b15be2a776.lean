@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/cc6b15be2a776.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_3c7d6a2d.
+-/
+
 /-- Card c6b15be2a776, the author's statement: for a surjective linear evaluation `E` and a balanced bit map `L`,
 every masked bit pattern at `j` sites has exactly `|F|^k / 2^j` coefficient vectors. -/
 theorem X : ∀ (F : Type) [Field F] [Fintype F] (k j : ℕ) (_hj : j ≤ k)
@@ -76,3 +83,5 @@ theorem X : ∀ (F : Type) [Field F] [Fintype F] (k j : ℕ) (_hj : j ≤ k)
   rw [hcount, ← htot, ← hgood]; ring
 
 #print axioms X
+
+-- End of nexp-cards/cc6b15be2a776.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_3c7d6a2d

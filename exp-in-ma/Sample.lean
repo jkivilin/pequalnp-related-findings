@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  exp-in-ma/Sample.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_e1151d99.
+-/
+
 /-!
 # Random field elements from random bits: the counting
 
@@ -91,3 +98,5 @@ end SP83
 #print axioms SP83.pre_card
 #print axioms SP83.mod_fiber
 #print axioms SP83.succ_pow_le
+
+-- End of exp-in-ma/Sample.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_e1151d99

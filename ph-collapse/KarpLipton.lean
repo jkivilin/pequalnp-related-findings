@@ -4,6 +4,13 @@ import PEqualNP.Outside.L_lib_25639
 import PEqualNP.Defs.CircuitLowerBounds
 import PEqualNP.MetaComplexity.Helpers.LgpB.LgpInP
 
+/-
+  ph-collapse/KarpLipton.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_c2ccecb7.
+-/
+
 /-!
 # Karp-Lipton: if NP has polynomial-size circuits then the hierarchy is its second level
 
@@ -248,6 +255,7 @@ theorem collapse (hPNP : P = NP) :
     have e : L = {x | (x, []) ∈ R} := by
       ext x
       exact hL x
+-- github.com/jkivilin/pequalnp-related-findings · ph-collapse/KarpLipton.lean · wm__gh_jkivilin_c2ccecb7_1
     rw [e]
     exact this
   | succ k ih =>
@@ -498,6 +506,7 @@ theorem ph_collapse (k : ℕ) (h : SigmaP (k + 1) = PiP (k + 1)) : PH = SigmaP (
   constructor
   · rintro ⟨j, hj⟩
     rcases Nat.le_total j (k + 1) with hle | hle
+-- github.com/jkivilin/pequalnp-related-findings · ph-collapse/KarpLipton.lean · wm__gh_jkivilin_c2ccecb7_2
     · exact sigma_mono_le hle hj
     · rw [← collapse_general k h j hle]
       exact hj
@@ -748,6 +757,7 @@ theorem gst_iter (c nn a : Word) (i : ℕ) :
     gst^[i] (mk c nn a []) = mk c nn a (srch (orc c nn.length) a i) := by
   induction i with
   | zero => rfl
+-- github.com/jkivilin/pequalnp-related-findings · ph-collapse/KarpLipton.lean · wm__gh_jkivilin_c2ccecb7_3
   | succ i ih => rw [Function.iterate_succ_apply', ih, gst_mk]; rfl
 
 theorem gst_time : WordTime gst := by
@@ -970,3 +980,5 @@ end SP76
 #print axioms SP76.karp_lipton
 
 #print axioms SP76.karp_lipton
+
+-- End of ph-collapse/KarpLipton.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_c2ccecb7

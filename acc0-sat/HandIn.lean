@@ -1,6 +1,13 @@
 import Mathlib
 import PEqualNP.Defs.CircuitLowerBounds
 
+/-
+  acc0-sat/HandIn.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_cd1b96a8.
+-/
+
 -- ===== PEqualNP.Defs.Base =====
 section
 
@@ -256,8 +263,11 @@ section
   kernel evaluation. `WellFormed r ordered T` is the grammar: variables 1..r, AND/OR/NOT/EXISTS
   of earlier rules, PREV of any rule, the order only when `ordered`, a nonempty list.
 -/
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_1
 
 namespace PEqualNP.UniformTemplate
+
+private theorem wm__gh_jkivilin_cd1b96a8_1 : True := trivial
 
 inductive Rule where
   | E (a b : Nat)        -- E(x_a, x_b)
@@ -506,6 +516,7 @@ theorem pow_odd_inj (a : ℕ) :
       generalize 2 ^ a * (2 * u + 1) = Y at h
       omega
     | succ b =>
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_2
       have e1 : 2 ^ (a + 1) * (2 * u + 1) = 2 * (2 ^ a * (2 * u + 1)) := by rw [pow_succ',Nat.mul_assoc]
       have e2 : 2 ^ (b + 1) * (2 * v + 1) = 2 * (2 ^ b * (2 * v + 1)) := by rw [pow_succ',Nat.mul_assoc]
       rw [e1, e2] at h
@@ -526,6 +537,8 @@ namespace ClauseGrid
 
 open PEqualNP.Search
 open PEqualNP.UniformTemplate
+
+private theorem wm__gh_jkivilin_cd1b96a8_2 : True := trivial
 
 noncomputable abbrev nae (a b c : Bool) : Prop := a ≠ b ∨ b ≠ c
 
@@ -756,6 +769,7 @@ theorem update3_fst (E : ∀ i, β i) {a b c : ι} (hab : a ≠ b) (hac : a ≠ 
 
 theorem update3_snd (E : ∀ i, β i) {a b c : ι} (hbc : b ≠ c)
     (x : β a) (y y' : β b) (z : β c) :
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_3
     Function.update (Function.update (Function.update (Function.update E a x) b y) c z) b y' =
       Function.update (Function.update (Function.update E a x) b y') c z := by
   rw [Function.update_comm hbc.symm, Function.update_idem]
@@ -763,6 +777,8 @@ theorem update3_snd (E : ∀ i, β i) {a b c : ι} (hbc : b ≠ c)
 end update
 
 variable (M1 M2 : FinTM2)
+
+private theorem wm__gh_jkivilin_cd1b96a8_3 : True := trivial
 
 noncomputable abbrev CK : Type := Option (M1.K ⊕ M2.K)
 
@@ -1006,7 +1022,10 @@ theorem st_start (l : List (M1.Γ M1.k₁)) :
   unfold st
   rw [Function.update_eq_self_iff.mpr, Function.update_eq_self_iff.mpr]
   · rw [Function.update_of_ne (by simp)]
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_4
   · rw [Function.update_of_ne (by simp), Function.update_of_ne (by simp)]
+
+private theorem wm__gh_jkivilin_cd1b96a8_4 : True := trivial
 
 theorem st_end (u : List (M2.Γ M2.k₀)) :
     (st [] [] u : ∀ k, List (CΓ M1 M2 k)) =
@@ -1256,6 +1275,7 @@ noncomputable def bit : Option (Bool ⊕ Bool) → Bool
   | some (Sum.inr b) => b
 
 noncomputable def isFst : Option (Bool ⊕ Bool) → Bool
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_5
   | some (Sum.inl _) => true
   | _ => false
 theorem iter_trans {σ : Type} (f : σ → Option σ) {a b : ℕ} {x y z : σ}
@@ -1267,6 +1287,8 @@ theorem filterMap_const_none {γ δ : Type} (l : List γ) :
   induction l with
   | nil => rfl
   | cons a l ih => simp
+
+private theorem wm__gh_jkivilin_cd1b96a8_5 : True := trivial
 
 theorem encodePair_left (x w : List Bool) :
     (encodePair (x, w)).filterMap Sum.getLeft? = x := by
@@ -1506,6 +1528,9 @@ theorem embI_halt (b : Option (Bool ⊕ Bool)) (i : List (Bool ⊕ Bool)) (cn t 
 
 theorem istk_nil : (istk (fun _ => []) [] [] [] [] : ∀ k, List (ItΓ M k)) = fun _ => [] := by
   funext j; rcases j with j | ⟨(_ | _),(_ | _)⟩ <;> rfl
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_6
+
+private theorem wm__gh_jkivilin_cd1b96a8_6 : True := trivial
 
 theorem istk_nil_I (i : List (Bool ⊕ Bool)) :
     (istk (fun _ => []) i [] [] [] : ∀ k, List (ItΓ M k)) =
@@ -1756,6 +1781,7 @@ theorem main_loop_bdd (g : List Bool → List Bool) (p : Polynomial ℕ)
           istk (Function.update (fun _ => []) M.k₀ (z.map e₀)) [] [] [] []⟩ : ICfg M)) =
         some ⟨some (Sum.inr (true,Ordering.eq)), (M.initialState, none),
           istk (Function.update (fun _ => []) M.k₀ (z.map e₀)) [] [] [] []⟩ :=
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_7
       i3_nil e₀ d₀ e₁ M.initialState _ b [] [] []
     have q2 := iloop5 e₀ d₀ e₁ M.initialState (fun _ => []) [] [] [] (z.map e₀) [] none
     rw [update_nil_nil, List.append_nil] at q2
@@ -1797,6 +1823,8 @@ theorem main_loop_bdd (g : List Bool → List Bool) (p : Polynomial ℕ)
     rw [List.length_reverse, List.length_cons, Nat.succ_mul]
     generalize cn.length * (p.eval L + 2 * L + 3) = A at hn ⊢
     omega
+
+private theorem wm__gh_jkivilin_cd1b96a8_7 : True := trivial
 
 theorem iter_run_bdd (g : List Bool → List Bool) (p : Polynomial ℕ)
     (hd : ∀ a, d₀ (e₀ a) = a)
@@ -2006,6 +2034,7 @@ noncomputable def trWrite (o : TrS Γ₀ Q → Option Γ₁) (d : Option Γ₁)
 noncomputable def trProg (δ : Q → Γ₀ → Q × Option Γ₁ × Option Γ₁) (fin : Q → Option Γ₁) (q₀ : Q)
     (d : Option Γ₁) : Bool → TM2.Stmt (TrΓ Γ₀ Γ₁ Q) Bool (TrS Γ₀ Q)
   | false =>
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_8
     .pop Ordering.lt (fun s o => (s.1, o, o.isSome))
       (.branch (fun s => s.2.2)
         (.push Ordering.eq (fun s => (s.1, s.2.1))
@@ -2023,6 +2052,8 @@ noncomputable def trProg (δ : Q → Γ₀ → Q × Option Γ₁ × Option Γ₁
         (trWrite (fun s => trO2 δ (s.1, s.2.1)) d
           (trWrite (fun s => trO1 δ fin (s.1, s.2.1)) d (.goto fun _ => true)))
         .halt)
+
+private theorem wm__gh_jkivilin_cd1b96a8_8 : True := trivial
 
 noncomputable def trM [Fintype Γ₀] [Fintype Q] (δ : Q → Γ₀ → Q × Option Γ₁ × Option Γ₁)
     (fin : Q → Option Γ₁) (q₀ : Q) (d : Option Γ₁) : FinTM2 where
@@ -2256,9 +2287,12 @@ variable (M : FinTM2)
 noncomputable abbrev FstΓ : M.K ⊕ FX → Type
   | Sum.inl k => M.Γ k
   | Sum.inr (false,false) => Bool ⊕ Bool
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_9
   | Sum.inr (false,true) => Bool
   | Sum.inr (true,false) => Bool
   | Sum.inr (true,true) => Bool ⊕ Bool
+
+private theorem wm__gh_jkivilin_cd1b96a8_9 : True := trivial
 
 noncomputable abbrev FstΛ : Type := M.Λ ⊕ FL
 
@@ -2506,6 +2540,9 @@ theorem f2_cons (b : Option (Bool ⊕ Bool)) (a : Bool) (t : List Bool) :
       some ⟨some (Sum.inr (some (false,false))), (v, some (Sum.inl a)),
         fstk (Function.update S M.k₀ (e₀ a :: S M.k₀)) [] w t o⟩ := by
   simp [TM2.step, firstProg, TM2.stepAux, fstk_set_T, fstk_set_M, bit]
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_10
+
+private theorem wm__gh_jkivilin_cd1b96a8_10 : True := trivial
 
 theorem f2_nil (b : Option (Bool ⊕ Bool)) :
     TM2.step (firstProg M e₀ e₁)
@@ -2756,6 +2793,7 @@ theorem first_polyTime (f : List Bool → List Bool)
     simp only [T, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C,
       Polynomial.eval_X, encodePair_length, List.length_map]
     omega
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_11
   exact ⟨{
     tm := firstM c.tm e₀ e₁
     inputAlphabet := Equiv.refl _
@@ -2781,6 +2819,8 @@ open PEqualNP.Library
 open Turing
 
 variable {Γ₀ Γ₁ : Type}
+
+private theorem wm__gh_jkivilin_cd1b96a8_11 : True := trivial
 
 theorem filterMap_polyTime {α β αΓ βΓ : Type} [Fintype αΓ] (ea : α → List αΓ)
     (eb : β → List βΓ) (f : α → β) (φ : αΓ → Option βΓ)
@@ -3006,8 +3046,11 @@ theorem tpLoopC (u : List Γ₁) :
         (some (⟨some (true,false), s, st5 [] [] ((x :: t).map some) c u⟩ : TPCfg Γ₀ Γ₁)) =
         some ⟨some (true,false), some x, st5 [] [] (t.map some) (some x :: c) u⟩ :=
       tpC_cons φ₁ φ₂ d s x (t.map some) c u
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_12
     rw [e, ih]
     simp
+
+private theorem wm__gh_jkivilin_cd1b96a8_12 : True := trivial
 
 theorem tpLoopE (hd : d = none → ∀ x, φ₁ x = none) :
     ∀ (t : List Γ₀) (u : List Γ₁) (s : Option Γ₀),
@@ -3255,6 +3298,9 @@ noncomputable def prog : Unit → TM2.Stmt (fun _ : Bool => Bool) Unit (Option B
       (.branch (fun s => s.isSome)
         (.push true (fun s => s.getD false) (.load (fun _ => none) (.goto fun _ => ())))
         .halt)
+
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_13
+private theorem wm__gh_jkivilin_cd1b96a8_13 : True := trivial
 
 noncomputable def tm : FinTM2 where
   K := Bool
@@ -3506,10 +3552,13 @@ theorem cpt_rev {w : Word → Word} (h : WordTime w) : WordTime (fun s => (w s).
   cpt_comp h ⟨Rev.reverseComputable⟩
 
 theorem cpt_take {n w : Word → Word} (hn : WordTime n) (hw : WordTime w) :
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_14
     WordTime (fun s => (w s).take (n s).length) := by
   apply cptE (cpt_rev (cpt_drop (cpt_drop hn hw) (cpt_rev hw)))
   intro s
   simp [List.drop_reverse]; omega
+
+private theorem wm__gh_jkivilin_cd1b96a8_14 : True := trivial
 
 theorem cpt_unpairB1_1 {f : Word → Word} (hf : WordTime f) :
     WordTime (fun s => (unpairB (f s)).1) :=
@@ -3756,6 +3805,7 @@ theorem wPair {f g : α → Word} (hf : W e f) (hg : W e g) :
     W e (fun x => pairB (f x) (g x)) := wTwo hf hg pairB (fun hu hv => cpt_pairB2 hu hv)
 theorem wFst {f : α → Word} (hf : W e f) : W e (fun x => (unpair (f x)).1) :=
   wOne hf cpt_unpairB1
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_15
 theorem wSnd {f : α → Word} (hf : W e f) : W e (fun x => (unpair (f x)).2) :=
   wOne hf cpt_unpairB2
 theorem wTail {f : α → Word} (hf : W e f) : W e (fun x => (f x).tail) := wOne hf cpt_tail
@@ -3816,6 +3866,8 @@ theorem bGet {f : α → Word} {i : α → ℕ} (hf : W e f) (hi : N e i) :
   have h : ((f x).drop (i x))[0]? = (f x)[i x]? := by simp
   rw [List.getD_eq_getElem?_getD,←h]
   cases (f x).drop (i x) <;> rfl
+
+private theorem wm__gh_jkivilin_cd1b96a8_15 : True := trivial
 
 noncomputable def extended (e : α → Word) (y : ℕ × α) := pairB (un y.1) (e y.2)
 theorem wIndex : N (extended e) Prod.fst :=
@@ -4006,6 +4058,7 @@ namespace Words
 open Table UniformTemplate Machines
 
 variable {α : Type} {e : α → Word}
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_16
 theorem wExists {n : α → ℕ} {f : ℕ → α → Bool} (hn : N e n)
     (hf : B (extended e) (fun y => f y.1 y.2)) :
     B e (fun x => (List.range (n x)).any (fun i => f i x)) := by
@@ -4016,6 +4069,8 @@ theorem wForall {n : α → ℕ} {f : ℕ → α → Bool} (hn : N e n)
     B e (fun x => (List.range (n x)).all (fun i => f i x)) := by
   apply wEq (bAll (bMap hn hf))
   simp [List.all_map]
+
+private theorem wm__gh_jkivilin_cd1b96a8_16 : True := trivial
 
 theorem realize {f : Word → Word} (h : W id f) : WordTime f := by
   obtain ⟨g,hg,he⟩ := h
@@ -4257,6 +4312,7 @@ A push needs a total function from the internal state to the symbol pushed, so t
 needs some symbol `d` of the input alphabet of `M2` as a default that is never actually written.
 When that alphabet is empty there is nothing to move and the transfer is a single jump.
 -/
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_17
 
 namespace PEqualNP.Library.Machines
 
@@ -4265,6 +4321,8 @@ open Turing
 section update
 
 variable {ι : Type} [DecidableEq ι] {β : ι → Type}
+
+private theorem wm__gh_jkivilin_cd1b96a8_17 : True := trivial
 
 theorem update3_fst (E : ∀ i, β i) {a b c : ι} (hab : a ≠ b) (hac : a ≠ c)
     (x x' : β a) (y : β b) (z : β c) :
@@ -4507,9 +4565,12 @@ def st (l : List (M1.Γ M1.k₁)) (t u : List (M2.Γ M2.k₀)) : ∀ k, List (C�
     (some (Sum.inl M1.k₁)) l) none t) (some (Sum.inr M2.k₀)) u
 
 theorem st_fst (l : List (M1.Γ M1.k₁)) (t u : List (M2.Γ M2.k₀)) :
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_18
     (st l t u : ∀ k, List (CΓ M1 M2 k)) (some (Sum.inl M1.k₁)) = l := by
   unfold st
   rw [Function.update_of_ne (by simp), Function.update_of_ne (by simp), Function.update_self]
+
+private theorem wm__gh_jkivilin_cd1b96a8_18 : True := trivial
 
 theorem st_snd (l : List (M1.Γ M1.k₁)) (t u : List (M2.Γ M2.k₀)) :
     (st l t u : ∀ k, List (CΓ M1 M2 k)) none = t := by
@@ -4757,6 +4818,9 @@ def Q (x : ℤ) : ℤ := 3 * x ^ 2 - 2 * x ^ 3
 theorem Q_zero (m x : ℤ) (h : m ∣ x) : m ^ 2 ∣ Q x := by
   obtain ⟨k, rfl⟩ := h
   exact ⟨k ^ 2 * (3 - 2 * (m * k)), by unfold Q; ring⟩
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_19
+
+private theorem wm__gh_jkivilin_cd1b96a8_19 : True := trivial
 
 theorem Q_one (m x : ℤ) (h : m ∣ x - 1) : m ^ 2 ∣ Q x - 1 := by
   obtain ⟨k, hk⟩ := h
@@ -5007,6 +5071,7 @@ theorem isolate (T : Finset (Fin w → ZMod 2)) (hT : ∀ t ∈ T, t ≠ 0) (j :
     have hU : 4 ^ j * ((T.erase t).biUnion (fun t' => surv j t ∩ surv j t')).card
         ≤ (T.card - 1) * (2 ^ w) ^ j := by
       calc 4 ^ j * ((T.erase t).biUnion (fun t' => surv j t ∩ surv j t')).card
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_20
           ≤ 4 ^ j * ∑ t' ∈ T.erase t, (surv j t ∩ surv j t').card :=
             Nat.mul_le_mul_left _ Finset.card_biUnion_le
         _ = ∑ t' ∈ T.erase t, 4 ^ j * (surv j t ∩ surv j t').card := Finset.mul_sum _ _ _
@@ -5067,6 +5132,8 @@ end isolate
 abbrev Form (ι : Type) := List (ℤ × List ι)
 
 variable {ι κ : Type}
+
+private theorem wm__gh_jkivilin_cd1b96a8_20 : True := trivial
 
 theorem ifp {c : Prop} [Decidable c] {β : Sort _} (a b : β) (h : c) : (if c then a else b) = a := by
   simp [h]
@@ -5257,6 +5324,7 @@ theorem prod_congr_mod (M : ℤ) (ρ : ι → Form κ) (u : ι → Bool) (v : κ
     M ∣ Form.val (prodF (l.map ρ)) v - (if monTrue u l = true then 1 else 0) := by
   induction l with
   | nil => simp [prodF, val_one, monTrue]
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_21
   | cons i l ih =>
     have h1 := h i List.mem_cons_self
     have h2 := ih (fun k hk => h k (List.mem_cons_of_mem _ hk))
@@ -5293,6 +5361,8 @@ theorem val_subst (M : ℤ) (ρ : ι → Form κ) (u : ι → Bool) (v : κ → 
       split <;> ring
     rw [e]
     exact dvd_add (Dvd.dvd.mul_left h1 _) h2
+
+private theorem wm__gh_jkivilin_cd1b96a8_21 : True := trivial
 
 theorem norm_subst (ρ : ι → Form κ) (F : Form ι) (B D : ℕ) (hB : 1 ≤ B) (hD : F.degLe D)
     (hρ : ∀ p ∈ F, ∀ i ∈ p.2, Form.norm (ρ i) ≤ B) :
@@ -5507,6 +5577,7 @@ theorem norm_QtF (t : ℕ) (F : Form ι) :
     rw [QtF, norm_QF, pow_succ, pow_mul]
     generalize Form.norm (QtF t F) = n at ih ⊢
     generalize (5 * Form.norm F) ^ 3 ^ t = b at ih ⊢
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_22
     have h3 : (5 * n) ^ 3 ≤ b ^ 3 := Nat.pow_le_pow_left ih 3
     refine le_trans ?_ h3
     rcases Nat.eq_zero_or_pos n with h | h
@@ -5515,6 +5586,8 @@ theorem norm_QtF (t : ℕ) (F : Form ι) :
       have e : (5 * n) ^ 3 = 125 * (n * (n * n)) := by ring
       rw [e]
       omega
+
+private theorem wm__gh_jkivilin_cd1b96a8_22 : True := trivial
 
 theorem degLe_QtF (t : ℕ) (F : Form ι) (E : ℕ) (h : F.degLe E) : (QtF t F).degLe (3 ^ t * E) := by
   induction t with
@@ -5757,6 +5830,7 @@ theorem count_sublists (u : ι → Bool) : ∀ (I : List ι) (k : ℕ),
       rw [List.filter_map, List.length_map]
       cases h : u a
       · simp [monTrue, Function.comp_def, h]
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_23
       · simp [monTrue, Function.comp_def, h]
     rw [hm, count_sublists u I k]
     cases h : u a
@@ -5765,6 +5839,8 @@ theorem count_sublists (u : ι → Bool) : ∀ (I : List ι) (k : ℕ),
 
 /-- The binomial coefficient `C(c, k)` of the number `c` of true wires, as a form. -/
 def binomForm (k : ℕ) (I : List ι) : Form ι := (List.sublistsLen k I).map (fun l => ((1 : ℤ), l))
+
+private theorem wm__gh_jkivilin_cd1b96a8_23 : True := trivial
 
 theorem val_ones (L : List (List ι)) (u : ι → Bool) :
     Form.val (L.map (fun l => ((1 : ℤ), l))) u = ((L.filter (fun l => monTrue u l)).length : ℤ) := by
@@ -6007,6 +6083,7 @@ theorem val_orForm (t : ℕ) (Ss : List (List ι)) (u : ι → Bool) :
     (fun S => decide (2 ∣ (S.filter (fun i => u i)).length)) u Ss
     (fun S _ => by
       have := val_modForm 2 Nat.prime_two t S u
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_24
       by_cases hd : 2 ∣ (S.filter (fun i => u i)).length
       · rw [ifp _ _ hd] at this
         rw [ifp _ _ (decide_eq_true hd)]
@@ -6030,6 +6107,8 @@ theorem val_orForm (t : ℕ) (Ss : List (List ι)) (u : ι → Bool) :
         = -(Form.val (prodF (Ss.map (modForm 2 t))) u - 1) := by ring
     rw [e2]
     exact (dvd_neg).mpr h
+
+private theorem wm__gh_jkivilin_cd1b96a8_24 : True := trivial
 
 theorem filter_not_len (S : List ι) (u : ι → Bool) :
     (S.filter (fun i => !u i)).length + (S.filter (fun i => u i)).length = S.length := by
@@ -6257,6 +6336,7 @@ theorem bad_seed_bound (w r : ℕ) (D : List ℕ) (mk : ℕ → Bool) (hD : D.No
       congr 1
       omega
     rw [Nat.pred_eq_sub_one] at hlt
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_25
     omega
   have hj0w : j0 < w + 2 := by
     have : j0 ≤ w + 1 := by
@@ -6358,6 +6438,8 @@ variable {ι : Type}
 
 /-- Every wire of the form satisfies `S`. -/
 def Form.wiresIn (F : Form ι) (S : ι → Prop) : Prop := ∀ p ∈ F, ∀ k ∈ p.2, S k
+
+private theorem wm__gh_jkivilin_cd1b96a8_25 : True := trivial
 
 theorem wiresIn_nil (S : ι → Prop) : Form.wiresIn ([] : Form ι) S := by
   intro p hp
@@ -6507,6 +6589,9 @@ theorem valZ_append (F G : Form ι) (w : ι → ℤ) :
     Form.valZ (F ++ G) w = Form.valZ F w + Form.valZ G w := by
   unfold Form.valZ
   rw [List.map_append, List.sum_append]
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_26
+
+private theorem wm__gh_jkivilin_cd1b96a8_26 : True := trivial
 
 theorem valZ_smul (c : ℤ) (F : Form ι) (w : ι → ℤ) :
     Form.valZ (Form.smul c F) w = c * Form.valZ F w := by
@@ -6757,9 +6842,12 @@ theorem valZ_sub1 (F : Form ι) (w : ι → ℤ) :
   ring
 
 theorem valZ_QF (F : Form ι) (w : ι → ℤ) : Form.valZ (QF F) w = Q (Form.valZ F w) := by
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_27
   unfold QF Q
   rw [valZ_append, valZ_smul, valZ_smul, valZ_mul, valZ_mul, valZ_mul]
   ring
+
+private theorem wm__gh_jkivilin_cd1b96a8_27 : True := trivial
 
 theorem valZ_QtF (t : ℕ) (F : Form ι) (w : ι → ℤ) :
     Form.valZ (QtF t F) w = Qt t (Form.valZ F w) := by
@@ -7007,6 +7095,7 @@ theorem snoc_early (F : β → List α → α) (d : α) (gs : List β) (W : List
     (gs.foldl (fun W g => W ++ [F g W]) W).getD i d = (snocAt F gs W k).getD i d := by
   rw [snoc_split F gs W k]
   exact snoc_prefix F d _ _ i (by rw [snocAt_length F gs W k hk]; exact hi)
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_28
 
 /-- Entry `|W| + k` of the final list is step `k` applied to the list before it. -/
 theorem snoc_get (F : β → List α → α) (d : α) : ∀ (gs : List β) (W : List α) (k : ℕ)
@@ -7029,6 +7118,8 @@ end snoc
 /-! # The prime powers of the modulus -/
 
 section primepowers
+
+private theorem wm__gh_jkivilin_cd1b96a8_28 : True := trivial
 
 theorem dvd_iff_pp (m c : ℕ) (hm : m ≠ 0) :
     m ∣ c ↔ ∀ q ∈ m.primeFactors, q ^ m.factorization q ∣ c := by
@@ -7257,6 +7348,7 @@ theorem or_bad (ins : List ℕ) (W : List Bool) (hw : ∀ i ∈ ins, i < W.lengt
       intro S hS
       unfold hsets at hS
       obtain ⟨j, _, hS'⟩ := List.mem_flatMap.mp hS
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_29
       obtain ⟨l, _, rfl⟩ := List.mem_map.mp hS'
       have h0 := filter_none_len (hashSet σ j l (effIn ins W.length)) (fun i => W.getD i false)
         (fun i hi => by
@@ -7441,6 +7533,8 @@ variable (m n : ℕ) (C : Circuit) {w r : ℕ}
 /-- The gate at a wire. -/
 def gAt (v : ℕ) : Gate := C.gates.getD (v - n) ⟨GateOp.maj, []⟩
 
+private theorem wm__gh_jkivilin_cd1b96a8_29 : True := trivial
+
 theorem gAt_eq (k : ℕ) (hk : k < C.gates.length) : gAt n C (n + k) = C.gates[k] := by
   unfold gAt
   rw [Nat.add_sub_cancel_left, List.getD_eq_getElem _ _ hk]
@@ -7507,6 +7601,7 @@ theorem uMain_gate (σ : Seed w r) (x : List Bool) (hx : x.length = n) (k : ℕ)
     exact this
 
 /-- The number of true inputs of a gate, read on the earlier wires. -/
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_30
 theorem count_inW (σ : Seed w r) (x : List Bool) (ins : List ℕ) (v : ℕ) (W : List Bool)
     (hW : W.length = v) (hWv : ∀ j, j < v → W.getD j false = uMain C σ x j) :
     (ins.map fun i => W.getD i false).count true
@@ -7522,6 +7617,8 @@ theorem count_inW (σ : Seed w r) (x : List Bool) (ins : List ℕ) (v : ℕ) (W 
       cases h : uMain C σ x i <;> simp [h, hi]
     · rw [List.getD_eq_default _ _ (by omega)]
       simp [hi]
+
+private theorem wm__gh_jkivilin_cd1b96a8_30 : True := trivial
 
 theorem filter_len_map {α β : Type} (f : α → β) (S : List α) (u : β → Bool) (u' : α → Bool)
     (h : ∀ k ∈ S, u (f k) = u' k) : ((S.map f).filter u).length = (S.filter u').length := by
@@ -7757,6 +7854,7 @@ theorem rk_input_le (σ : Seed w r) (k i : ℕ) (hk : k < C.gates.length)
   show (if i < n then 0 else if i < n + C.gates.length then _ else _) ≤ _
   by_cases h1 : i < n
   · rw [ifp _ _ h1]
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_31
     exact Nat.zero_le _
   · rw [ifn _ _ h1, ifp _ _ (by omega)]
     obtain ⟨k', rfl⟩ : ∃ k', i = n + k' := ⟨i - n, by omega⟩
@@ -7949,6 +8047,8 @@ variable (m n : ℕ) (C : Circuit) (w r : ℕ)
 noncomputable def topForm : Form (Wr w r) :=
   (Finset.univ : Finset (Seed w r)).toList.map (fun σ => ((1 : ℤ), [((σ, C.output, 0) : Wr w r)]))
 
+private theorem wm__gh_jkivilin_cd1b96a8_31 : True := trivial
+
 theorem toList_filter_len {α : Type} [DecidableEq α] (s : Finset α) (p : α → Bool) :
     (s.toList.filter p).length = (s.filter (fun a => p a = true)).card := by
   rw [← List.toFinset_card_of_nodup ((Finset.nodup_toList s).filter _), List.toFinset_filter,
@@ -8007,6 +8107,7 @@ open Classical in
 theorem majority (x : List Bool) (hx : x.length = n) (k : ℕ) (hr : r = 6 * k)
     (hk : 4 * C.gates.length < 2 ^ k) (hw : n + C.gates.length ≤ 2 ^ w) :
     C.eval x = decide (Fintype.card (Seed w r)
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_32
       < 2 * (Finset.univ.filter (fun σ : Seed w r => uMain C σ x C.output = true)).card) := by
   have hbad := agree_bad (w := w) (r := r) C.gates x (by rw [hx]; exact hw)
   have h78 := seven_eight k
@@ -8078,6 +8179,8 @@ def nbW (m s ρ0 t : ℕ) : ℕ := Bb m s ^ (3 ^ t * (m + ρ0 + 1))
 
 /-- The bound for the monomial size of a gate form. -/
 def dbW (m ρ0 P t : ℕ) : ℕ := 3 ^ t * (m * (m * m) + ρ0 + P + 1)
+
+private theorem wm__gh_jkivilin_cd1b96a8_32 : True := trivial
 
 theorem Bb_ge (m s : ℕ) : 10 ≤ Bb m s := by unfold Bb; omega
 
@@ -8257,6 +8360,7 @@ theorem gForm_bounds (m n : ℕ) (C : Circuit) (hm : m ≠ 0) (s : ℕ)
         have eM : mainForm m t σ (n + k) ins GateOp.or = orForm t (setsW σ ins (n + k)) := rfl
         rw [eM]
         exact ⟨hrb.1.1.trans hnum5, degLe_mono _ _ _ hrb.1.2.1 hdr, hrb.1.2.2.trans hnum2⟩
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_33
       | and =>
         have eM : mainForm m t σ (n + k) ins GateOp.and
             = (if ∀ k' ∈ ins, k' < n + k then andForm t (setsW σ ins (n + k)) else []) := rfl
@@ -8314,6 +8418,8 @@ end gatebounds
 section core
 
 open PEqualNP.CircuitLowerBounds
+
+private theorem wm__gh_jkivilin_cd1b96a8_33 : True := trivial
 
 theorem rk_zero (m n : ℕ) (C : Circuit) {w r : ℕ} (k : Wr w r) (h : rkW m n C k = 0) :
     k.2.2 = 0 ∧ k.2.1 < n := by
@@ -8507,6 +8613,7 @@ theorem stepX (m s ρ0 P β X : ℕ) (hB : Bb m s ≤ 2 ^ β) (st : ℕ × ℕ �
           rw [← pow_mul, ← pow_mul]
           congr 1
           ring
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_34
       _ ≤ 2 ^ (β * (4 * (X + 2) ^ 2 * (m + ρ0 + 1)) * X) :=
           Nat.pow_le_pow_right (by norm_num)
             (Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hT)) h2)
@@ -8534,6 +8641,8 @@ theorem stepX (m s ρ0 P β X : ℕ) (hB : Bb m s ≤ 2 ^ β) (st : ℕ × ℕ �
 
 theorem plC (L c : ℕ) (hL : 2 ≤ L) : c ≤ L ^ c :=
   (Nat.lt_two_pow_self).le.trans (Nat.pow_le_pow_left hL c)
+
+private theorem wm__gh_jkivilin_cd1b96a8_34 : True := trivial
 
 theorem plA (L a b i j : ℕ) (hL : 2 ≤ L) (ha : a ≤ L ^ i) (hb : b ≤ L ^ j) :
     a + b ≤ L ^ (i + j + 1) := by
@@ -8757,6 +8866,7 @@ theorem read_copy (N l S a : ℕ) (hl : l ≤ N) (y Z WC : List Bool) (hy : y.le
       = y ++ ([true, false] ++ (Z ++ WC.drop N)) := by simp [List.append_assoc]
   have hA1 : ∀ j, j < y.length →
       (y ++ [true, false] ++ Z ++ WC.drop N).getD j false = y.getD j false := by
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_35
     intro j hj
     rw [hAeq, List.getD_append _ _ _ _ hj]
   have hA2 : (y ++ [true, false] ++ Z ++ WC.drop N).getD y.length false = true := by
@@ -8835,6 +8945,8 @@ theorem copy_sim (N l S a : ℕ) (hl : l ≤ N) (y Z : List Bool) (hy : y.length
     exact copy_sim N l S a hl y Z hy hZ gs (WC ++ [gateV g.op g.inputs WC])
       (by rw [List.length_append]; omega)
       (by rw [List.take_append_of_le_length hWC]; exact htake)
+
+private theorem wm__gh_jkivilin_cd1b96a8_35 : True := trivial
 
 theorem wiresV_take : ∀ (gs : List Gate) (W : List Bool), (wiresV gs W).take W.length = W
   | [], W => by simp [wiresV]
@@ -9007,6 +9119,7 @@ theorem orCopies_unsat (N l : ℕ) (C : Circuit) (hl : l ≤ N)
       ∀ y : List Bool, y.length = N - l → (orCopies N l C).eval y = false := by
   constructor
   · intro h y hy
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_36
     rw [orCopies_eval N l C hl hout y hy, List.any_eq_false]
     intro a _
     rw [h _ (by rw [List.length_append, bitsOf_length, hy]; omega)]
@@ -9092,6 +9205,8 @@ end cprime
 section cpdepth
 
 open PEqualNP.CircuitLowerBounds
+
+private theorem wm__gh_jkivilin_cd1b96a8_36 : True := trivial
 
 theorem foldr_max_le (l : List ℕ) (b : ℕ) (h : ∀ a ∈ l, a ≤ b) : l.foldr max 0 ≤ b := by
   induction l with
@@ -9257,6 +9372,7 @@ theorem orCopies_depth (N l : ℕ) (C : Circuit) (hl : l ≤ N)
         rw [orCopies_get0] at hgk
         rw [← Option.some.inj hgk] at hi
         simp at hi
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_37
       by_cases h1 : k = 1
       · subst h1
         rw [orCopies_get1] at hgk
@@ -9345,6 +9461,8 @@ section yates
 def gPairAdd {α : Type} (d : α) (op : α → α → α) (xs : List α) : List α :=
   (List.range (xs.length / 2)).flatMap
     (fun q => [xs.getD (2 * q) d, op (xs.getD (2 * q) d) (xs.getD (2 * q + 1) d)])
+
+private theorem wm__gh_jkivilin_cd1b96a8_37 : True := trivial
 
 def gUnshuffle {α : Type} (d : α) (xs : List α) : List α :=
   (List.range (xs.length / 2)).map (fun q => xs.getD (2 * q) d)
@@ -9507,11 +9625,14 @@ theorem rel_step (B : ℕ) (ws : List (List Bool)) (zs : List ℤ) (h : RelB B w
         push_cast
         exact Int.mod_modEq _ _
       exact hm.trans (c1.add c2)
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_38
   refine ⟨by rw [hlen, hlenz, hl], ?_, fun i hi => (hentry i (by rw [← hlen]; exact hi)).2⟩
   intro w hw
   obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.mp hw
   have := (hentry i (by rw [← hlen]; exact hi)).1
   rwa [List.getD_eq_getElem _ _ hi] at this
+
+private theorem wm__gh_jkivilin_cd1b96a8_38 : True := trivial
 
 theorem rel_iter (B : ℕ) : ∀ (m : ℕ) (ws : List (List Bool)) (zs : List ℤ), RelB B ws zs →
     RelB B (bStep^[m] ws) (zStep^[m] zs)
@@ -9757,12 +9878,15 @@ def setOf (b j : ℕ) : Finset (Fin b) := univ.filter (fun v => j.testBit v.val 
 theorem setOf_codeM {b : ℕ} (t : Finset (Fin b)) : setOf b (codeM t) = t := by
   ext v
   unfold setOf
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_39
   rw [mem_filter, codeM_testBit]
   constructor
   · rintro ⟨_, _, h⟩
     exact h
   · intro h
     exact ⟨mem_univ v, v.2, h⟩
+
+private theorem wm__gh_jkivilin_cd1b96a8_39 : True := trivial
 
 theorem codeM_setOf (b j : ℕ) (hj : j < 2 ^ b) : codeM (setOf b j) = j := by
   apply Nat.eq_of_testBit_eq
@@ -10007,6 +10131,7 @@ theorem numB_take (l : List Bool) : ∀ k : ℕ, numB (l.take k) = numB l % 2 ^ 
       have h2 : 0 < 2 ^ k := Nat.pow_pos (by norm_num)
       have := Nat.mod_lt (numB l) h2
       have hd := Nat.div_add_mod (numB l) (2 ^ k)
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_40
       generalize numB l % 2 ^ k = rr at *
       generalize numB l / 2 ^ k = qq at *
       generalize 2 ^ k = P at *
@@ -10014,6 +10139,8 @@ theorem numB_take (l : List Bool) : ∀ k : ℕ, numB (l.take k) = numB l % 2 ^ 
           = P * 2 * qq + ((if b = true then 1 else 0) + 2 * rr) := by
         rw [← hd]; ring
       rw [e, Nat.mul_add_mod, Nat.mod_eq_of_lt (by split <;> omega)]
+
+private theorem wm__gh_jkivilin_cd1b96a8_40 : True := trivial
 
 theorem numB_append_false (w : List Bool) (j : ℕ) :
     numB (w ++ List.replicate j false) = numB w := by
@@ -10257,8 +10384,11 @@ theorem cast_subM (hM : 0 < M) (a b : ℕ) :
     ((subM M a b : ℕ) : ZMod M) = (a : ZMod M) - (b : ZMod M) := by
   unfold subM
   rw [ZMod.natCast_mod, Nat.cast_add, Nat.cast_sub (Nat.mod_lt _ hM).le, ZMod.natCast_self,
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_41
     ZMod.natCast_mod]
   ring
+
+private theorem wm__gh_jkivilin_cd1b96a8_41 : True := trivial
 
 theorem cast_QM (hM : 0 < M) (x : ℕ) (z : ℤ) (h : (x : ZMod M) = (z : ZMod M)) :
     ((QM M x : ℕ) : ZMod M) = ((Q z : ℤ) : ZMod M) := by
@@ -10507,7 +10637,10 @@ theorem canonB_numOf {w r : ℕ} (σ : Seed w r) : canonB w r (numOf σ) = true 
       p / w % (w + 1) < p / w / (w + 1) / r ∧ p % w < w
   · exact hv.2.2.1
   · rw [difn hv] at hb
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_42
     exact absurd hb Bool.false_ne_true
+
+private theorem wm__gh_jkivilin_cd1b96a8_42 : True := trivial
 
 theorem numOf_seedOf (w r a : ℕ) (ha : a < 2 ^ Kpos w r) (hc : canonB w r a = true) :
     numOf (seedOf w r a) = a := by
@@ -10757,6 +10890,7 @@ theorem hsets_range (w r a : ℕ) (D : List ℕ) :
     apply List.map_congr_left
     intro l _
     unfold hashSet
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_43
     apply List.filter_congr
     intro i _
     exact (hsel_spec w r a j l i).symm
@@ -10828,6 +10962,8 @@ variable (M m n w r a : ℕ) (C : Circuit) (x : List Bool) (tM : ℕ → ℕ) (t
 /-- The 0/1 values of the input wires. -/
 def w0x (w r : ℕ) (x : List Bool) : Wr w r → ℤ :=
   fun k => if x.getD k.2.1 false = true then 1 else 0
+
+private theorem wm__gh_jkivilin_cd1b96a8_43 : True := trivial
 
 theorem length_filter_ite (D : List ℕ) (sel : ℕ → Bool) :
     (D.filter sel).length = (D.map (fun i => if sel i = true then 1 else 0)).sum := by
@@ -11007,6 +11143,7 @@ theorem nv_spec (hM : 0 < M) (R : ℕ) (τ : ℕ → ℕ) (dmax : ℕ)
         show inpN M n x v = 0
         unfold inpN
         rw [ifn _ _ (fun h => by omega)]
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_44
       | succ j =>
         show (if v < n then _ else if v < n + C.gates.length then _ else 0) = 0
         rw [ifn _ _ (by omega), ifn _ _ (by omega)]
@@ -11211,6 +11348,8 @@ noncomputable def PT (dmax : ℕ) : ℕ :=
   sumR (2 ^ Kpos w r)
     (fun a => if canonB w r a = true then NV M m n w r a C x tM tS dmax C.output else 0) % M
 
+private theorem wm__gh_jkivilin_cd1b96a8_44 : True := trivial
+
 theorem valZ_topForm (Zf : Wr w r → ℤ) :
     Form.valZ (topForm C w r) Zf = ∑ σ : Seed w r, Zf ((σ, C.output, 0) : Wr w r) := by
   unfold topForm
@@ -11257,6 +11396,7 @@ theorem pt_spec (hM : 0 < M) (R : ℕ) (τ : ℕ → ℕ) (hx : x.length = n) (d
     ((PT M m n w r C x tM tS dmax : ℕ) : ZMod M)
       = ((Form.val (finG m n C w r R τ) (uAll m n C x) : ℤ) : ZMod M) := by
   have hGrank : ∀ (ρ t : ℕ) (i : Wr w r), rkW m n C i = ρ → ∀ p ∈ gForm m n C t i, ∀ k ∈ p.2,
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_45
       rkW m n C k < ρ := by
     intro ρ t i hρ
     subst hρ
@@ -11323,6 +11463,8 @@ def setL (n : ℕ) (s : List Bool) : Finset (Fin n) := univ.filter (fun v => s.g
 /-- The subset number `u` of the ones of `s`. -/
 def TU (n : ℕ) (s : List Bool) (u : ℕ) : Finset (Fin n) :=
   univ.filter (fun v => (xU s u).getD v.val false = true)
+
+private theorem wm__gh_jkivilin_cd1b96a8_45 : True := trivial
 
 theorem onesOf_nodup (s : List Bool) : (onesOf s).Nodup :=
   List.Nodup.filter _ List.nodup_range
@@ -11507,6 +11649,7 @@ theorem fT_sum (E : Form (Wr w r)) (hE0 : Form.rankLe (rkW m n C) E 0) (T : Fins
     intro p hp k hk
     obtain ⟨h0, hv⟩ := rk_zero m n C k (Nat.le_zero.mp (hE0 p hp k hk))
     obtain ⟨σ, v, sub⟩ := k
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_46
     simp only at h0 hv
     subst h0
     refine ⟨⟨v, hv⟩, ?_, ?_⟩
@@ -11560,6 +11703,8 @@ theorem coef_spec (hM : 0 < M) (R : ℕ) (τ : ℕ → ℕ) (dmax : ℕ)
   · rw [ifn _ _ he, cast_subM M hM, hp, Odd.neg_one_pow (Nat.odd_iff.mpr (by omega))]
     push_cast
     ring
+
+private theorem wm__gh_jkivilin_cd1b96a8_46 : True := trivial
 
 theorem setL_bitsOf (j : ℕ) : setL n (bitsOf n j) = setOf n j := by
   unfold setL setOf bitsOf
@@ -11757,6 +11902,7 @@ theorem NVc_congr (tM' : ℕ → ℕ) (tS' : ℕ → ℕ → ℕ)
         have e : NVc M n glen w r a P qs es xb opc ins tM tS j
             = NVc M n glen w r a P qs es xb opc ins tM' tS' j := funext ih
         unfold gateNc
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_47
         rw [e, hm]
         have e2 : prodM M P (fun s => subNc M qs es tS
               (NVc M n glen w r a P qs es xb opc ins tM' tS' j) (ins v) v s)
@@ -11768,6 +11914,8 @@ theorem NVc_congr (tM' : ℕ → ℕ) (tS' : ℕ → ℕ → ℕ)
           rw [hs s hsP]
         rw [e2]
       · rw [ifn _ _ h2, ifn _ _ h2]
+
+private theorem wm__gh_jkivilin_cd1b96a8_47 : True := trivial
 
 theorem cfNc_congr (tM' : ℕ → ℕ) (tS' : ℕ → ℕ → ℕ)
     (h : ∀ v, n ≤ v → v < n + glen → tM v = tM' v ∧ ∀ s, s < P → tS s v = tS' s v)
@@ -12007,6 +12155,9 @@ end chainbin
 section words
 
 open PEqualNP.CircuitLowerBounds Finset
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_48
+
+private theorem wm__gh_jkivilin_cd1b96a8_48 : True := trivial
 
 theorem numB_append (a b : List Bool) : numB (a ++ b) = numB a + 2 ^ a.length * numB b := by
   induction a with
@@ -12257,6 +12408,7 @@ theorem cprime_facts (m d : ℕ) (hm : 1 ≤ m) (N l : ℕ) (C : Circuit) (hl : 
     exact hmono _ _
 
 theorem chainN_congr (Ms Ms' : ℕ → ℕ) (R : ℕ) (h : ∀ ρ, 1 ≤ ρ → ρ ≤ R → Ms ρ = Ms' ρ)
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_49
     (st : ℕ × ℕ) : chainN Ms R st = chainN Ms' R st := by
   induction R with
   | zero => rfl
@@ -12284,6 +12436,8 @@ noncomputable def entW (m d N l : ℕ) (C : Circuit) (W1 j : ℕ) : List Bool :=
 /-- A field of a word, widened by two zero bits. -/
 def fieldW (W1 k : ℕ) (word : List Bool) : List Bool :=
   (word.drop (k * W1)).take W1 ++ [false, false]
+
+private theorem wm__gh_jkivilin_cd1b96a8_49 : True := trivial
 
 theorem cfP_lt (m d N l : ℕ) (C : Circuit) (W1 j : ℕ) : cfP m d N l C W1 j < 2 ^ W1 := by
   unfold cfP cfN
@@ -12507,6 +12661,7 @@ theorem words_decide (m d : ℕ) (hm : 1 ≤ m) (N l : ℕ) (C : Circuit) (hl : 
   have hΩlt : 2 ^ XRP m d N l C < 2 ^ W1 :=
     hctx _ (by unfold ctxP; exact List.mem_cons_of_mem _ List.mem_cons_self)
   have hf0 := hfield 0 (by omega)
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_50
   have hf1 := hfield 1 (by omega)
   have hf2 := hfield 2 (by omega)
   have e0 : (v0 :: ctxP m d N l C).getD 0 0 = v0 := rfl
@@ -12567,6 +12722,8 @@ theorem qfW_le (m ρ : ℕ) (hm : 1 ≤ m) : qfW m ρ ≤ m + 2 := by
     have := Nat.le_of_mem_primeFactors hp
     omega
   · omega
+
+private theorem wm__gh_jkivilin_cd1b96a8_50 : True := trivial
 
 theorem Xs_mono (Kc X0 : ℕ) : ∀ j k, j ≤ k → Xs Kc X0 j ≤ Xs Kc X0 k := by
   intro j k hjk
@@ -12757,6 +12914,7 @@ theorem addIn_promise (N m : ℕ) (C : Circuit)
     show (C.gates.map (shG N)).length = C.gates.length
     rw [List.length_map]
   have hsh : ∀ u, u < N + C.size → shW N u < N + 1 + C.size := by
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_51
     intro u hu
     unfold shW
     split <;> omega
@@ -12776,6 +12934,8 @@ end addinput
 section shapes
 
 open PEqualNP.CircuitLowerBounds
+
+private theorem wm__gh_jkivilin_cd1b96a8_51 : True := trivial
 
 theorem addIn_ops (N : ℕ) (C : Circuit) :
     (addIn N C).gates.map (fun g => opCode g.op) = C.gates.map (fun g => opCode g.op) := by
@@ -13007,6 +13167,7 @@ theorem isMod_code (op : GateOp) : isMod op = decide (4 ≤ opCode op) := by
 def rkL (P n : ℕ) (ops : List ℕ) (deps : List ℕ) (v : ℕ) : ℕ → ℕ
   | 0 =>
     if v < n then 0
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_52
     else if v < n + ops.length then
       (deps.getD v 0 - 1) * (P + 3) + kOffC P (ops.getD (v - n) 3) + 1
     else P + 1
@@ -13014,6 +13175,8 @@ def rkL (P n : ℕ) (ops : List ℕ) (deps : List ℕ) (v : ℕ) : ℕ → ℕ
     if n ≤ v ∧ v < n + ops.length ∧ 4 ≤ ops.getD (v - n) 3 ∧ s < P then
       (deps.getD v 0 - 1) * (P + 3) + s + 1
     else 1
+
+private theorem wm__gh_jkivilin_cd1b96a8_52 : True := trivial
 
 theorem rkN_list (m n : ℕ) (C : Circuit) (v s : ℕ) :
     rkN m n C v s = rkL (qsL m).length n (C.gates.map (fun g => opCode g.op)) (C.depths n) v s := by
@@ -13257,6 +13420,7 @@ theorem bstk_set_C (cn' : List Bool) :
   · rw [Function.update_of_ne (by simp)]; rfl
 
 theorem bstk_set_T (t' : List Bool) :
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_53
     Function.update (bstk S i cn t o) (Sum.inr BX.T) t' = bstk S i cn t' o := by
   funext j
   rcases j with j | (_ | _ | _ | _)
@@ -13265,6 +13429,8 @@ theorem bstk_set_T (t' : List Bool) :
   · rw [Function.update_of_ne (by simp)]; rfl
   · rw [Function.update_self]; rfl
   · rw [Function.update_of_ne (by simp)]; rfl
+
+private theorem wm__gh_jkivilin_cd1b96a8_53 : True := trivial
 
 theorem bstk_set_O (o' : List Bool) :
     Function.update (bstk S i cn t o) (Sum.inr BX.O) o' = bstk S i cn t o' := by
@@ -13507,6 +13673,9 @@ theorem b4_nil (b : Option Bool) (i cn t o : List Bool) :
         (⟨some (Sum.inr BL.l4), (v, b), bstk (Function.update S M.k₁ []) i cn t o⟩ : BCfg M) =
       some ⟨some (Sum.inr BL.l1), (v, none), bstk (Function.update S M.k₁ []) i cn t o⟩ := by
   simp [TM2.step, bmProg, TM2.stepAux, bstk_set_M]
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_54
+
+private theorem wm__gh_jkivilin_cd1b96a8_54 : True := trivial
 
 theorem bloop4 (i t o : List Bool) : ∀ (m : List (M.Γ M.k₁)) (cn : List Bool) (b : Option Bool),
     (stp)^[m.length + 1]
@@ -13757,6 +13926,7 @@ def repProg (e₀ : Bool → M.Γ M.k₀) (d₀ : M.Γ M.k₀ → Bool) (e₁ : 
       (.branch (fun s => s.2.isSome)
         (.push (Sum.inr BX.O) (fun s => s.2.getD false) (.goto fun _ => Sum.inr BL.l6))
         .halt)
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_55
 
 /-- The composite machine. -/
 def repM (e₀ : Bool → M.Γ M.k₀) (d₀ : M.Γ M.k₀ → Bool) (e₁ : M.Γ M.k₁ → Bool) : FinTM2 :=
@@ -13807,6 +13977,8 @@ theorem bstk_set_M (k : M.K) (x : List (M.Γ k)) :
       show S j = Function.update S k x j
       rw [Function.update_of_ne h]
   · rw [Function.update_of_ne (by simp)]; cases j <;> rfl
+
+private theorem wm__gh_jkivilin_cd1b96a8_55 : True := trivial
 
 theorem bstk_set_I (i' : List Bool) :
     Function.update (bstk S i cn t o) (Sum.inr BX.I) i' = bstk S i' cn t o := by
@@ -14007,6 +14179,7 @@ theorem r2_nil (b : Option Bool) (i cn o : List Bool) :
   simp [TM2.step, repProg, TM2.stepAux, bstk_set_T]
 
 theorem rloop2 (i cn o : List Bool) :
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_56
     ∀ (t : List Bool) (S : ∀ k, List (M.Γ k)) (b : Option Bool),
     (stp)^[t.length + 1]
         (some (⟨some (Sum.inr BL.l2), (v, b), bstk S i cn t o⟩ : BCfg M)) =
@@ -14037,6 +14210,8 @@ theorem r3_cons (b : Option Bool) (a : Bool) (i cn t o : List Bool) :
         (⟨some (Sum.inr BL.l3), (v, b), bstk S i (a :: cn) t o⟩ : BCfg M) =
       some ⟨some (Sum.inl M.main), (v, some a), bstk S i cn t o⟩ := by
   simp [TM2.step, repProg, TM2.stepAux, bstk_set_C]
+
+private theorem wm__gh_jkivilin_cd1b96a8_56 : True := trivial
 
 theorem r3_nil (b : Option Bool) (i t o : List Bool) :
     TM2.step (repProg M e₀ d₀ e₁)
@@ -14257,6 +14432,7 @@ theorem rep_runE (hd : ∀ a, d₀ (e₀ a) = a) {α : Type} (enc : α → List 
   have q6 := rloop5 e₀ d₀ e₁ M.initialState (fun _ => []) [] [] [] ((enc (f^[k] x)).map e₀) [] none
   have hdd : ((enc (f^[k] x)).map e₀).map d₀ = enc (f^[k] x) := by
     rw [List.map_map]
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_57
     conv_rhs => rw [← List.map_id (enc (f^[k] x))]
     exact List.map_congr_left fun a _ => hd a
   rw [upd_nil, hdd, List.append_nil, List.length_map] at q6
@@ -14421,6 +14597,8 @@ def ast (l u : List Bool) : ∀ k, List (AΓ k)
   | false => l
   | true => u
 
+private theorem wm__gh_jkivilin_cd1b96a8_57 : True := trivial
+
 theorem ast_set_in (l l' u : List Bool) : Function.update (ast l u) false l' = ast l' u := by
   funext k
   cases k <;> simp [ast]
@@ -14507,6 +14685,7 @@ theorem within_recode {α β β' : Type} (ea : α → List Bool) (eb : β → Li
 theorem within_pre {α α' β : Type} (ea : α → List Bool) (eb : β → List Bool) (f : α → β)
     (T : α → ℕ) (h : ComputableWithin ea eb f T) (g : α' → α) :
     ComputableWithin (fun a => ea (g a)) eb (fun a => f (g a)) (fun a => T (g a)) := by
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_58
   obtain ⟨c, hc⟩ := h
   exact ⟨c, fun a => hc (g a)⟩
 
@@ -14521,6 +14700,8 @@ variable {α : Type} {e : α → Word}
 
 /-- The encoding of a word next to an encoded value. -/
 noncomputable def ext2 (e : α → Word) (y : Word × α) : Word := pairB y.1 (e y.2)
+
+private theorem wm__gh_jkivilin_cd1b96a8_58 : True := trivial
 
 theorem w2Fst : W (ext2 e) (fun y => y.1) :=
   ⟨_, cpt_unpairB1, fun y => congrArg Prod.fst (unpairB_pairB y.1 (e y.2))⟩
@@ -14757,10 +14938,13 @@ theorem nSumR {n : α → ℕ} {f : ℕ → α → ℕ} (hn : N e n)
 theorem nProdM {n M : α → ℕ} {f : ℕ → α → ℕ} (hn : N e n) (hM : N e M)
     (hf : N (extended e) (fun y => f y.1 y.2)) (hpos : ∀ x, 0 < M x) :
     N e (fun x => SP84.prodM (M x) (n x) (fun i => f i x)) :=
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_59
   nFold (n := n) (b := M) (init := fun x => 1 % M x)
     (step := fun i acc x => acc * f i x % M x) hn hM (nMod (nK 1) hM)
     (nMod (nMul (wLen (wLift w2Fst)) (wUnder (f := fun i x => un (f i x)) hf)) (wLift (w2Lift hM)))
     (fun x _ _ => (Nat.mod_lt _ (hpos x)).le)
+
+private theorem wm__gh_jkivilin_cd1b96a8_59 : True := trivial
 
 theorem prodM_succ (M k : ℕ) (f : ℕ → ℕ) :
     SP84.prodM M (k + 1) f = SP84.prodM M k f * f k % M := by
@@ -15007,6 +15191,7 @@ theorem tCanonB {w r a : α → ℕ} (hw : N e w) (hr : N e r) (ha : N e a) :
     (nLt (nMod (nDiv p W') (nAdd W' (nK 1))) (nDiv (nDiv (nDiv p W') (nAdd W' (nK 1))) R')))
 
 theorem tPTc (P : ℕ) (qs es : ℕ → ℕ) (dmax : ℕ) {M n glen w r out bound : α → ℕ}
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_60
     {xb : α → ℕ → Bool} {opc : α → ℕ → ℕ} {ins : α → ℕ → List ℕ} {tM : α → ℕ → ℕ}
     {tS : ℕ → α → ℕ → ℕ}
     (hM : N e M) (hpos : ∀ x, 0 < M x) (hn : N e n) (hg : N e glen) (hw : N e w) (hr : N e r)
@@ -15030,6 +15215,8 @@ theorem tPTc (P : ℕ) (qs es : ℕ → ℕ) (dmax : ℕ) {M n glen w r out boun
     (midLift hxb) (midLift hopc) (midLift hins) (midLift htM) (fun s => midLift (htS s)) dmax
     (fun y => y) wId (fun y => out y.2) (wLift hout)
   exact nMod (nSumR h2K (nIf (bTrue (tCanonB (wLift hw) (wLift hr) wIndex)) hNV (nK 0))) hM
+
+private theorem wm__gh_jkivilin_cd1b96a8_60 : True := trivial
 
 theorem filter_flatMap {γ : Type} (l : List γ) (p : γ → Bool) :
     l.filter p = l.flatMap (fun a => if p a = true then [a] else []) := by
@@ -15257,6 +15444,7 @@ noncomputable def encLive (p : {p : Word × Ctx // LiveOK p}) : Word := pairB p.
 
 /-- The coefficient of a live block. -/
 def cfC (P : ℕ) (qs es : ℕ → ℕ) (dmax : ℕ) (s : Word) (c : Ctx) : ℕ :=
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_61
   SP84.cfNc (2 ^ c.W1) c.n c.ops.length c.w c.r P qs es (opcC c) (insC c) (tMC c)
     (fun s' v' => tSC s' c v') dmax c.out s
 
@@ -15267,6 +15455,8 @@ def entB (P : ℕ) (qs es : ℕ → ℕ) (dmax R : ℕ) (s : Word) (c : Ctx) : W
   else
     SP84.bitsOf c.W1 (cfC P qs es dmax s c)
       ++ List.replicate ((R + 2) * c.W1) ((cfC P qs es dmax s c).testBit (c.W1 - 1))
+
+private theorem wm__gh_jkivilin_cd1b96a8_61 : True := trivial
 
 theorem lvS : W encLive (fun p => p.1.1) :=
   ⟨_, cpt_unpairB1, fun p => congrArg Prod.fst (unpairB_pairB p.1.1 (encCtx p.1.2))⟩
@@ -15507,6 +15697,7 @@ theorem wFoldS {σ : Type} (es : σ → Word) {n b : α → ℕ} {init : α → 
   have h := wFoldW (n := n) (b := b) (init := fun x => es (init x))
     (step := fun i a x => g (pairB (un i) (pairB a (e x)))) hn hb hinit
     ⟨g, hg, fun _ => rfl⟩
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_62
   refine wEq h (fun x => ?_)
   have key : ∀ k, k ≤ n x →
       (List.range k).foldl (fun a i => (g (pairB (un i) (pairB a (e x)))).take (b x)) (es (init x))
@@ -15564,6 +15755,8 @@ def tableOf (c : Ctx) : List Word := (List.range (2 ^ c.n)).map (tableW P qs es 
 /-- The answer bit: no word of the transformed table satisfies the predicate. -/
 noncomputable def ansOf (c : Ctx) : Bool :=
   ((SP84.bStep^[c.n] (tableOf P qs es dmax R c)).flatMap (predBlock R)).all id
+
+private theorem wm__gh_jkivilin_cd1b96a8_62 : True := trivial
 
 theorem tableW_length (c : Ctx) (hc : RootOK R c) (j : ℕ) :
     (tableW P qs es dmax R c j).length = (R + 3) * c.W1 := by
@@ -15757,6 +15950,7 @@ theorem ctx_cf (m d N l : ℕ) (C : Circuit) (bound j : ℕ) :
     cfC (SP84.qsL m).length (SP84.qAt m) (SP84.eAt m) (d + 2) (SP84.bitsOf (N - l) j)
         (ctxOf m d N l C bound)
       = SP84.cfP m d N l C (SP84.W1P m d N l C) j := by
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_63
   unfold cfC SP84.cfP
   rw [← SP84.cfNc_eq]
   have h1 : opcC (ctxOf m d N l C bound)
@@ -15786,6 +15980,8 @@ theorem ctx_cf (m d N l : ℕ) (C : Circuit) (bound j : ℕ) :
       rw [List.getD_eq_getElem _ _ (by simpa using hs), List.getElem_map, List.getElem_range]
     show (((List.range (SP84.qsL m).length).map _).getD s []).getD v 0 = _
     rw [e1, List.getD_eq_getElem _ _ (by simpa using hv), List.getElem_map, List.getElem_range]
+
+private theorem wm__gh_jkivilin_cd1b96a8_63 : True := trivial
 
 theorem ones_zero_iff (n j : ℕ) (hj : j < 2 ^ n) :
     (SP84.onesOf (SP84.bitsOf n j)).length = 0 ↔ j = 0 := by
@@ -16007,6 +16203,7 @@ theorem pairs_getD (bs tail : List Bool) :
         exact h1 i (by simpa using hi)
     · intro i hi
       cases i with
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_64
       | zero => rfl
       | succ i =>
         rw [show 2 * (i + 1) + 1 = (2 * i + 1) + 1 + 1 by ring, List.getD_cons_succ,
@@ -16015,6 +16212,8 @@ theorem pairs_getD (bs tail : List Bool) :
     · rw [List.length_cons, show 2 * (bs.length + 1) = 2 * bs.length + 1 + 1 by ring,
         List.drop_succ_cons, List.drop_succ_cons]
       exact h3
+
+private theorem wm__gh_jkivilin_cd1b96a8_64 : True := trivial
 
 theorem pairs_length (bs : List Bool) :
     (bs.flatMap (fun b => [true, b])).length = 2 * bs.length := by
@@ -16257,7 +16456,10 @@ noncomputable def dvN (z : Word) : Word := un (natVal (unpair z).2 (unpair z).1.
 noncomputable def drN (z : Word) : Word := natRest (unpair z).2
 
 theorem dvN_time : WordTime dvN :=
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_65
   realize (tNatVal (wSnd (wId (e := (id : Word → Word)))) (wLen (wFst wId)))
+
+private theorem wm__gh_jkivilin_cd1b96a8_65 : True := trivial
 
 theorem drN_time : WordTime drN := realize (wNatRest (wSnd (wId (e := (id : Word → Word)))))
 
@@ -16507,6 +16709,7 @@ noncomputable def pOps (z : Word) : Word :=
   (unpair (unpair (opsDec (pairB (unpair z).1 (natRest (unpair z).2)))).2).1
 
 /-- The input lists. -/
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_66
 noncomputable def pIns (z : Word) : Word :=
   (unpair (unpair (inssDec (pairB (unpair z).1 (natRest (unpair z).2)))).2).1
 
@@ -16514,6 +16717,8 @@ noncomputable def pIns (z : Word) : Word :=
 noncomputable def pOut (z : Word) : Word :=
   un (natVal (unpair (unpair (opsDec (pairB (unpair z).1 (natRest (unpair z).2)))).2).2
     (unpair z).1.length)
+
+private theorem wm__gh_jkivilin_cd1b96a8_66 : True := trivial
 
 theorem pOps_time : WordTime pOps := by
   have hz : W (id : Word → Word) id := wId
@@ -16757,6 +16962,7 @@ theorem lDeps {n glen B : α → ℕ} {inss : α → List (List ℕ)} (hn : N e 
       (fun y => encList un (SP84.depStep (inss y.2.2) (B y.2.2) y.2.1 y.1)) :=
     lApp hD (lCons (v := un) hentry (wK []))
   have hinit : L e un (fun x => List.replicate (n x) 0) :=
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_67
     wEq (lRange (v := un) (f := fun _ _ => 0) hn (nK 0))
       (fun x => congrArg (encList un) (replicate_range (n x)))
   have hfold := wFoldS (encList un) (n := glen)
@@ -16790,6 +16996,8 @@ theorem tClog {y : α → ℕ} (hy : N e y) : N e (fun x => Nat.clog 2 (y x)) :=
   by_cases h : 2 ^ i < y x
   · rw [SP84.ifp _ _ h, SP84.ifp _ _ (by rw [min_eq_left h.le]; exact h)]
   · rw [SP84.ifn _ _ h, SP84.ifn _ _ (by rw [min_eq_right (Nat.le_of_not_lt h)]; exact lt_irrefl _)]
+
+private theorem wm__gh_jkivilin_cd1b96a8_67 : True := trivial
 
 theorem tGS {Kc X : α → ℕ} (hK : N e Kc) (hX : N e X) : N e (fun x => SP84.gS (Kc x) (X x)) :=
   nAdd hX (nMul (nMul hX (nMul (nK 4) (nPow (nAdd hX (nK 2)) 2))) hK)
@@ -17007,6 +17215,7 @@ theorem cDepsP : L e un (fun x =>
 /-- The exponent of the wire `(v, s)` of `C'`, for a constant `s` and a term `v`. -/
 theorem cTauP (s : ℕ) {β : Type} {e' : β → Word} (c : β → α) (hc : W e' (fun y => e (c y)))
     (v : β → ℕ) (hv : N e' v) :
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_68
     N e' (fun y => SP84.tauP m d (Nn (c y) + 1) (SP84.lamP kE (Nn (c y)))
       (SP84.addIn (Nn (c y)) (C (c y)))
       (SP84.rkN m (Nn (c y) + 1 - SP84.lamP kE (Nn (c y)))
@@ -17176,6 +17385,8 @@ def Prom (m c d : ℕ) (q : ℕ × Circuit) : Prop :=
 /-- A cap above every number of the encoding. -/
 def capOf (m : ℕ) (q : ℕ × Circuit) : ℕ := q.1 + (encIn q).length + m + 5
 
+private theorem wm__gh_jkivilin_cd1b96a8_68 : True := trivial
+
 theorem size_le_enc (q : ℕ × Circuit) : q.2.size ≤ (encIn q).length := by
   unfold encIn
   rw [List.length_append, List.length_append]
@@ -17257,6 +17468,7 @@ theorem fD_iter (y : Word) : ∀ E : ℕ, fD^[E] ([true], y) = (un (2 ^ E), y) :
     show (un (2 ^ E) ++ un (2 ^ E), y) = _
     rw [pow_succ, Nat.mul_two]
     exact congrArg (fun l => (l, y)) (List.replicate_add _ _ _).symm
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_69
 
 /-- After the Horner rounds: the word that starts the doubling rounds. -/
 theorem wStartD : W (fun q : Q m c d => encH ([], q.1.1, encIn q.1))
@@ -17334,6 +17546,8 @@ noncomputable def Tw (p0 pH pD pE pR0 pR pC pP : Polynomial ℕ) (Gc : Word → 
   + (2 * (SP84.Chain.eRoot (SP84.RP m d) (ctxQ m d kE q)).length + 2)
   + SP84.Chain.Tback (SP84.qsL m).length (SP84.qAt m) (SP84.eAt m) (d + 2) (SP84.RP m d)
       pR pC pP Gc DY (ctxQ m d kE q)
+
+private theorem wm__gh_jkivilin_cd1b96a8_69 : True := trivial
 
 theorem EP_ge (q : ℕ × Circuit) :
     SP84.Kpos (SP84.LP (q.1 + 1) (SP84.lamP kE q.1) (SP84.addIn q.1 q.2))
@@ -17507,10 +17721,13 @@ theorem Uof_pos (c : Ctx) : 1 ≤ Uof c := by unfold Uof; omega
 theorem Bd_mono (c : Ctx) (k k' e e' : ℕ) (hk : k ≤ k') (he : e ≤ e') :
     Bd c k e ≤ Bd c k' e' := by
   unfold Bd
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_70
   have h1 : Sof c ^ e ≤ Sof c ^ e' := Nat.pow_le_pow_right (Sof_pos c) he
   have h2 : Vof c ^ e ≤ Vof c ^ e' := Nat.pow_le_pow_right (Vof_pos c) he
   exact Nat.add_le_add (Nat.mul_le_mul_right _ (Nat.mul_le_mul hk h1))
     (Nat.mul_le_mul_left _ (Nat.mul_le_mul hk h2))
+
+private theorem wm__gh_jkivilin_cd1b96a8_70 : True := trivial
 
 theorem Bd_add (c : Ctx) (k1 k2 e : ℕ) : Bd c k1 e + Bd c k2 e = Bd c (k1 + k2) e := by
   unfold Bd
@@ -17757,6 +17974,7 @@ theorem blk_bd (R K E : ℕ) (c : Ctx) (t : ℕ) (ht : t ≤ c.n) :
       _ ≤ K * (3 ^ E + (R + 4) ^ E) * Sof c ^ E :=
           Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.le_add_right _ _))
   · apply Nat.mul_le_mul_left
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_71
     calc K * ((R + 3) * Vof c + 1) ^ E ≤ K * ((R + 4) ^ E * Vof c ^ E) :=
           Nat.mul_le_mul_left _ h2
       _ = K * (R + 4) ^ E * Vof c ^ E := by ring
@@ -17766,6 +17984,8 @@ theorem blk_bd (R K E : ℕ) (c : Ctx) (t : ℕ) (ht : t ≤ c.n) :
 /-! ## The time of the chain is of the form `Bd` -/
 
 theorem IsBd.bd (R k e : ℕ) : IsBd R (fun c => Bd c k e) := ⟨k, e, fun _ _ => le_refl _⟩
+
+private theorem wm__gh_jkivilin_cd1b96a8_71 : True := trivial
 
 theorem len_flatMap {γ : Type} (l : List γ) (f : γ → Word) :
     (l.flatMap f).length = (l.map (fun w => (f w).length)).sum := by
@@ -18007,6 +18227,7 @@ theorem Tback_bd (P : ℕ) (qs es : ℕ → ℕ) (dmax R : ℕ) (pR pC pP : Poly
     rw [h4] at this
     exact this
   -- all together
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_72
   refine IsBd.mono (((((((((bR1.add ((bL.mul_const 2).add (IsBd.const R 2))).add
     ((bC.add (((bN.mul_const 2).add (IsBd.const R 2)).add bT)).add (IsBd.const R 2))).add
     (((((bN.mul_const 2).add (IsBd.const R 2)).add bT).mul_const 2).add (IsBd.const R 2))).add
@@ -18034,6 +18255,8 @@ theorem encodeNat_len (m : ℕ) : (encodeNat m).length ≤ 2 * m + 3 := by
   have : Nat.size m ≤ m := Nat.size_le.mpr Nat.lt_two_pow_self
   simp
   omega
+
+private theorem wm__gh_jkivilin_cd1b96a8_72 : True := trivial
 
 theorem encodeList_len_le {γ : Type} (en : γ → List Bool) (l : List γ) (M : ℕ)
     (h : ∀ a ∈ l, (en a).length ≤ M) : (encodeList en l).length ≤ l.length * (M + 1) + 1 := by
@@ -18257,6 +18480,7 @@ theorem encCtx_le_root (R : ℕ) (c : Ctx) : (encCtx c).length ≤ (eRoot R c).l
   unfold eRoot blkOf
   rw [SP84.ifp _ _ h0]
   simp only [List.length_append, List.length_cons, List.flatMap_cons, List.flatMap_nil,
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_73
     List.append_nil, frame_len, pairB_length, List.length_nil, List.length_replicate]
   omega
 
@@ -18396,6 +18620,8 @@ theorem Tw_le (m c d kE : ℕ) (p0 pH pD pE pR0 pR pC pP pl : Polynomial ℕ) (G
 /-- The logarithm that the bounds are measured in. -/
 def lam (N : ℕ) : ℕ := Nat.clog 2 (N + 2)
 
+private theorem wm__gh_jkivilin_cd1b96a8_73 : True := trivial
+
 theorem lam_pos (N : ℕ) : 1 ≤ lam N := Nat.clog_pos (by norm_num) (by omega)
 
 theorem le_two_pow_lam (N : ℕ) : N + 2 ≤ 2 ^ lam N := Nat.le_pow_clog (by norm_num) _
@@ -18507,11 +18733,14 @@ theorem QP.add {f g : ℕ → ℕ} (hf : QP f) (hg : QP g) : QP (fun N => f N + 
     ring
   have p3 : 2 * (N + 2) ^ ((a + a') * lam N ^ max b b')
       ≤ (N + 2) ^ ((a + a' + 1) * lam N ^ max b b') := by
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_74
     rw [e3, pow_add, Nat.mul_comm]
     apply Nat.mul_le_mul_left
     exact (by omega : 2 ≤ N + 2).trans (Nat.le_self_pow (by omega) _)
   show f N + g N ≤ _
   omega
+
+private theorem wm__gh_jkivilin_cd1b96a8_74 : True := trivial
 
 theorem QP.pow {f : ℕ → ℕ} (hf : QP f) (e : ℕ) : QP (fun N => f N ^ e) := by
   obtain ⟨a, b, ha⟩ := hf
@@ -18757,6 +18986,7 @@ theorem acc0_sat (HY : YatesH) (ZH : SP84.Fin.ZetaH) (hnum : NumH) :
         (fun p => 2 ^ p.1.1 / (p.1.1 + 1) ^ k + (p.1.1 + 1) ^ K + K) := by
   intro m d c k hm
   obtain ⟨pR, pC, pP, Gc, DY, g1, g2, g3, hback⟩ :=
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_75
     back_chain (SP84.qsL m).length (SP84.qAt m) (SP84.eAt m) (d + 2) (SP84.RP m d) HY
   obtain ⟨kB, eB, hBd⟩ := Tback_bd (SP84.qsL m).length (SP84.qAt m) (SP84.eAt m) (d + 2)
     (SP84.RP m d) pR pC pP Gc DY g1 g2 g3
@@ -18832,6 +19062,8 @@ def Z : ℕ → ℕ → (ℕ → ℤ) → ℤ
   | 0, _, F => F 0
   | k + 1, hi, F => Z k (hi % 2 ^ k) F
       + if hi / 2 ^ k = 1 then Z k (hi % 2 ^ k) (fun j => F (2 ^ k + j)) else 0
+
+private theorem wm__gh_jkivilin_cd1b96a8_75 : True := trivial
 
 theorem sub_low (k j hi : ℕ) (hj : j < 2 ^ k) : j &&& hi = j ↔ j &&& (hi % 2 ^ k) = j := by
   have hm : (j &&& hi) % 2 ^ k = j &&& (hi % 2 ^ k) := by
@@ -19007,10 +19239,13 @@ abbrev YΓ : YK → Type := fun _ => Bool
 abbrev Yσ : Type := Option Bool × Bool
 
 /-- Move stack `a` onto stack `b`, staying at `l`; when `a` is empty continue with `q`. -/
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_76
 def mv (a b : YK) (l : YL) (q : TM2.Stmt YΓ YL Yσ) : TM2.Stmt YΓ YL Yσ :=
   .pop a (fun s o => (o, s.2))
     (.branch (fun s => s.1.isSome)
       (.push b (fun s => s.1.getD false) (.goto fun _ => l)) q)
+
+private theorem wm__gh_jkivilin_cd1b96a8_76 : True := trivial
 
 def yProg : YL → TM2.Stmt YΓ YL Yσ
   | YL.c0 => .pop YK.I (fun s o => (o, s.2))
@@ -19257,7 +19492,10 @@ theorem addC_len : ∀ (c : Bool) (x y : List Bool), x.length = y.length →
 
 section loops
 
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_77
 variable (c : Bool) (i cn t t2 e s o : List Bool)
+
+private theorem wm__gh_jkivilin_cd1b96a8_77 : True := trivial
 
 theorem cloop : ∀ (k : ℕ) (cn : List Bool) (b : Option Bool),
     (stp)^[2 * k + 2] (cf YL.c0 (b, c) (frame (List.replicate k true) ++ i) cn t t2 e s o)
@@ -19507,6 +19745,7 @@ theorem round_run (B : ℕ) (xs : List (List Bool)) (cn : List Bool) (b : Option
   rw [List.append_nil, List.append_nil] at q
   have q0 : (stp)^[1] (cf YL.p0 (b, false) (xs.flatMap frame) (true :: cn) [] [] [] [] o)
       = cf YL.r0 (some true, false) (xs.flatMap frame) cn [] [] [] [] o :=
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_78
     it1 (p0_cons b false true (xs.flatMap frame) cn [] [] [] [] o) rfl
   have q2 : (stp)^[1] (cf YL.r0 (b', false) [] cn [] []
         ((evs xs).flatMap frame).reverse ((sms xs).flatMap frame).reverse o)
@@ -19615,6 +19854,8 @@ theorem fold_addC : ∀ (x y acc : List Bool) (c : Bool),
   | a :: x, b :: y, acc, c => by
     rw [List.zip_cons_cons, List.foldl_cons, fold_addC x y, addC, List.append_assoc]
     rfl
+
+private theorem wm__gh_jkivilin_cd1b96a8_78 : True := trivial
 
 theorem addBits_eq (x y : List Bool) : SP84.addBits x y = addC false x y := by
   unfold SP84.addBits
@@ -19757,6 +19998,7 @@ theorem polylog_le_sqrt (e : ℕ) : ∃ N0 : ℕ, ∀ n : ℕ, N0 ≤ n →
       _ = (M + 1) ^ (4 * e + 2) := by rw [← pow_mul]; congr 1; ring
   have h4 : (M + 2) ^ (2 * e) + 2 ≤ (M + 2) ^ (2 * e + 1) := by
     rw [pow_succ]
+-- github.com/jkivilin/pequalnp-related-findings · acc0-sat/HandIn.lean · wm__gh_jkivilin_cd1b96a8_79
     have : 1 ≤ (M + 2) ^ (2 * e) := Nat.one_le_pow _ _ (by omega)
     nlinarith
   rw [Nat.le_sqrt', ← pow_mul, Nat.mul_comm e 2]
@@ -19803,5 +20045,9 @@ theorem numH : ∀ (c d : ℕ), ∃ N0 : ℕ, ∀ n : ℕ, N0 ≤ n →
 
 end SP84.Num
 
+private theorem wm__gh_jkivilin_cd1b96a8_79 : True := trivial
+
 theorem OG.Sd0882063afcf58cb36a9fc3d594a320b : open PEqualNP.CircuitLowerBounds in ∀ (m d c k : ℕ), 1 ≤ m → ∃ K : ℕ, DecidableWithin (fun p : {q : ℕ × Circuit // (∀ g ∈ q.2.gates, g.op ∈ ({GateOp.and, GateOp.or, GateOp.not, GateOp.mod m} : Set GateOp) ∧ g.inputs.length ≤ q.1 ^ c + c ∧ ∀ u ∈ g.inputs, u < q.1 + q.2.size) ∧ q.2.output < q.1 + q.2.size ∧ q.2.size ≤ q.1 ^ c + c ∧ q.2.depth q.1 ≤ d} => encodeNat p.1.1 ++ encodeList (fun g => encodeNat (match g.op with | GateOp.and => 0 | GateOp.or => 1 | GateOp.not => 2 | GateOp.maj => 3 | GateOp.mod q => q + 4) ++ encodeList encodeNat g.inputs) p.1.2.gates ++ encodeNat p.1.2.output) {p | ∀ i : List Bool, i.length = p.1.1 → p.1.2.eval i = false} (fun p => 2 ^ p.1.1 / (p.1.1 + 1) ^ k + (p.1.1 + 1) ^ K + K) :=
   SP84.Main.statement SP84.YM.yatesH SP84.Zeta.zetaH SP84.Num.numH
+
+-- End of acc0-sat/HandIn.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_cd1b96a8

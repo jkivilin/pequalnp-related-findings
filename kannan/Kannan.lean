@@ -4,6 +4,13 @@ import PEqualNP.Outside.L_lib_25639
 import PEqualNP.Defs.CircuitLowerBounds
 import PEqualNP.MetaComplexity.Helpers.LgpB.LgpInP
 
+/-
+  kannan/Kannan.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_95e2528c.
+-/
+
 /-!
 # Kannan: for every k a language in SigmaP 4 ∩ PiP 4, and one in SigmaP 2, outside SIZE(c n^k + c)
 
@@ -248,6 +255,7 @@ theorem collapse (hPNP : P = NP) :
       ext x
       exact hL x
     rw [e]
+-- github.com/jkivilin/pequalnp-related-findings · kannan/Kannan.lean · wm__gh_jkivilin_95e2528c_1
     exact this
   | succ k ih =>
     rintro L ⟨R, p, hR, hL⟩
@@ -498,6 +506,7 @@ theorem ph_collapse (k : ℕ) (h : SigmaP (k + 1) = PiP (k + 1)) : PH = SigmaP (
   · rintro ⟨j, hj⟩
     rcases Nat.le_total j (k + 1) with hle | hle
     · exact sigma_mono_le hle hj
+-- github.com/jkivilin/pequalnp-related-findings · kannan/Kannan.lean · wm__gh_jkivilin_95e2528c_2
     · rw [← collapse_general k h j hle]
       exact hj
   · intro hL
@@ -748,6 +757,7 @@ theorem gst_iter (c nn a : Word) (i : ℕ) :
   induction i with
   | zero => rfl
   | succ i ih => rw [Function.iterate_succ_apply', ih, gst_mk]; rfl
+-- github.com/jkivilin/pequalnp-related-findings · kannan/Kannan.lean · wm__gh_jkivilin_95e2528c_3
 
 theorem gst_time : WordTime gst := by
   have hc : W (id : Word → Word) pc := wFst wId
@@ -998,6 +1008,7 @@ theorem alt_two (s k : ℕ) (P : List Bool → Prop) :
     refine ⟨y1, h1, ?_⟩
     rintro ⟨y2, h2, hn⟩
     exact hn ((hc y1 y2).mpr (hall y2 h2))
+-- github.com/jkivilin/pequalnp-related-findings · kannan/Kannan.lean · wm__gh_jkivilin_95e2528c_4
 
 theorem alt4 (s : ℕ) (P : List Bool → Prop) :
     Alt 4 s P ↔ ∃ y1 : List Bool, y1.length = s ∧ ∀ y2 : List Bool, y2.length = s →
@@ -1248,6 +1259,7 @@ theorem first_exists (k n : ℕ) : ∃ T : Word, FirstT k n T := by
       · have hTi : T.take (i + 1) = P ++ [T[i]'(by omega)] := by
           rw [List.take_succ_eq_append_getElem (by omega), hTP]
         have hbit : T[i]'(by omega) = true := by
+-- github.com/jkivilin/pequalnp-related-findings · kannan/Kannan.lean · wm__gh_jkivilin_95e2528c_5
           cases hb : T[i]'(by omega) with
           | true => rfl
           | false => rw [hb] at hTi; exact absurd ⟨T, hT, hH, hTi⟩ h0
@@ -1498,6 +1510,7 @@ theorem blocks_iff (k : ℕ) (bit : Bool) (x : Word) (s : ℕ)
           ((y2.drop (Nn k x.length)).take (Lb k x.length)) (y3.take x.length)
           ((y3.drop x.length).take (Lb k x.length)) (y4.take x.length) = true)
       ↔ ∃ T : Word, FirstT k x.length T ∧ valT k x.length T x = bit := by
+-- github.com/jkivilin/pequalnp-related-findings · kannan/Kannan.lean · wm__gh_jkivilin_95e2528c_6
   generalize hn : x.length = n at hs ⊢
   generalize hNv : Nn k n = Nv at hs ⊢
   generalize hLv : Lb k n = Lv at hs ⊢
@@ -1661,3 +1674,5 @@ end SP72
 
 #print axioms SP72.kannan2
 #print axioms SP72.kannan4
+
+-- End of kannan/Kannan.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_95e2528c

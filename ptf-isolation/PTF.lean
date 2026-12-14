@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  ptf-isolation/PTF.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_be79a11c.
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -181,3 +188,5 @@ theorem unique_iff_ptf (A : Matrix M Z ℝ) (b0 : Z → Bool) :
 end SP96
 
 #print axioms SP96.unique_iff_ptf
+
+-- End of ptf-isolation/PTF.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_be79a11c

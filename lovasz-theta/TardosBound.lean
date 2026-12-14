@@ -1,6 +1,13 @@
 import Mathlib
 import PEqualNP.Outside.L_clb_470
 
+/-
+  lovasz-theta/TardosBound.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_78262218.
+-/
+
 /-!
 # Tardos's function needs large monotone circuits
 
@@ -229,3 +236,5 @@ end SP65
 #print axioms SP65.tardos_exp
 
 #print axioms SP65.tardos_exp
+
+-- End of lovasz-theta/TardosBound.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_78262218

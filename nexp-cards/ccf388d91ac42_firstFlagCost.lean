@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/ccf388d91ac42_firstFlagCost.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_de5a9550.
+-/
+
 open Finset Module
 
 /-- Card cf388d91ac42, the author's statement `firstFlagCost`. -/
@@ -55,3 +62,5 @@ theorem X {K E : Type} [Field K] [AddCommGroup E] [Module K E]
   exact this
 
 #print axioms X
+
+-- End of nexp-cards/ccf388d91ac42_firstFlagCost.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_de5a9550

@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/c49508f66dc63.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_22c07fc0.
+-/
+
 /-- Card 49508f66dc63, the author's statement: for fixed correction coordinates and one fixed additive selector
 `A`, "every correction `h` is met somewhere" holds exactly when one slice `x ↦ G s x - A x` is surjective. -/
 theorem X : ∀ (S X : Type) [AddCommGroup X] (A : X →+ X) (G : S → X → X),
@@ -26,3 +33,5 @@ theorem X : ∀ (S X : Type) [AddCommGroup X] (A : X →+ X) (G : S → X → X)
     rw [← hx']; abel
 
 #print axioms X
+
+-- End of nexp-cards/c49508f66dc63.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_22c07fc0

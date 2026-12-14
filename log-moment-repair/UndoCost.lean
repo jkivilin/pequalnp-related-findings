@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  log-moment-repair/UndoCost.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_cb88b159.
+-/
+
 /-!
 # Moment-preserving changes of a table have support at least `2^(t+1)`
 
@@ -248,6 +255,7 @@ theorem parity_moments (k : ℕ) (S : Finset (Fin k)) (hS : S.card < k) :
     rw [this, Finset.card_univ, Fintype.card_fin] at hS
     exact lt_irrefl _ hS
   apply Finset.sum_involution (fun x _ => Function.update x j (!x j))
+-- github.com/jkivilin/pequalnp-related-findings · log-moment-repair/UndoCost.lean · wm__gh_jkivilin_cb88b159_1
   · intro x _
     have hind : (∀ i ∈ S, Function.update x j (!x j) i = true) ↔ ∀ i ∈ S, x i = true := by
       constructor
@@ -363,6 +371,8 @@ end SP94
 namespace SP94
 
 open SP89
+
+private theorem wm__gh_jkivilin_cb88b159_1 : True := trivial
 
 theorem ifp {α : Sort _} {c : Prop} [Decidable c] (h : c) {a b : α} : (if c then a else b) = a := by
   simp [h]
@@ -498,6 +508,7 @@ theorem slice_cost (r n t j : ℕ) (hj : j ≤ t) (δ : (Fin r → Bool) → (Fi
     _ = (∑ a ∈ P, supp (δ a)) + P.card := by
         rw [Finset.sum_add_distrib, Finset.sum_const, smul_eq_mul, mul_one]
     _ ≤ (∑ a : Fin r → Bool, supp (δ a)) + P.card := by
+-- github.com/jkivilin/pequalnp-related-findings · log-moment-repair/UndoCost.lean · wm__gh_jkivilin_cb88b159_2
         have : ∑ a ∈ P, supp (δ a) ≤ ∑ a : Fin r → Bool, supp (δ a) :=
           Finset.sum_le_sum_of_subset (Finset.subset_univ P)
         omega
@@ -508,3 +519,5 @@ end SP94
 #print axioms SP94.slice_cost
 #print axioms SP94.undo_cost
 #print axioms SP94.undo_cost_bool
+
+-- End of log-moment-repair/UndoCost.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_cb88b159

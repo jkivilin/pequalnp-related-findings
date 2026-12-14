@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nechiporuk/lean/Nechiporuk.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_5f5a555a.
+-/
+
 /-!
 The formula definitions that follow are those of the pequalnp.com project
 (github.com/open-goat/pequalnp-proofs, PEqualNP/Defs/DeMorganFormula.lean, Apache 2.0).
@@ -248,6 +255,7 @@ theorem formula_inv (S : Finset (Fin n)) (φ : DMFormula n) :
     have e : (DMFormula.or φ ψ).eval = fun x => φ.eval x || ψ.eval x := funext fun x => rfl
     rw [e]
     exact step S φ.eval ψ.eval (fun a b => a || b) (by intro c; cases c <;> simp)
+-- github.com/jkivilin/pequalnp-related-findings · nechiporuk/lean/Nechiporuk.lean · wm__gh_jkivilin_5f5a555a_1
       (by intro c; cases c <;> simp) _ _ ih1.1 ih1.2 ih2.1 ih2.2
 
 /-- The counting lemma: with no leaf in `S` there are at most 2 subfunctions on `S`; with
@@ -341,6 +349,8 @@ def ED (e : Fin n ≃ Fin m × (Fin t ⊕ Fin t)) : (Fin n → Bool) → Bool :=
 /-- The variables of the `i`-th number. -/
 def block (e : Fin n ≃ Fin m × (Fin t ⊕ Fin t)) (i : Fin m) : Finset (Fin n) :=
   univ.filter (fun v => (e v).1 = i)
+
+private theorem wm__gh_jkivilin_5f5a555a_1 : True := trivial
 
 theorem row_mix (e : Fin n ≃ Fin m × (Fin t ⊕ Fin t)) (i : Fin m) (ρ y : Fin n → Bool)
     (j : Fin m) :
@@ -479,3 +489,5 @@ end SP56
 
 #print axioms SP56.nechiporuk
 #print axioms SP56.ed_lower
+
+-- End of nechiporuk/lean/Nechiporuk.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_5f5a555a

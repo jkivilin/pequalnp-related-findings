@@ -8,7 +8,7 @@ such that x ∈ L if and only if ∃y with |y| = p(|x|) such that ∀z with |z| 
 
 On 2026-12-11 the hub's judge returned *proved*. [HandIn.lean](HandIn.lean) is the file it checked:
 - 633 KB;
-- sha256 `e36229c8f68c7ae81dce419c152b14c00f97d1d9bd9c8924334ea67f6d45a5d8`;
+- sha256 `6cb41322b3c237d664cc5bab3e8519f2398e221bc51edf2f3580ac27bc4b95dd`;
 - imports only Mathlib, `PEqualNP.Defs.Base`, `PEqualNP.Defs.Classes` and `PEqualNP.Defs.CircuitLowerBounds`, with the needed parts of the project's merged library inlined and pruned;
 - axioms: propext, Classical.choice and Quot.sound.
 

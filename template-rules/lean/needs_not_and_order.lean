@@ -1,6 +1,13 @@
 import Mathlib
 import PEqualNP.Defs.UniformTemplate
 
+/-
+  template-rules/lean/needs_not_and_order.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_c7a04c3b.
+-/
+
 /-! The circuit definitions of Defs/CircuitLowerBounds.lean, restated. -/
 
 namespace NBCircuits
@@ -248,6 +255,7 @@ theorem split (n : ℕ) (C : Circuit) (hC : FanInTwo C) (hc : 0 < notCount C) :
     by_cases hk : k < m
     · simp only [hk, ite_true, List.singleton_append, List.map_cons, List.map_nil, List.any_cons,
         List.any_nil, id, Bool.or_false]
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/needs_not_and_order.lean · wm__gh_jkivilin_c7a04c3b_1
       rw [hpref hk]
     · simp only [hk, ite_false, List.nil_append, List.map_cons, List.map_nil, List.any_cons,
         List.any_nil, id, Bool.or_false]
@@ -277,6 +285,8 @@ theorem split (n : ℕ) (C : Circuit) (hC : FanInTwo C) (hc : 0 < notCount C) :
   · omega
   · intro x hx; rw [hDe, hx]; unfold Circuit.eval; rw [hC1w x hx]; rfl
   · intro x hx; rw [hDe, hx]; rfl
+
+private theorem wm__gh_jkivilin_c7a04c3b_1 : True := trivial
 
 theorem mono2_of (C : Circuit) (hC : FanInTwo C) (h0 : notCount C = 0) : Monotone2 C := by
   intro g hg
@@ -498,10 +508,13 @@ private theorem castMod {a b n : ℕ} (h : a % n = b % n) :
 
 private theorem finCastInj {n : ℕ} {a b : Fin n}
     (h : (a.val : ZMod n) = (b.val : ZMod n)) : a = b := by
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/needs_not_and_order.lean · wm__gh_jkivilin_c7a04c3b_2
   have hm := (ZMod.natCast_eq_natCast_iff _ _ _).1 h
   change a.val % n = b.val % n at hm
   apply Fin.ext
   simpa only [Nat.mod_eq_of_lt a.isLt, Nat.mod_eq_of_lt b.isLt] using hm
+
+private theorem wm__gh_jkivilin_c7a04c3b_2 : True := trivial
 
 private theorem smallCoprime {d n : ℕ} (hd : 0 < d)
     (hlt : d < n.minFac) : Nat.Coprime d n := by
@@ -748,6 +761,7 @@ private theorem fixedCount {L X : Type*} [Fintype L] [Fintype X]
             Fintype.card_coe, hc', m]
     calc
       G.card * c ^ (S.card.choose 2) ≤ (∏ l : L, m l) * c ^ (S.card.choose 2) :=
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/needs_not_and_order.lean · wm__gh_jkivilin_c7a04c3b_3
         Nat.mul_le_mul_right _ hcount
       _ = ∏ l : L, (m l * c ^ e l) := by
         conv_rhs => rw [Finset.prod_mul_distrib]
@@ -856,6 +870,8 @@ theorem countAll (q n k c : ℕ) (hn : 2 ≤ n) (hq : q ≤ n.minFac)
 end MustNegate.Floor.Count
 
 namespace MustNegate.Floor
+
+private theorem wm__gh_jkivilin_c7a04c3b_3 : True := trivial
 
 theorem Count :
 ∀ q q' k c : ℕ, 2 ≤ q' → q ≤ Nat.minFac q' → 1 ≤ c →
@@ -998,10 +1014,13 @@ theorem clean_pair {q c : ℕ} (χ : Colour q c) {a b : Fin q}
 
 private theorem pair_subset {q : ℕ} {i j : Fin q} {X : Term q}
     (hi : i ∈ X) (hj : j ∈ X) : ({i,j} : Term q) ⊆ X := by
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/needs_not_and_order.lean · wm__gh_jkivilin_c7a04c3b_4
   intro z hz
   rcases Finset.mem_insert.mp hz with he | hs
   · exact he ▸ hi
   · exact (Finset.mem_singleton.mp hs) ▸ hj
+
+private theorem wm__gh_jkivilin_c7a04c3b_4 : True := trivial
 
 private theorem countCover {α β : Type*} [DecidableEq α]
     (A : Finset α) (I : Finset β) (f : β → Finset α) (w u : ℕ)
@@ -1248,6 +1267,7 @@ private theorem stainCount {q c l : ℕ} (hc : 0 < c) (hcl : l * (l-1) ≤ c)
       · intro χ hχ i hi hia v
         obtain ⟨ha,hf⟩ := mem_stain.mp hχ
         have same (Y : Term q) (hiy : i ∉ Y) (Z : Clean (put χ i v) Y) :
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/needs_not_and_order.lean · wm__gh_jkivilin_c7a04c3b_5
             Clean χ Y := by
           intro a hya b hyb hab
           have hai : a ≠ i := fun h => hiy (h ▸ hya)
@@ -1270,6 +1290,8 @@ private theorem stainCount {q c l : ℕ} (hc : 0 < c) (hcl : l * (l-1) ≤ c)
       tauto
     rw [Finset.card_insert_of_notMem hx, pow_succ, Nat.mul_assoc, hE]
     exact (Nat.mul_le_mul_left _ he).trans hb
+
+private theorem wm__gh_jkivilin_c7a04c3b_5 : True := trivial
 
 private theorem packCore {q l p r : ℕ} (hl : 0 < l) (hp : 0 < p)
     (F : Family q) (A : Term q) (hw : Narrow F l)
@@ -1498,6 +1520,7 @@ def Cost {d : Params} (e : Loss d) (t : ℕ) : Prop :=
 
 private theorem addCost {d : Params} {e u : Loss d} {s t : ℕ}
     (he : Cost e s) (hu : Cost u t) : Cost (merge e u) (s+t) := by
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/needs_not_and_order.lean · wm__gh_jkivilin_c7a04c3b_6
   classical
   constructor
   · exact (unionBound d.W e.pos u.pos).trans (by
@@ -1506,6 +1529,8 @@ private theorem addCost {d : Params} {e u : Loss d} {s t : ℕ}
   · exact (unionBound (2^d.p) e.neg u.neg).trans (by
       rw [Nat.add_mul]
       exact Nat.add_le_add he.2 hu.2)
+
+private theorem wm__gh_jkivilin_c7a04c3b_6 : True := trivial
 
 structure Signal (d : Params) where
   fam : Family d.q
@@ -1748,6 +1773,7 @@ private theorem simulation {d : Params} (h : Regular d) (o : ℕ) (gs : List Gat
     · have hh : t + (g::gs).length*d.M^2 = (t+d.M^2)+gs.length*d.M^2 := by
         simp only [List.length_cons, Nat.add_mul, one_mul]
         omega
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/needs_not_and_order.lean · wm__gh_jkivilin_c7a04c3b_7
       rwa [hh]
     · intro K
       simpa only [project (fun b => b.pos K) (fun _ => rfl) rfl,
@@ -1757,6 +1783,8 @@ private theorem simulation {d : Params} (h : Regular d) (o : ℕ) (gs : List Gat
         List.foldl_cons] using hn χ
 
 end Params
+
+private theorem wm__gh_jkivilin_c7a04c3b_7 : True := trivial
 
 def tri (n : ℕ) := n*(n-1)/2
 
@@ -1998,6 +2026,7 @@ theorem floorBound (q k l c : ℕ) (D : Circuit)
     change a*(4*k*l^4*L^2) ≤ q at hh
     rwa [hden] at hh
   have hbase : a*m^2 ≤ q/k := by
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/needs_not_and_order.lean · wm__gh_jkivilin_c7a04c3b_8
     apply (Nat.le_div_iff_mul_le hk).mpr
     calc
       a*m^2*k = a*(k*m^2) := by ring
@@ -2053,6 +2082,8 @@ theorem floorBound (q k l c : ℕ) (D : Circuit)
 end MustNegate.Floor.MonotoneBound
 
 namespace MustNegate.Floor
+
+private theorem wm__gh_jkivilin_c7a04c3b_8 : True := trivial
 
 theorem MonotoneBound :
 ∀ (q k l c : ℕ) (D : NBCircuits.Circuit),
@@ -2248,8 +2279,11 @@ lemma Bd_roundB (n r : ℕ) (A : ℕ → ℕ → Bool) (rules : List Rule) (prv 
 lemma Bd_iterB (n r : ℕ) (A : ℕ → ℕ → Bool) (rules : List Rule) (k : ℕ) (s : List Rel)
     (hs : ∀ f ∈ s, Bd (n ^ r) f) : ∀ f ∈ iterB n r A rules k s, Bd (n ^ r) f := by
   induction k generalizing s with
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/needs_not_and_order.lean · wm__gh_jkivilin_c7a04c3b_9
   | zero => exact hs
   | succ k ih => exact ih _ (Bd_roundB n r A rules s hs)
+
+private theorem wm__gh_jkivilin_c7a04c3b_9 : True := trivial
 
 lemma eq_full (x N : ℕ) (hb : ∀ t, x.testBit t = true → t < N) :
     (x == 2 ^ N - 1) = (List.range N).all (fun t => x.testBit t) := by
@@ -2498,6 +2532,7 @@ theorem Avail.iterate (A : ℕ → Set (Fn n)) (c m : ℕ) (h : Avail B n s (A 0
 theorem Avail.andList (h : Avail B n s S) (hB : GateOp.and ∈ B) (l : List (Fn n)) (f : Fn n) (hf : f ∈ S)
     (hl : ∀ g ∈ l, g ∈ S) : Avail B n (s + l.length) (insert (fun x => f x && l.all fun g => g x) S) := by
   induction l generalizing f s S with
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/needs_not_and_order.lean · wm__gh_jkivilin_c7a04c3b_10
   | nil => simpa using h.weaken le_rfl (Set.insert_subset hf subset_rfl)
   | cons g l ih =>
     have h1 := h.and hB hf (hl g (by simp))
@@ -2578,6 +2613,8 @@ theorem Avail.thr (h : Avail B n s S) (ha : GateOp.and ∈ B) (ho : GateOp.or �
 
 /-- The n inputs, as functions. -/
 def ins (n : ℕ) : List (Fn n) := (List.finRange n).map fun i => fun x => x i
+
+private theorem wm__gh_jkivilin_c7a04c3b_10 : True := trivial
 
 theorem count_ins (x : Fin n → Bool) : count (ins n) x = (Finset.univ.filter fun i => x i = true).card := by
   rw [count, ins, List.countP_map]
@@ -2748,6 +2785,7 @@ theorem rules_steps (AF : ℕ → ℕ → Fn n0) {q : ℕ} {P : (Fin n0 → Bool
   | cons rl rest ih =>
     intro S s p Cu h hff htt hA hP hC
     obtain ⟨S1, hS1, h1, hC1⟩ := rule_step AF h hff htt hA hP hC rl
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/needs_not_and_order.lean · wm__gh_jkivilin_c7a04c3b_11
     obtain ⟨S2, hS2, h2, hC2⟩ := ih h1 (hS1 hff) (hS1 htt) (fun u v => hS1 (hA u v)) (hP.mono hS1) hC1
     refine ⟨S2, hS1.trans hS2, h2.weaken (by rw [List.length_cons, Nat.succ_mul]; omega) subset_rfl, ?_⟩
     have : p + 1 + rest.length = p + (rl :: rest).length := by simp; omega
@@ -2962,6 +3000,8 @@ def orOut (a b : Fin 3) : Fin 3 := if a = 0 ∨ b = 0 then 0 else 1
 def orP (a b : Fin 3) : Fin 3 := if a = 0 then 1 else if b = 0 then 2 else 0
 def orQ (a b : Fin 3) : Fin 3 := if a = 1 ∧ b = 0 then 1 else 2
 
+private theorem wm__gh_jkivilin_c7a04c3b_11 : True := trivial
+
 theorem or_fill : ∀ a b : Fin 3, (a = 0 ∨ a = 1) → (b = 0 ∨ b = 1) →
     a ≠ orP a b ∧ b ≠ orQ a b ∧ orP a b ≠ orQ a b ∧ orP a b ≠ orOut a b ∧ orQ a b ≠ orOut a b ∧
       orOut a b ≠ 2 := by decide
@@ -2998,6 +3038,7 @@ theorem redCol_chainIn (χ : Fin q → Fin c) (u : Fin q) (j : Fin c) :
       · rintro (h' | h')
         · omega
         · rw [h']; show j.val - 1 < j.val; omega
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/needs_not_and_order.lean · wm__gh_jkivilin_c7a04c3b_12
       · intro h'
         by_cases e : (χ u).val = j.val - 1
         · exact Or.inr (Fin.ext e)
@@ -3006,6 +3047,8 @@ theorem redCol_chainIn (χ : Fin q → Fin c) (u : Fin q) (j : Fin c) :
     rw [orOut_tv]
     unfold tv
     simp only [h1]
+
+private theorem wm__gh_jkivilin_c7a04c3b_12 : True := trivial
 
 theorem red_complete (E : Fin q → Fin q → Prop) (χ : Fin q → Fin c)
     (hχ : ∀ u v, u < v → E u v → χ u ≠ χ v) :
@@ -3248,6 +3291,7 @@ lemma threeCol_iff (n m : ℕ) :
     have hd : ∀ u : Fin n, dig 3 (finFunctionFinEquiv χ).val (u.val + 1) = (χ u).val := by
       intro u
       have := congrFun (finFunctionFinEquiv.symm_apply_apply χ) u
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/needs_not_and_order.lean · wm__gh_jkivilin_c7a04c3b_13
       exact congrArg Fin.val this
     rw [List.all_eq_true]
     intro u hu
@@ -3274,6 +3318,8 @@ variable (q c : ℕ)
 
 /-- The number of vertices of the reduction graph. -/
 noncomputable def NN : ℕ := Fintype.card (HV q c)
+
+private theorem wm__gh_jkivilin_c7a04c3b_13 : True := trivial
 
 noncomputable def enc : HV q c ≃ Fin (NN q c) := Fintype.equivFin _
 
@@ -3498,6 +3544,9 @@ theorem NN_le (q c : ℕ) : NN q c ≤ 3 + 5 * q * c + 3 * q * q * c := by
 theorem gateBound_mono (len r : ℕ) {N N' : ℕ} (h : N ≤ N') : gateBound len N r ≤ gateBound len N' r := by
   unfold gateBound
   gcongr
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/needs_not_and_order.lean · wm__gh_jkivilin_c7a04c3b_14
+
+private theorem wm__gh_jkivilin_c7a04c3b_14 : True := trivial
 
 theorem gateBound_le (len N r : ℕ) (hN : 1 ≤ N) : gateBound len N r ≤ (3 + 2 * len ^ 2) * N ^ (2 * r + 1) := by
   unfold gateBound
@@ -3748,12 +3797,15 @@ lemma threeCol_iff (n m : ℕ) :
     have h2 := hd ⟨v, hv⟩
     simp only at h1 h2
     rw [h1, h2]
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/needs_not_and_order.lean · wm__gh_jkivilin_c7a04c3b_15
     cases ha : adj m u v with
     | false => simp
     | true =>
       have := h ⟨u, hu⟩ ⟨v, hv⟩ ha
       have hv' : (χ ⟨u, hu⟩).val ≠ (χ ⟨v, hv⟩).val := fun e => this (Fin.ext e)
       simp [hv']
+
+private theorem wm__gh_jkivilin_c7a04c3b_15 : True := trivial
 
 def tup (n r t : ℕ) (h : t < n ^ r) : Fin r → Fin n := finFunctionFinEquiv.symm ⟨t, h⟩
 
@@ -3998,6 +4050,7 @@ lemma answer_eq (htot : ∀ f, ∃ g, R f g) (htot' : ∀ g, ∃ f, R f g)
       intro t
       rw [Nat.testBit_two_pow_sub_one]
       by_cases ht : t < n ^ r
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/needs_not_and_order.lean · wm__gh_jkivilin_c7a04c3b_16
       · rw [hh t ht]; simp [ht]
       · rw [hz t (by omega)]; simp [ht]
   have hxy : x = 2 ^ (n ^ r) - 1 ↔ y = 2 ^ (n ^ r) - 1 := by
@@ -4024,6 +4077,8 @@ lemma answer_eq (htot : ∀ f, ∃ g, R f g) (htot' : ∀ g, ∃ f, R f g)
   simpa only [beq_iff_eq] using hxy
 
 end
+
+private theorem wm__gh_jkivilin_c7a04c3b_16 : True := trivial
 
 abbrev V (E B : Type) := (E × Bool) ⊕ (B × Bool × Bool × Bool)
 
@@ -4248,6 +4303,7 @@ lemma dF_xor (F G : E → Bool) (v : B) :
         = ((a ^^ b ^^ c ^^ d) ^^ (a' ^^ b' ^^ c' ^^ d')) := by decide
   exact l _ _ _ _ _ _ _ _
 
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/needs_not_and_order.lean · wm__gh_jkivilin_c7a04c3b_17
 end
 
 /-! ### The torus base on (k+1) x (k+1) vertices -/
@@ -4261,6 +4317,8 @@ def It (k : ℕ) (v : Bt k) : Fin 4 → Et k
   | ⟨1, _⟩ => ((v.1, v.2 - 1), false)
   | ⟨2, _⟩ => (v, true)
   | ⟨_ + 3, _⟩ => ((v.1 - 1, v.2), true)
+
+private theorem wm__gh_jkivilin_c7a04c3b_17 : True := trivial
 
 lemma It_0 (k : ℕ) (v : Bt k) : It k v 0 = (v, false) := rfl
 lemma It_1 (k : ℕ) (v : Bt k) : It k v 1 = ((v.1, v.2 - 1), false) := rfl
@@ -4498,6 +4556,7 @@ lemma no_bits (k : ℕ) (v0 : Bt k) (β : Et k → Bool) (h : ∀ v, dF (It k) �
     have h1 := h v
     unfold dF at h1
     rw [It_0, It_1, It_2, It_3] at h1
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/needs_not_and_order.lean · wm__gh_jkivilin_c7a04c3b_18
     have := conv _ _ _ _ _ h1
     simpa only [b, decide_eq_true_eq] using this
   have tot : (∑ v : Bt k, (b (v, false) + b ((v.1, v.2 - 1), false) + b (v, true) + b ((v.1 - 1, v.2), true))) = 1 := by
@@ -4539,6 +4598,8 @@ lemma mk_mask {α : Type} (n : ℕ) (eqv : α ≃ Fin n) (Aα : α → α → Pr
   rw [hadj _ _ x.isLt y.isLt]
   have h : x.val < n ∧ y.val < n := ⟨x.isLt, y.isLt⟩
   simp only [Bm, dif_pos h, Fin.eta, decide_eq_true_eq]
+
+private theorem wm__gh_jkivilin_c7a04c3b_18 : True := trivial
 
 lemma tup_fe (n r : ℕ) (f : Fin r → Fin n) (h : (finFunctionFinEquiv f).val < n ^ r) :
     tup n r (finFunctionFinEquiv f).val h = f := by
@@ -4748,10 +4809,13 @@ lemma tot (n r : ℕ) (R : (Fin r → Fin n) → (Fin r → Fin n) → Prop)
     | empty => exact ⟨g0, by simpa using h0⟩
     | insert k S _ ih =>
       obtain ⟨g, hg⟩ := ih
+-- github.com/jkivilin/pequalnp-related-findings · template-rules/lean/needs_not_and_order.lean · wm__gh_jkivilin_c7a04c3b_19
       obtain ⟨z', hz⟩ := hforth _ _ hg k (f k)
       rw [← upd] at hz
       exact ⟨_, hz⟩
   simpa using this Finset.univ
+
+private theorem wm__gh_jkivilin_c7a04c3b_19 : True := trivial
 
 theorem pair (r : ℕ) (hr : 1 ≤ r) : ∃ n m m' : ℕ, 1 ≤ n ∧ threeCol n m = true ∧ threeCol n m' = false ∧
     ∀ rules : List Rule, WellFormed r false rules = true → answer n r m rules = answer n r m' rules := by
@@ -4900,3 +4964,5 @@ theorem needs_not_legal : ∀ (r : ℕ) (T : List PEqualNP.UniformTemplate.Rule)
 #print axioms needs_not_and_order
 #print axioms needs_not_and_order_legal
 #print axioms needs_not_legal
+
+-- End of template-rules/lean/needs_not_and_order.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_c7a04c3b

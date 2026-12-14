@@ -1,6 +1,6 @@
 # The downward self-reduction of Chukhin–Gajulapalli–Golovnev–Mihajlin (§6.2, Lemma 6.3) in Lean
 
-Paper: arXiv 2611.07972v1, "A Little Derandomization Goes a Long Way: Unconditional Circuit Lower Bounds using Low-Degree PIT". [SelfReduction.lean](SelfReduction.lean) imports only Mathlib. It has no sorry and uses only the standard axioms. sha256 `6d44c144dcfa50ab63a96b7de78d7858a8735f9f8c10051c7271c1806e94fcb6`.
+Paper: arXiv 2611.07972v1, "A Little Derandomization Goes a Long Way: Unconditional Circuit Lower Bounds using Low-Degree PIT". [SelfReduction.lean](SelfReduction.lean) imports only Mathlib. It has no sorry and uses only the standard axioms. sha256 `b4fe36b0d1fcc7e0645c28893a4300a68ba1c400f1bf956223e758389eb014fd`.
 
 | Lean | paper |
 |---|---|

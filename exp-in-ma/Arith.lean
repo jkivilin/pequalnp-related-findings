@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  exp-in-ma/Arith.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_34c427bf.
+-/
+
 /-!
 # Arithmetization, the multilinear extension, and Shamir's operators
 
@@ -248,6 +255,7 @@ theorem opL_eval (i : ℕ) (g : MvPolynomial ℕ F) (x : ℕ → F) (hx : x i = 
     eval x (opL i g) = eval x g := by
   unfold opL
   rw [map_add, map_mul, map_mul, map_sub, map_one, eval_X, sub1_eval, sub1_eval]
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Arith.lean · wm__gh_jkivilin_34c427bf_1
   rcases hx with h | h
   · rw [h, zero_mul, zero_add, sub_zero, one_mul, ← h, Function.update_eq_self]
   · rw [h, one_mul, sub_self, zero_mul, add_zero, ← h, Function.update_eq_self]
@@ -271,6 +279,8 @@ theorem opE_indep (i : ℕ) (g : MvPolynomial ℕ F) (x : ℕ → F) (c : F) :
   unfold opE
   simp only [map_sub, map_mul, map_one, sub1_eval, Function.update_idem]
 
+private theorem wm__gh_jkivilin_34c427bf_1 : True := trivial
+
 theorem opA_indep (i : ℕ) (g : MvPolynomial ℕ F) (x : ℕ → F) (c : F) :
     eval (Function.update x i c) (opA i g) = eval x (opA i g) := by
   unfold opA
@@ -281,3 +291,5 @@ end SP83
 #print axioms SP83.aCNF_eval
 #print axioms SP83.mle_unique
 #print axioms SP83.opL_deg
+
+-- End of exp-in-ma/Arith.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_34c427bf

@@ -3,6 +3,13 @@ import PEqualNP.Defs.Base
 import PEqualNP.Outside.L_lib_25639
 import PEqualNP.Outside.L_lib_896
 
+/-
+  fortune/Fortune.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_b670e97c.
+-/
+
 /-!
 # Fortune 1979: a sparse coNP-hard set gives P = NP
 
@@ -248,6 +255,7 @@ def lev (img : Word → Word) (K : ℕ) (i : ℕ) : List Word := (stepL img K)^[
 
 theorem lev_succ (img : Word → Word) (K i : ℕ) : lev img K (i + 1) = stepL img K (lev img K i) :=
   Function.iterate_succ_apply' _ _ _
+-- github.com/jkivilin/pequalnp-related-findings · fortune/Fortune.lean · wm__gh_jkivilin_b670e97c_1
 
 theorem children_mem (l : List Word) (c : Word) (h : c ∈ children l) :
     ∃ v ∈ l, c.length = v.length + 1 := by
@@ -498,6 +506,7 @@ theorem wIterG {f : Word → Word} (hf : WordTime f) (Kp : Polynomial ℕ)
   refine wEq (wOne (wPair hc ha) hi) (fun x => ?_)
   show (gF f Kp)^[((unpairB (pairB (un (cnt x)) (arg x))).1).length]
     ((unpairB (pairB (un (cnt x)) (arg x))).2) = _
+-- github.com/jkivilin/pequalnp-related-findings · fortune/Fortune.lean · wm__gh_jkivilin_b670e97c_2
   rw [unpairB_pairB]
   simp only [un_length]
 
@@ -700,3 +709,5 @@ end SP77
 
 #print axioms SP77.fortune
 #print axioms SP77.fortune_sat
+
+-- End of fortune/Fortune.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_b670e97c

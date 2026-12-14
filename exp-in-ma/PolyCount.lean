@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  exp-in-ma/PolyCount.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_759cffbf.
+-/
+
 /-!
 # The algebra for cut 3, in one file
 
@@ -248,6 +255,7 @@ theorem hg_eval (g : MvPolynomial ℕ F) (m : ℕ) (pre : List F) (t : F) :
 
 theorem hg_check (g : MvPolynomial ℕ F) (m : ℕ) (pre : List F) :
     Φg m pre (hg g m pre) = Sg g m pre := by
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/PolyCount.lean · wm__gh_jkivilin_759cffbf_1
   unfold Φg
   split
   · rename_i hlt
@@ -296,6 +304,8 @@ theorem deg_eval₂ (g : MvPolynomial ℕ F) (v : ℕ → F[X]) (i : ℕ)
         rw [Finset.sum_ite_eq']
         split <;> simp
     _ ≤ g.degreeOf i := MvPolynomial.monomial_le_degreeOf i hs
+
+private theorem wm__gh_jkivilin_759cffbf_1 : True := trivial
 
 theorem entry (A B : List F) (m j : ℕ) :
     (j ≠ A.length → ∃ a : F, ((A.map C ++ X :: B.map C).take m).getD j 0 = C a) ∧
@@ -498,6 +508,7 @@ theorem mle_deg {n : ℕ} (f : (Fin n → Bool) → F) (i : Fin n) : (mle f).deg
   unfold mle
   refine (degreeOf_sum_le i _ _).trans (Finset.sup_le (fun b _ => ?_))
   refine (degreeOf_C_mul_le _ i _).trans ((degreeOf_prod_le i _ _).trans ?_)
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/PolyCount.lean · wm__gh_jkivilin_759cffbf_2
   have : ∀ j ∈ (Finset.univ : Finset (Fin n)),
       (if b j then (X j : MvPolynomial (Fin n) F) else 1 - X j).degreeOf i
         ≤ if j = i then 1 else 0 := by
@@ -541,6 +552,8 @@ theorem mle_unique {n : ℕ} (f : (Fin n → Bool) → F) (p : MvPolynomial (Fin
 /-- Substitute the constant `c` for the variable `i`. -/
 noncomputable def sub1 (i : ℕ) (c : F) (g : MvPolynomial ℕ F) : MvPolynomial ℕ F :=
   eval₂ C (fun j => if j = i then C c else X j) g
+
+private theorem wm__gh_jkivilin_759cffbf_2 : True := trivial
 
 theorem sub1_eval (i : ℕ) (c : F) (g : MvPolynomial ℕ F) (x : ℕ → F) :
     eval x (sub1 i c g) = eval (Function.update x i c) g := by
@@ -748,12 +761,15 @@ theorem mleL_deg (S : List ℕ) (f : (ℕ → Bool) → Bool) (v : ℕ) :
     · refine (degreeOf_sub_le v _ _).trans (max_le ?_ hX)
       rw [degreeOf_one]; exact Nat.zero_le _
   refine (Finset.sum_le_sum h1).trans ?_
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/PolyCount.lean · wm__gh_jkivilin_759cffbf_3
   simp
 
 /-- The product over a list of checks. -/
 noncomputable def gprod {ι : Type} (L : List ι) (S : ι → List ℕ) (f : ι → (ℕ → Bool) → Bool) :
     MvPolynomial ℕ F :=
   (L.map (fun c => mleL (S c) (f c))).prod
+
+private theorem wm__gh_jkivilin_759cffbf_3 : True := trivial
 
 theorem gprod_eval {ι : Type} (L : List ι) (S : ι → List ℕ) (f : ι → (ℕ → Bool) → Bool)
     (hdep : ∀ c ∈ L, ∀ σ σ' : ℕ → Bool, (∀ v ∈ S c, σ v = σ' v) → f c σ = f c σ')
@@ -874,3 +890,5 @@ end SP83
 #print axioms SP83.gprod_eval
 #print axioms SP83.sum_cnt
 #print axioms SP83.cnt_pos
+
+-- End of exp-in-ma/PolyCount.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_759cffbf

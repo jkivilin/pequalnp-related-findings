@@ -2,6 +2,13 @@ import Mathlib
 import PEqualNP.Defs.TimeAlt
 import PEqualNP.Outside.L_lib_25639
 
+/-
+  ph-collapse/PolyRel.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_aac07c47.
+-/
+
 /-!
 # Polynomial-time relations on the house machines, and PH ⊆ P from P = NP
 
@@ -248,6 +255,7 @@ theorem collapse (hPNP : P = NP) :
       exact hL x
     rw [e]
     exact this
+-- github.com/jkivilin/pequalnp-related-findings · ph-collapse/PolyRel.lean · wm__gh_jkivilin_aac07c47_1
   | succ k ih =>
     rintro L ⟨R, p, hR, hL⟩
     set L' : Language Bool := {z | Alt k (p.eval z.length)
@@ -288,3 +296,5 @@ end SP71
 #print axioms SP71.collapse
 
 #print axioms SP71.collapse
+
+-- End of ph-collapse/PolyRel.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_aac07c47

@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/c7620bf258ea6.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_2dd4bd46.
+-/
+
 /-- Card 7620bf258ea6: `s t` is the number of predictors still surviving before step `t` of a realizable history
 of length `T` (so `s` does not increase and `s T ≥ 1`). A step is heavy if it removes at least a `1/B` fraction of
 the survivors, i.e. `s t ≤ B · (s t - s (t+1))`. There are at most `B · ln (s 0)` heavy steps. -/
@@ -55,3 +62,5 @@ theorem X (T : ℕ) (s : ℕ → ℕ) (B : ℝ) (hB : 0 < B) (hmono : ∀ t < T,
     _ ≤ B * Real.log (s 0) := by nlinarith
 
 #print axioms X
+
+-- End of nexp-cards/c7620bf258ea6.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_2dd4bd46

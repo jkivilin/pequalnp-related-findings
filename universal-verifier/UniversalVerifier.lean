@@ -2,6 +2,13 @@ import Mathlib
 import PEqualNP.Defs.Base
 
 
+/-
+  universal-verifier/UniversalVerifier.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_6093df1e.
+-/
+
 /-! ## Inlined from PEqualNP.Library.Machines.Run -/
 
 /-!
@@ -248,6 +255,7 @@ def tr2 : TM2.Stmt M2.Γ M2.Λ M2.σ → TM2.Stmt (CΓ M1 M2) (CΛ M1 M2) (Cσ M
   | .pop k f q => .pop (some (Sum.inr k)) (fun s o => (s.1, f s.2.1 o, s.2.2)) (tr2 q)
   | .load a q => .load (fun s => (s.1, a s.2.1, s.2.2)) (tr2 q)
   | .branch f q₁ q₂ => .branch (fun s => f s.2.1) (tr2 q₁) (tr2 q₂)
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_1
   | .goto f => .goto (fun s => Sum.inr (Sum.inl (f s.2.1)))
   | .halt => .halt
 
@@ -314,6 +322,8 @@ def embStk2 (S : ∀ k, List (M2.Γ k)) : ∀ k, List (CΓ M1 M2 k)
   | none => []
   | some (Sum.inl _) => []
   | some (Sum.inr k) => S k
+
+private theorem wm__gh_jkivilin_6093df1e_1 : True := trivial
 
 theorem embStk1_update (S : ∀ k, List (M1.Γ k)) (k : M1.K) (x : List (M1.Γ k)) :
     (embStk1 (Function.update S k x) : ∀ k, List (CΓ M1 M2 k)) =
@@ -498,10 +508,13 @@ namespace PEqualNP.Library.Machines
 
 open Turing
 
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_2
 variable {M1 M2 : FinTM2} (φ : M1.Γ M1.k₁ → M2.Γ M2.k₀)
 
 /-- Configurations of the composite. -/
 abbrev CCfg (M1 M2 : FinTM2) : Type := TM2.Cfg (CΓ M1 M2) (CΛ M1 M2) (Cσ M1 M2)
+
+private theorem wm__gh_jkivilin_6093df1e_2 : True := trivial
 
 theorem stepA_cons (dd : M2.Γ M2.k₀) (v1 : M1.σ) (v2 : M2.σ) (b : Option (M2.Γ M2.k₀))
     (x : M1.Γ M1.k₁) (l : List (M1.Γ M1.k₁)) (t u : List (M2.Γ M2.k₀)) :
@@ -754,6 +767,7 @@ and five more: the input `I`, a store `W` for the second component, temporary st
 A push needs a total function from the internal state to the symbol pushed, so the alphabets
 are asked to be inhabited; the default symbols are never written.
 -/
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_3
 
 namespace PEqualNP.Library.Machines.Gen
 
@@ -767,6 +781,8 @@ def gpair {A C : Type} (p : List A × List C) : List (A ⊕ C) :=
 inductive FX
   | I | W | TA | TB | O
   deriving DecidableEq
+
+private theorem wm__gh_jkivilin_6093df1e_3 : True := trivial
 
 instance : Fintype FX :=
   Fintype.ofList [FX.I, FX.W, FX.TA, FX.TB, FX.O] (fun x => by cases x <;> simp)
@@ -1004,6 +1020,7 @@ theorem simF (b : Option (A ⊕ B ⊕ C)) (i : List (A ⊕ C)) (w : List C) (ta 
     rw [← fstk_set_M] at this
     exact this
   | load a q ih => exact ih _ _
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_4
   | branch f q₁ q₂ ih₁ ih₂ =>
     simp only [trF, TM2.stepAux]
     cases f v
@@ -1011,6 +1028,8 @@ theorem simF (b : Option (A ⊕ B ⊕ C)) (i : List (A ⊕ C)) (w : List C) (ta 
     · exact ih₁ v S
   | goto f => rfl
   | halt => rfl
+
+private theorem wm__gh_jkivilin_6093df1e_4 : True := trivial
 
 theorem stepF [Inhabited A] [Inhabited B] [Inhabited C] (e₀ : A → M.Γ M.k₀)
     (e₁ : M.Γ M.k₁ → B) (b : Option (A ⊕ B ⊕ C)) (i : List (A ⊕ C)) (w : List C)
@@ -1254,6 +1273,7 @@ omit [Inhabited A] [Inhabited B] [Inhabited C] in
 theorem fstk_nil :
     (fstk (fun _ => []) [] [] [] [] [] : ∀ k, List (FstΓ M A B C k)) = fun _ => [] := by
   funext j; rcases j with j | (_ | _ | _ | _ | _) <;> rfl
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_5
 
 omit [Inhabited A] [Inhabited B] [Inhabited C] in
 theorem fstk_nil_I (i : List (A ⊕ C)) :
@@ -1282,6 +1302,8 @@ theorem embF_halt (b : Option (A ⊕ B ⊕ C)) (i : List (A ⊕ C)) (w : List C)
       (⟨some (Sum.inr FL.l3), (M.initialState, b),
         fstk (Function.update (fun _ => []) M.k₁ m) i w ta tb o⟩ : FCfg M A B C) := by
   rw [haltList_eq]; rfl
+
+private theorem wm__gh_jkivilin_6093df1e_5 : True := trivial
 
 theorem filterMap_const_none {γ δ : Type} (l : List γ) :
     l.filterMap (fun _ => (none : Option δ)) = [] := by
@@ -1504,6 +1526,7 @@ variable {Γ₀ Γ₁ Q : Type}
 
 /-- The internal state: transducer state, symbol read, whether the last pop found a symbol. -/
 abbrev TrS (Γ₀ Q : Type) : Type := Q × Option Γ₀ × Bool
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_6
 
 /-- First symbol written at a step of the trace. -/
 def trO1 (δ : Q → Γ₀ → Q × Option Γ₁ × Option Γ₁) (fin : Q → Option Γ₁) :
@@ -1526,6 +1549,8 @@ state. -/
 def trTrace (δ : Q → Γ₀ → Q × Option Γ₁ × Option Γ₁) : Q → List Γ₀ → List (Q × Option Γ₀)
   | q, [] => [(q, none)]
   | q, a :: l => (q, some a) :: trTrace δ (δ q a).1 l
+
+private theorem wm__gh_jkivilin_6093df1e_6 : True := trivial
 
 theorem trTrace_length (δ : Q → Γ₀ → Q × Option Γ₁ × Option Γ₁) (q : Q) (l : List Γ₀) :
     (trTrace δ q l).length = l.length + 1 := by
@@ -1754,6 +1779,7 @@ theorem fst2_polyTime {α β αΓ βΓ Q : Type} [Fintype αΓ] [Fintype Q] (ea 
         steps_le_m := by
           simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C,
             Polynomial.eval_X]
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_7
           omega } }⟩
 
 /-- A function whose encoded output is produced from the encoded input by a finite-state
@@ -1832,6 +1858,8 @@ def fm [Fintype Γ₀] (φ : Γ₀ → Option Γ₁) (d : Option Γ₁) : FinTM2
 def fst3 (l : List Γ₀) (t : List (Option Γ₀)) (u : List Γ₁) : ∀ k, List (FΓ Γ₀ Γ₁ k) :=
   Function.update (Function.update (Function.update (fun _ => [])
     (some false) l) none t) (some true) u
+
+private theorem wm__gh_jkivilin_6093df1e_7 : True := trivial
 
 theorem fst3_fst (l : List Γ₀) (t : List (Option Γ₀)) (u : List Γ₁) :
     fst3 l t u (some false) = l := by
@@ -2004,6 +2032,7 @@ theorem filterMap_polyTime {α β αΓ βΓ : Type} [Fintype αΓ] (ea : α → 
           have := fm_run φ d hd (ea a)
           exact (congrArg (fun l => (flip bind (TM2.step (fmProg φ d)))^[(ea a).length + 1 +
             ((ea a).length + 1)] (some (initList (fm φ d) l))) (hm αΓ (ea a))).trans
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_8
             (this.trans (congrArg (fun l => some (haltList (fm φ d) l)) ((h a).symm.trans (hm βΓ (eb (f a))).symm)))
         steps_le_m := by
           simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C,
@@ -2045,6 +2074,8 @@ open Turing
 inductive TPK : Type
   | inp | t1 | t2 | t3 | out
   deriving DecidableEq
+
+private theorem wm__gh_jkivilin_6093df1e_8 : True := trivial
 
 instance : Fintype TPK :=
   Fintype.ofList [.inp, .t1, .t2, .t3, .out] (fun x => by cases x <;> simp)
@@ -2254,6 +2285,7 @@ theorem tpLoopB (hd : d = none → ∀ x, φ₂ x = none) (c : List (Option Γ�
 
 theorem tpLoopC (u : List Γ₁) :
     ∀ (t : List Γ₀) (c : List (Option Γ₀)) (s : Option Γ₀),
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_9
       (flip bind (TM2.step (tpProg φ₁ φ₂ d)))^[t.length + 1]
           (some (⟨some .c, s, st5 [] [] (t.map some) c u⟩ : TPCfg Γ₀ Γ₁)) =
         some ⟨some .e, none, st5 [] [] [] (t.reverse.map some ++ c) u⟩ := by
@@ -2269,6 +2301,8 @@ theorem tpLoopC (u : List Γ₁) :
       tpC_cons φ₁ φ₂ d s x (t.map some) c u
     rw [e, ih]
     simp
+
+private theorem wm__gh_jkivilin_6093df1e_9 : True := trivial
 
 theorem tpLoopE (hd : d = none → ∀ x, φ₁ x = none) :
     ∀ (t : List Γ₀) (u : List Γ₁) (s : Option Γ₀),
@@ -2504,6 +2538,7 @@ theorem chain_of_stepAux (M : Λ → TM2.Stmt Γ Λ σ) :
         funext j; by_cases hj : j = k
         · subst hj; simp [hS]
         · simp [hj]
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_10
       rw [List.tail_nil, e] at hc
       refine ⟨_ :: L, Chain.cons (Tr.popN k f q v) ⟨hS, rfl⟩ ?_, ?_, ?_⟩
       · simpa [TM2.stepAux, hS, e] using hc
@@ -2636,6 +2671,8 @@ theorem stepAux_of_chain (M : Λ → TM2.Stmt Γ Λ σ) :
       obtain rfl := ho
       exact ⟨_, hc, by rw [nbd_cons]; simp; omega, by simp⟩
 
+private theorem wm__gh_jkivilin_6093df1e_10 : True := trivial
+
 theorem iter_none {α : Type} (f : α → Option α) (n : ℕ) : (flip bind f)^[n] none = none := by
   induction n with
   | zero => rfl
@@ -2754,6 +2791,7 @@ theorem ok_iff_evK (e : Ev Γ) (S S' : ∀ k, List (Γ k)) :
     · rintro ⟨hS, rfl⟩ k
       by_cases h : k' = k
       · subst h; simp [evK, hS]
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_11
       · simp [evK, h]
     · intro h
       have h0 : S k' = [] ∧ S' k' = [] := by simpa [evK] using h k'
@@ -2775,6 +2813,8 @@ inductive RepK (k : K) : List (Ev Γ) → List (Γ k) → List (Γ k) → Prop
   | nil (st) : RepK k [] st st
   | cons {e es st st' st''} (h : evK k e st st') (hr : RepK k es st' st'') :
       RepK k (e :: es) st st''
+
+private theorem wm__gh_jkivilin_6093df1e_11 : True := trivial
 
 theorem repK_nil {k : K} {st st' : List (Γ k)} (h : RepK k ([] : List (Ev Γ)) st st') :
     st' = st := by
@@ -3004,6 +3044,7 @@ def pushSyms (vs : List σ) : TM2.Stmt Γ Λ σ → List (Σ k, Γ k)
   | .push k f _ => vs.map (fun v => ⟨k, f v⟩)
   | _ => []
 
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_12
 /-- Micro-states that stay inside the statement list `sts` with symbols from `sy`. -/
 def Good (sts : List (TM2.Stmt Γ Λ σ)) (sy : List (Σ k, Γ k)) : MS Γ Λ σ → Prop
   | .run s _ => s ∈ sts
@@ -3021,6 +3062,8 @@ structure Closed (M : Λ → TM2.Stmt Γ Λ σ) (sts : List (TM2.Stmt Γ Λ σ))
   subs : ∀ s ∈ sts, ∀ r ∈ sub s, r ∈ sts
   vall : ∀ v : σ, v ∈ vs
   pushes : ∀ s ∈ sts, ∀ x ∈ pushSyms vs s, x ∈ sy
+
+private theorem wm__gh_jkivilin_6093df1e_12 : True := trivial
 
 theorem child_mem_sub_push (k : K) (f : σ → Γ k) (q : TM2.Stmt Γ Λ σ) :
     q ∈ sub (TM2.Stmt.push k f q) := List.mem_cons_of_mem _ (self_mem_sub q)
@@ -3254,6 +3297,7 @@ def a1Step : A1 → List Sy × List Sy → Option (List Sy × List Sy)
   | .rw, (A, B) => some (B.reverse ++ A, [])
   | .sk, (A, B) => skipItem A B
   | .ex y, (A, B) =>
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_13
     match A with
     | [] => none
     | y' :: A' => if y' = y then some (A', y :: B) else none
@@ -3262,6 +3306,8 @@ def a1Step : A1 → List Sy × List Sy → Option (List Sy × List Sy)
     | [] => none
     | y' :: A' => if y' = Sy.s then some ((Sy.s :: B).reverse ++ A', []) else none
   | .fl, _ => none
+
+private theorem wm__gh_jkivilin_6093df1e_13 : True := trivial
 
 def arStep : AR → List RS → Option (List RS)
   | .no, R => some R
@@ -3504,6 +3550,7 @@ def step1 (q : Q1) : Tok → Q1 × A1
   | .xd _ (some y) =>
     match q, y with
     | .hdr, .t => (.hdr, .no)
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_14
     | .hdr, .s => (.lod, .no)
     | .lod, .t => (.lod, .ld .t)
     | .lod, .f => (.lod, .ld .f)
@@ -3528,6 +3575,8 @@ structure Q2 where
   fld : Fin 9
   first : Bool
   deriving DecidableEq, Fintype
+
+private theorem wm__gh_jkivilin_6093df1e_14 : True := trivial
 
 def step2 (q : Q2) : Tok → Q2 × AR
   | .wd (some y) =>
@@ -3754,6 +3803,7 @@ end SP107
 
 namespace SP107
 
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_15
 /-- Tokens of the bits of `x`, from a decoder phase. -/
 def xtk : XP → Option Bool → List Bool → List Tok
   | _, _, [] => []
@@ -3769,6 +3819,8 @@ def wtk : Bool → Option Bool → List Bool → List Tok
   | true, h, _ :: l => .wd none :: wtk true h l
   | false, none, b :: l => .wd none :: wtk false (some b) l
   | false, some b0, b :: l => .wd (some (dec2 b0 b)) :: wtk (decide (dec2 b0 b = .e)) none l
+
+private theorem wm__gh_jkivilin_6093df1e_15 : True := trivial
 
 theorem fst_tt (l : List Bool) (d : DS) (r : List Rc) :
     fstRun decStep (fun _ => none) d (l.map (fun b => Sum.inl (Sum.inl b)) ++ r) =
@@ -4004,6 +4056,7 @@ theorem claim_ok (c : List Sy) (hc : TF c) : ∀ (A' B : List Sy),
       simp only [comp1] at this
       rw [this]; simp
 
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_16
 /-- Matching a claim against the item on top of `A` (soundness). -/
 theorem claim_sound (c : List Sy) (hc : TF c) : ∀ (A' B r : List Sy) (s' : Q1 × (List Sy × List Sy)),
     comp1.effW (.clm, (c ++ Sy.s :: A', B)) (r ++ [Sy.e]) = some s' →
@@ -4032,6 +4085,8 @@ theorem claim_sound (c : List Sy) (hc : TF c) : ∀ (A' B r : List Sy) (s' : Q1 
       · cases y <;> simp [Comp.effW_cons, comp1, step1, a1Step] at h
         obtain ⟨r', hr, h'⟩ := ih hc' A' (Sy.f :: B) r s' (by simpa [comp1] using h)
         exact ⟨r', by rw [hr]; rfl, by simpa using h'⟩
+
+private theorem wm__gh_jkivilin_6093df1e_16 : True := trivial
 
 theorem tks_succ (n : ℕ) : tks (n + 1) = Sy.t :: tks n := rfl
 theorem tks_succ' (n : ℕ) : tks (n + 1) = tks n ++ [Sy.t] := by
@@ -4254,6 +4309,7 @@ theorem c2_push (first : Bool) (R : List RS) : ∀ n,
   | zero => rfl
   | succ n ih =>
     rw [tks_succ, c2_t8, ih]
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_17
     simp [rtk, List.replicate_succ']
 
 /-- The tail of an entry from the stack field on: pushes the block of the target state. -/
@@ -4286,6 +4342,8 @@ theorem c2_entry_first (R : List RS) (i : ℕ) (it : NI) :
   rw [Comp.effW_append, h1]
   simp only [Option.bind_some]
   rw [c2_f2_true, c2_tail]
+
+private theorem wm__gh_jkivilin_6093df1e_17 : True := trivial
 
 theorem c2_ct_ok (R : List RS) : ∀ n,
     comp2.effW (⟨2, false⟩, rtk n ++ R) (tks n) = some (⟨2, false⟩, R) := by
@@ -4504,6 +4562,7 @@ theorem c3_entry_sound (R : List RS) (i : ℕ) (it : NI) (s' : Fin 9 × List RS)
     c3_fieldnop 1 (by decide) (by decide), fs1,
     c3_fieldnop 2 (by decide) (by decide), fs2,
     c3_fieldnop 3 (by decide) (by decide), fs3,
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_18
     c3_fieldnop 4 (by decide) (by decide), fs4,
     c3_fieldnop 5 (by decide) (by decide), fs5] at h
   obtain ⟨R', hR, -⟩ := c3_ct_sound _ _ _ _ h
@@ -4513,6 +4572,8 @@ theorem c3_entry_sound (R : List RS) (i : ℕ) (it : NI) (s' : Fin 9 × List RS)
 def Bud : ℕ → List NI → Prop
   | _, [] => True
   | m, a :: l => a.bd ≤ m ∧ Bud (m - a.bd + a.bu) l
+
+private theorem wm__gh_jkivilin_6093df1e_18 : True := trivial
 
 theorem rtk_split {m n : ℕ} {R : List RS} (h : rtk m = rtk n ++ R) : n ≤ m ∧ R = rtk (m - n) := by
   have hl := congrArg List.length h
@@ -4754,11 +4815,14 @@ theorem L5 (tags : List ℕ) (Rt Rx : List RS) (h : Both .p5 tags Rt Rx) : tags 
     · interval_cases n
       case «6» =>
         rw [both_cons] at h
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_19
         obtain ⟨Rt1, Rx1, -, -, h'⟩ := h
         rw [L6 ns Rt1 Rx1 h']
       all_goals exact absurd h (both_fl _ _ _ _ _ rfl)
     · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' h8
       exact absurd h (both_fl _ _ _ _ _ (by rw [tagT_big]))
+
+private theorem wm__gh_jkivilin_6093df1e_19 : True := trivial
 
 theorem L4 : ∀ (tags : List ℕ) (Rt Rx : List RS), Both .p4 tags Rt Rx →
     ∃ m, tags = List.replicate m 0 ++ [5, 6] := by
@@ -5004,11 +5068,14 @@ theorem C2z (m : ℕ) (xr : List Bool) :
     | succ m =>
       rw [List.map_nil, List.nil_append, List.replicate_succ, List.cons_append, both_cons]
       exact ⟨[], [], rfl, rfl, C4 _ _ m⟩
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_20
   | cons b xr =>
     rw [List.map_cons, List.cons_append, both_cons]
     cases b
     · exact ⟨[], bxs xr, rfl, rfl, C3 _ m xr⟩
     · exact ⟨[], bxs xr, rfl, rfl, C3 _ m xr⟩
+
+private theorem wm__gh_jkivilin_6093df1e_20 : True := trivial
 
 theorem C2 (m : ℕ) (xr : List Bool) : ∀ us : List Bool,
     Both .p2 (us.map inrTag ++ (xr.map inlTag ++ (List.replicate m 0 ++ [5, 6])))
@@ -5254,6 +5321,7 @@ theorem pS_entry (st : KSt) (i : ℕ) (it : NI) (W : List Sy) (R : List RS) :
   simp only [Option.bind_some]
   rw [pS_opf, actsE, runR_cons]
   cases arStep (opfA (decide (st = KSt.rem 0)) (opSucc^[it.op] 0)) R with
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_21
   | none => rfl
   | some R1 =>
     simp only [Option.bind_some]
@@ -5276,6 +5344,8 @@ namespace SP107
 
 /-- A transcript with a status for each entry. -/
 abbrev TE : Type := List (KSt × ℕ × NI)
+
+private theorem wm__gh_jkivilin_6093df1e_21 : True := trivial
 
 def strT (T : TE) : List Sy := T.flatMap (fun p => entS p.1 p.2.1 p.2.2)
 def actsT (T : TE) : List AR :=
@@ -5504,6 +5574,7 @@ theorem actsE_true (op g : ℕ) (hop : op ≤ 3) (st : List ℕ) :
       simp only [arStep, Option.bind_some]
       rw [runR_nos]; simp [repN, encR]
     | cons h st =>
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_22
       have : arStep AR.ze (encR (h :: st)) = none := by
         rw [encR_cons]; cases h <;> rfl
       rw [this]; simp [repN]
@@ -5511,6 +5582,8 @@ theorem actsE_true (op g : ℕ) (hop : op ≤ 3) (st : List ℕ) :
 end SP107
 
 namespace SP107
+
+private theorem wm__gh_jkivilin_6093df1e_22 : True := trivial
 
 theorem repN_single (it : NI) (st : List ℕ) :
     repN [it] st = repN [⟨0, 0, 0, it.op, it.g, 0, 0, 0⟩] st := by
@@ -5754,11 +5827,14 @@ theorem Comp.eff_xtk {Qc Ac Res : Type} (c : Comp Qc Ac Res) (h0 : ∀ b, c.Nop 
       rw [c.eff_nop_cons _ (h0 b), ih]
       cases x <;> cases hh <;> simp [xsy, Comp.effX, Comp.eff]
 
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_23
 end SP107
 
 /-! Assembly, part 2: what the clock ticks and the bits of `x` do to each component. -/
 
 namespace SP107
+
+private theorem wm__gh_jkivilin_6093df1e_23 : True := trivial
 
 theorem Comp.effX_cons {Qc Ac Res : Type} (c : Comp Qc Ac Res) (s : Qc × Res) (y : Sy)
     (ys : List Sy) : c.effX s (y :: ys) =
@@ -6004,6 +6080,7 @@ theorem V_eq (K : ℕ) (Δ : List NI) (tt x u : List Bool)
     rw [Comp.eff_append, comp4t.eff_nops _ (fun k hk => by
       obtain ⟨b, o, rfl⟩ := xtk_xd x _ _ k hk; exact nop4t_x b o)]
     simp only [Option.bind_some]
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_24
     exact comp4t.eff_wtk nop4t_wn u false none _
   -- component 4, bit stack
   have e5 : comp4x.eff (q0.q4, ims0.Rx)
@@ -6039,6 +6116,8 @@ end SP107
 /-! Assembly, part 4: the checker accepts exactly the valid numeric transcripts. -/
 
 namespace SP107
+
+private theorem wm__gh_jkivilin_6093df1e_24 : True := trivial
 
 theorem wsy_true (h : Option Bool) (l : List Bool) : wsy true h l = [] := by
   cases l <;> rfl
@@ -6254,6 +6333,7 @@ end SP107
 /-! Numbering the states, stacks and symbols of a machine; its numeric item list. -/
 
 namespace SP107
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_25
 open Turing
 
 section
@@ -6264,6 +6344,8 @@ variable (tm : FinTM2)
 /-- The stacks, in a fixed order. -/
 noncomputable def ksOf : List tm.K := (@Finset.univ tm.K tm.kFin).toList
 noncomputable def numK (k : tm.K) : ℕ := (ksOf tm).idxOf k
+
+private theorem wm__gh_jkivilin_6093df1e_25 : True := trivial
 
 theorem mem_ksOf (k : tm.K) : k ∈ ksOf tm :=
   (@Finset.mem_toList _ _ _).mpr (@Finset.mem_univ tm.K tm.kFin k)
@@ -6504,6 +6586,7 @@ theorem repK_of_repN (k : tm.K) : ∀ (Nl : List NI) (es : List (Ev tm.Γ)),
         exact ⟨st', RepK.cons (by simp [evK, hkk]) h1, h2⟩
     | popE k' =>
       obtain ⟨hk, ho, -⟩ : it.k = numK tm k' ∧ it.op = 3 ∧ it.g = 0 := by
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_26
         simpa [RelE, evN] using hr
       by_cases hkk : k' = k
       · subst hkk
@@ -6539,6 +6622,8 @@ open Turing
 section
 attribute [local instance] Classical.propDecidable
 variable (c : TM2ComputableAux (Bool ⊕ Bool) Bool) (a : ℕ)
+
+private theorem wm__gh_jkivilin_6093df1e_26 : True := trivial
 
 theorem nItem_tg (i : It c.tm.Γ c.tm.Λ c.tm.σ) :
     (nItem c.tm i).tg = if i.tgt = finalMS c.tm then 5 else 0 := rfl
@@ -6754,6 +6839,7 @@ theorem repK_pushes_same {A : Type} (k₀ : K) (f : A → Γ k₀) : ∀ (l : Li
     · intro h
       obtain ⟨b, h1, h2⟩ := repK_cons h
       have : b = f s :: st := by simpa [evK] using h1
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_27
       subst this
       rw [(ih _ _).mp h2]; simp
     · intro h
@@ -6781,6 +6867,8 @@ theorem repK_pushes_ne {A : Type} (k₀ k : K) (hk : k₀ ≠ k) (f : A → Γ k
       exact (ih _ _).mp h2
     · intro h
       exact RepK.cons (st' := st) (by simp [evK, hk]) ((ih _ _).mpr h)
+
+private theorem wm__gh_jkivilin_6093df1e_27 : True := trivial
 
 theorem repK_nop (k : K) (es : List (Ev Γ)) (st st' : List (Γ k)) :
     RepK k (Ev.nop :: es) st st' ↔ RepK k es st st' := by
@@ -7004,6 +7092,7 @@ end SP107
 
 /-! The honest layout is numerically accepted exactly when the entries are an accepting
 transcript. -/
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_28
 
 namespace SP107
 open Turing
@@ -7011,6 +7100,8 @@ open Turing
 section
 attribute [local instance] Classical.propDecidable
 variable (c : TM2ComputableAux (Bool ⊕ Bool) Bool) (a : ℕ)
+
+private theorem wm__gh_jkivilin_6093df1e_28 : True := trivial
 
 theorem chnQ_const (cq : ℕ) : ∀ l : List NI, (∀ it ∈ l, it.q = cq ∧ it.q' = cq) → ChnQ cq l := by
   intro l
@@ -7254,6 +7345,7 @@ theorem nacc_sound (x : List Bool) (T : ℕ) (idxs : List ℕ)
     exact getD_mem _ i (hi i hi')
   obtain ⟨us, m, hus, htags⟩ := shape_sound T x.reverse _ h.2.2.1
   obtain ⟨L, ih, hL, hih, hfin, hN⟩ := decompose c a x us m _ hm htags
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_29
   subst hus
   rw [hN] at h
   have hL' : ∀ i ∈ L ++ [ih], i ∈ deltaOf c.tm := by
@@ -7267,6 +7359,8 @@ theorem nacc_sound (x : List Bool) (T : ℕ) (idxs : List ℕ)
 noncomputable def idxsOf (x us : List Bool) (L : List (It c.tm.Γ c.tm.Λ c.tm.σ)) : List ℕ :=
   0 :: 0 :: (us.map (fun b => if b then 4 else 3) ++ (x.reverse.map (fun b => if b then 2 else 1) ++
     (L.map (fun i => 6 + (deltaOf c.tm).idxOf i) ++ [5])))
+
+private theorem wm__gh_jkivilin_6093df1e_29 : True := trivial
 
 theorem deltaN_length : (deltaN c a).length = 6 + (deltaOf c.tm).length := by
   simp [deltaN]; omega
@@ -7504,6 +7598,7 @@ theorem core_mpr (i j : ℕ) (u' : List Bool)
       (a * ((Xin (pOf c a) i j).length + u'.length + 1) + a))) :
     ∃ u : List Bool,
       u.length = ((pOf c a).length + 1) * ((Xin (pOf c a) i j).length + u'.length + 1) ∧
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_30
       V (List.replicate u'.length true) (Xin (pOf c a) i j) u = true ∧
       (wsy false none u).length ≤ wLen c a * ((Xin (pOf c a) i j).length + u'.length + 1) + 1 := by
   have hx := xsy_pOf c a i j
@@ -7565,6 +7660,8 @@ theorem core_mp (i j T : ℕ) (u : List Bool)
   rw [List.length_replicate] at hacc
   obtain ⟨u', hu', L, hL⟩ := nacc_sound c a _ T idxs hi hacc
   exact ⟨u', hu', (acc_iff _ _ _ _).mpr ⟨L, hL⟩⟩
+
+private theorem wm__gh_jkivilin_6093df1e_30 : True := trivial
 
 theorem core (i j T : ℕ) :
     (∃ u : List Bool, u.length = ((pOf c a).length + 1) * ((Xin (pOf c a) i j).length + T + 1) ∧
@@ -7754,6 +7851,7 @@ def imProg : IL → IStmt
           (.goto fun s => if s.ok then .rv else .cl)))
   | .cl =>
     .pop .I (fun s o => { s with got := o.isSome })
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_31
     (.pop .A (fun s o => { s with got := s.got || o.isSome })
     (.pop .B (fun s o => { s with got := s.got || o.isSome })
     (.pop .R2 (fun s o => { s with got := s.got || o.isSome })
@@ -7797,6 +7895,8 @@ def arExec : AR → List RS → Bool × List RS
   | .cm, R => (decide (R.head? = some RS.mk), R.tail)
   | .ze, R => (decide (R.head? = none), R.tail)
   | .fl, R => (false, R)
+
+private theorem wm__gh_jkivilin_6093df1e_31 : True := trivial
 
 theorem arExec_true (a : AR) (R : List RS) (h : (arExec a R).1 = true) :
     arStep a R = some (arExec a R).2 := by
@@ -8004,6 +8104,7 @@ def SK.f (σ : SK) : ∀ k, List (IΓ k)
 @[simp] theorem SK.upd_R2 (σ : SK) (v : List RS) :
     Function.update σ.f .R2 v = ({ σ with R2 := v } : SK).f := by
   funext k; cases k <;> rfl
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_32
 @[simp] theorem SK.upd_R3 (σ : SK) (v : List RS) :
     Function.update σ.f .R3 v = ({ σ with R3 := v } : SK).f := by
   funext k; cases k <;> rfl
@@ -8042,6 +8143,8 @@ def a1Out (a : A1) (s : ISt) (σ : SK) : TM2.Cfg IΓ IL ISt :=
   | .rw => ⟨some .rw, s, σ.f⟩
   | .sk => ⟨some .sk, s, σ.f⟩
   | .fl => ⟨some .m2, { s with ok := false }, σ.f⟩
+
+private theorem wm__gh_jkivilin_6093df1e_32 : True := trivial
 
 theorem a1Code_spec (s : ISt) (σ : SK) :
     TM2.stepAux a1Code s σ.f = a1Out (curI s).a1 s σ := by
@@ -8253,6 +8356,9 @@ theorem po_step_nil (s : ISt) (σ : SK) (hC : σ.C = []) :
     TM2.stepAux (imProg .po) s σ.f = ⟨some .main, { s with got := false, ps := ps0 }, σ.f⟩ := by
   have e : ({ σ with C := [] } : SK) = σ := by cases σ; simp_all
   simp [imProg, TM2.stepAux, hC, e]
+
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_33
+private theorem wm__gh_jkivilin_6093df1e_33 : True := trivial
 
 theorem po_step_cons (s : ISt) (σ : SK) (C' : List Unit) (hC : σ.C = () :: C') :
     TM2.stepAux (imProg .po) s σ.f =
@@ -8504,12 +8610,15 @@ theorem head_isSome_false {α : Type} (l : List α) (h : l.head?.isSome = false)
 
 theorem SK.got_false (σ : SK) (h : σ.got = false) :
     σ.tl = ⟨[], [], [], [], [], [], [], [], [], [], [], σ.O⟩ := by
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_34
   simp only [SK.got, Bool.or_eq_false_iff] at h
   obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩, h8⟩, h9⟩, h10⟩, h11⟩ := h
   simp [SK.tl, head_isSome_false _ h1, head_isSome_false _ h2, head_isSome_false _ h3,
     head_isSome_false _ h4, head_isSome_false _ h5, head_isSome_false _ h6,
     head_isSome_false _ h7, head_isSome_false _ h8, head_isSome_false _ h9,
     head_isSome_false _ h10, head_isSome_false _ h11]
+
+private theorem wm__gh_jkivilin_6093df1e_34 : True := trivial
 
 theorem tail_len {α : Type} (l : List α) : l.tail.length ≤ l.length := by
   cases l <;> simp
@@ -8754,6 +8863,7 @@ theorem m2_fail (s : ISt) (σ : SK) (hok : s.ok = false) :
 end SP107
 
 namespace SP107
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_35
 open Turing
 
 /-- The stacks after the inline part and the fetch action, before the loader action. -/
@@ -8764,6 +8874,8 @@ def midSK (i : Ins) (I' : List Ins) (m : IMS) (ab : List Sy × List Sy) : SK :=
 /-- The pure state after an instruction whose loader action gave `l`. -/
 def nextM (i : Ins) (m : IMS) (ab : List Sy × List Sy) (l : LS) : IMS :=
   ⟨ab, (arExec i.a2 m.R2).2, (arExec i.a3 m.R3).2, (arExec i.a4 m.Rt).2, (axExec i.a5 m.Rx).2, l⟩
+
+private theorem wm__gh_jkivilin_6093df1e_35 : True := trivial
 
 theorem mid_eq (i : Ins) (I' : List Ins) (m : IMS) (ab : List Sy × List Sy) :
     ({ inlSK i I' (skOf (i :: I') m) with A := ab.1, B := ab.2 } : SK) =
@@ -9004,12 +9116,15 @@ theorem list_run : ∀ (l : List Ins) (m : IMS) (s : ISt),
       obtain ⟨n1, s1, hn1, hr1⟩ := hs m1 h1
       obtain ⟨ihs, ihn⟩ := ih m1 s1
       refine ⟨fun m' h => ?_, fun h => ?_⟩
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_36
       · have h' : imRun l m1 = some m' := by simpa [imRun, h1] using h
         obtain ⟨n2, s2, hn2, hr2⟩ := ihs m' h'
         exact ⟨n1 + n2, s2, by simp only [lcost, h1]; omega, hr1.trans hr2⟩
       · have h' : imRun l m1 = none := by simpa [imRun, h1] using h
         obtain ⟨n2, s2, σ2, hs2, hO2, hr2⟩ := ihn h'
         exact ⟨n1 + n2, s2, σ2, hs2, hO2, hr1.trans hr2⟩
+
+private theorem wm__gh_jkivilin_6093df1e_36 : True := trivial
 
 theorem initList_imM (l : List Ins) :
     initList imM l = ⟨some .main, ist0, (skOf l ims0).f⟩ := by
@@ -9254,6 +9369,7 @@ theorem skOf_size (m : IMS) : (skOf [] m).size = mS m := by
   simp [skOf, SK.size, mS]
 
 theorem istep_size (i : Ins) (m m' : IMS) (h : istep i m = some m') : mS m' ≤ mS m + 8 := by
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_37
   obtain ⟨-, ab, l, h1, h6, rfl⟩ := istep_some i m m' h
   have ha := a1Step_len _ _ _ h1
   have hl := a6Step_len _ _ _ h6
@@ -9266,6 +9382,8 @@ theorem istep_size (i : Ins) (m m' : IMS) (h : istep i m = some m') : mS m' ≤ 
   have := axExec_len i.a5 m.Rx
   simp only [mS, nextM]
   omega
+
+private theorem wm__gh_jkivilin_6093df1e_37 : True := trivial
 
 theorem imRun_size : ∀ (l : List Ins) (m m' : IMS), imRun l m = some m' →
     mS m' ≤ mS m + 8 * l.length := by
@@ -9504,11 +9622,14 @@ theorem tr2_run (ks : List Tok) :
     (h.trans ?_)
   exact congrArg (fun l => some (haltList tr2 l)) e2
 
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_38
 /-- Decoder then product automaton. -/
 def tr12 : FinTM2 := comp tr1 tr2 (fun k => k) (some Tok.tt)
 
 /-- The back end: record ↦ verdict. -/
 def backM : FinTM2 := comp tr12 imM (fun i => i) (some insD)
+
+private theorem wm__gh_jkivilin_6093df1e_38 : True := trivial
 
 theorem toks_length (r : List Rc) : (toks r).length = r.length := by
   have : ∀ (d : DS), (fstRun decStep (fun _ => none) d r).length = r.length := by
@@ -9754,10 +9875,13 @@ theorem time_arith (n s ml T nx lu pl xs ws c W D Qq : ℕ)
   rw [e1]
   omega
 
+-- github.com/jkivilin/pequalnp-related-findings · universal-verifier/UniversalVerifier.lean · wm__gh_jkivilin_6093df1e_39
 end SP107
 
 namespace SP107
 open Turing PEqualNP.Library PEqualNP.Library.Machines
+
+private theorem wm__gh_jkivilin_6093df1e_39 : True := trivial
 
 theorem map_refl_inv {γ : Type} (l : List γ) : List.map (Equiv.refl γ).invFun l = l := by simp
 
@@ -9870,3 +9994,5 @@ theorem universal_verifier : let C := fun t : ℕ → ℕ => {L : Language Bool 
   exact ⟨pOf Mc a, fun i j => main_core t c ct hct Mc a L hLM i j⟩
 
 end SP107
+
+-- End of universal-verifier/UniversalVerifier.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_6093df1e

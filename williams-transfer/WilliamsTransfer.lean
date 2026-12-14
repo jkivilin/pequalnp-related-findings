@@ -14,6 +14,13 @@ import PEqualNP.Library.Machines.ConstList
 import PEqualNP.Library.Machines.Pairing
 import PEqualNP.Library.Machines.NormalForm
 
+/-
+  williams-transfer/WilliamsTransfer.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_8370a4d1.
+-/
+
 /-!
 # The Williams transfer for unrestricted circuits, on the house definitions
 
@@ -248,6 +255,7 @@ def NormClean : Prop :=
       (E (l, C')).length ≤ n ^ c₂ + c₂) ∧
   (∀ m : ℕ, ∃ dec : List Bool → ℕ × Circuit,
     ComputableInPolyTime (fun y : List Bool => y) E dec ∧ (∀ w : List Bool, NoMaj m (dec w).2) ∧
+-- github.com/jkivilin/pequalnp-related-findings · williams-transfer/WilliamsTransfer.lean · wm__gh_jkivilin_8370a4d1_1
     ∀ (l : ℕ) (C : Circuit), NoMaj m C → dec (E (l, C)) = (l, C)) ∧
   ((∀ {α β γ αΓ βΓ γΓ : Type} (ea : α → List αΓ) (eb : β → List βΓ) (ec : γ → List γΓ)
       (f : α → β) (g : β → γ), ComputableInPolyTime ea eb f → ComputableInPolyTime eb ec g →
@@ -498,6 +506,7 @@ end SP110
 
 namespace SP110
 
+-- github.com/jkivilin/pequalnp-related-findings · williams-transfer/WilliamsTransfer.lean · wm__gh_jkivilin_8370a4d1_2
 /-- The reduction step from the hub statements as they stand. -/
 theorem reduce_of_hub (hT : HubTab) (hQ : HubQ) (hG : HubG) (hN : HubNorm) : Reduce :=
   reduce_clean (tab_clean hT) (q_clean hQ) (g_clean hG) (norm_clean hN)
@@ -748,6 +757,7 @@ theorem fstRun_tail : ∀ l : List Bool,
 
 theorem dec2_spec : ∀ s : List Bool,
     encodePair (dec2 s) = fstRun dstep (fun _ => none) (some false) s
+-- github.com/jkivilin/pequalnp-related-findings · williams-transfer/WilliamsTransfer.lean · wm__gh_jkivilin_8370a4d1_3
   | [] => by simp [dec2, encodePair, fstRun]
   | false :: l => by simp [dec2, encodePair, fstRun, dstep, fstRun_tail]
   | true :: [] => by simp [dec2, encodePair, fstRun, dstep]
@@ -998,6 +1008,7 @@ theorem guarded : Guarded := by
         2 * (x.length + w.length) + 1 := by
       rw [List.length_append, enc_len]; omega
     have h1 := poly_mono cA.time hsl
+-- github.com/jkivilin/pequalnp-related-findings · williams-transfer/WilliamsTransfer.lean · wm__gh_jkivilin_8370a4d1_4
     have h2 : (eb (F (dec2 (encodeList (fun bit : Bool => [bit]) x ++ w)))).length ≤
         ql.eval (x.length + w.length) := by
       rw [hd]; exact hql (x, w)
@@ -1032,3 +1043,4 @@ end SP110
 #print axioms SP110.transfer
 #print axioms SP110.transferAll
 
+-- End of williams-transfer/WilliamsTransfer.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_8370a4d1

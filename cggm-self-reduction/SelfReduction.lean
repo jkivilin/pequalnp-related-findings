@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  cggm-self-reduction/SelfReduction.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_8a131a14.
+-/
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -248,6 +255,7 @@ theorem lemma63 (G : BP N n) (π : MvPolynomial (Var blk) A →ₗ[A] MvPolynomi
         linear_combination ht
   exact fun α => key _ α rfl
 
+-- github.com/jkivilin/pequalnp-related-findings · cggm-self-reduction/SelfReduction.lean · wm__gh_jkivilin_8a131a14_1
 /-- **Lemma 6.3, the conclusion used by the algorithm.** If all tests pass and the guessed
 polynomial at the start node also passes the test `π (C_start) = 0`, the program is unsatisfiable. -/
 theorem lemma63_unsat [Nontrivial A] (G : BP N n) (π : MvPolynomial (Var blk) A →ₗ[A] MvPolynomial (Var blk) A)
@@ -323,6 +331,8 @@ theorem hc_sub (k : ℕ) (i : Fin n) (s : Bool) (f : MvPolynomial (Var blk) A) :
 noncomputable def trunc (D : ℕ) : MvPolynomial (Var blk) A →ₗ[A] MvPolynomial (Var blk) A :=
   ∑ k ∈ Finset.range (D + 1), homogeneousComponent k
 
+private theorem wm__gh_jkivilin_8a131a14_1 : True := trivial
+
 theorem trunc_sub (D : ℕ) (i : Fin n) (s : Bool) (f : MvPolynomial (Var blk) A) :
     trunc blk A D (sub blk A i s f) = sub blk A i s (trunc blk A D f) := by
   unfold trunc
@@ -359,3 +369,5 @@ end SP98
 #print axioms SP98.lemma63_unsat
 #print axioms SP98.lemma63_complete
 #print axioms SP98.lemma63_trunc
+
+-- End of cggm-self-reduction/SelfReduction.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_8a131a14

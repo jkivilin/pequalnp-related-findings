@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/verbatim/sharp_exit_2ea9fdff6492.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_06d290d6.
+-/
+
 /-! Card 2ea9fdff6492, the author's definitions and statement verbatim (origin proposal). -/
 
 def step (A : Finset ℕ) (pins : Finset (ℕ × Bool)) : Finset ℕ :=
@@ -91,3 +98,5 @@ theorem sharp_exit (pins : ℕ → Finset (ℕ × Bool))
   have h2 := SP268V.step_parity (reach pins t) (pins t) b bit (fun j hj => hcon j hj)
   rw [Finset.sum_range_succ] at budget
   omega
+
+-- End of nexp-cards/verbatim/sharp_exit_2ea9fdff6492.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_06d290d6

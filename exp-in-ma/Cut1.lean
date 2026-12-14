@@ -5,6 +5,13 @@ import PEqualNP.Library.Universal.VerifyCPT
 import PEqualNP.Library.Universal.SStepCPT
 import PEqualNP.Library.Machines.Pairing
 
+/-
+  exp-in-ma/Cut1.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_f0d6a98c.
+-/
+
 /-!
 # EXP ⊆ NEXP on the house classes (cut 1 of `CUT.lean`)
 
@@ -132,3 +139,5 @@ theorem exp_sub_nexp : EXP ⊆ NEXP := by
 end SP83
 
 #print axioms SP83.exp_sub_nexp
+
+-- End of exp-in-ma/Cut1.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_f0d6a98c

@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  not-gates-matter/lean/NotGates.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_38a0d021.
+-/
+
 /-!
 # NOT gates matter
 
@@ -248,6 +255,9 @@ def FreshBlock (B : List (Edge V)) (W : Fin V → Prop) : Prop :=
   (B.map Prod.fst).Nodup ∧ ∀ e ∈ B, ¬ W e.1 ∧ ∀ e' ∈ B, e.1 ≠ e'.2
 
 def Seen (Bs : List (List (Edge V))) (v : Fin V) : Prop := ∃ B ∈ Bs, ∃ e ∈ B, v = e.1 ∨ v = e.2
+-- github.com/jkivilin/pequalnp-related-findings · not-gates-matter/lean/NotGates.lean · wm__gh_jkivilin_38a0d021_1
+
+private theorem wm__gh_jkivilin_38a0d021_1 : True := trivial
 
 def Fresh : List (List (Edge V)) → Prop
   | [] => True
@@ -498,6 +508,7 @@ theorem choose_blocks (s : ℕ) : ∀ Rs : List (Finset (Edge V)), (∀ R ∈ Rs
 theorem rej_count : ∀ (Rej : List (Finset (Edge V))) (T : Finset (Edge V)),
     Rej.Pairwise (fun a b => Disjoint a b) → (∀ R ∈ Rej, ∃ e ∈ R, e ∈ T) → Rej.length ≤ T.card := by
   intro Rej
+-- github.com/jkivilin/pequalnp-related-findings · not-gates-matter/lean/NotGates.lean · wm__gh_jkivilin_38a0d021_2
   induction Rej with
   | nil => intro T _ _; simp
   | cons R Rej ih =>
@@ -517,6 +528,8 @@ theorem rej_count : ∀ (Rej : List (Finset (Edge V))) (T : Finset (Edge V)),
 
 open Classical in
 noncomputable def seenSet (Bs : List (List (Edge V))) : Finset (Fin V) := Finset.univ.filter (Seen Bs)
+
+private theorem wm__gh_jkivilin_38a0d021_2 : True := trivial
 
 theorem seenSet_card (s : ℕ) : ∀ Bs : List (List (Edge V)), (∀ B ∈ Bs, B.length ≤ s) →
     (seenSet Bs).card ≤ 2 * s * Bs.length := by
@@ -748,6 +761,7 @@ theorem pluck1 (s p q : ℕ) (hs : 0 < s) (hp : 2 ≤ p) (hq : ∀ q', q' < q �
     · exact ⟨A, Finset.mem_insert_self _ _, fun e he => hthr e ((hBF T hTB).2 he)⟩
     · exact ⟨T, Finset.mem_insert_of_mem (Finset.mem_sdiff.2 ⟨hT, hTB⟩), hthr⟩
   · rintro c hc ⟨T, hT, hmono⟩
+-- github.com/jkivilin/pequalnp-related-findings · not-gates-matter/lean/NotGates.lean · wm__gh_jkivilin_38a0d021_3
     rcases Finset.mem_insert.1 hT with rfl | hT
     · simp only [Finset.mem_filter, Finset.mem_univ, true_and, not_and, not_forall] at hc
       obtain ⟨X, hX, hXm⟩ := hc hmono
@@ -828,6 +842,8 @@ theorem compress (s p q : ℕ) (hs : 0 < s) (hp : 2 ≤ p) (hq : ∀ q', q' < q 
 /-! ### One gate -/
 
 open PEqualNP.CircuitLowerBounds
+
+private theorem wm__gh_jkivilin_38a0d021_3 : True := trivial
 
 theorem through_isM {π : Equiv.Perm (Fin V)} (hπ : π ∈ PMs V) {T : Finset (Edge V)}
     (hlt : ∀ e ∈ T, e.1 < e.2) (hthr : Through π T) : IsM T := by
@@ -998,6 +1014,7 @@ theorem rawGate (d : Params) (h : Regular d) (a : Bool) (F G : Finset (Finset (E
           obtain ⟨hXM, hXc⟩ := (Finset.mem_filter.mp hX).2
           obtain ⟨T0, hT0, hT0c⟩ := Finset.exists_subset_card_eq (show d.s + 1 ≤ X.card from hXc)
           have h1 := pm_count d.w T0 (hXM.subset hT0) (by rw [hT0c]; exact h.hw)
+-- github.com/jkivilin/pequalnp-related-findings · not-gates-matter/lean/NotGates.lean · wm__gh_jkivilin_38a0d021_4
           rw [hT0c] at h1
           have h2 : (thr X).card ≤ (thr T0).card := by
             apply Finset.card_le_card
@@ -1033,6 +1050,8 @@ theorem rawGate (d : Params) (h : Regular d) (a : Bool) (F G : Finset (Finset (E
       obtain ⟨hx, hy⟩ := Finset.mem_product.mp hxy
       exact And.intro ⟨X, hx, fun e he => hc e (Finset.mem_union_left _ he)⟩
         ⟨Y, hy, fun e he => hc e (Finset.mem_union_right _ he)⟩
+
+private theorem wm__gh_jkivilin_38a0d021_4 : True := trivial
 
 def combined {d : Params} (a : Bool) (F : Finset (Finset (Edge d.V))) (x y : Signal d) : Signal d :=
   ⟨F, fun K => bop a (x.pos K) (y.pos K), fun χ => bop a (x.neg χ) (y.neg χ)⟩
@@ -1248,6 +1267,7 @@ theorem edgeOf_code {V : ℕ} (i j : Fin V) (hij : i < j) : edgeOf V (tri j.val 
 /-- The graph of a permutation: the pairs `i < j` with `π i = j`. -/
 noncomputable def posBits {V : ℕ} (π : Equiv.Perm (Fin V)) (k : Fin (tri V)) : Bool :=
   match edgeOf V k.val with
+-- github.com/jkivilin/pequalnp-related-findings · not-gates-matter/lean/NotGates.lean · wm__gh_jkivilin_38a0d021_5
   | some e => decide (π e.1 = e.2)
   | none => false
 
@@ -1256,6 +1276,8 @@ noncomputable def negBits {V : ℕ} (c : Col V) (k : Fin (tri V)) : Bool :=
   match edgeOf V k.val with
   | some e => decide (c e.1 = c e.2)
   | none => false
+
+private theorem wm__gh_jkivilin_38a0d021_5 : True := trivial
 
 noncomputable def leaf (d : Params) (k : Fin (tri d.V)) : Params.Signal d :=
   match edgeOf d.V k.val with
@@ -1498,6 +1520,7 @@ theorem floor_abs (d : Params) (h : Params.Regular d) (D : Circuit) (hm : Mono2 
       h1.trans (Nat.mul_le_mul h2 h3)
     have h6 : 2 ^ (d.s * d.q) * 2 ^ d.V ≤
         (D.size * d.M ^ 2 * ((2 ^ d.s - 1) ^ d.q * 2 ^ (d.s + 1))) * 2 ^ d.V := by
+-- github.com/jkivilin/pequalnp-related-findings · not-gates-matter/lean/NotGates.lean · wm__gh_jkivilin_38a0d021_6
       calc 2 ^ (d.s * d.q) * 2 ^ d.V ≤ 2 ^ (d.s * d.q) * (e.neg.card * 2 ^ (d.s + 1)) :=
             Nat.mul_le_mul_left _ h5
         _ = (2 ^ (d.s * d.q) * e.neg.card) * 2 ^ (d.s + 1) := by ring
@@ -1518,6 +1541,8 @@ theorem bern (b : ℕ) : ∀ n, b ^ n * (b + n) ≤ (b + 1) ^ n * b := by
       _ = (b + 1) * (b ^ n * (b + n)) := by ring
       _ ≤ (b + 1) * ((b + 1) ^ n * b) := Nat.mul_le_mul_left _ ih
       _ = (b + 1) ^ (n + 1) * b := by ring
+
+private theorem wm__gh_jkivilin_38a0d021_6 : True := trivial
 
 theorem strictStep (b : ℕ) (hb : 0 < b) : 2 * b ^ (b + 1) < (b + 1) ^ (b + 1) := by
   have h := bern b (b + 1)
@@ -1748,6 +1773,7 @@ theorem adj_pos {π : Equiv.Perm (Fin V)} (hπ : π ∈ PMs V) (u v : Fin V) :
   classical
   simp only [PMs, Finset.mem_filter, Finset.mem_univ, true_and] at hπ
   obtain ⟨hfp, hinv⟩ := hπ
+-- github.com/jkivilin/pequalnp-related-findings · not-gates-matter/lean/NotGates.lean · wm__gh_jkivilin_38a0d021_7
   have key : ∀ a b : Fin V, a < b → ((graphOf (posBits π)).Adj a b ↔ π a = b) := by
     intro a b hab
     rw [adj_of_lt _ hab]
@@ -1762,6 +1788,8 @@ theorem adj_pos {π : Equiv.Perm (Fin V)} (hπ : π ∈ PMs V) (u v : Fin V) :
     constructor
     · intro h'; rw [← h', hinv]
     · intro h'; rw [← h', hinv]
+
+private theorem wm__gh_jkivilin_38a0d021_7 : True := trivial
 
 theorem adj_neg (c : Col V) (u v : Fin V) :
     (graphOf (negBits c)).Adj u v ↔ u ≠ v ∧ c u = c v := by
@@ -1998,6 +2026,7 @@ theorem Avail.andList (h : Avail B n s S) (hB : GateOp.and ∈ B) (l : List (CFn
     simp [Bool.and_assoc]
 
 /-- OR of f and a list: one gate per list entry. -/
+-- github.com/jkivilin/pequalnp-related-findings · not-gates-matter/lean/NotGates.lean · wm__gh_jkivilin_38a0d021_8
 theorem Avail.orList (h : Avail B n s S) (hB : GateOp.or ∈ B) (l : List (CFn n)) (f : CFn n) (hf : f ∈ S)
     (hl : ∀ g ∈ l, g ∈ S) : Avail B n (s + l.length) (insert (fun x => f x || l.any fun g => g x) S) := by
   induction l generalizing f s S with
@@ -2019,6 +2048,8 @@ theorem Avail.circuit (h : Avail B n s S) {f : CFn n} (hf : f ∈ S) :
   obtain ⟨gs, h1, h2, h3, h4⟩ := h
   obtain ⟨i, hi, hx⟩ := h4 f hf
   exact ⟨⟨gs, i⟩, h1, h2, hi, h3, hx⟩
+
+private theorem wm__gh_jkivilin_38a0d021_8 : True := trivial
 
 theorem Avail.hasCircuitSize (h : Avail {GateOp.and, GateOp.or, GateOp.not} n s S) {f : CFn n} (hf : f ∈ S) :
     PEqualNP.MetaComplexity.HasCircuitSize n f s := by
@@ -2248,6 +2279,7 @@ theorem even_small (V : ℕ) : PEqualNP.MetaComplexity.HasCircuitSize (tri V) (E
       Avail B3 (tri V) (s' + V * V * (2 * V)) (A (t + 1)) := by
     intro t _ s' hs'
     obtain ⟨targets, htg⟩ : ∃ targets : List (CFn (tri V)), targets =
+-- github.com/jkivilin/pequalnp-related-findings · not-gates-matter/lean/NotGates.lean · wm__gh_jkivilin_38a0d021_9
         (List.finRange V ×ˢ List.finRange V).map
           (fun p => (fun x => reachB (t + 1) x p.1 p.2 : CFn (tri V))) := ⟨_, rfl⟩
     have hmany := Avail.many (2 * V) targets s' (A t) hs' (by
@@ -2345,6 +2377,8 @@ theorem not_gates_matter :
 Outside/L_clb_470.lean lines 304-423 (`restrictCircuit`), with `Monotone2` replaced by the local `Mono2` -/
 
 open PEqualNP.MetaComplexity
+
+private theorem wm__gh_jkivilin_38a0d021_9 : True := trivial
 
 def stp (w : List Bool) (g : Gate) : List Bool :=
   w ++ [g.op.eval (g.inputs.map fun i => w.getD i false)]
@@ -2498,6 +2532,7 @@ theorem split (n : ℕ) (C : Circuit) (hC : FanInTwo C) (hc : 0 < notCount C) :
     apply foldl_replace
     rw [hnv x, hx]; simp [g1, GateOp.eval]
   have hC1l : ∀ x : Fin n → Bool, (C1.wires (List.ofFn x)).length = n + C.size := by
+-- github.com/jkivilin/pequalnp-related-findings · not-gates-matter/lean/NotGates.lean · wm__gh_jkivilin_38a0d021_10
     intro x; rw [wires_eq, len_foldl]; simp [C1, Circuit.size, hgs]
   have hDe : ∀ x : Fin n → Bool, D.eval (List.ofFn x) = (Bv x || C1.eval (List.ofFn x)) := by
     intro x
@@ -2549,6 +2584,8 @@ theorem split (n : ℕ) (C : Circuit) (hC : FanInTwo C) (hc : 0 < notCount C) :
   · omega
   · intro x hx; rw [hDe, hx]; unfold Circuit.eval; rw [hC1w x hx]; rfl
   · intro x hx; rw [hDe, hx]; rfl
+
+private theorem wm__gh_jkivilin_38a0d021_10 : True := trivial
 
 theorem mono2_of (C : Circuit) (hC : FanInTwo C) (h0 : notCount C = 0) : Mono2 C := by
   intro g hg
@@ -2748,6 +2785,7 @@ theorem reduce {m B : ℕ} (Neg Pos : (Fin m → Bool) → Prop) (h0 : Neg (fun 
       have hsep' : SepB Neg Pos C0 (S \ A) z := by
         constructor
         · intro z' hz' hneg
+-- github.com/jkivilin/pequalnp-related-findings · not-gates-matter/lean/NotGates.lean · wm__gh_jkivilin_38a0d021_11
           rw [he0 _ (hle z' hz')]
           apply hsep.1 z'
           · intro b hb
@@ -2998,6 +3036,7 @@ theorem even_avail (V N : ℕ) (g : (Fin N → Bool) → (Fin (tri V) → Bool))
         funext x
         rw [hl, par, List.foldl_map, List.foldl_map]
       show (fun x : Fin N → Bool => !(par ((List.finRange V).map (reachB V (g x) v)))) ∈ _
+-- github.com/jkivilin/pequalnp-related-findings · not-gates-matter/lean/NotGates.lean · wm__gh_jkivilin_38a0d021_12
       rw [e]; exact Set.mem_insert _ _
     · intro y hy
       exact Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ hy))
@@ -3022,6 +3061,8 @@ def blk (V B : ℕ) (b : Fin B) (x : Fin (B * tri V) → Bool) : Fin (tri V) →
 /-- Some block is a graph all of whose components are even. -/
 noncomputable def orEven (V B : ℕ) (x : Fin (B * tri V) → Bool) : Bool :=
   (List.finRange B).any (fun b => EVEN V (blk V B b x))
+
+private theorem wm__gh_jkivilin_38a0d021_12 : True := trivial
 
 theorem blk_blocksIn (V B : ℕ) (z : Fin B → Fin (tri V) → Bool) (b : Fin B) :
     blk V B b (blocksIn z) = z b := by
@@ -3248,6 +3289,7 @@ theorem few_not_gates (j k : ℕ) (hj : 1 ≤ j) : ∃ n0, ∀ n, n0 ≤ n →
       have h1 : (c4 + 2 * (j' + 1) + 2) * n ^ 2 ≤ n * n ^ 2 := Nat.mul_le_mul_right _ hnbig
       have h2 : 1 ≤ n ^ 2 := Nat.one_le_pow _ _ (by omega)
       have h3 : n * n ^ 2 = n ^ 3 := by ring
+-- github.com/jkivilin/pequalnp-related-findings · not-gates-matter/lean/NotGates.lean · wm__gh_jkivilin_38a0d021_13
       have h4 : (c4 + 2 * (j' + 1) + 2) * n ^ 2 = c4 * n ^ 2 + 2 * (j' + 1) * n ^ 2 + 2 * n ^ 2 := by ring
       have h5 : c4 ≤ c4 * n ^ 2 := Nat.le_mul_of_pos_right _ (by omega)
       omega
@@ -3296,3 +3338,5 @@ theorem few_nots_summary (j k M : ℕ) (hj : 1 ≤ j) :
 
 #print axioms NotGates.not_gates_matter
 #print axioms few_nots_summary
+
+-- End of not-gates-matter/lean/NotGates.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_38a0d021

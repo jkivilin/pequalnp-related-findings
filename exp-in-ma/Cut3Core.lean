@@ -11,6 +11,13 @@ import PEqualNP.Library.Machines.ExpPad
 import PEqualNP.Library.Machines.ComposeTime
 import PEqualNP.Library.Universal.ExpHierarchy
 
+/-
+  exp-in-ma/Cut3Core.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_c9d84569.
+-/
+
 /-!
 # Meyer's collapse on the house classes (cut 2 of `CUT.lean`)
 
@@ -248,6 +255,7 @@ theorem collapse (hPNP : P = NP) :
   | zero =>
     rintro L ⟨R, p, hR, hL⟩
     have := close0 R hR
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_1
     have e : L = {x | (x, []) ∈ R} := by
       ext x
       exact hL x
@@ -498,6 +506,7 @@ def PH : Set (Language Bool) := {L | ∃ j, L ∈ SigmaP j}
 /-- If a level `k ≥ 1` equals its complements, the hierarchy is that level. -/
 theorem ph_collapse (k : ℕ) (h : SigmaP (k + 1) = PiP (k + 1)) : PH = SigmaP (k + 1) := by
   ext L
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_2
   constructor
   · rintro ⟨j, hj⟩
     rcases Nat.le_total j (k + 1) with hle | hle
@@ -748,6 +757,7 @@ theorem gst_mk (c nn a u : Word) :
   rw [pc_mk, pn_mk, pa_mk, pu_mk]
 
 theorem gst_iter (c nn a : Word) (i : ℕ) :
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_3
     gst^[i] (mk c nn a []) = mk c nn a (srch (orc c nn.length) a i) := by
   induction i with
   | zero => rfl
@@ -998,6 +1008,7 @@ def astep (P : List Instr) (pc : Option ℕ) (v : ℕ) (ti : ℕ → ℕ) :
     | none => (none, v, none)
     | some i => aex i v ti
 
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_4
 def applyAct (act : Option (ℕ × Option ℕ)) (S : List (List ℕ)) : List (List ℕ) :=
   match act with
   | none => S
@@ -1248,6 +1259,7 @@ def StackOK (c : Code) (input : List ℕ) (C : Cert) (t k : ℕ) (act : Option (
 
 /-- The certificate describes an accepting run of `T` steps. -/
 def Valid (c : Code) (input : List ℕ) (T : ℕ) (C : Cert) : Prop :=
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_5
   C.pcF 0 = some c.pc₀ ∧ C.stF 0 = c.state₀ ∧
   (∀ k, C.hF 0 k = (stk0 c input k).length ∧ C.tiF 0 k = topIndex (stk0 c input k)) ∧
   (∀ t, t < T →
@@ -1498,6 +1510,7 @@ theorem el_cons_top (x : ℕ) (S : List ℕ) : el (x :: S) S.length = x := by
 
 theorem el_tail (S : List ℕ) (j : ℕ) (h : j < S.length - 1) : el S.tail j = el S j := by
   cases S with
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_6
   | nil => rfl
   | cons y S =>
     rw [List.tail_cons]
@@ -1748,6 +1761,7 @@ theorem binW_num : ∀ w : List Bool, binW w.length (num w) = w
   | b :: w => by
     rw [List.length_cons, binW, num]
     cases b
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_7
     · have h1 : (0 + 2 * num w) % 2 = 0 := by omega
       have h2 : (0 + 2 * num w) / 2 = num w := by omega
       simp only [Bool.false_eq_true, ite_false, h1, h2, binW_num w]
@@ -1998,6 +2012,7 @@ theorem chk_sound (c : Code) (input : List ℕ)
         have e : binW W2 (num (wv β W2 2 (binW W t) k) - 1) = pred0 (wv β W2 2 (binW W t) k) := by
           have h2 := binW_num (pred0 (wv β W2 2 (binW W t) k))
           rw [pred0_length, wv_length, num_pred0] at h2
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_8
           exact h2
         rw [e]
       · simp [hk]
@@ -2248,6 +2263,7 @@ theorem chk_complete (c : Code) (input : List ℕ) (W W2 Bc : ℕ)
     have hτ : num (succW t) = num t + 1 := num_succW t hsn
     have hτlt : num t < 2 ^ W := by have := num_lt t; rw [ht] at this; exact this
     have hti : tiW (βof (realC2 c input) W2) W2 Bc c.nstk t
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_9
         = fun k => topIndex (stk c input k (num t)) := by
       funext k
       unfold tiW
@@ -2498,6 +2514,7 @@ theorem meyer_oracle (c : Code) (input : List ℕ) (hin : ∀ a ∈ input, a ≤
     | some m => exact Nat.succ_le_succ ((hrb t').1 m hp)
   · rintro ⟨β, hall⟩
     have hV := chk_sound c input β W (W + input.length + 2) (bnd c + 1) (by omega)
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_10
       (by have := hbig input.length (Nat.le_add_right _ _); omega) hall
     exact (meyer_core2 c input (2 ^ W - 1)).mp ⟨_, hV⟩
 
@@ -2748,6 +2765,7 @@ theorem el_map (x : List Bool) (u : ℕ) :
   unfold el
   rw [← List.map_reverse, List.getD_eq_getElem?_getD, List.getElem?_map]
   by_cases h : u < x.length
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_11
   · rw [ifp _ _ h, List.getElem?_reverse (by omega),
       List.getElem?_eq_getElem (by omega), List.getD_eq_getElem _ _ (by omega)]
     cases x[x.length - 1 - u] <;> rfl
@@ -2998,6 +3016,7 @@ theorem enc5_2 (r : Option ℕ × ℕ × Option (ℕ × Option ℕ)) :
     (unpairB (unpairB (enc5 r)).2).1 = un r.2.1 := by
   unfold enc5; rw [unpairB_pairB, unpairB_pairB]
 theorem enc5_3 (r : Option ℕ × ℕ × Option (ℕ × Option ℕ)) :
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_12
     (unpairB (unpairB (unpairB (enc5 r)).2).2).1 = un (actKind r.2.2) := by
   unfold enc5; rw [unpairB_pairB, unpairB_pairB, unpairB_pairB]
 theorem enc5_4 (r : Option ℕ × ℕ × Option (ℕ × Option ℕ)) :
@@ -3248,6 +3267,7 @@ noncomputable def setW : ℕ → Word → Word → Word
   | k + 1, new, tup => pairB (unpairB tup).1 (setW k new (unpairB tup).2)
 
 theorem setW_enc : ∀ (k : ℕ) (new : Word) (l : List Word), k < l.length →
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_13
     setW k new (encList id l) = encList id (l.set k new) := by
   intro k
   induction k with
@@ -3498,6 +3518,7 @@ theorem encC_len (cfg : Cfg) :
 theorem R_step (c : Code) (input : List ℕ) (t : ℕ) :
     R c input (t + 1) = step c.prog (R c input t) := by
   unfold R Code.run
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_14
   rw [Function.iterate_succ_apply']
 
 theorem grow (c : Code) (input : List ℕ) (hin : ∀ a ∈ input, a ≤ 1) (t : ℕ) :
@@ -3748,6 +3769,7 @@ theorem wInit (c : Code) {x : α → Word} (hx : W e x) :
       (wLen hx) (propIf (bTrue (bGet (wLift hx) (wIndex (e := e))))
         (wK (pairB (un 1) [])) (wK (pairB (un 0) [])))) (fun y => ?_)
     rw [xs_flat]
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_15
   have hen : ∀ k, W e (fun y => entryOf (if k = c.kin then xsOf (x y) else [])) := by
     intro k
     by_cases hk : k = c.kin
@@ -3998,6 +4020,7 @@ theorem final_bound (M d : ℕ) : ∃ K, ∀ n, 2 ^ (M * (n + 1) ^ d) ≤ 2 ^ (n
       Nat.pow_le_pow_right (by norm_num) (Nat.mul_le_mul_left M h1)
     exact h2.trans ((Nat.le_add_left _ _).trans (Nat.le_add_left _ _))
   · have h1 : M ≤ n ^ M :=
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_16
       le_trans (Nat.lt_two_pow_self).le (Nat.pow_le_pow_left hn M)
     have h2 : (n + 1) ^ d ≤ n ^ (2 * d) := by
       rw [pow_mul]
@@ -4248,6 +4271,7 @@ theorem meyer (hE : EXP ⊆ PEqualNP.CircuitLowerBounds.PPoly) :
           (fun i hi => hdom 1 t' 0 [] i (by omega) ht' (Nat.zero_le _) (Nat.zero_le _) (by omega)),
           sv_st]
         exact Nat.min_eq_left (((hrb (num t')).2.1).trans (Nat.le_succ _)))
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_17
       (fun t' k' ht' hk' => by
         rw [wv_congr _ (βof (realC2 c (xsOf x)) (pW.eval x.length + x.length + 2)) _ 2 t' k'
           (fun i hi => hdom 2 t' k' [] i (by omega) ht' hk'.le (Nat.zero_le _) (by omega)), wv_h]
@@ -4498,6 +4522,7 @@ theorem tauF_congr (β β' : ℕ → List Bool → ℕ → List Bool → ℕ →
 theorem chkInitB_congr (c : Code) (input input' : List ℕ)
     (β β' : ℕ → List Bool → ℕ → List Bool → ℕ → Bool) (Wt W2 Bc u : ℕ)
     (hl : input.length = input'.length) (he : el input u = el input' u)
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_18
     (a0 : sv β Bc 0 (binW Wt 0) 0 [] = sv β' Bc 0 (binW Wt 0) 0 [])
     (a1 : sv β Bc 1 (binW Wt 0) 0 [] = sv β' Bc 1 (binW Wt 0) 0 [])
     (hk : ∀ k, k < c.nstk → wv β W2 2 (binW Wt 0) k = wv β' W2 2 (binW Wt 0) k)
@@ -4748,6 +4773,7 @@ theorem nchkB_mono (c : Code) (input : List ℕ) (β : ℕ → List Bool → ℕ
 
 /-- Soundness on assignments: if the checks pass at all time numbers, position numbers and
 input positions, the code accepts. -/
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_19
 theorem good_sound (c : Code) (input : List ℕ) (β : ℕ → List Bool → ℕ → List Bool → ℕ → Bool)
     (Wt W2 Bc : ℕ) (hW2 : 1 ≤ W2) (hin : input.length < 2 ^ W2)
     (h : ∀ t, t < 2 ^ Wt → ∀ j, j < 2 ^ W2 → ∀ u, u ≤ input.length →
@@ -4998,6 +5024,7 @@ noncomputable def hg (g : MvPolynomial ℕ F) (m : ℕ) (pre : List F) : F[X] :=
 
 /-- The round check of the sum-check: `p(0) + p(1)`. -/
 def Φg (m : ℕ) (pre : List F) (p : F[X]) : F :=
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_20
   if pre.length < m then p.eval 0 + p.eval 1 else p.eval 0
 
 theorem getD_map_eval (t : F) (l : List F[X]) (j : ℕ) :
@@ -5248,6 +5275,7 @@ theorem aLit_degree (l : ℕ × Bool) : (aLit l : MvPolynomial ℕ F).totalDegre
   unfold aLit
   split
   · exact (totalDegree_X _).le
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_21
   · refine (totalDegree_sub _ _).trans (max_le ?_ (totalDegree_X _).le)
     rw [totalDegree_one]; exact Nat.zero_le _
 
@@ -5498,6 +5526,7 @@ theorem asg_codeA (S : List ℕ) (σ : ℕ → Bool) (v : ℕ) (hv : v ∈ S) :
   have h := List.idxOf_lt_length_of_mem hv
   unfold asg
   rw [ifp _ _ h, testBit_codeA S σ _ h, List.getD_eq_getElem _ _ h, List.getElem_idxOf]
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_22
 
 /-- The multilinear extension of a Boolean function of the variables in `S`, as a sum over the
 `2^|S|` assignments. -/
@@ -5748,6 +5777,7 @@ theorem mem_instL (P : Par) (len t j u : ℕ) :
     exact ⟨ht, hj, by omega⟩
   · rintro ⟨ht, hj, hu⟩
     exact ⟨t, ht, j, hj, u, by omega, rfl, rfl, rfl⟩
+-- github.com/jkivilin/pequalnp-related-findings · exp-in-ma/Cut3Core.lean · wm__gh_jkivilin_c9d84569_23
 
 /-- One check as a function of the assignment. -/
 noncomputable def fchk (P : Par) (c : Code) (Bc : ℕ) (x y1 : Word) (q : ℕ × ℕ × ℕ) (σ : ℕ → Bool) : Bool :=
@@ -5949,3 +5979,5 @@ end SP83
 
 #print axioms SP83.count_iff
 #print axioms SP83.gPoly_sum
+
+-- End of exp-in-ma/Cut3Core.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_c9d84569

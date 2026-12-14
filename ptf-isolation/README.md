@@ -4,7 +4,7 @@ Setting: Z ⊆ {0,1}^k, and A is the matrix of the monomials of degree ≤ t on 
 
 ## 1. LP uniqueness is exactly strict threshold (Lean)
 
-[PTF.lean](PTF.lean) imports only Mathlib. It has no sorry and uses only the standard axioms. sha256 `c1365543d2328af0efb015b51aaae3dce069f74fa745a2f79b3ad34ff339ca22`.
+[PTF.lean](PTF.lean) imports only Mathlib. It has no sorry and uses only the standard axioms. sha256 `a4c98539fb5b60b15cbcdc9a7b8810bd30ed30cc5fad15e23d77ace3d8c209e1`.
 
 ```lean
 theorem unique_iff_ptf (A : Matrix M Z ℝ) (b0 : Z → Bool) :

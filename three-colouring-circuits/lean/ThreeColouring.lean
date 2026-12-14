@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  three-colouring-circuits/lean/ThreeColouring.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_03198308.
+-/
+
 /-!
 The circuit and formula definitions that follow are those of the pequalnp.com project
 (github.com/open-goat/pequalnp-proofs, Apache 2.0).
@@ -248,6 +255,7 @@ theorem dom_expand {t : ℕ} (last : Fin t) (A B : Fin t → R) (a : Fin t → F
     refine Finset.prod_eq_zero (Finset.mem_univ j) ?_
     have : ω j ≠ none := (Finset.mem_filter.1 hj).2
     obtain ⟨l, hl⟩ := Option.ne_none_iff_exists'.1 this
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_1
     simp [letterCoef, hjD, hl]
   simp_rw [hterm]
   rw [Finset.sum_comm]
@@ -319,6 +327,8 @@ theorem card_Words {t : ℕ} (last : Fin t) : 2 * (Words t last).card ≤ 2 ^ t 
 
 /-- The number of bits that name a word. -/
 def dbits (t : ℕ) : ℕ := t - 1 + (8 * (t / 2) + 4) / 5
+
+private theorem wm__gh_jkivilin_03198308_1 : True := trivial
 
 theorem dbits_le {t : ℕ} (ht : 1 ≤ t) : 5 * dbits t + 1 ≤ 9 * t := by
   unfold dbits
@@ -498,7 +508,10 @@ def cube (S : Finset E) : Finset (E → Bool) :=
   Fintype.piFinset (fun e => if e ∈ S then (univ : Finset Bool) else {false})
 
 /-- Restriction of an assignment to `S`. -/
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_2
 def res (S : Finset E) (x : E → Bool) : E → Bool := fun e => decide (e ∈ S) && x e
+
+private theorem wm__gh_jkivilin_03198308_2 : True := trivial
 
 theorem mem_cube {S : Finset E} {x : E → Bool} : x ∈ cube S ↔ ∀ e, e ∉ S → x e = false := by
   simp only [cube, Fintype.mem_piFinset]
@@ -748,6 +761,7 @@ theorem to_copies {A P : Finset E} (hP : P ⊆ A) (up lo : E → κ) (r : ι →
     by_cases heP : e ∈ P
     · have h0 : y (e, 0) = false := mem_cube.1 hy (e, 0) (by
         rw [mem_tripleSet]; rintro (⟨-, h, -⟩ | ⟨-, h' | h'⟩)
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_3
         · exact h heP
         · exact absurd h' (by decide)
         · exact absurd h' (by decide))
@@ -801,6 +815,8 @@ structure CostModel (A : Type*) [CommRing A] where
   mul : ∀ {a b : A} {s t : ℕ}, Cost a s → Cost b t → Cost (a * b) (s + t + 1)
 
 variable {A : Type*} [CommRing A] (cm : CostModel A)
+
+private theorem wm__gh_jkivilin_03198308_3 : True := trivial
 
 theorem CostModel.sum {α : Type*} (s : Finset α) (f : α → A) (t : α → ℕ)
     (h : ∀ i ∈ s, cm.Cost (f i) (t i)) : cm.Cost (∑ i ∈ s, f i) (∑ i ∈ s, (t i + 2) + 1) := by
@@ -998,6 +1014,7 @@ theorem Net.merge_val [Fintype ι] [Fintype κ] (N : Net E ι A) (β : ι → κ
   have hS : N.S = (N.S.filter (fun e => β (N.p e) ≠ β (N.q e))) ∪
       (univ.biUnion (fun k => N.S.filter (fun e => β (N.p e) = k ∧ β (N.q e) = k))) := by
     ext e
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_4
     simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_biUnion, Finset.mem_univ, true_and]
     constructor
     · intro he
@@ -1047,6 +1064,8 @@ theorem Net.merge_val [Fintype ι] [Fintype κ] (N : Net E ι A) (β : ι → κ
       rw [mem_cube.1 hz e hno]
   simp_rw [h2]
   exact Finset.prod_fiberwise univ β (fun s => N.F s (fun e => x e || z e))
+
+private theorem wm__gh_jkivilin_03198308_4 : True := trivial
 
 theorem Net.merge_W [Fintype ι] (N : Net E ι A) (β : ι → κ) (k k' : κ) (h : k ≠ k') :
     (N.merge β).W k k' = N.S.filter
@@ -1248,6 +1267,7 @@ def Gad.U (g : Gad E ι κ Γ A) (N : Net E ι A) (ok : g.Ok N) :
               · have := key (Sum.inl (e, 2)) (Or.inr (by simp [Gad.qq, hg, hex]))
                 simp [mask, Gad.ue, he, hb, this]
             · simp [mask, Gad.ue, he]
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_5
           · simp [mask, hex]
         have hl : g.le N γ (fun v => y (Sum.inl v)) = g.le N γ (fun v => y' (Sum.inl v)) := by
           funext e
@@ -1267,6 +1287,8 @@ def Gad.Zsum (g : Gad E ι κ Γ A) (N : Net E ι A) : A :=
     (∏ γ, ∑ z ∈ cube (g.I γ), g.G γ z (mask (!g.ex γ) (g.ue N γ x)) *
         g.H γ z (mask (g.ex γ) (g.ue N γ x)) (g.le N γ x)) *
       ∏ s, N.F s (asm N.p N.q s x)
+
+private theorem wm__gh_jkivilin_03198308_5 : True := trivial
 
 theorem Gad.U_val (g : Gad E ι κ Γ A) (N : Net E ι A) (ok : g.Ok N) : (g.U N ok).val = g.Zsum N := by
   unfold Gad.Zsum
@@ -1498,6 +1520,9 @@ def cf (R : Type*) [CommRing R] [Invertible (2 : R)] (t : ℕ) (ω : Fin t → L
 
 def aR (R : Type*) [CommRing R] [Invertible (2 : R)] (t : ℕ) (ω : Fin t → Letter) (X Y : Fin t → Bool) : R :=
   cf R t ω * ∏ j, rowTop R (ω j) (X j) (Y j)
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_6
+
+private theorem wm__gh_jkivilin_03198308_6 : True := trivial
 
 def bR (R : Type*) [CommRing R] [Invertible (2 : R)] (t : ℕ) (ω : Fin t → Letter) (U V : Fin t → Bool) : R :=
   ∏ j, rowBot R (ω j) (U j) (V j)
@@ -1747,6 +1772,9 @@ noncomputable def ge1 (N : Net E ι A) (g : Fin K × Fin K ≃ ι) (γ : Rc K) :
 
 noncomputable def ge2 (N : Net E ι A) (g : Fin K × Fin K ≃ ι) (γ : Rc K) : Fin (gtt N g γ) → E :=
   Classical.choose (exists_enum (gD2 N g γ) (gtt N g γ) (gtt_le2 N g γ))
+
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_7
+private theorem wm__gh_jkivilin_03198308_7 : True := trivial
 
 theorem ge1_inj (N : Net E ι A) (g : Fin K × Fin K ≃ ι) (γ : Rc K) : Function.Injective (ge1 N g γ) :=
   (Classical.choose_spec (exists_enum (gD1 N g γ) (gtt N g γ) (gtt_le1 N g γ))).1
@@ -1998,6 +2026,7 @@ theorem d2_ends (N : Net E ι A) (g : Fin K × Fin K ≃ ι) (γ : Rc K) (j : Fi
     (gY N g γ x j = if (g.symm (N.p (ge2 N g γ j))).1 = γ.1 then x (ge2 N g γ j, 1) else x (ge2 N g γ j, 2)) ∧
     (gU N g γ x j = if (g.symm (N.p (ge2 N g γ j))).1 = γ.1 then x (ge2 N g γ j, 2) else x (ge2 N g γ j, 1)) ∧
     (gU N g γ x j = if (g.symm (N.p (ge2 N g γ j))).2 = γ.2.2.1 then x (ge2 N g γ j, 1)
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_8
       else x (ge2 N g γ j, 2)) ∧
     (gY N g γ x j = if (g.symm (N.p (ge2 N g γ j))).2 = γ.2.2.1 then x (ge2 N g γ j, 2)
       else x (ge2 N g γ j, 1)) := by
@@ -2006,6 +2035,8 @@ theorem d2_ends (N : Net E ι A) (g : Fin K × Fin K ≃ ι) (γ : Rc K) (j : Fi
   have n1 : γ.2.1 ≠ γ.1 := ne_of_gt h1
   have n2 : γ.2.2.2 ≠ γ.2.2.1 := ne_of_gt h2
   rcases hc with ⟨hp, -⟩ | ⟨hp, -⟩ <;> simp [gY, gU, endAt, hp, n1, n2, Ne.symm n1, Ne.symm n2]
+
+private theorem wm__gh_jkivilin_03198308_8 : True := trivial
 
 theorem dbits_le_DD (N : Net E ι A) (g : Fin K × Fin K ≃ ι) (γ : Rc K) : dbits (gtt N g γ) ≤ gDD N := by
   have h1 := dbits_le_two (gtt N g γ)
@@ -2248,9 +2279,12 @@ theorem card_pg_le (N : Net E ι A) (g : Fin K × Fin K ≃ ι) (γ : Rc K) :
   omega
 
 /-- The unpaired wires and the new wires of a rectangle, in the row network and in the column network. -/
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_9
 def gfR (N : Net E ι A) (g : Fin K × Fin K ≃ ι) (π : Rc K → Bool) (γ : Rc K) : ℕ :=
   ((gD1 N g γ).card - gtt N g γ) + ((gD2 N g γ).card - gtt N g γ) +
     (if π γ = true then 2 * gtt N g γ else dbits (gtt N g γ))
+
+private theorem wm__gh_jkivilin_03198308_9 : True := trivial
 
 def gfC (N : Net E ι A) (g : Fin K × Fin K ≃ ι) (π : Rc K → Bool) (γ : Rc K) : ℕ :=
   ((gD1 N g γ).card - gtt N g γ) + ((gD2 N g γ).card - gtt N g γ) +
@@ -2498,6 +2532,7 @@ theorem col_unpaired (N : Net E ι A) (g : Fin K × Fin K ≃ ι) (b b' : Fin K)
 theorem col_bits (N : Net E ι A) (g : Fin K × Fin K ≃ ι) (π : Rc K → Bool) (b b' : Fin K) (h : b < b') :
     ∑ γ ∈ univ.filter (fun γ : Rc K => (γ.2.2.1 = b ∧ γ.2.2.2 = b') ∨ (γ.2.2.1 = b' ∧ γ.2.2.2 = b)),
       (((gadCol N g π).I γ).card + if (gadCol N g π).ex γ = true then ((gadCol N g π).Pg γ).card else 0) ≤
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_10
     ∑ a, ∑ a', (if a < a' then (if π (a, a', b, b') = true then dbits (gtt N g (a, a', b, b'))
       else 2 * gtt N g (a, a', b, b')) else 0) := by
   classical
@@ -2590,6 +2625,8 @@ open Finset
 section pot
 
 variable {K : ℕ}
+
+private theorem wm__gh_jkivilin_03198308_10 : True := trivial
 
 theorem tri_split (h : Fin K → Fin K → ℕ) :
     ∑ b, ∑ b', h b b' = ∑ b, h b b + ∑ b, ∑ b', (if b < b' then h b b' else 0) +
@@ -2748,6 +2785,7 @@ theorem pot_main (w : Fin K → Fin K → Fin K → Fin K → ℕ) (hsym : ∀ a
     50 * (∑ a, ∑ a', wr a a' ^ 2 + ∑ b, ∑ b', wc b b' ^ 2) ≤
       91 * K ^ 2 * ∑ a, ∑ a', ∑ b, ∑ b', w a b a' b' ^ 2 := by
   -- the rows
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_11
   have qr : ∑ a, ∑ a', wr a a' ^ 2 = 2 * ∑ a, ∑ a', (if a < a' then wr a a' ^ 2 else 0) := by
     rw [tri_split (fun a a' => wr a a' ^ 2)]
     have h0 : ∑ a : Fin K, wr a a ^ 2 = 0 := Finset.sum_eq_zero fun a _ => by rw [hr0]; rfl
@@ -2910,6 +2948,8 @@ section level
 variable {E ι : Type} [Fintype E] [DecidableEq E] [Fintype ι] [DecidableEq ι] {A : Type*} [CommRing A]
   {K : ℕ} [Invertible (2 : A)]
 
+private theorem wm__gh_jkivilin_03198308_11 : True := trivial
+
 theorem five_dbits (t : ℕ) : 5 * dbits t ≤ 9 * t := by
   rcases Nat.eq_zero_or_pos t with h | h
   · subst h
@@ -2998,6 +3038,7 @@ theorem row_card (g : Fin K × Fin K ≃ ι) (k : Fin K) :
 theorem col_card (g : Fin K × Fin K ≃ ι) (k : Fin K) :
     (univ.filter (fun s : ι => (g.symm s).2 = k)).card ≤ K := by
   have := Finset.card_le_card_of_injOn (s := univ.filter (fun s : ι => (g.symm s).2 = k))
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_12
     (t := (univ : Finset (Fin K))) (fun s => (g.symm s).1) (fun _ _ => Finset.mem_univ _) (by
       intro s hs t ht h
       have hs' := (Finset.mem_filter.1 (Finset.mem_coe.1 hs)).2
@@ -3113,6 +3154,8 @@ section chain
 def Am : ℕ → ℕ
   | 0 => 1
   | m + 1 => 48 * Am m + 50 * 25 ^ m
+
+private theorem wm__gh_jkivilin_03198308_12 : True := trivial
 
 theorem Am_le (m : ℕ) : Am m + 3 * 25 ^ m ≤ 4 * 48 ^ m := by
   induction m with
@@ -3248,6 +3291,7 @@ theorem chain : ∀ m : ℕ, ∃ C : ℕ, ∀ (B : Type*) [CommRing B] [Invertib
         apply pot_step N.P N'.P p q _ hP
         unfold Net.P
         rw [Fintype.card_fin, hcard]
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_13
         calc 100 * (K ^ 2 * N'.Q) = K ^ 2 * (100 * N'.Q) := by ring
           _ ≤ K ^ 2 * (91 * K ^ 2 * N.Q) := Nat.mul_le_mul_left _ hQ
           _ = 91 * ((K * K) ^ 2 * N.Q) := by ring
@@ -3317,6 +3361,8 @@ abbrev BN (n : ℕ) := Fin n ⊕ (Fin n × Fin n)
 
 /-- A colour in two bits. -/
 def enc (c : Fin 3) (i : Fin 2) : Bool := c.val.testBit i.val
+
+private theorem wm__gh_jkivilin_03198308_13 : True := trivial
 
 theorem enc_inj : ∀ c c' : Fin 3, enc c 0 = enc c' 0 → enc c 1 = enc c' 1 → c = c' := by decide
 
@@ -3498,6 +3544,7 @@ theorem vars_at (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] {D : ℕ} (hD : �
       obtain ⟨-, hlt', -⟩ := Finset.mem_filter.1 he1'
       obtain ⟨h1, h2⟩ := Prod.mk.inj heq
       obtain ⟨⟨u, w⟩, s, i⟩ := e
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_14
       obtain ⟨⟨u', w'⟩, s', i'⟩ := e'
       simp only [bEnd, bOther] at he2 he2' h1 h2 hlt hlt'
       subst h2
@@ -3509,6 +3556,8 @@ theorem vars_at (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] {D : ℕ} (hD : �
   rw [Finset.card_product, Finset.card_univ, Fintype.card_fin, SimpleGraph.card_neighborFinset_eq_degree] at h
   have := hD v
   omega
+
+private theorem wm__gh_jkivilin_03198308_14 : True := trivial
 
 theorem blk_card (hK : 0 < K) (k : Fin K) :
     (univ.filter (fun v : Fin n => blkV hK v = k)).card ≤ n / K + 1 := by
@@ -3748,6 +3797,7 @@ theorem block_net (cm : CostModel A) (G : SimpleGraph (Fin n)) [DecidableRel G.A
       rw [Finset.sum_const, smul_eq_mul]
       have : (univ.filter (fun s : BN n => blk hK pl s = k)).card ≤ n + n * n := by
         refine le_trans (Finset.card_le_univ _) (le_of_eq ?_)
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_15
         simp [Fintype.card_sum, Fintype.card_prod]
       omega
     have h3 := Nat.pow_le_pow_right (show 0 < 2 by norm_num) h1
@@ -3851,6 +3901,8 @@ section final
 def colSum {n : ℕ} {B : Type*} [CommRing B] (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
     (X : Fin n × Fin 3 → B) : B :=
   ∑ f : Fin n → Fin 3, (if ∀ u v, G.Adj u v → f u ≠ f v then ∏ v, X (v, f v) else 0)
+
+private theorem wm__gh_jkivilin_03198308_15 : True := trivial
 
 theorem bern (l : ℕ) : 24 ^ l * (24 + l) ≤ 24 * 25 ^ l := by
   induction l with
@@ -3998,6 +4050,7 @@ theorem T0_cost (D k : ℕ) (hD1 : 1 ≤ D) (hk : 1 ≤ k) : ∃ C : ℕ, ∀ (B
           rw [mul_one]; exact Nat.le_add_left _ _
       _ ≤ (C * 2 ^ (2 * D) * (41 * (36 * k ^ 2)) + (3 ^ K ^ 2 * (3 * K ^ 2 + 3) + 1)) * 2 ^ (n / k) :=
           Nat.mul_le_mul_left _ h3
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_16
 
 end final
 
@@ -4043,6 +4096,8 @@ attribute [instance] RH.cr RH.inv
 
 /-- A value for every such ring and every choice of the variables in it. -/
 abbrev UR (σ : Type) : Type 1 := ∀ r : RH, (σ → r.R) → r.R
+
+private theorem wm__gh_jkivilin_03198308_16 : True := trivial
 
 instance (σ : Type) : Invertible (2 : UR σ) where
   invOf := fun r _ => ⅟(2 : r.R)
@@ -4248,6 +4303,7 @@ theorem CAvail.orList (h : CAvail B n s S) (hB : GateOp.or ∈ B) (l : List (BFn
   induction l generalizing f s S with
   | nil => simpa using h.weaken le_rfl (Set.insert_subset hf subset_rfl)
   | cons g l ih =>
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_17
     have h1 := h.or hB hf (hl g (by simp))
     have h2 := ih h1 _ (Set.mem_insert _ _) fun g' hg' => Set.mem_insert_of_mem _ (hl g' (by simp [hg']))
     refine h2.weaken (by simp; omega) ?_
@@ -4256,6 +4312,8 @@ theorem CAvail.orList (h : CAvail B n s S) (hB : GateOp.or ∈ B) (l : List (BFn
     funext x
     simp [Bool.or_assoc]
 
+
+private theorem wm__gh_jkivilin_03198308_17 : True := trivial
 
 theorem CAvail.circuit (h : CAvail B n s S) {f : BFn n} (hf : f ∈ S) :
     ∃ C : Circuit, C.size ≤ s ∧ (∀ g ∈ C.gates, g.op ∈ B ∧ g.inputs.length ≤ 2) ∧ C.output < n + C.size ∧
@@ -4498,6 +4556,7 @@ theorem av_ripple (h : CAvail Bs n s S) (U W : ℕ → BFn n) (c0 : BFn n) (b : 
       exact Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (hS1 hy)))
     · intro i hi
       rcases Nat.lt_succ_iff_lt_or_eq.1 hi with h' | h'
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_18
       · exact Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (hs1 i h')))
       · subst h'
         exact Set.mem_insert_of_mem _ (Set.mem_insert _ _)
@@ -4532,6 +4591,8 @@ theorem av_mask (h : CAvail Bs n s S) (V : ℕ → BFn n) (c : BFn n) (b : ℕ) 
     · exact Set.mem_insert_of_mem _ (hs1 i h')
     · subst h'
       exact Set.mem_insert _ _
+
+private theorem wm__gh_jkivilin_03198308_18 : True := trivial
 
 theorem rotIter_idx (b : ℕ) : ∀ (t i : ℕ), i < b + 1 →
     ∃ k, k < b + 1 ∧ ∀ u : ℕ → Bool, rotIter (b + 1) u t i = u k := by
@@ -4748,6 +4809,7 @@ section t1
 
 theorem cval_zero_iff (b : ℕ) (u : ℕ → Bool) : cval b u = 0 ↔ ∀ i < b, u i = false := by
   induction b with
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_19
   | zero => simp [cval]
   | succ b ih =>
     rw [cval_succ]
@@ -4764,6 +4826,8 @@ theorem cval_zero_iff (b : ℕ) (u : ℕ → Bool) : cval b u = 0 ↔ ∀ i < b,
     · intro h
       rw [ih.2 (fun i hi => h i (by omega)), h b (by omega)]
       simp
+
+private theorem wm__gh_jkivilin_03198308_19 : True := trivial
 
 theorem cval_full_iff (b : ℕ) (u : ℕ → Bool) : cval b u = 2 ^ b - 1 ↔ ∀ i < b, u i = true := by
   induction b with
@@ -4997,6 +5061,9 @@ theorem hls_and {f g : BFn N} {s t : ℕ} (hf : HasLeafSize N f s) (hg : HasLeaf
   obtain ⟨φ, h1, h2⟩ := hf
   obtain ⟨ψ, h3, h4⟩ := hg
   exact ⟨DMFormula.and φ ψ, Nat.add_le_add h1 h3, fun x => by simp [DMFormula.eval, h2, h4]⟩
+
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_20
+private theorem wm__gh_jkivilin_03198308_20 : True := trivial
 
 theorem hls_or {f g : BFn N} {s t : ℕ} (hf : HasLeafSize N f s) (hg : HasLeafSize N g t) :
     HasLeafSize N (fun L => f L || g L) (s + t) := by
@@ -5248,6 +5315,7 @@ theorem ind_direct (i0 : Fin N) (X : (Fin N → Bool) → σ → ZMod q) (hX : �
     intro x y hx hy
     nlinarith [Nat.mul_le_mul_left x hy, Nat.mul_le_mul_right y hx]
   intro p
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_21
   induction p with
   | var i => exact (hX i).mono (le_trans hK (hpow 1 le_rfl))
   | const m e => exact (ind_const i0 _).mono (le_trans hK (hpow 1 le_rfl))
@@ -5273,6 +5341,8 @@ theorem ind_direct (i0 : Fin N) (X : (Fin N → Bool) → σ → ZMod q) (hX : �
 def Nd : ℕ → ℕ
   | 0 => 4
   | d + 1 => (3 * Nd d - 1) / 2
+
+private theorem wm__gh_jkivilin_03198308_21 : True := trivial
 
 theorem Nd_ge (d : ℕ) : 4 ≤ Nd d := by
   induction d with
@@ -5498,6 +5568,7 @@ theorem lin_zero {ι : Type} [Fintype ι] [DecidableEq ι] (a : ι → F) (c0 : 
     have e : ∀ c, Function.update w c0 (w c0 + t) c * a c = w c * a c + (if c = c0 then t * a c else 0) := by
       intro c
       by_cases hc : c = c0
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_22
       · subst hc; simp; ring
       · simp [Function.update_of_ne hc, hc]
     simp_rw [e]
@@ -5536,6 +5607,8 @@ theorem lin_zero {ι : Type} [Fintype ι] [DecidableEq ι] (a : ι → F) (c0 : 
   rw [Finset.card_biUnion hdis] at h3
   simp only [hcard, Finset.sum_const, Finset.card_univ, smul_eq_mul] at h3
   exact h3
+
+private theorem wm__gh_jkivilin_03198308_22 : True := trivial
 
 theorem lin_good {ι : Type} [Fintype ι] [DecidableEq ι] (a : ι → F) (c0 : ι) (ha : a c0 ≠ 0) :
     (Fintype.card F - 1) * Fintype.card (ι → F) ≤
@@ -5748,6 +5821,7 @@ theorem Nd_ge_self (d : ℕ) : d + 4 ≤ Nd d := by
 theorem depth_bound (K E s : ℕ) (hK : 4 ^ E * K ≤ 5 ^ E) (hK1 : 1 ≤ K) (hs : 1 ≤ s) :
     ∃ d : ℕ, s ≤ Nd d ∧ K ^ (4 + d) ≤ K ^ 5 * s ^ E := by
   classical
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_23
   have hex : ∃ d, s ≤ Nd d := ⟨s, by have := Nd_ge_self s; omega⟩
   refine ⟨Nat.find hex, Nat.find_spec hex, ?_⟩
   rcases Nat.eq_zero_or_pos (Nat.find hex) with h0 | hpos
@@ -5796,6 +5870,8 @@ def xW (L : Fin (n * 3) → Bool) (w : Fin n → Fin 3 → ZMod q) : Fin n × Fi
 /-- The proper colourings from the lists. -/
 def okSet (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (L : Fin (n * 3) → Bool) : Finset (Fin n → Fin 3) :=
   univ.filter (fun f => (∀ u v, G.Adj u v → f u ≠ f v) ∧ ∀ v, L (finProdFinEquiv (v, f v)) = true)
+
+private theorem wm__gh_jkivilin_03198308_23 : True := trivial
 
 theorem wsum (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (L : Fin (n * 3) → Bool)
     (w : Fin n → Fin 3 → ZMod q) :
@@ -5998,6 +6074,7 @@ theorem T4 (D k : ℕ) (hk : 1 ≤ k) : ∃ C : ℕ, ∀ (n : ℕ) (G : SimpleGr
     (fun (L : Fin (n * 3) → Bool) (w : Fin n → Fin 3 → ZMod q) => ∑ f ∈ okSet G L, ∏ v, w v (f v) ≠ 0)
     (2 ^ (n / (4 * k) + 1)) Nat.one_le_two_pow (3 * n + 1) _ hA hgood
   have hfin := hls_any i0 W.toList (fun w L => decide (p.eval (xW L w) ≠ 0))
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_24
     ((q + 1) * (2 * (q + 1)) ^ (4 + d))
     (le_trans hK2 (Nat.le_mul_of_pos_left _ (by omega))) (fun w _ => hind w)
   rw [Finset.length_toList] at hfin
@@ -6036,6 +6113,8 @@ open PEqualNP.CircuitLowerBounds
 /-- Only AND and OR gates, of fan-in at most two, as in Defs/MetaComplexityLgpMono.lean. -/
 def Monotone2 (C : Circuit) : Prop :=
   ∀ g ∈ C.gates, g.op ∈ ({GateOp.and, GateOp.or} : Set GateOp) ∧ g.inputs.length ≤ 2
+
+private theorem wm__gh_jkivilin_03198308_24 : True := trivial
 
 abbrev Fn (n : ℕ) := (Fin n → Bool) → Bool
 
@@ -6248,6 +6327,9 @@ abbrev Bm : Set GateOp := {GateOp.and, GateOp.or}
 
 /-- The inputs other than `i`, as functions. -/
 def oth (i : Fin n) : List (Fn n) := ((List.finRange n).filter (fun t => t ≠ i)).map fun t => fun x => x t
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_25
+
+private theorem wm__gh_jkivilin_03198308_25 : True := trivial
 
 theorem count_oth (i : Fin n) (x : Fin n → Bool) :
     count (oth i) x + (if x i = true then 1 else 0) = count (ins n) x := by
@@ -6498,6 +6580,7 @@ theorem slice_mono (n k : ℕ) (C : Circuit) (hC : FanInTwo C) :
     obtain ⟨P, hP, Q, hQ, hPQ⟩ := hd2 C.output
     have hTk : (fun x : Fin n → Bool => decide (k ≤ count (ins n) x)) ∈ S2 :=
       hS2 (Or.inr ⟨k, by omega, rfl⟩)
+-- github.com/jkivilin/pequalnp-related-findings · three-colouring-circuits/lean/ThreeColouring.lean · wm__gh_jkivilin_03198308_26
     have hTk1 : (fun x : Fin n → Bool => decide (k + 1 ≤ count (ins n) x)) ∈ S2 :=
       hS2 (Or.inr ⟨k + 1, le_rfl, rfl⟩)
     have g1 := h2.or (by simp) hP hTk1
@@ -6589,3 +6672,5 @@ theorem slice_colouring (D k : ℕ) (hk : 1 ≤ k) : ∃ C : ℕ, ∀ (n : ℕ) 
 #print axioms SubexpColouring.T0a
 #print axioms SubexpColouring.T1
 #print axioms SubexpColouring.T4
+
+-- End of three-colouring-circuits/lean/ThreeColouring.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_03198308

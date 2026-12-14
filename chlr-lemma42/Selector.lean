@@ -1,4 +1,11 @@
 
+/-
+  chlr-lemma42/Selector.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_17fee55a.
+-/
+
 /-!
 # CHLR Lemma 4.2: the selector (semantic content)
 
@@ -248,6 +255,7 @@ theorem roots_sub : ∀ (stop : Path) (t : Leaves α) (l r : Leaves α),
     rcases hx with rfl | rfl
     · exact ⟨l, rfl⟩
     · exact ⟨r, rfl⟩
+-- github.com/jkivilin/pequalnp-related-findings · chlr-lemma42/Selector.lean · wm__gh_jkivilin_17fee55a_1
   | cons c stop ih =>
     intro t l r h x hx
     cases t with
@@ -498,6 +506,7 @@ theorem pick_right [DecidableEq α] {g : α → α × α} {lt : α → α → Pr
           rw [hx, evalD_stop_none g s1 v1 hp1.1]
           simp
         show walkO g lt _ _ (sub t s1) = false
+-- github.com/jkivilin/pequalnp-related-findings · chlr-lemma42/Selector.lean · wm__gh_jkivilin_17fee55a_2
         rw [hsf]
         exact (key_before ht t s2 s1 v2 v1 hacc s1 hb hne _ hsf).2
       · rw [ifn hb]
@@ -624,3 +633,5 @@ end NexpSelector.Gap
 
 #print axioms NexpSelector.Gap.gap
 #print axioms NexpSelector.Gap.select0
+
+-- End of chlr-lemma42/Selector.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_17fee55a

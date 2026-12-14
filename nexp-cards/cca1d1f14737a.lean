@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/cca1d1f14737a.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_8c0bb94d.
+-/
+
 /-! Cards ca1d1f14737a and 2c67f5df3f86, in a formalisation of the model of the parent 90f4fe32bd3f.
 Columns are `0, …, m-1`; `A j` is the support of column `j`. A set `G` of columns sharing one answer is feasible
 at error `e` when `m - a ≤ e + |⋂_{j ∈ G} A j|` for every `a ∈ G`. -/
@@ -248,6 +255,7 @@ theorem pairing {m e d s : ℕ} {A : ℕ → Finset ℕ} (lab : ℕ → ℕ)
               omega
             have hnY : lab j ≠ lab a2 := by
               intro h
+-- github.com/jkivilin/pequalnp-related-findings · nexp-cards/cca1d1f14737a.lean · wm__gh_jkivilin_8c0bb94d_1
               have := hBmax j (Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hjm, Or.inr h⟩)
               omega
             exact Finset.mem_erase.mpr ⟨hnY, Finset.mem_erase.mpr ⟨hnX, hjL⟩⟩
@@ -278,3 +286,5 @@ theorem X (m e d s K : ℕ) (A : ℕ → Finset ℕ) (lab : ℕ → ℕ) (hlab :
     (fun j _ hj => Finset.mem_range.mpr (hlab j hj))
 
 #print axioms X
+
+-- End of nexp-cards/cca1d1f14737a.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_8c0bb94d

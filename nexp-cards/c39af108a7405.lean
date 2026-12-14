@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/c39af108a7405.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_36664db9.
+-/
+
 /-- Card 39af108a7405, the author's statement `history`: among all witnessed transcripts, one that is
 lexicographically maximal in the successive YES counts is the true transcript, with the true output, and the true
 transcript has witnesses of simultaneously maximal rank. -/
@@ -56,3 +63,5 @@ theorem X (r t B : ℕ) (T : Fin r → Finset (Fin t))
       exact (truth _ k).mpr ⟨_, (hval ⟨Nat.find hex, hn⟩ k).1, h2⟩
 
 #print axioms X
+
+-- End of nexp-cards/c39af108a7405.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_36664db9

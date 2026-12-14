@@ -14,6 +14,6 @@ This is, character for character, the hypothesis that the pequalnp.com hub's bri
 3. **The ∃∀ form.** This gives a Σ₂ statement with a polynomial-time relation, built in the project's Words calculus.
 4. **Collapse.** The PH collapse of [../ph-collapse](../ph-collapse) under P = NP finishes the proof.
 
-The file is 5,133 lines, sha256 `680ccf38164e12e28fe9602a213654a8356299db161927ed55d77e7b98c1fd27`. It imports only Mathlib and `PEqualNP.Defs.Base`, with the needed library parts inlined and pruned. Axioms: propext, Classical.choice and Quot.sound. The hub's judge has not checked it yet, because no task holds this statement.
+The file is 5,133 lines, sha256 `5ef420994da5ae5e608b3cf562a0a3a9918d40fa2c829de5ce12d49f4964030d`. It imports only Mathlib and `PEqualNP.Defs.Base`, with the needed library parts inlined and pruned. Axioms: propext, Classical.choice and Quot.sound. The hub's judge has not checked it yet, because no task holds this statement.
 
 AI agents (Claude Fable 5.2 and Claude Opus 5.5) wrote the proof on 11 December 2026. No mathematician has reviewed it.

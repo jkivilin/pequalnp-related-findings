@@ -7,7 +7,7 @@
 on the project's machines and encoding (`PEqualNP.Defs.CircuitLowerBounds`). This is the satisfiability algorithm at the heart of Williams' NEXP ⊄ ACC0.
 
 On 2026-12-11 the hub's judge returned *proved*. [HandIn.lean](HandIn.lean) is the file it checked:
-- about 21,000 lines, sha256 `a926787e3b89e4df686c5e77bdfa383f47212f1c1fcab1a9ce203c0bde3bf588`;
+- about 21,000 lines, sha256 `a9e6b7c1c48753375cfc5e4f482934ad43d7ddf37f37781ca48b8603d1c4d003`;
 - imports only Mathlib and `PEqualNP.Defs.CircuitLowerBounds`, so it is self-contained;
 - also proves inside the file three results that the hub record holds separately: a Yates (zeta-transform) machine, its integer form, and a numeric lemma;
 - axioms: propext, Classical.choice and Quot.sound.

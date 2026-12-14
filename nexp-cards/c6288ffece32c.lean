@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/c6288ffece32c.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_67f4ff53.
+-/
+
 variable {X Q W : Type} {k : ℕ}
     (base : Q → Fin k) (coord : Q → W ≃ W) (test : Fin k → W → Prop)
     (no : X → Q → Prop) (yes : X → Q → W → Prop)
@@ -37,3 +44,5 @@ theorem fresh (m : ℕ) (f : ℕ → X)
   simpa using this
 
 #print axioms fresh
+
+-- End of nexp-cards/c6288ffece32c.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_67f4ff53

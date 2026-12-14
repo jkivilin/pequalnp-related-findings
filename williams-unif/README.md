@@ -5,7 +5,7 @@
 - some small witness circuit W passes the check at every address exactly when some w makes buildC(x, w) unsatisfiable.
 
 The judge returned *proved* on 2026-12-11, by quorum. [HandIn.lean](HandIn.lean) is the checked file:
-- sha256 `bdc47a8a0c4a5a34bd2e150c7fd1bf15bf8e66211196093cf4f1f2c0336daa38`;
+- sha256 `ef2817d211482c978b6d737f0bd02576d4933f545b53f4ce362a547f0dab22e2`;
 - imports only Mathlib, `PEqualNP.Defs.Base` and `PEqualNP.Defs.CircuitLowerBounds`;
 - axioms: propext, Classical.choice and Quot.sound.
 

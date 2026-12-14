@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  blum-3n/lean/Blum.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_1e5d279d.
+-/
+
 /-!
 The definitions of circuits over all two-input gates that follow are those of the pequalnp.com project
 (github.com/open-goat/pequalnp-proofs, PEqualNP/Defs/BinaryCircuit.lean, Apache 2.0).
@@ -248,6 +255,7 @@ theorem toNet (gs : List BinaryGate) : ∃ l : List (Node n), Net l ∧ l.length
     by_cases hk : k < n
     · refine Or.inr ⟨⟨k, hk⟩, false, ?_⟩
       funext x
+-- github.com/jkivilin/pequalnp-related-findings · blum-3n/lean/Blum.lean · wm__gh_jkivilin_1e5d279d_1
       simp [wf, run, List.getD_eq_getElem?_getD, hk]
     · refine Or.inl ⟨false, ?_⟩
       funext x
@@ -294,6 +302,8 @@ theorem toNet (gs : List BinaryGate) : ∃ l : List (Node n), Net l ∧ l.length
           exact Or.inr ⟨mkNode gs g, by simp, by show gs.length < gs.length + 1; omega, Twin.refl _⟩
         · refine Or.inl (Or.inl ⟨false, funext fun x => ?_⟩)
           rw [e, if_neg h1, if_neg h2]
+
+private theorem wm__gh_jkivilin_1e5d279d_1 : True := trivial
 
 theorem of_size {f : Fn n} {s : ℕ} (h : HasBinarySize n f s) :
     ∃ l : List (Node n), Net l ∧ Computes l f ∧ l.length ≤ s := by
@@ -498,11 +508,14 @@ theorem lit_const {m : ℕ} {σ : (Fin m → Bool) → (Fin n → Bool)} {p : Fi
 theorem twin_const {m : ℕ} {σ : (Fin m → Bool) → (Fin n → Bool)} {g s : Fn n} (ht : Twin g s)
     (hg : ∃ d, (fun y => g (σ y)) = fun _ => d) : ∃ d, (fun y => s (σ y)) = fun _ => d := by
   obtain ⟨b, rfl⟩ := ht
+-- github.com/jkivilin/pequalnp-related-findings · blum-3n/lean/Blum.lean · wm__gh_jkivilin_1e5d279d_2
   obtain ⟨d, hd⟩ := hg
   refine ⟨xor d b, funext fun y => ?_⟩
   have h : g (σ y) = d := congrFun hd y
   show xor (g (σ y)) b = xor d b
   rw [h]
+
+private theorem wm__gh_jkivilin_1e5d279d_2 : True := trivial
 
 theorem fn_const {m : ℕ} {σ : (Fin m → Bool) → (Fin n → Bool)} {nd : Node n}
     (hu : ∃ d, (fun y => nd.u (σ y)) = fun _ => d) (hw : ∃ d, (fun y => nd.w (σ y)) = fun _ => d) :
@@ -748,6 +761,7 @@ theorem countP_surg {l : List (Node n)} {a b : Node n} (ha : a ∈ l) (hb : b �
   have e1 := (List.perm_cons_erase ha).countP_eq (q ∘ dbl)
   have e2 := (List.perm_cons_erase hb').countP_eq (q ∘ dbl)
   rw [List.countP_cons] at e1 e2
+-- github.com/jkivilin/pequalnp-related-findings · blum-3n/lean/Blum.lean · wm__gh_jkivilin_1e5d279d_3
   unfold surg
   rw [List.countP_cons, List.countP_cons, List.countP_map]
   simp only [Function.comp] at e1 e2 ⊢
@@ -755,6 +769,8 @@ theorem countP_surg {l : List (Node n)} {a b : Node n} (ha : a ∈ l) (hb : b �
 
 open Classical in
 noncomputable def lv (s : Fn n) : ℕ := if ∃ p, Lit p s then 1 else 0
+
+private theorem wm__gh_jkivilin_1e5d279d_3 : True := trivial
 
 theorem lv_lit {p : Fin n} {s : Fn n} (h : Lit p s) : lv s = 1 := by
   unfold lv; rw [if_pos ⟨p, h⟩]
@@ -998,7 +1014,10 @@ theorem Sel.F_restrict [DecidableEq ι] {sel : Sel N ι} {S : Finset ι} {g : Fn
     exact hw v hv
   show g (Function.update w (sel.x i) (φ w)) = _
   rw [hF a (Finset.mem_of_mem_erase ha) b (Finset.mem_of_mem_erase hb) c (Finset.mem_of_mem_erase hc)
+-- github.com/jkivilin/pequalnp-related-findings · blum-3n/lean/Blum.lean · wm__gh_jkivilin_1e5d279d_4
     p q r _ hat, hne a ha, hne b hb, hne c hc]
+
+private theorem wm__gh_jkivilin_1e5d279d_4 : True := trivial
 
 theorem Sel.F_mono {sel : Sel N ι} {S S' : Finset ι} {g : Fn N} (hF : sel.F S g) (h : S' ⊆ S) :
     sel.F S' g := fun a ha b hb c hc => hF a (h ha) b (h hb) c (h hc)
@@ -1248,6 +1267,7 @@ theorem Hard.count (hd : Hard sel S l) (hmin : Min l g) (hF : sel.F S g) (hs : 2
     rw [Finset.card_union_of_disjoint hdisj, Finset.card_image_of_injOn hinj] at this
     exact le_trans this (List.toFinset_card_le l)
   -- the live edges, counted at their tails
+-- github.com/jkivilin/pequalnp-related-findings · blum-3n/lean/Blum.lean · wm__gh_jkivilin_1e5d279d_5
   have c2 : (hd.Hs R).card + (hd.Zs R).card ≤
       ∑ Y ∈ hd.Hs R, ((hd.Hs R).filter (fun X => Uses X Y)).card + 2 := by
     have hterm : ∀ Y ∈ hd.Hs R,
@@ -1320,6 +1340,8 @@ theorem Hard.count (hd : Hard sel S l) (hmin : Min l g) (hF : sel.F S g) (hs : 2
 /-- `Y'` is the only live user of the live node `Y`. -/
 def Hard.Stp (hd : Hard sel S l) (R : Node N) (Y Y' : Node N) : Prop :=
   Live S l hd.G R Y ∧ Live S l hd.G R Y' ∧ Uses Y' Y ∧ ∀ X, Live S l hd.G R X → Uses X Y → X = Y'
+
+private theorem wm__gh_jkivilin_1e5d279d_5 : True := trivial
 
 theorem Hard.stp_unique (hd : Hard sel S l) (R : Node N) : Relator.RightUnique (hd.Stp R) :=
   fun _ _ _ h1 h2 => (h1.2.2.2 _ h2.2.1 h2.2.2.1).symm
@@ -1498,6 +1520,7 @@ theorem Hard.F1 (hd : Hard sel S l) (hmin : Min l g) {R : Node N} (hRl : R ∈ l
         · exact Live.notG hRG hLX k hk (hd.hR k hk X hX hp)
         · exact Live.notG hRG hLX e he (hd.hR e he X hX hp)
       · by_cases hYk : Y = hd.G k
+-- github.com/jkivilin/pequalnp-related-findings · blum-3n/lean/Blum.lean · wm__gh_jkivilin_1e5d279d_6
         · rw [hYk] at hu
           have hXQ := hd.hQu k hk X hX hu
           rw [hXQ]
@@ -1585,6 +1608,8 @@ theorem Hard.F2 (hd : Hard sel S l) (hmin : Min l g) {R : Node N} (hRl : R ∈ l
 /-- Addresses `k`, `e`, `j`; data: `s` at `k`, `t` at `e`, `dj` at `j`, every other reader killed. -/
 noncomputable def Hard.zz (hd : Hard sel S l) (k e j : ι) (p q r dj s t : Bool) : Fin N → Bool :=
   sel.pt k e j p q r (fun m => if m = k then s else if m = e then t else if m = j then dj else hd.κ m)
+
+private theorem wm__gh_jkivilin_1e5d279d_6 : True := trivial
 
 theorem Hard.zz_x (hd : Hard sel S l) (k e j : ι) (p q r dj s t : Bool) (m : ι) :
     hd.zz k e j p q r dj s t (sel.x m) =
@@ -1748,6 +1773,7 @@ theorem Hard.claim_aux (hd : Hard sel S l) (hmin : Min l g) (hF : sel.F S g) (hs
   have F2e' : ∀ p q r s t s' t',
       (hd.G e).fn (hd.zz k e j p q r (hd.κ j) s t) = (hd.G e).fn (hd.zz k e j p q r (hd.κ j) s' t') →
       Pe.fn (hd.zz k e j p q r (hd.κ j) s t) = Pe.fn (hd.zz k e j p q r (hd.κ j) s' t') := by
+-- github.com/jkivilin/pequalnp-related-findings · blum-3n/lean/Blum.lean · wm__gh_jkivilin_1e5d279d_7
     intro p q r s t s' t' hG
     rcases hPec with h | ⟨h, hr⟩
     · rw [h]; exact hG
@@ -1976,6 +2002,8 @@ end claim
 
 variable {n : ℕ}
 
+private theorem wm__gh_jkivilin_1e5d279d_7 : True := trivial
+
 theorem ab_lt {l : List (Node n)} {H : Node n} (hH : H ∈ l) {r : ℕ} (hr : r < H.rk) :
     ab l H.rk + 1 ≤ ab l r := by
   have e1 := (List.perm_cons_erase hH).countP_eq (fun nd : Node n => decide (r < nd.rk))
@@ -1998,6 +2026,7 @@ theorem ab_lt2 {l : List (Node n)} {B H : Node n} (hB : B ∈ l) (hH : H ∈ l) 
   have e1 := (List.perm_cons_erase hH).countP_eq (fun nd : Node n => decide (r < nd.rk))
   have e2 := (List.perm_cons_erase hH).countP_eq (fun nd : Node n => decide (H.rk < nd.rk))
   have e1' := (List.perm_cons_erase hB').countP_eq (fun nd : Node n => decide (r < nd.rk))
+-- github.com/jkivilin/pequalnp-related-findings · blum-3n/lean/Blum.lean · wm__gh_jkivilin_1e5d279d_8
   have e2' := (List.perm_cons_erase hB').countP_eq (fun nd : Node n => decide (H.rk < nd.rk))
   have e3 : ((l.erase H).erase B).countP (fun nd : Node n => decide (H.rk < nd.rk)) ≤
       ((l.erase H).erase B).countP (fun nd : Node n => decide (r < nd.rk)) := by
@@ -2016,6 +2045,8 @@ theorem ab_lt2 {l : List (Node n)} {B H : Node n} (hB : B ∈ l) (hH : H ∈ l) 
 /-! ### The chain step: a reader `L = x_p + E` with one user `H = L + e2` becomes `x_p + (E + e2)` -/
 
 def chE (E e2 : Fn n) (r : ℕ) : Node n := ⟨fun a b => xor a b, E, e2, 2 * r⟩
+
+private theorem wm__gh_jkivilin_1e5d279d_8 : True := trivial
 
 def chC (j : Fin n) (E e2 : Fn n) (c : Bool) (r : ℕ) : Node n :=
   ⟨fun a b => xor (xor a b) c, fun x => x j, (chE E e2 r).fn, 2 * r + 1⟩
@@ -2248,12 +2279,15 @@ theorem reader_erasable {l : List (Node n)} (hl : Net l) (p : Fin n) (c : Bool) 
     (hR : Reads a p) :
     Avail (l.map (Node.pullc (fun z : Fin n → Bool => Function.update z p c))) a.rk
       (a.pullc (fun z : Fin n → Bool => Function.update z p c)).fn := by
+-- github.com/jkivilin/pequalnp-related-findings · blum-3n/lean/Blum.lean · wm__gh_jkivilin_1e5d279d_9
   apply pullc_erasable _ hl (pullOK_const p c l) ha
   have hc : ∀ y : Fin n → Bool, (fun z : Fin n → Bool => Function.update z p c) y p = c := by
     intro y; simp
   rcases hR with h | h
   · exact Or.inl (lit_const hc h)
   · exact Or.inr (lit_const hc h)
+
+private theorem wm__gh_jkivilin_1e5d279d_9 : True := trivial
 
 theorem kill_const' {N : Node n} {p : Fin n} (h : KillAt N p) :
     ∃ c : Bool, ∃ d, ∀ z : Fin n → Bool, z p = c → N.fn z = d := by
@@ -2498,6 +2532,7 @@ theorem hard_fields {n : ℕ} {l : List (Node n)} {f : Fn n} (hmin : Min l f) {G
       show G.op (G.u z) (G.w z) = G.op (G.u z') (G.w z')
       rw [h1, hb]
       beta_reduce
+-- github.com/jkivilin/pequalnp-related-findings · blum-3n/lean/Blum.lean · wm__gh_jkivilin_1e5d279d_10
       rw [h2]
     · intro z z' h1 h2
       show G.op (G.u z) (G.w z) = G.op (G.u z') (G.w z')
@@ -2538,6 +2573,8 @@ theorem kill_two {n : ℕ} {l : List (Node n)} {g : Fn n} (hmin : Min l g) (hnt 
   · exact fn_const (lit_const hc h) (twin_const h' hGc)
   · exact fn_const (twin_const h' hGc) (lit_const hc h)
   · exact absurd h' (fun h' => bad _ h h')
+
+private theorem wm__gh_jkivilin_1e5d279d_10 : True := trivial
 
 theorem step_or_hard {S : Finset ι} {l : List (Node N)} {g : Fn N} (hmin : Min l g) (hF : sel.F S g)
     (hs : 2 ≤ S.card) {i : ι} (hi : i ∈ S) :
@@ -2748,6 +2785,7 @@ theorem blum_F (k : ℕ) : (bsel k).F Finset.univ (blum k) := by
     exact hw ⟨m, hm⟩ (fun i h => by
       have := congrArg Fin.val h
       have hi := i.isLt
+-- github.com/jkivilin/pequalnp-related-findings · blum-3n/lean/Blum.lean · wm__gh_jkivilin_1e5d279d_11
       simp [bsel] at this
       omega)
   have hp : zb w (2 ^ k + 3 * k) = p := by
@@ -2805,3 +2843,5 @@ theorem blum_floor_inline : ∀ k s : ℕ, PEqualNP.MetaComplexity.HasBinarySize
 
 #print axioms Blum3n.blum_floor
 #print axioms blum_floor_inline
+
+-- End of blum-3n/lean/Blum.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_1e5d279d

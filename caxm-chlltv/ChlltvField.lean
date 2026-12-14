@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  caxm-chlltv/ChlltvField.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_c44eb800.
+-/
+
 /-! Theorem 1 of arXiv 2609.28839v2 over an arbitrary field `F`. Part 1: one block. -/
 namespace SP265
 
@@ -248,6 +255,7 @@ theorem lift_mem {k m : ℕ} (i : Fin k) (A : Fin k → Finset (Fin (2 * m + 1))
     rw [e]; exact Submodule.add_mem _ h1 h2
   | smul a f1 _ h1 =>
     have e : (fun x : Fin k → Fin (2 * m + 1) → Bool => (a • f1) (x i) * rest i A x * hS S' x)
+-- github.com/jkivilin/pequalnp-related-findings · caxm-chlltv/ChlltvField.lean · wm__gh_jkivilin_c44eb800_1
         = a • (fun x => f1 (x i) * rest i A x * hS S' x) := by
       funext x; simp [mul_assoc]
     rw [e]; exact Submodule.smul_mem _ a h1
@@ -292,6 +300,8 @@ def wb (m d : ℕ) (a : ℕ) : ℤ := 2 * (a : ℤ) - (if m < a + 2 * d then (2 
 
 /-- The weight of a monomial index. -/
 def wt (m d : ℕ) {k l : ℕ} (A : Fin k → Finset (Fin l)) : ℤ := ∑ i, wb m d (A i).card
+
+private theorem wm__gh_jkivilin_c44eb800_1 : True := trivial
 
 def Valid (m : ℕ) {k l : ℕ} (A : Fin k → Finset (Fin l)) : Prop := ∀ i, (A i).card ≤ m
 
@@ -498,6 +508,7 @@ theorem xr_sq {k l : ℕ} (S : Finset (Fin k)) (x : Fin k → Fin l → Bool) :
 theorem xr_insert {k l : ℕ} (a : Fin k) (S : Finset (Fin k)) (ha : a ∉ S) (x : Fin k → Fin l → Bool) :
     xr (F := F) (insert a S) x = mj a x + xr S x - 2 * mj a x * xr S x := by
   unfold xr mj
+-- github.com/jkivilin/pequalnp-related-findings · caxm-chlltv/ChlltvField.lean · wm__gh_jkivilin_c44eb800_2
   by_cases hm : maj (x a) = true
   · have hf : ((insert a S).filter fun i => maj (x i) = true)
         = insert a (S.filter fun i => maj (x i) = true) := by
@@ -559,6 +570,8 @@ def RSpan (m d k : ℕ) : Submodule F ((Fin k → Fin (2 * m + 1) → Bool) → 
 /-- `f` agrees with a combination of allowed basis functions wherever `P` equals the XOR of the majorities. -/
 def AgreeR (m d : ℕ) {k : ℕ} (P f : (Fin k → Fin (2 * m + 1) → Bool) → F) : Prop :=
   ∃ r ∈ RSpan (F := F) m d k, ∀ x, P x = xr Finset.univ x → f x = r x
+
+private theorem wm__gh_jkivilin_c44eb800_2 : True := trivial
 
 theorem agree_span (m d : ℕ) {k : ℕ} (P : (Fin k → Fin (2 * m + 1) → Bool) → F)
     (G : Set ((Fin k → Fin (2 * m + 1) → Bool) → F)) (hG : ∀ g ∈ G, AgreeR m d P g)
@@ -748,6 +761,7 @@ theorem mon_mul_valid {k m : ℕ} (A : Fin k → Finset (Fin (2 * m + 1))) (S : 
     (hA : Valid m A) (M : Finset (Fin k × Fin (2 * m + 1))) :
     (fun x => mon (F := F) M x * T A S x)
       ∈ Submodule.span F {f | ∃ A' S', Valid m A' ∧ f = T A' S'} := by
+-- github.com/jkivilin/pequalnp-related-findings · caxm-chlltv/ChlltvField.lean · wm__gh_jkivilin_c44eb800_3
   induction M using Finset.induction_on with
   | empty =>
     have e : (fun x => mon (F := F) (∅ : Finset (Fin k × Fin (2 * m + 1))) x * T A S x) = T A S := by
@@ -764,6 +778,8 @@ theorem mon_mul_valid {k m : ℕ} (A : Fin k → Finset (Fin (2 * m + 1))) (S : 
     refine Submodule.span_mono ?_ (onevar v.1 v.2 A' S' hV)
     rintro f ⟨A'', S'', hstep, rfl⟩
     exact ⟨A'', S'', hstep.1, rfl⟩
+
+private theorem wm__gh_jkivilin_c44eb800_3 : True := trivial
 
 theorem T_empty {k l : ℕ} (x : Fin k → Fin l → Bool) :
     T (F := F) (fun _ => (∅ : Finset (Fin l))) (∅ : Finset (Fin k)) x = 1 := by
@@ -998,6 +1014,7 @@ def xorMaj {k l : ℕ} (x : Fin k → Fin l → Bool) : Bool :=
 polynomial over `F` of degree ≤ `d`. -/
 theorem corr_blocks_c {k m : ℕ} (d : ℕ) (g : (Fin k → Fin (2 * m + 1) → Bool) → Bool)
     (c : Finset (Fin k × Fin (2 * m + 1)) → F) (hc : ∀ M, d < M.card → c M = 0)
+-- github.com/jkivilin/pequalnp-related-findings · caxm-chlltv/ChlltvField.lean · wm__gh_jkivilin_c44eb800_4
     (hP : ∀ x, (if g x = true then (1 : F) else 0) = ∑ M, c M * mon M x) :
     |∑ x, sg (g x) * sg (xorMaj x)| ≤ ((2 ^ k * (highB m d).card ^ k : ℕ) : ℤ) := by
   have hcardX : Fintype.card (Fin k → Fin (2 * m + 1) → Bool) = 2 ^ (k * (2 * m + 1)) := by
@@ -1032,6 +1049,8 @@ theorem corr_blocks_c {k m : ℕ} (d : ℕ) (g : (Fin k → Fin (2 * m + 1) → 
   apply corr2
   · rw [e1, hcardX]; exact b1
   · rw [e2, hcardX]; exact b2
+
+private theorem wm__gh_jkivilin_c44eb800_4 : True := trivial
 
 theorem choose_ratio (m : ℕ) :
     (2 * m + 2 + 1).choose (m + 1) * (m + 2) = 2 * (2 * m + 3) * (2 * m + 1).choose m := by
@@ -1174,3 +1193,5 @@ theorem X (F : Type) [Field F] (k m d : ℕ) (g : (Fin k → Fin (2 * m + 1) →
   exact SP265.corr_blocks_sharp d g c hc hP
 
 #print axioms X
+
+-- End of caxm-chlltv/ChlltvField.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_c44eb800

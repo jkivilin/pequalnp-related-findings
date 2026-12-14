@@ -1,6 +1,13 @@
 import Mathlib
 import PEqualNP.Library.Machines.ComposeRun
 
+/-
+  tm2-combinators/Glue.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_097c6f20.
+-/
+
 /-!
 # Composition for `ComputableWithin` and `DecidableWithin`
 
@@ -100,3 +107,5 @@ end SP84.Glue
 #print axioms SP84.Glue.within_comp
 #print axioms SP84.Glue.within_dec
 #print axioms SP84.Glue.within_of_poly
+
+-- End of tm2-combinators/Glue.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_097c6f20

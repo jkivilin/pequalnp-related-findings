@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/c7ff1ce81505b.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_845352e7.
+-/
+
 /-- Card 7ff1ce81505b: a finite family of events `E i` with integer charges `c i ≥ 2 |E i|`. Then
 `Σ c i = 2 |⋃ E i| + Σ (c i - 2 |E i|) + 2 Σ_{x ∈ ⋃ E i} (mult x - 1)`, where `mult x` is the number of events
 containing `x`. So `2^p - 2 |⋃ E i|` splits exactly into unused total charge `2^p - Σ c i`, the per-event
@@ -33,3 +40,5 @@ theorem X {α ι : Type} [DecidableEq α] [Fintype ι] (E : ι → Finset α) (c
   rw [hover, hdouble, hsplit]; ring
 
 #print axioms X
+
+-- End of nexp-cards/c7ff1ce81505b.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_845352e7

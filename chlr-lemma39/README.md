@@ -2,7 +2,7 @@
 
 This builds on pjscruggs's two checked gadgets from [open-goat/pequalnp-proofs#222676](https://github.com/open-goat/pequalnp-proofs/discussions/222676): `NexpPostorder` (Chen–Hirahara–Li–Ren Algorithm 1 and Lemma 3.5) and `NexpFrontier` (Lemma 3.8). They are included unchanged; only the shared header and the placement of the `#print axioms` lines differ.
 
-[CHLR39.lean](CHLR39.lean) is 1,032 lines: the two gadgets plus [History.lean](History.lean) (`NexpHistory`, 821 lines). It imports only `Init` and builds with Lean 4.36.0: 0 errors, no sorry, no native_decide; axioms propext, Classical.choice, Quot.sound. sha256 `fc79466340e155675060f85beaae1f3c6bf790749a587acdc982a9fb6c412197`. Paper: [Chen–Hirahara–Li–Ren](https://hanlin-ren.github.io/files/pdf/CHLR_S2E_journal.pdf), §3.
+[CHLR39.lean](CHLR39.lean) is 1,032 lines: the two gadgets plus [History.lean](History.lean) (`NexpHistory`, 821 lines). It imports only `Init` and builds with Lean 4.36.0: 0 errors, no sorry, no native_decide; axioms propext, Classical.choice, Quot.sound. sha256 `0c34264de104198cc50b3b9e957a71d7f14ff9f316ea9a6186e9559b609ca06a`. Paper: [Chen–Hirahara–Li–Ren](https://hanlin-ren.github.io/files/pdf/CHLR_S2E_journal.pdf), §3.
 
 **Main theorem.**
 ```lean

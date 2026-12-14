@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  ma-advice-route/lean/Concentrate.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_83baf971.
+-/
+
 theorem concentrate {ι : Type} (s : Finset ι) (H B : ℕ)
     (cost : ℕ → Finset ι → ℝ) (good : ℕ → Finset ι → Prop)
     (a m : ℝ) (ha : 0 < a) (hs : s.Nonempty)
@@ -41,3 +48,5 @@ theorem concentrate {ι : Type} (s : Finset ι) (H B : ℕ)
   linarith
 
 #print axioms concentrate
+
+-- End of ma-advice-route/lean/Concentrate.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_83baf971

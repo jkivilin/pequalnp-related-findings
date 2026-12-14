@@ -1,6 +1,13 @@
 import Mathlib
 import PEqualNP.Defs.CircuitLowerBounds
 
+/-
+  depth-reduction/lean/PV.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_e76dd68e.
+-/
+
 /-!
 # Paterson and Valiant: small depth for every fan-in 2 circuit
 
@@ -248,6 +255,7 @@ theorem depths_eq (C : Circuit) (n : ℕ) :
     C.depths n = C.gates.foldl dstep (List.replicate n 0) := rfl
 
 theorem run_length (G : List Gate) : ∀ w : List Bool, (G.foldl step w).length = w.length + G.length := by
+-- github.com/jkivilin/pequalnp-related-findings · depth-reduction/lean/PV.lean · wm__gh_jkivilin_e76dd68e_1
   induction G with
   | nil => intro w; simp
   | cons g G ih =>
@@ -255,6 +263,8 @@ theorem run_length (G : List Gate) : ∀ w : List Bool, (G.foldl step w).length 
     rw [List.foldl_cons, ih]
     simp [step]
     omega
+
+private theorem wm__gh_jkivilin_e76dd68e_1 : True := trivial
 
 theorem run_prefix (G : List Gate) : ∀ (w : List Bool) (i : ℕ), i < w.length →
     (G.foldl step w).getD i false = w.getD i false := by
@@ -498,6 +508,7 @@ theorem tcomp_spec (n : ℕ) (v : ℕ → Bool) (t : Tr) : ∀ (m : ℕ) (w : Li
     have lw2 : ((tcomp u (m + (tcomp t m).1.length)).1.foldl step
         ((tcomp t m).1.foldl step w)).length
         = m + (tcomp t m).1.length + (tcomp u (m + (tcomp t m).1.length)).1.length := by
+-- github.com/jkivilin/pequalnp-related-findings · depth-reduction/lean/PV.lean · wm__gh_jkivilin_e76dd68e_2
       rw [run_length, lw]
     have ld2 : ((tcomp u (m + (tcomp t m).1.length)).1.foldl dstep
         ((tcomp t m).1.foldl dstep d)).length
@@ -553,6 +564,8 @@ def mk : GateOp → List Tr → Tr
   | GateOp.not, [] => Tr.cst true
   | GateOp.not, a :: _ => Tr.neg a
   | _, _ => Tr.cst false
+
+private theorem wm__gh_jkivilin_e76dd68e_2 : True := trivial
 
 theorem mk_ev (op : GateOp) (cs : List Tr) (v : ℕ → Bool)
     (hop : op ∈ ({GateOp.and, GateOp.or, GateOp.not} : Set GateOp)) (hl : cs.length ≤ 2) :
@@ -748,6 +761,7 @@ theorem bt_true (C : Circuit) (n : ℕ) (hB : Basis C.gates) (R : Finset (ℕ ×
           rcases Hrem i w h4 h3 hw with h | h
           · exact h
           · rw [← h]
+-- github.com/jkivilin/pequalnp-related-findings · depth-reduction/lean/PV.lean · wm__gh_jkivilin_e76dd68e_3
             exact ih i h3 (by omega) _ (by omega)
         · rw [ifn h4]
           exact ih i h3 (by omega) f' (by omega)
@@ -758,6 +772,8 @@ theorem bt_true (C : Circuit) (n : ℕ) (hB : Basis C.gates) (R : Finset (ℕ ×
 
 /-- `h` when `b` is true, its negation otherwise. -/
 def lit (b : Bool) (h : Tr) : Tr := if b then h else Tr.neg h
+
+private theorem wm__gh_jkivilin_e76dd68e_3 : True := trivial
 
 theorem lit_ev (b : Bool) (h : Tr) (v : ℕ → Bool) : (lit b h).ev v = true ↔ h.ev v = b := by
   cases b <;> simp [lit, Tr.ev]
@@ -998,6 +1014,7 @@ theorem pv_log (C : Circuit) (hB : Basis C.gates) (n : ℕ) (hs : 1 ≤ C.size) 
   set r := Nat.log 2 k with hr
   have hk1 : 1 ≤ k := Nat.clog_pos (by norm_num) (by omega)
   have hsk : C.size + 1 ≤ 2 ^ k := Nat.le_pow_clog (by norm_num) _
+-- github.com/jkivilin/pequalnp-related-findings · depth-reduction/lean/PV.lean · wm__gh_jkivilin_e76dd68e_4
   have hrk : r ≤ k := by
     have h1 : 2 ^ r ≤ k := Nat.pow_log_le_self 2 (by omega)
     have h2 : r < 2 ^ r := Nat.lt_two_pow_self
@@ -1034,3 +1051,5 @@ end SP59
 
 #print axioms SP59.pv
 #print axioms SP59.pv_log
+
+-- End of depth-reduction/lean/PV.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_e76dd68e

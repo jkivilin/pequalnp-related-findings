@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/c4fa87c4e203c.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_efd6e31e.
+-/
+
 /-- Card 4fa87c4e203c, the counting core: programs `p` of lengths `len p ≤ n` satisfying Kraft's inequality (in the
 integer form `Σ 2^(n - len p) ≤ 2^n`), each with `2^n` advice strings; the cylinder `C p a` of orientations
 covered by program `p` with advice `a` has at most `|Ω| / 2^(n + len p + 1)` elements. Then all cylinders
@@ -39,3 +46,5 @@ theorem X {Ω P : Type} [Fintype Ω] [DecidableEq Ω] [Fintype P] (n : ℕ) (len
   exact Nat.le_of_mul_le_mul_right h5 (by positivity)
 
 #print axioms X
+
+-- End of nexp-cards/c4fa87c4e203c.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_efd6e31e

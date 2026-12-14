@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  nexp-cards/c442ce7acca94.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_dce52e99.
+-/
+
 /-- Card 442ce7acca94, the author's statement `interpolation_misses`: if every guess fits all earlier feature
 vectors and each step misses on its own feature vector, the number of steps is at most the dimension. -/
 theorem X {K : Type} [Field K] {n d r : ℕ}
@@ -48,3 +55,5 @@ theorem X {K : Type} [Field K] {n d r : ℕ}
   simpa using this
 
 #print axioms X
+
+-- End of nexp-cards/c442ce7acca94.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_dce52e99
