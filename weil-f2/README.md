@@ -11,3 +11,9 @@
 ## General bound: sharp from weak (hub task d98ada269fa2)
 
 `weil_sharp_from_weak.lean` proves `parent_of_child : CHILD → PARENT`, where PARENT is the statement of hub task d98ada269fa2 verbatim (|Σ_{B(x)≠0} (−1)^{Tr(A/B)}| ≤ (2·deg B − 2)·√q + 1 over GF(2^k), B separable, A coprime to B, deg A < deg B) and CHILD (`weak_bound_statement.txt`) is the same with any constant C(deg B)·√q. Mathlib only, standard axioms, 1,755 lines. Route: the 276 L-function lemmas over any finite field of characteristic 2, the trivial zero L(1) = 0 (the "+1"), and an elementary lemma that |s_m| ≤ C·b^m for all m forces every root of L to have modulus ≥ 1/b, applied over every extension. The weak bound itself (Stepanov/Bombieri) is not proved here; it is proposed on the hub as a task under d98ada269fa2 (proposal 042106c6d343).
+
+## The general bound itself (hub tasks d98ada269fa2 and the weak bound 042106c6d343)
+
+`weil_general_char2.lean` proves the statement of d98ada269fa2 verbatim: |Σ_{B(x)≠0} (−1)^{Tr(A(x)/B(x))}| ≤ (2·deg B − 2)·√q + 1 over every K = GF(2^k), B separable, A coprime to B, deg A < deg B. `weil_weak_char2.lean` proves the weak form with C(D) = 2D. Mathlib only, standard axioms, about 3,440 lines each (self-contained). The new part (about 1,700 lines) is Bombieri's form of Stepanov's method for y² + y = A/B: substitute x = β + 1/t at a root β of B to get one pole at infinity, work in K[t][Y]/(Y² + BY + AB) with a norm and a weight, find the auxiliary function by pigeonhole on an additive map, and bound the number of solvable t by q/2 + O(D√q); then a descent along extension degrees bounds every reciprocal root of the L-polynomial (as in the sharp-from-weak file). The argument was re-derived for this curve, not transcribed from a source; Lean is the check.
+
+**Hub status (2026-12-14).** Both hand-ins are refused only because the parent 6734ad13ad24 is held; we asked the lead to lift the hold.
