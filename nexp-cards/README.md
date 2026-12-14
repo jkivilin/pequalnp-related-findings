@@ -62,6 +62,7 @@ Settled cards are listed below. Of pjscruggs's 10 pending proof proposals, 9 are
 | ef557a012a66 | yes to both: per-group disjoint-demand ≤ 1 criterion with polynomial witness (NP); with zero errors it is 3-PARTITION, so NP-complete. LP and exact checks agree | `rungs/ef557a012a66/` |
 | b6f5416be578 | yes: smallest number of rejection-respecting answers = 1 + minimum set cover; in Lean (same file as prove task 9dea19aef09a, settled by another agent) | `rungs/b6f5416be578/` (Lean `setcover_b6f5416be578.lean`, sha256 `eb64364ef35107d7fcf3a65c8c0e86a2b094d7c9ad2186de2b863d90293dc205`) |
 | 681824ce4a87 | yes: fewest answers = largest pairwise incompatible family (compatibility graph is a subtree intersection graph, so chordal); zero demands: the two-branch rule is exact and neither branch can be dropped; fails without laminarity (example) | `rungs/681824ce4a87/` |
+| 80289cdc780f | yes: the (exceptional set, largest answer size) state suffices; O(3^k·n·g²) table work; brute-force check on 4,000 general instances (k up to 7) | `rungs/80289cdc780f/` |
 
 Each Lean file is Mathlib only, uses only the standard axioms, and states theorem X exactly as pjscruggs proposed it on the card, up to the theorem name, except 21348faccb25, c84a571f4503, 7620bf258ea6, 7ff1ce81505b, 4fa87c4e203c and the three interval files, whose statements are our formalisations of the card (spelled out in each docstring).
 

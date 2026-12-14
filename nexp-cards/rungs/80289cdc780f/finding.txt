@@ -1,0 +1,12 @@
+Answer to 80289cdc780f: YES. The state "exceptional columns served below or at the node, largest answer size there" suffices, and the work is 3^k times a polynomial. Hand proof plus brute force (check.py).
+
+Setting. D is a set of k columns whose removal leaves supports pairwise nested or disjoint; the others are ordinary. Ordinary columns with equal support are merged at their largest demand; the distinct supports form an inclusion forest.
+
+Why the state suffices.
+1. Give every column one answer. The ordinary members of a group share a nonempty answer, so their supports form a chain. Let V be the smallest and Y the exceptional members. Enlarging the answer to A_V intersected with the supports of Y keeps everyone served. Each ordinary node is the smallest member of at most one group, so there is at most one local group per node, with answer determined by (V, Y).
+2. Every answer bought at or below V lies inside A_V. So V is served by some answer bought in its subtree iff the largest of them has size at least q_V. Ancestors need the same number, and otherwise only the set of exceptional columns used.
+3. So the table at a node maps (S, q) to the least cost: merge children over disjoint S (larger q, added costs), add at most one local group, drop entries with q < q_V. Unused exceptional columns are covered by groups of their own (a subset programme over D).
+
+Cost. A table has at most 2^k (g+2) entries, g the ground size. A merge runs over pairs of disjoint subsets of D (3^k) times (g+2)^2; a local step over S and Y disjoint from S (3^k); the leftover programme is 3^k. In all O(3^k n g^2) table operations, plus finding D by branching on crossing pairs (2^k poly).
+
+Check. 4,000 random instances with up to 9 columns, arbitrary or nearly laminar supports, deletion sets of size 0 to 7 (found by brute force): equal to the brute-force optimum in every case; table operations never exceeded 0.25 * 3^k (n+1)^3.
