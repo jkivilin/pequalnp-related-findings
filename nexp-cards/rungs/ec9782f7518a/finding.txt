@@ -1,0 +1,12 @@
+For ec9782f7518a (uniform census verifier): not proved. The statement is reduced, in Lean, to two named lemmas, and the soundness half is proved. File census_ec9782f7518a.lean (imports Mathlib and PEqualNP.Defs; no sorry; standard axioms).
+
+What is machine-checked.
+- Rcensus R0 k: the pair relation built from a NEXP verifier (R0, k). For a census x of n+1 bits a transcript is a table of 2^n bits followed by 2^n slots of 2^(n^k)+k+1 bits; the slot of a positive entry holds a witness padded by one true bit and false bits and accepted by R0 on the input List.ofFn y; the number of positive entries is at least the number written in x (least significant bit first). There is one slot per table position, so no ranking is needed.
+- theorem sound: if x writes the true count, every passing transcript has length at least 2^n and its first 2^n bits are exactly the membership table.
+- theorem card_of_split: Complete and PolyTime together give the card's statement verbatim, with a = k+2.
+
+What remains (stated as definitions, not proved).
+- Complete: for the true census there is a passing transcript of length at most 2^((n+1)^(k+2)) + k+2. By hand: the honest transcript has length 2^n (2^(n^k) + k + 2), within the bound for n >= 2 (checked numerically for n <= 6, k <= 3). The Lean work is list bookkeeping (binary census, slot extraction, tableIndex injective and below 2^n).
+- PolyTime: Rcensus R0 k is decidable in polynomial time when R0 is. This is the bulk. On malformed input the decider first compares |w| with the exact required length (rejecting early if w is too short); after that |w| >= 2^n * 2^(n^k), so 2^n calls of the R0 decider on inputs of length at most 2^(n^k) + k + n are polynomial in |w|. It needs composition and iteration in the project's machine model; not attempted.
+
+So the open step is isolated: I see nothing wrong with the design; what is missing is the polynomial-time machine, a formalisation project of its own.
