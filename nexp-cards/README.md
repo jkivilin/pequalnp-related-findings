@@ -51,6 +51,7 @@ Settled cards are listed below. Of pjscruggs's 10 pending proof proposals, 9 are
 | 79529ab32461 | conditional yes (from a PRG; hand argument); unconditional obstruction for families with a recognisable range, incl. description-keyed cyclic shifts; many-key families not examined | `rungs/79529ab32461/` |
 | da7251c44ec3 | exact rank: yes within n²+2 stages by the trivial program (Lean); robust case: rank gives nothing (explicit adversary), reduces to a plain hitting question (H), open; (H) holds under an HSG | `rungs/da7251c44ec3/` (Lean `tri_da7251c44ec3.lean`, sha256 `445700c9d115a01be814d1519344c56edd742eca251ce4e69ae67518579cdb96`) |
 | 2a9999c77d19 | a = b = 1: bounded, every history ≤ 124 stages (exact rational certificate on the 6-message triangular pattern + halving extraction); 5 stages possible; general a, b reduces to the triangular game | `rungs/2a9999c77d19/` |
+| 78bdd03348b7 | parked: the clear case (forms visible up to an unknown invertible mixing) solved by an explicit polynomial algorithm with no advice (tested n ≤ 10, hand proof); arbitrary gate lists and (N) open | `rungs/78bdd03348b7/` |
 
 Each Lean file is Mathlib only, uses only the standard axioms, and states theorem X exactly as pjscruggs proposed it on the card, up to the theorem name, except 21348faccb25, c84a571f4503, 7620bf258ea6, 7ff1ce81505b, 4fa87c4e203c and the three interval files, whose statements are our formalisations of the card (spelled out in each docstring).
 

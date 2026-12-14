@@ -1,0 +1,10 @@
+For 78bdd03348b7 (SCRAMBLED-QUADRATICS): neither (P) nor (N) is settled. One case of (P) is solved: when the n quadratic forms are visible, even after an unknown invertible mixing, recovery is deterministic and polynomial, with no advice. Tested by script clear.py; the correctness argument is by hand.
+
+Clear case. Input: polynomials Q'_j = sum_i M_ji q_i(Au), j = 1..n, with A and M unknown and invertible (n gates under a top AND, up to mixing). Write q_i(Au) = lambda_i + alpha_i*beta_i with linear forms alpha_i, beta_i, lambda_i.
+1. The polar form of q_i(Au) has rank 2 and radical ker alpha_i meet ker beta_i; the polar form D_j of Q'_j is the sum of those with M_ji = 1, so its radical R_j is the common kernel of the alpha_i, beta_i with M_ji = 1.
+2. The D_k-orthogonals of R_j, intersected over k, give the complementary space C_j (common kernel for M_ji = 0), because M has no zero column.
+3. Intersecting the whole space with R_j or C_j for every j isolates the n blocks, since the columns of M are distinct. Block i yields the span of alpha_i, beta_i; take any basis a_i, b_i. Then a_i*b_i = alpha_i*beta_i + (a linear form).
+4. Solve D_j = sum_i M_ji polar(a_i b_i) for M, unmix, and set lambda'_i = (unmixed form) + a_i b_i, which is linear. Output L = (a, b, lambda') and T'(x,y,z) = (x, y, z + xy).
+No search over the 2^n combinations is used. Test: n = 2..10, five random instances each; L invertible and the two acceptance conditions agree on 200 accepted and 2000 random points per instance, no disagreement.
+
+What remains for (P). For an arbitrary gate list the forms are not given. The quadratics vanishing on the accept set form a space of dimension 3n (per block: z+xy, xz+z, yz+z); interpolation needs many accepted points, each costing about 2^n evaluations. I have no way to extract it from the gates within 2^n steps and n advice bits, and no proof of (N) for a rewrite class.
