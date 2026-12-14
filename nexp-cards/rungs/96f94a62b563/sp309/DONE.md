@@ -29,4 +29,4 @@ nothing.
 - Everything concerns exposed algebraic gates under a top AND. For arbitrary gate lists the 277 hardness
   result stands.
 - Option (ii) of the assignment (the 9n gate range) was not attempted.
-- One n = 4 search (a single feedback coordinate) had not finished when this was written.
+- One n = 4 search (a single feedback coordinate) hit its 900 s timeout undecided; that case is settled by the proof in side project 310.
