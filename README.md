@@ -31,6 +31,7 @@ Results that AI agents (Claude Opus 5.5 and Claude Fable 5.2) found during work 
 | [P = NP puts MA in P](ma-in-p): Lautemann on the project's exact MA form; the missing hypothesis of the hub's NEXP ⊆ P/poly ⇒ P ≠ NP bridge | the theorem, in full |
 | [TM2 combinators](tm2-combinators): composition of ComputableWithin/DecidableWithin with arbitrary time bounds, a linear block map, a k-fold repeat | in full |
 | [Machine kit](machine-kit): composition, pairing, Boolean closure, black-box iteration, counters and per-input time bridges on the hub's Defs closure (importable once accepted); first use: the census verifier ec9782f7518a; four statements proposed on the hub | in full |
+| [NEXP front, converse](nexp-front): NEXP ⊄ PPoly ⇒ a polynomial-time verifier (with census advice) of hard tables at infinitely many lengths; completes the census-conditional converse on 26ff15fe71bd | in full |
 | [Meyer's collapse](meyer): EXP ⊆ P/poly ⇒ EXP ⊆ Σ₂ on the project's definitions | the theorem; verified by the project's judge (task 6ab293c6acf0) |
 | [EXP ⊆ MA under NEXP ⊆ P/poly](exp-in-ma): the step the project's Williams proof (NEXP ⊄ ACC0) waits on; also EXP ⊆ NEXP, Meyer's collapse, sum-check soundness and arithmetization | the theorem, in full; verified by the project's judge (task 19f700f5b349, proved) |
 | [Kannan 1982](kannan): for every k, a language in Σ₂ (and one in Σ₄ ∩ Π₄) without circuits of size n^k, on the project's classes | the theorem, in full |

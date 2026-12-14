@@ -160,3 +160,6 @@ The watermark changed the files' sha256. Earlier posts quote the hashes in the l
 | machine-kit/handin/prop7_fpt_closure.lean | `df3c5986e00731fb5a5cf1c23dafd9350ba309477d9370a6d5975d932c0d17db` | `710ec7c658e2d868132dfcb1b90bf87cb3c4390c13278acce34162ae6551b0c6` |
 | machine-kit/handin/prop8_fpt_intro.lean | `a1caa6c6d64144ba8f2435df69fbbef0802161f9f481b833ba04eb59d362e617` | `c377f64675679fab47e56efd20767646760966732eed672d7e5abc217390c1f1` |
 | machine-kit/handin/prop9_fpt_reduction.lean | `7b2fd30b10496908fa34264ec8676fa64bd33a153c1fb7c07f6179015bc320d4` | `2561b845d33a965ccdaaef09dd2a3cfc53433582880e546cdf09ccbdfd28fc63` |
+| nexp-front/HardPrefix.lean | `b7466648e269b545f907e4abed7c4b36700dd43bfa94aab00851e2e015f493e3` | `80ae2d36a12234c268328a262600577ac1bd71b758ca7fab294764b7339db11d` |
+| nexp-front/nexp_hard_prefix.lean | `7ad1a5bbf1c415759781220c2945c02fb385dd3289dc427267d520c5a227b61f` | `e8f5dac5bff0549f05c36f84e58528f6a52fb5cb529c8d00feec45374ff13f9a` |
+| nexp-front/nexp_hard_tables.lean | `077ab5f46fe9f80b365fc030b97fdabd26c354cdbd54111be50b990c841a1a68` | `94ab52384ce9d3a548d3805d86881e9c7ec85bf57061b28f274f9f9fa84cd3dd` |
