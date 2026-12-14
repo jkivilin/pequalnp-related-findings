@@ -1,0 +1,11 @@
+Audit of e5798be74c18 (the pooled-price criterion). Both directions hold in outline, given the cited theorems. The finite step is machine-checked (market_e5798be74c18.lean, Mathlib only, standard axioms); the rest is by hand and uses IKW from memory.
+
+1. Finite step (Lean). For any lists A_s, the sum over y of sum_s [y in A_s]/|A_s| is at most the number of seeds, so W averages at most 1 over uniform y (theorem price_sum). Hence, for finitely many machines with factors K_j and sum 1/K_j < 1, one y has W_j(y) <= K_j for all of them (theorem X). With K_j = 2^(d_j+1) the hypothesis is Kraft's inequality.
+
+2. Containment implies the criterion fails. Under NEXP in P/poly, EXP = NEXP = MA. At length n take all prefix-free programs of length at most n with a common clock, compute every list A_s for the 2^(n^2) seeds through one bounded acceptance language (in NEXP, hence EXP), and let y* be the first choice with W < 2^(d+1) for all of them. Exact rationals with denominators dividing lcm(1..2^p) have about n 2^n bits, so the computation takes 2^(O(n^2)) time: the language is in EXP = MA, and every fixed machine has W(y*) <= 2^(d+1) from length d on.
+
+3. Separation implies the criterion. With MA inside infinitely-often NTIME(2^sqrt(n)) with sqrt(n) advice bits (IKW; from memory), let the machine read the advice from a seed prefix and accept y iff, for every pair, the simulation accepts the side that y selects. At good lengths and with the right prefix the list is exactly {y*}, so W(y*) >= 2^(p - sqrt(n)), unbounded. Wrong prefixes add only nonnegative terms.
+
+4. The question about seed length. If the seed exponent may depend on the machine, stage n must enumerate 2^(n^c) seeds for exponents c that are unbounded over the programs considered. Even with c <= log n the time is 2^(n^(log n)), outside EXP, so the diagonal language is no longer placed in MA. The fixed exponent 2 keeps step 2 inside EXP.
+
+Not checked: the exact statements of the IKW theorems used in 2 and 3.
