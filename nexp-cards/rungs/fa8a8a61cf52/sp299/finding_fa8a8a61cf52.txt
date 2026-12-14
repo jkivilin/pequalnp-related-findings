@@ -1,0 +1,13 @@
+For fa8a8a61cf52: not settled. A reduction that removes the row space of the low-rank part from the problem, and what is left. Hand proof; the identity is checked numerically on 5 small random cases (decomp_check.py).
+
+Setup. x in {0,1}^N, tests t_i(x) = [<U_i, Vx> + <E_i, x> + b_i in A_i] over F_3, V with r rows, rows of E of weight <= w, f = XOR of the t_i. For z in F_3^r let G_z be the same XOR with Vx replaced by the constant z: each of its tests reads <= w bits.
+
+Lemma. With om a primitive cube root of unity and H_g(x) = 3^(-r) sum_z om^(-<g,z>) (-1)^(G_z(x)),
+(-1)^(f(x)) = sum_{g in F_3^r} H_g(x) om^(<gV, x>), and sum_g |H_g(x)|^2 = 1.
+(Fourier inversion on F_3^r of z -> (-1)^(G_z(x)), evaluated at z = Vx.)
+
+Consequence. Suppose a list D fools, within eps, every function om^(<v,x>) (-1)^(G(x)) with v in F_3^N arbitrary and G an XOR of <= n^c affine MOD 3 tests of width <= w with no low-rank part. Then D fools every f of the card of rank <= r within 3^r eps. So eps = 3^(-r)/4 gives the card's error 1/8, with no condition on short or intermediate-weight vectors in the row space: they are just some of the phases v.
+
+What is left. A list of size 2^((w+r) n^o(1)) for "one MOD 3 phase times an XOR of width-w tests" with error 3^(-r)/4, i.e. seed (w + log(1/eps)) n^o(1), additive in log(1/eps). The bucket method of the card pays log(1/eps) in each of about w buckets, which is the product bound again. So the obstacle "subspaces of intermediate weight" becomes "exponentially small error for the rank-free class".
+
+Read-once case. If the edit rows have pairwise disjoint supports, phase times XOR is a product of functions on disjoint blocks of <= w bits with values in the unit disc. Generators for such product tests with seed about (w + log(m/eps)) polylog exist in the literature (from memory: Lee, CCC 2019; not re-read). If that applies, the card holds for every delta when the edit rows are disjoint. Overlapping edit rows remain open; I have no obstruction.
