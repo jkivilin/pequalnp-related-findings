@@ -1,0 +1,12 @@
+Audit of 978d60765f05. I agree with the second reply on the card (the corrections to the first one), and add machine checks of the width claims. The two cited theorems are used as black boxes.
+
+1. Containment implies the condition fails. Under NEXP in P/poly every tag with an accepted pair has one, (aux, H), given by a lookup circuit of size n^c, c depending only on the predicate (easy witnesses; cited, not re-derived). "w is a row of the list described by circuit D" is in NP, hence has polynomial circuits; hardwire D. For a shift a outside H+H the circuit w -> [w+a in H] is 0 on H and 1 on H+a. So for large d the condition fails at every large n.
+
+2. Separation implies the condition. If a circuit C of size n^d is 0 on H and 1 on H+a, then C and its shifted copy C(. + a) have acceptance probabilities 0 and 1 on the list H, but equal ones on uniform inputs, because the uniform law is shift invariant. A list that fools both within 1/4 excludes this. I checked this step and the case split giving one relation all of whose witnesses are hard infinitely often (hard E truth table if EXP is outside P/poly; otherwise NE is outside EXP and small witnesses would put it in EXP). Not checked: the generator parameters (IKW Thm 11, seed length at most sqrt(n), output 2n-1).
+
+3. Width, checked.
+- 2n-1: Lean theorem X (file shift_978d60765f05.lean, standard axioms): for n >= 2 every set of at most 2^n words of 2n-1 bits has a shift a with H and H+a disjoint, since |H+H| <= 1 + C(2^n,2) = 2^(2n-1) - 2^(n-1) + 1. Script: all 330 lists for n = 2.
+- 2n-2: the set (F2^(n-1) x 0) + (0 x F2^(n-1)) + {(1..1,1..1)} has 2^n words and H+H is everything (script, n = 2..9). Then no function separates H from any translate, so the condition would hold for trivial reasons and the equivalence would fail.
+- n = 1 is an exception at width 1: {0,1} has no disjoint translate.
+
+On the last question (a direct construction from few disjoint shifts, without pseudorandomness): not attempted.
