@@ -1,0 +1,15 @@
+Audit of d5b3f07883be (one query, 2n+4ceil(log2 n) coins, interleaved priorities). Result: I could not break it; every count I tested holds, and I get score <= 100(d+1) for a program of length d from n = max(6, 2^d) on. Hand audit plus a script; not a formal proof.
+
+1. Freezing under interleaving. The feasible set (oracles respecting commitments, with sign vector in S) only shrinks. The first forced path pins the top profit; while some feasible oracle offers an independent tied vector, force one; when none does, the span is final, because every later oracle was feasible then. A program of final rank r is done by priority (r+2)4^n.
+
+2. Queries before that time T. At most m programs per length m, one path of <= 4^m queries per step, steps of priority <= T only. Script audit.py, n = 2..60, 2,154 pairs (n,r): total <= 1.25 n^2 T, all lengths together. A pair is frozen only when a row has Q/4 commitments, so at most 5(r+2)/n^2 pairs of length n are frozen by T. Lengths m >= 1.5n start after length n is complete.
+
+3. Several signs at once. Signs fixed by one path come from one feasible oracle, whose pattern on them was not pruned, so at least 2^(-3nh)|S| survive. A pattern is deleted at most once; total pruning loss <= sum_h 2^(-2nh) <= 0.067.
+
+4. Repeated cuts. At finalisation S has density >= 2^(-3n|F|-2) in the cube; the half-net and Hoeffding give the tail 2*5^r*exp(-100(d+1)r/8). The quotient is <= 2^(-d-3) for all r >= 1 and d <= 11 tested once n >= 6, so Kraft closes the induction. Rank 0 needs no cut.
+
+5. Why priorities matter: serially, a rank-1 program could be finalised after a rank-p program had frozen about 2^n/n^3 pairs, and the mass 2^(-3n|F|) would be far below the tail.
+
+One point to keep exact: a sign may be fixed only when its row is saturated. Fixing a whole length early would let a longer machine read the signs, copy them into free cells, and a short machine output them at small rank.
+
+Not examined: n < 6.
