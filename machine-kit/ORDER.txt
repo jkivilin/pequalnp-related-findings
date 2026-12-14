@@ -1,0 +1,1 @@
+Run Compose ComposeRun ComposeTime FilterMap TwoPass First FirstRun FirstPoly Iter IterRun IterMeasure Transducer Pairing Mul LenLE AllTrue Reverse Const ConstList BM REP PT Bits Split Scan Table Census CensusCard Within Closure Prop1 Prop2 Prop3 Prop4 Prop5 Prop6
