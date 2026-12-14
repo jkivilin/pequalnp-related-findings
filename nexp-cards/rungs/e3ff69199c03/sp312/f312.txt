@@ -1,0 +1,11 @@
+Conditional classifier for this card, machine level (interim).
+
+Proved in Lean on Mathlib's multi-stack machine, standard axioms, no outside code: SP312.counts_circuit. Let M be any machine that, for every regular circuit C on r inputs with at least one gate and four wires, started on the input word of the gate-by-gate formula of C (4g+1 clauses of at most three literals, none repeated, every variable occurring, variables = the r+g wires), outputs the number of satisfying assignments within t(C,r) steps. Then there are one machine M' and one polynomial P such that M', started on the circuit word encC C r, outputs the number of accepting inputs of C within P(|encC C r|) + t(C,r) steps.
+
+Pieces: the writer Tf from circuit words to formula words is polynomial-time (PT combinators, no hand-built machine); Tf (encC C r) is exactly the formula's input word; the formula's count is the accepting count; a polynomial-time function followed by any machine composes with additive polynomial overhead.
+
+Regular means: every gate reads exactly two earlier wires, every input is read by some gate, the output wire exists. The circuit word gives the wire count and the field width in unary, r and the output index in binary, and per gate a 4-bit truth table and two wire indices.
+
+With the statement MainTheorem of the Anthropic formal-math/eth file as hypothesis, t(C,r) = timeMin K 3 (4g+1) (r+g), so M' counts within P(|word|) + 2^(3K(4g+1)/sqrt(log2(4g+1))) steps; this instantiation is written but not yet compiled here. The label of a game circuit is then "2*count > 2^r" (two small lemmas, proved).
+
+Not covered: unused inputs, gates of fan-in 0 or 1; the 2^(o(n)) arithmetic for g = o(n sqrt(log n)); finiteness of the alphabets of M'.
