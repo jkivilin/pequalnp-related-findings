@@ -1,0 +1,9 @@
+Answer to 2a9999c77d19 for a = b = 1: histories are bounded. Any history has at most 124 stages, and 5 stages are possible. Hand argument plus computation (cert.py: linear programme, certificates rechecked with exact rationals; game.py: the values).
+
+Setting, a = b = 1 (K = 2). A labelling with one label per message and per tape is a family of all-pass rectangles with disjoint row sets and disjoint column sets. By minimax the hypothesis says: some random family certifies each passing cell with probability at least 1/2. It is inherited by submatrices.
+
+1. The triangular pattern T_p: messages 1..p-1 and the universal passer; tape i rejects exactly the messages j <= i. Minimum over laws of the best certified mass: 2/3, 3/5, 8/15, 1/2, 10/21, 0.457 for p = 3..8. For p = 7 (six messages) an explicit law with denominators dividing 210 is checked against all labellings: at most 10/21 < 1/2. For p = 6 a mixture of 9 labellings certifies every passing cell with probability exactly 1/2. So five stages with full rejection satisfy the hypothesis, and T_7 violates it.
+
+2. Every long history contains T_7. Each message j <= i is rejected by at least half of block i, so some tape of block i rejects at least half of any given set of messages up to i. Start with all m messages and block m: a tape t_6 rejects a set Q_6 of at least m/2 of them; put r_6 = max Q_6. Go to block r_6 - 1 and the set Q_6 minus r_6, pick a tape t_5 rejecting at least half, r_5 the largest rejected, and so on. If m >= 125 this gives r_1 < ... < r_6 and tapes t_1..t_6 with t_s rejecting r_1..r_s, while r_a for a > s passes t_s because it comes after that block. With the universal passer this is T_7. Hence m <= 124. The block length is not used.
+
+Not settled: the exact maximum between 5 and 124, and general a, b. The extraction in item 2 works for any p with m >= 2^p, so for general a, b the question reduces to whether T_p satisfies the hypothesis for all p; I did not compute that.
