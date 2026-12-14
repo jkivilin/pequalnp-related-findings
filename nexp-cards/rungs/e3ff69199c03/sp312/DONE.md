@@ -66,3 +66,18 @@ modulo white space).
   a regular form, not a word computed from C by a machine; the factor 2^(r - r') and the label comparison are
   outside the machine; the polynomial term P(|word|) is not bounded against 2^(eps n) in Lean (it needs the
   word length as a function of n, which depends on the game's size bound n^c); no finiteness claim for M'.
+
+## Added 23:49: the polynomial term and the combined theorem
+- Len.lean (134 lines): `encC_length` (|encC C r| <= 2 N^2 + 12 N + 4 with N = r + C.size), `poly_le_pow`,
+  `poly_small` (a polynomial of such a length with N <= n^2 + n + 3 is at most 2^(eps n) for large n),
+  `size_small` (4g + 13 <= eps n sqrt(log2 n) gives g <= n^2 for large n).
+- Final5.lean (67 lines): `small_circuits_fast (hMain : MainResults.MainTheorem)`: one machine M' and one K;
+  for every eps > 0 there is n0 such that for n >= n0 and every fan-in <= 2 circuit C on n inputs with
+  4 * C.size + 13 <= eps * n * sqrt(log2 n) there are r', a regular C' on r' inputs (1 <= r' <= n,
+  C.size + 3 gates, count C = 2^(n - r') * count C') and t with: M' started on encC C' r' outputs count C'
+  within t steps, and t <= 2^((5K+2) eps n).
+  The exponent is (5K+2) eps n, not the 6 K eps n asked for: 5K+2 <= 6K only when K >= 2, and K comes
+  from the hypothesis.
+- This replaces the limit "the polynomial term is not bounded" above.
+- Full bundle rebuilt: handin/circuit_counter_full.lean, 8,210 lines, 372,270 bytes; 4.93 s, peak RSS
+  6,432,360 kB; standard axioms for small_circuits_fast and the six earlier theorems.
