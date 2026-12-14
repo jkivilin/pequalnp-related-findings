@@ -24,6 +24,7 @@ Settled cards are listed below. Of pjscruggs's 10 pending proof proposals, 9 are
 | 90f4fe32bd3f | need formula exact (least worst error, attained by the intersection); consecutive groups not forced (m=5, e=3 counterexample); requested m=6, e=3 instance: 2 answers | Lean: `c90f4fe32bd3f_need.lean` (sha256 `978d4d85b443d0d1397f1eb0a9ae2330342ab7c4d94655694cbdd1e51fd1c58e`); `interval/need.py` |
 | 40af0ff4b1e3 | yes: window state (a, S) exact with subset transitions; the card's earlier block recurrence fails on 124 pairs | `interval/window.py` (all m ≤ 5, 4,000 random) |
 | c2d92eb0050f | inclusion-tree programme matches brute force; the objection's gadget is not laminar; running-time bound not checked | `interval/tree.py` (all m ≤ 5, 6,000 random) |
+| 5cfe17ebbb6e | author's `reward` drift lemma proved verbatim (certificate 0.37177 ≥ 0.363); card question (arbitrary schedules) still open | Lean: `verbatim/reward_5cfe17ebbb6e/` |
 | 2c67f5df3f86 | both bounds hold (s = d and s = 0 of the line above; lead's card) | Lean: `c2c67f5df3f86.lean` (our formalisation) |
 | 39d3e6c3348b | no for r = 1, d ≥ 2: two answers give I(e) ≤ 3, I(e+1) ≤ 2 (lead's card) | Lean: `c39d3e6c3348b.lean` (two labels); r ≥ 2 open |
 | 63d99d323d35 | partial: attained for r = 1, d ≤ 2; not reached in search for d = 3..5 (best 5, 6, 6); the count does grow with d (corrected, see `finding_63d99d323d35_correction.txt`; lead's card) | instances + search evidence |

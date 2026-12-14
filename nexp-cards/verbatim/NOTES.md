@@ -48,3 +48,7 @@ proved verbatim in round 2, and 21348faccb25 with an unnamed statement. So the m
 Consequences: one wrong finding (4c343f9fd7f0, above); two Lean files that proved my reformulation instead of his
 statement (7620bf258ea6, 21348faccb25; both reformulations are correct and are reused here as lemmas); one hand
 answer without Lean (2ea9fdff6492, correct); 9f68797bed6f was not attempted.
+
+## reward_5cfe17ebbb6e (2026-12-14)
+
+pjscruggs's statement `reward` (drift bound, proposal d21f3207be7b) is proved verbatim with a step-function certificate on 34 cells of width 1/32. The certificate gives 0.37177 against the required 0.363; a numerical dynamic programme (dp.py) puts the adversary's optimum near 0.4306, not proved. This covers the drift lemma only, not the card's question about arbitrary schedules. sha256 `7c526f4fbf2c86abd0cf03faf174de2d639efa761409b3589fb434b42119dd8e`.

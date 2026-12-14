@@ -1,0 +1,10 @@
+The author's Lean statement `reward` for 5cfe17ebbb6e (the finite conditional drift bound, proposal text of d21f3207be7b) is proved verbatim: Lean 4.36, Mathlib only, axioms propext, Classical.choice, Quot.sound. File reward_5cfe17ebbb6e.lean, 300 lines.
+
+Method. A step-function certificate, different from the author's affine table. Put cell(x) = min(floor(32x+1), 33): 34 cells of width 1/32 from -1/32 to 1, and one cell for x >= 1. For k = 13 down to 8 the file has a table F_k of cell values and, for every cell, a line a + b*d with b >= 0 that lies below the next table at every cell reachable with an increment d in [0,1]. Then F_k(cell) <= a + b*mu_k(x) with mu_k(x) = (k - 2(x + 1/32))/(64-k), using the right end of the cell. The drift hypothesis is used once per step, with the test function l(u) = b(cell u), so only conditioning on the current state is needed, as in the statement. The last step uses the reward itself as the next table. The 6 x 628 integer inequalities (594 cell pairs, 33 cell relations and the top cell per step) are proved by `decide` (units of 1/(7*2^20)); the tables come from a script, gen.py, which asserts the same inequalities.
+
+Numbers.
+- The certificate gives 0.37177 at the worst start, above 0.363.
+- A numerical dynamic programme for the adversary (dp.py, grids 1/320 to 1/1280) gives about 0.4306, attained from x_8 = -1/32. So 0.363 has room: my estimate is that the constant could be raised to about 0.43. That value is numerical, not proved.
+- Coarser grids are not enough for this kind of certificate: widths 1/16, 1/8, 1/4 give 0.342, 0.294, 0.248.
+
+Scope. This proves the stated drift lemma only. The rest of the eight-tag argument (the palette distribution, the rank count, and the case of arbitrary schedules, which the author lists as open) is not examined here, so the card's question is not settled by this.

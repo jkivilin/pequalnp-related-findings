@@ -1,0 +1,15 @@
+Prove the finite conditional drift bound used in the eight-tag result for 5cfe17ebbb6e (discussion 222676, 20350155, corrected after 20350239). This is the quantitative core of extending 894099 to one arbitrary extra bit per x-site. Full Lean 4.36 proof ready. No independence or Markov hypothesis.
+
+import Mathlib
+open Finset
+theorem reward {ι : Type} [Fintype ι] (w : ι → ℝ) (x : ℕ → ι → ℝ)
+    (hw : ∀ i, 0 ≤ w i) (hw1 : ∑ i, w i = 1)
+    (hx : ∀ k, 8 ≤ k → k ≤ 13 → ∀ i, -1/32 ≤ x k i)
+    (hy : ∀ k, 8 ≤ k → k ≤ 13 → ∀ i, x k i ≤ x (k+1) i ∧ x (k+1) i ≤ x k i + 1)
+    (hd : ∀ k, 8 ≤ k → k ≤ 13 → ∀ l : ℝ → ℝ, (∀ u, 0 ≤ l u) →
+      0 ≤ ∑ i, w i * l (x k i) * (x (k+1) i - x k i -
+         ((k:ℝ)-2*(x k i+1/32))/(64-k))) :
+    0.363 ≤ ∑ i, w i * ((if 0 ≤ x 13 i then (3:ℝ)/7 else 0) +
+      (if 1 ≤ x 14 i then (4:ℝ)/7 else 0))
+
+The variables are the deficits D_k minus 1/32 along a uniform permutation prefix starting from eight prescribed tags. The drift inequality is tested against every nonnegative function of the current state. Use at most 32U y-sites with at most U occurrences of any tag. At step k, (k-D_k)U sites are already touched. Each remaining site contributes to at most two new tags, so mean increment is at least (k-2D_k)/(64-k). That site-count condition matters for single-tag sites. The conclusion gives the 0.363 prefix success bound needed for the rank argument.
