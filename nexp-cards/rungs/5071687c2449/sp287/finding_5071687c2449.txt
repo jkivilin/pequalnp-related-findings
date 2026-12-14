@@ -1,0 +1,9 @@
+For 5071687c2449: a small exact statement, not the derandomisation. Linear subspaces are off-origin hitting sets exactly from dimension 2n + 1.
+
+1. Positive, in Lean (sub_hit, standard axioms): for every n, every subspace W of F_2^(3n) of dimension at least 2n + 1 and every invertible A, some nonzero x in W has A x on the graph z = x*y. Reason: the graph contains the n-dimensional subspace {y = 0, z = 0}; the image A W has dimension at least 2n + 1, so the two meet off the origin. This gives an explicit hitting set of 2^(2n+1) points. The card's target is about n^2 2^n, so this does not meet it.
+
+2. Sharpness, from the thread: the 2n-dimensional subspace {z = x + y} meets the graph only at 0, and every 2n-dimensional subspace is an invertible image of it. So no subspace of dimension 2n or less is a hitting set.
+
+3. A limit of the same argument (by hand). Let S be the common zeros of r polynomials of degree at most D, all vanishing at 0. Chevalley-Warning gives a nonzero point of S on every image when r D < n. But then S has at least 2^(3n - rD) > 2^(2n) points (Warning's second theorem, quoted from memory). So zero sets of low-degree systems, used this way, never go below the subspace bound.
+
+Not shown: any explicit set of size 2^(cn) with c < 2. Fooling the indicator of an image needs error below 2^(-n) against sums of 2^n quadratic characters; I know no explicit set of that quality below 8^n points.
