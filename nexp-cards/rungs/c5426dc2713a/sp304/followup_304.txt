@@ -1,0 +1,11 @@
+Literature check for the census note (searches and one paper read; Buhrman-Homer and IKW not read).
+
+1. Credit. The special case that works is a known theorem for one round: Fortnow and Klivans, "NP with Small Advice", "Theorem 15 (Buhrman) EXP^NP_|| in NEXP/poly", with the same census proof ("Our advice a_n is |Q and SAT|"). Our polynomially-many-rounds version repeats it round by round.
+
+2. A consequence with no hypothesis, from that theorem: NEXP not in P/poly iff EXP^NP_|| not in P/poly iff EXP^NP with polynomially many rounds of parallel queries not in P/poly. Reason: if NEXP is in P/poly then NEXP/poly is in P/poly, and these classes are inside NEXP/poly. So the goal may be attacked with a hard function that uses polynomially many rounds of exponentially long NP queries. Presumably folklore; I did not find it stated.
+
+3. The oracle with EXP^NP not inside NEXP/poly is listed in the Complexity Zoology class relations ("Best separations" under EXP^NP and under NEXP/poly), compiled by automatic inference; I could not trace a proof. Our direct proof stands as written.
+
+4. "S iff EXP^NP inside NEXP/poly" and "EXP^NP not in P/poly implies NEXP not in P/poly" were not found stated, as known or as open. Fortnow-Klivans quote Buhrman-Homer: "if EXP^NP in EXP/poly then EXP^NP = EXP".
+
+Nothing in the earlier note is withdrawn.
