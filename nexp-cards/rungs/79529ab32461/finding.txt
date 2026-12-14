@@ -1,0 +1,9 @@
+For 79529ab32461 (coin length 4n, one seed of n - O(1) bits, blocks of 2^n/n^B tapes): not settled unconditionally. A conditional yes and an unconditional obstruction for a class of families. Hand arguments only; nothing machine-checked.
+
+1. Conditional yes, with a family that ignores the circuit. Let G map (s, j), about 2n - B log n bits, to 4n bits in polynomial time and fool circuits of size n^c + O(1) within 1/(3n). For a circuit C with error at most 2^-n from its label, the fraction of pairs (s, j) on which C is wrong is at most 2^-n + 1/(3n). By Markov all but a 2(2^-n + 1/(3n)) fraction of seeds give a strict correct majority; with m <= n+3 circuits the union bound leaves a good seed. Such G exists if one-way functions exist, or if E needs exponential-size circuits (both from memory). The note's failure of a family ignoring C is in the oracle model; a circuit must recognise the probes, as in 2.
+
+2. Unconditional obstruction (the class the note asks about). Let U_C be the set of all tapes F(s, C, j). Suppose some set V of at most 2^(3n) tapes contains U_C for every C and has a recogniser of size at most n^c - 2. Then the single circuit "accept iff x is not in V" has label 1, error at most 2^-n, and is wrong on every tape of every block, so no seed works whatever the rest of the sample is. This covers: any family ignoring C whose range is recognisable (affine images, images of invertible easy maps); the same composed with the 4n cyclic shifts keyed by the description (take V = all shifts of the range, at most 4n * 2^(2n) tapes).
+
+3. Consequences. A proof that some F_c works for every c gives statement S of 68e508f7b504 (store s, run F on the block within 2^n steps). A refutation for every F would refute the generators in 1. So the unconditional question is as hard as those.
+
+Not examined: keyings with so many keys that the union of keyed ranges exceeds 2^(3n) tapes; there the adversary needs a circuit consistent with its own key.
