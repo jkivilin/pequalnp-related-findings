@@ -1,0 +1,5 @@
+Second follow-up to the bounded Lean task above: k = 9 and k = 10 are now done too, so with the k >= 11 proof (SP300.vote_test) and the k = 7, 8 files, the vote test is in Lean for every k >= 7. Mathlib only, standard axioms, no native_decide; one single file per k.
+- k = 9 (SP314.vote_test_9): field polynomial mask 0x211, lam = g^3, kap = -34; 1,857 lines, 2.5 min, 7.6 GB peak.
+- k = 10 (SP314.vote_test_10): mask 0x409, lam = 1, kap = -58; 4,289 lines, 15 min, 11.0 GB peak.
+- k = 8 recut into blocks: 36 s, 8.6 GB.
+The memory came down by cutting the two kernel checks into blocks: the model field's associativity (per range of exponents), and the character sum kap (each term compared with a packed sign table in blocks, then one cheap sum). Same method as before: kap(lam) <= -11 with q + 30 + 9 kap >= 0 gives the three properties; one model field per k suffices since fields of equal size are isomorphic.

@@ -57,3 +57,17 @@ All theorems: propext, Classical.choice, Quot.sound; no sorry, no native_decide.
   `decide`; cutting that sum into blocks, or a faster power, would lower it. Not done.
 - The limits listed above for the one-piece k = 8 file are replaced by this table; the old
   handin/vote_test_8.lean (15.8 GB) is kept only for comparison.
+
+## Added 01:36: lighter k = 9 and k = 10 (these replace the two rows above)
+gen_lean.py K POLY PAIRS TERMS: finer associativity blocks and kap evaluated term by term against a packed
+sign table in blocks, then one cheap sum. Single files (check_axioms twins, one run each, under a watcher
+that would have killed the compile above 16 GB; it never fired):
+
+| k | generator arguments | lines | bytes | time | peak RSS |
+|---|---|---|---|---|---|
+| 9 | 9 0x211 4096 32 (64 + 16 blocks) | 1,857 | 84,710 | 2:29.18 | 7,633,688 kB |
+| 10 | 10 0x409 2048 16 (512 + 64 blocks) | 4,289 | 197,984 | 15:12.52 | 10,949,184 kB |
+
+Standard axioms for SP314.vote_test_9 and SP314.vote_test_10. The power function was not changed; the
+blocks alone were enough. Time is unchanged (the work is the same), only memory fell.
+Every k >= 7 is now covered: 7 (vote_test_7.lean), 8 (vote_test_8_blocks.lean), 9, 10, and k >= 11 (300).

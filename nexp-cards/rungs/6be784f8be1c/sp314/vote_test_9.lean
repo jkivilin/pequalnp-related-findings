@@ -1224,7 +1224,7 @@ end SP314
 
 Elements: `none` (zero) and `some e` for `g^e`, `e : Fin 511`, where `g` is a root of the polynomial over
 `F_2` with bit mask 0x211. Multiplication adds exponents; addition uses the table `1 + g^d = g^(Z d)`.
-The associativity check is cut into 16 blocks of 32 values of `b`.
+The associativity check is cut into 64 blocks of 8 values of `b`.
 -/
 
 namespace SP314.B9
@@ -1257,72 +1257,264 @@ set_option maxRecDepth 100000 in
 theorem add_self' : ∀ x : F, add x x = none := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem blk0 : ∀ b : Fin 511, b.val / 32 = 0 → ∀ c : Fin 511,
+theorem blk0 : ∀ b : Fin 511, b.val / 8 = 0 → ∀ c : Fin 511,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem blk1 : ∀ b : Fin 511, b.val / 32 = 1 → ∀ c : Fin 511,
+theorem blk1 : ∀ b : Fin 511, b.val / 8 = 1 → ∀ c : Fin 511,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem blk2 : ∀ b : Fin 511, b.val / 32 = 2 → ∀ c : Fin 511,
+theorem blk2 : ∀ b : Fin 511, b.val / 8 = 2 → ∀ c : Fin 511,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem blk3 : ∀ b : Fin 511, b.val / 32 = 3 → ∀ c : Fin 511,
+theorem blk3 : ∀ b : Fin 511, b.val / 8 = 3 → ∀ c : Fin 511,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem blk4 : ∀ b : Fin 511, b.val / 32 = 4 → ∀ c : Fin 511,
+theorem blk4 : ∀ b : Fin 511, b.val / 8 = 4 → ∀ c : Fin 511,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem blk5 : ∀ b : Fin 511, b.val / 32 = 5 → ∀ c : Fin 511,
+theorem blk5 : ∀ b : Fin 511, b.val / 8 = 5 → ∀ c : Fin 511,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem blk6 : ∀ b : Fin 511, b.val / 32 = 6 → ∀ c : Fin 511,
+theorem blk6 : ∀ b : Fin 511, b.val / 8 = 6 → ∀ c : Fin 511,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem blk7 : ∀ b : Fin 511, b.val / 32 = 7 → ∀ c : Fin 511,
+theorem blk7 : ∀ b : Fin 511, b.val / 8 = 7 → ∀ c : Fin 511,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem blk8 : ∀ b : Fin 511, b.val / 32 = 8 → ∀ c : Fin 511,
+theorem blk8 : ∀ b : Fin 511, b.val / 8 = 8 → ∀ c : Fin 511,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem blk9 : ∀ b : Fin 511, b.val / 32 = 9 → ∀ c : Fin 511,
+theorem blk9 : ∀ b : Fin 511, b.val / 8 = 9 → ∀ c : Fin 511,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem blk10 : ∀ b : Fin 511, b.val / 32 = 10 → ∀ c : Fin 511,
+theorem blk10 : ∀ b : Fin 511, b.val / 8 = 10 → ∀ c : Fin 511,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem blk11 : ∀ b : Fin 511, b.val / 32 = 11 → ∀ c : Fin 511,
+theorem blk11 : ∀ b : Fin 511, b.val / 8 = 11 → ∀ c : Fin 511,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem blk12 : ∀ b : Fin 511, b.val / 32 = 12 → ∀ c : Fin 511,
+theorem blk12 : ∀ b : Fin 511, b.val / 8 = 12 → ∀ c : Fin 511,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem blk13 : ∀ b : Fin 511, b.val / 32 = 13 → ∀ c : Fin 511,
+theorem blk13 : ∀ b : Fin 511, b.val / 8 = 13 → ∀ c : Fin 511,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem blk14 : ∀ b : Fin 511, b.val / 32 = 14 → ∀ c : Fin 511,
+theorem blk14 : ∀ b : Fin 511, b.val / 8 = 14 → ∀ c : Fin 511,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 set_option maxRecDepth 100000 in
-theorem blk15 : ∀ b : Fin 511, b.val / 32 = 15 → ∀ c : Fin 511,
+theorem blk15 : ∀ b : Fin 511, b.val / 8 = 15 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk16 : ∀ b : Fin 511, b.val / 8 = 16 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk17 : ∀ b : Fin 511, b.val / 8 = 17 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk18 : ∀ b : Fin 511, b.val / 8 = 18 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk19 : ∀ b : Fin 511, b.val / 8 = 19 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk20 : ∀ b : Fin 511, b.val / 8 = 20 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk21 : ∀ b : Fin 511, b.val / 8 = 21 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk22 : ∀ b : Fin 511, b.val / 8 = 22 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk23 : ∀ b : Fin 511, b.val / 8 = 23 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk24 : ∀ b : Fin 511, b.val / 8 = 24 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk25 : ∀ b : Fin 511, b.val / 8 = 25 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk26 : ∀ b : Fin 511, b.val / 8 = 26 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk27 : ∀ b : Fin 511, b.val / 8 = 27 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk28 : ∀ b : Fin 511, b.val / 8 = 28 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk29 : ∀ b : Fin 511, b.val / 8 = 29 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk30 : ∀ b : Fin 511, b.val / 8 = 30 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk31 : ∀ b : Fin 511, b.val / 8 = 31 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk32 : ∀ b : Fin 511, b.val / 8 = 32 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk33 : ∀ b : Fin 511, b.val / 8 = 33 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk34 : ∀ b : Fin 511, b.val / 8 = 34 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk35 : ∀ b : Fin 511, b.val / 8 = 35 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk36 : ∀ b : Fin 511, b.val / 8 = 36 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk37 : ∀ b : Fin 511, b.val / 8 = 37 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk38 : ∀ b : Fin 511, b.val / 8 = 38 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk39 : ∀ b : Fin 511, b.val / 8 = 39 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk40 : ∀ b : Fin 511, b.val / 8 = 40 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk41 : ∀ b : Fin 511, b.val / 8 = 41 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk42 : ∀ b : Fin 511, b.val / 8 = 42 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk43 : ∀ b : Fin 511, b.val / 8 = 43 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk44 : ∀ b : Fin 511, b.val / 8 = 44 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk45 : ∀ b : Fin 511, b.val / 8 = 45 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk46 : ∀ b : Fin 511, b.val / 8 = 46 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk47 : ∀ b : Fin 511, b.val / 8 = 47 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk48 : ∀ b : Fin 511, b.val / 8 = 48 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk49 : ∀ b : Fin 511, b.val / 8 = 49 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk50 : ∀ b : Fin 511, b.val / 8 = 50 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk51 : ∀ b : Fin 511, b.val / 8 = 51 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk52 : ∀ b : Fin 511, b.val / 8 = 52 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk53 : ∀ b : Fin 511, b.val / 8 = 53 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk54 : ∀ b : Fin 511, b.val / 8 = 54 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk55 : ∀ b : Fin 511, b.val / 8 = 55 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk56 : ∀ b : Fin 511, b.val / 8 = 56 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk57 : ∀ b : Fin 511, b.val / 8 = 57 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk58 : ∀ b : Fin 511, b.val / 8 = 58 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk59 : ∀ b : Fin 511, b.val / 8 = 59 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk60 : ∀ b : Fin 511, b.val / 8 = 60 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk61 : ∀ b : Fin 511, b.val / 8 = 61 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk62 : ∀ b : Fin 511, b.val / 8 = 62 → ∀ c : Fin 511,
+    add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem blk63 : ∀ b : Fin 511, b.val / 8 = 63 → ∀ c : Fin 511,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 theorem assoc0 (b c : Fin 511) : add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by
-  have h : b.val / 32 < 16 := by have := b.isLt; omega
-  interval_cases hq : b.val / 32
+  have h : b.val / 8 < 64 := by have := b.isLt; omega
+  interval_cases hq : b.val / 8
   · exact blk0 b hq c
   · exact blk1 b hq c
   · exact blk2 b hq c
@@ -1339,6 +1531,54 @@ theorem assoc0 (b c : Fin 511) : add (add (some 0) (some b)) (some c) = add (som
   · exact blk13 b hq c
   · exact blk14 b hq c
   · exact blk15 b hq c
+  · exact blk16 b hq c
+  · exact blk17 b hq c
+  · exact blk18 b hq c
+  · exact blk19 b hq c
+  · exact blk20 b hq c
+  · exact blk21 b hq c
+  · exact blk22 b hq c
+  · exact blk23 b hq c
+  · exact blk24 b hq c
+  · exact blk25 b hq c
+  · exact blk26 b hq c
+  · exact blk27 b hq c
+  · exact blk28 b hq c
+  · exact blk29 b hq c
+  · exact blk30 b hq c
+  · exact blk31 b hq c
+  · exact blk32 b hq c
+  · exact blk33 b hq c
+  · exact blk34 b hq c
+  · exact blk35 b hq c
+  · exact blk36 b hq c
+  · exact blk37 b hq c
+  · exact blk38 b hq c
+  · exact blk39 b hq c
+  · exact blk40 b hq c
+  · exact blk41 b hq c
+  · exact blk42 b hq c
+  · exact blk43 b hq c
+  · exact blk44 b hq c
+  · exact blk45 b hq c
+  · exact blk46 b hq c
+  · exact blk47 b hq c
+  · exact blk48 b hq c
+  · exact blk49 b hq c
+  · exact blk50 b hq c
+  · exact blk51 b hq c
+  · exact blk52 b hq c
+  · exact blk53 b hq c
+  · exact blk54 b hq c
+  · exact blk55 b hq c
+  · exact blk56 b hq c
+  · exact blk57 b hq c
+  · exact blk58 b hq c
+  · exact blk59 b hq c
+  · exact blk60 b hq c
+  · exact blk61 b hq c
+  · exact blk62 b hq c
+  · exact blk63 b hq c
 
 theorem add_none (x : F) : add x none = x := by cases x <;> rfl
 
@@ -1474,14 +1714,114 @@ end SP314.B9
 
 /-!
 # The vote test for `k = 9`
+
+The sum `kap` is evaluated term by term against a packed sign table, in 16 blocks of 32 terms.
 -/
 
 namespace SP314
 
 open SP282 SP300
 
-set_option maxRecDepth 1000000 in
-theorem kapB9 : kap 9 (some 3 : B9.F) = -34 := by decide +kernel
+/-- The ratio. -/
+def lamB : B9.F := some 3
+
+/-- One term of `kap`, at `x = g^i`. -/
+def gB (i : Fin 511) : ℤ := sg (trK 9 (lamB / (some i : B9.F) + lamB / ((some i : B9.F) + 1)))
+
+/-- The signs packed into one number: bit `i` is set iff the term at `g^i` is `-1`. -/
+def sgnB : ℕ := 2672317217585442702314774388245918673107302372913711260989605275525729257815939187501689330133731503504334123121608809969565100374685561530447147240185856
+
+def GB (i : Fin 511) : ℤ := if sgnB / 2 ^ i.val % 2 = 0 then 1 else -1
+
+set_option maxRecDepth 100000 in
+theorem kblk0 : ∀ i : Fin 511, i.val / 32 = 0 → gB i = GB i := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem kblk1 : ∀ i : Fin 511, i.val / 32 = 1 → gB i = GB i := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem kblk2 : ∀ i : Fin 511, i.val / 32 = 2 → gB i = GB i := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem kblk3 : ∀ i : Fin 511, i.val / 32 = 3 → gB i = GB i := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem kblk4 : ∀ i : Fin 511, i.val / 32 = 4 → gB i = GB i := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem kblk5 : ∀ i : Fin 511, i.val / 32 = 5 → gB i = GB i := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem kblk6 : ∀ i : Fin 511, i.val / 32 = 6 → gB i = GB i := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem kblk7 : ∀ i : Fin 511, i.val / 32 = 7 → gB i = GB i := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem kblk8 : ∀ i : Fin 511, i.val / 32 = 8 → gB i = GB i := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem kblk9 : ∀ i : Fin 511, i.val / 32 = 9 → gB i = GB i := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem kblk10 : ∀ i : Fin 511, i.val / 32 = 10 → gB i = GB i := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem kblk11 : ∀ i : Fin 511, i.val / 32 = 11 → gB i = GB i := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem kblk12 : ∀ i : Fin 511, i.val / 32 = 12 → gB i = GB i := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem kblk13 : ∀ i : Fin 511, i.val / 32 = 13 → gB i = GB i := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem kblk14 : ∀ i : Fin 511, i.val / 32 = 14 → gB i = GB i := by decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem kblk15 : ∀ i : Fin 511, i.val / 32 = 15 → gB i = GB i := by decide +kernel
+
+theorem gB_eq (i : Fin 511) : gB i = GB i := by
+  have h : i.val / 32 < 16 := by have := i.isLt; omega
+  interval_cases hq : i.val / 32
+  · exact kblk0 i hq
+  · exact kblk1 i hq
+  · exact kblk2 i hq
+  · exact kblk3 i hq
+  · exact kblk4 i hq
+  · exact kblk5 i hq
+  · exact kblk6 i hq
+  · exact kblk7 i hq
+  · exact kblk8 i hq
+  · exact kblk9 i hq
+  · exact kblk10 i hq
+  · exact kblk11 i hq
+  · exact kblk12 i hq
+  · exact kblk13 i hq
+  · exact kblk14 i hq
+  · exact kblk15 i hq
+
+set_option maxRecDepth 100000 in
+theorem sumGB : (∑ i : Fin 511, if i = 0 then (0 : ℤ) else GB i) = -34 := by decide +kernel
+
+theorem kapB : kap 9 lamB = -34 := by
+  rw [← sumGB]
+  unfold kap Dpts
+  rw [Finset.sum_filter, Fintype.sum_option]
+  have h0 : (if ((none : B9.F) ≠ 0 ∧ (none : B9.F) ≠ 1) then
+      sg (trK 9 (lamB / (none : B9.F) + lamB / ((none : B9.F) + 1))) else 0) = 0 :=
+    if_neg (fun h => h.1 rfl)
+  rw [h0, zero_add]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  by_cases hi : i = 0
+  · subst hi
+    rw [if_pos rfl]
+    exact if_neg (fun h => h.2 rfl)
+  · rw [if_neg hi]
+    have hc : ((some i : B9.F) ≠ 0 ∧ (some i : B9.F) ≠ 1) :=
+      ⟨fun h => Option.some_ne_none i h, fun h => hi (Option.some.inj h)⟩
+    rw [if_pos hc]
+    exact gB_eq i
 
 end SP314
 
@@ -1506,7 +1846,7 @@ theorem SP314.vote_test_9 :
   ∀ a : K, q < 2 * (univ.filter fun x : K => test x ((a^2+a)*x)).card) := by
   intro K _ _ _ _ k hK hk
   subst hk
-  obtain ⟨lam, hl, hκ⟩ := exists_of_model B9.card_F hK (-34) (some 3 : B9.F) (by decide) kapB9
+  obtain ⟨lam, hl, hκ⟩ := exists_of_model B9.card_F hK (-34) lamB (by decide) kapB
   have hq : (Fintype.card K : ℤ) = 512 := by rw [hK]; norm_num
   obtain ⟨hd, hline⟩ := main_of_kap hK (by norm_num) lam hl (by rw [hκ]; norm_num) (by rw [hκ, hq]; norm_num)
   refine ⟨lam, hl, ?_⟩
