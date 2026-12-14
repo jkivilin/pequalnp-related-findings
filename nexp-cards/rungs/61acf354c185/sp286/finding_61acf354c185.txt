@@ -1,0 +1,15 @@
+For 61acf354c185: no fixed degree D works. There is an explicit family W_n with common zeros exactly the product graph and cl_D(W_n) != V for n = 4D - 4; D = 5 fails at n = 16. The certificate is a reduction to the degree bound for the pigeonhole principle in polynomial calculus. By hand; not in Lean.
+
+1. Reformulation. With d = z + xy per block and t = d, u = dx, v = dy, an element of V is a linear form in the (t, u, v), and a point gives exactly the triples with u <= t, v <= t. So W is a homogeneous linear system, and "zeros exactly G" means: its only solution with u <= t, v <= t in all blocks is 0.
+
+2. Family. Quantities A and x_ij (n+1 pigeons, n holes). Equations A + sum_j x_ij = 0. Blocks carry linear forms (T, U, V): cover blocks T = A, U = x_ij; hole blocks T = A + x_i'j, U = x_ij. W_n = all forms in the (t, u, v) vanishing on the image of the solutions. If A = 0 everything is 0; if A = 1 each pigeon has a hole and no hole has two pigeons, impossible. O(n^3) blocks.
+
+3. Reduction. The substitution x -> U, y -> V, z -> T + UV is a ring map sending d to T, each variable to degree <= 2, and W_n into combinations of A + sum_j x_ij, x_ij(1 + A), x_ij(1 + A + x_i'j). Each closure round becomes polynomial calculus steps of degree <= 2D - 2. If cl_D(W_n) = V, then A is derived; setting A = 1 refutes {1 + sum_j x_ij, x_ij x_i'j} over F_2 in degree <= 2D - 2.
+
+4. Theorem used (Impagliazzo, Pudlak, Sgall, ECCC TR97-042, Theorem 2.9, read in the source; bound due to Razborov): PHP^m_n has no polynomial calculus refutation of degree <= ceil(n/2), over any field. Our axioms are a subset of theirs.
+
+So cl_D(W_n) = V needs D > ceil(n/2)/2 + 1. If the degree of the reduced product is bounded instead of the multiplier, the same argument gives n = 4D + 4.
+
+Checks (our scripts): zeros exactly G and the reduction step at n = 2, 3; cl_4(W_2) = V; cl_4(W_3) = W_3, so degree at least 5 at n = 3.
+
+Not shown: the least degree for W_n; whether another procedure handles these W.
