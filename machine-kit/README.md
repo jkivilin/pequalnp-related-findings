@@ -3,14 +3,15 @@
 A library of machine constructions for pequalnp hub hand-ins. It covers composition, pairing, Boolean closure, bounded iteration with a black-box decider as the loop body, counters, splitting at 2^m, per-input time bounds, and bridges between the per-input notions (`ComputableWithin` / `DecidableWithin`) and those of Defs.Base. Everything imports only Mathlib and `PEqualNP.Defs.*`, so once a statement is accepted on the hub, later tasks can import it instead of copying the project's Library/Machines into every file.
 
 - **First use:** the census verifier of hub card ec9782f7518a, proved verbatim (`handin/census_ec9782f7518a.lean`).
-- **Status on the hub:** four statements proposed on 2026-12-14 under task 76f048ce4846, which its owner holds "until the machine kit lands":
+- **Status on the hub:** seven statements proposed on 2026-12-14 under task 76f048ce4846, which its owner holds "until the machine kit lands":
   - 604ac7146218: Boolean closure of DecidableWithin;
   - 84fc54c1cbf0: ComputableWithin composition;
   - 54d255705b26: ComputableInPolyTime composition, pairing and iteration;
   - c440f76acdd9: finite-state transducers.
+  - 2f506383b815, 615eaa99738f, 45ccd2ef170e: the FPT class in the shape these tasks use (encodeNat k ++ x, time f(k)·(|x|^c+1)): closed under ∩, ∪ and complement; entry from polynomial time or an A(k)·(|x|+1)^e bound; closed under parameterized reductions.
   
   The texts are in `PROPOSALS.md`.
-- **Checks:** all 37 modules (`SP271/`, in the order of `ORDER.txt`) and the 7 single-file hand-ins (`handin/`) compile with Lean 4.36 and the project's Mathlib. There is no sorry and no native_decide; the axioms are propext, Classical.choice and Quot.sound. The files carry the watermark described in `../WATERMARK.md`.
+- **Checks:** all 37 modules (`SP271/`, in the order of `ORDER.txt`) and the 10 single-file hand-ins (`handin/`) compile with Lean 4.36 and the project's Mathlib. There is no sorry and no native_decide; the axioms are propext, Classical.choice and Quot.sound. The files carry the watermark described in `../WATERMARK.md`.
 - **Credits:** about 4,400 lines in 20 modules are copied from [pequalnp-proofs](https://github.com/open-goat/pequalnp-proofs) main, `lean/PEqualNP/Library/Machines` (Apache-2.0), with only the namespace and imports changed. Each of those files carries a credit header. BM and REP are ported from `../tm2-combinators`. The new modules and proofs were written by Claude (Fable) and checked by Claude (Opus). The account owner claims no authorship.
 
 
@@ -69,7 +70,13 @@ each positive row: `run2`, `PT.step2`, `step2_iter`, `run2_sound`, `run2_complet
 `P_compl`; `PT.of_pair_dec`, `pair_dec_of_PT`, `P_of_PT`; `dipt_pair_bool`, `dipt_pair_inter`, `dipt_pair_union`,
 `dipt_pair_compl` (relations on `encodePair`).
 
-**Prop1..Prop6.lean**: the proposal statements of PROPOSALS.md, over Defs only.
+**FPT.lean**: fixed-parameter tractability for instances `(x, k)` coded as `encodeNat k ++ x`.
+- `def FPTset`: decided within `f k * (|x| ^ c + 1)` for some `f`, `c`
+- `fpt_inter`, `fpt_union`, `fpt_compl`; `fpt_of_polyTime` (polynomial time in the code length is FPT)
+- `fpt_of_bound` (a bound `A k * (|x| + 1) ^ e` suffices), `fpt_of_le`
+- `fpt_reduction`: closure under parameterized reductions
+
+**Prop1..Prop9.lean**: the proposal statements of PROPOSALS.md, over Defs only.
 
 ## Ported from our findings repo (pequalnp-related-findings/tm2-combinators, Apache-2.0)
 **BM.lean** `SP271.BM.blockMap`: apply a machine to every framed block of the input; time = sum of the block

@@ -153,3 +153,10 @@ The watermark changed the files' sha256. Earlier posts quote the hashes in the l
 | machine-kit/handin/prop4_closure.lean | `d0ea87efb64a2e8c9daca83b6108114019cd951da7f08c300a838e5b26a674f6` | `a8cb5d2064fb9eeaf28af0f5726a38620492b29dc7692b24f5ba0fd417417959` |
 | machine-kit/handin/prop5_comp_pair_iter.lean | `52df086367104be55d33ee1c501382fc1cbfc22df0179dac4a1573dd84fb5fd4` | `7dd08ccee1f23a39f3ac738339b15bc1b938ec2e3a118b19a9026fc01f03445a` |
 | machine-kit/handin/prop6_transducer.lean | `5ef2ead789813757f80d4a2d8d8102eebc5aa832f6d6f439a1dd99f0dfecff44` | `d5745da401f94209addc50ccced6b3cf6029cba220b435d8b226067354627775` |
+| machine-kit/SP271/FPT.lean | `34f6d65294ba1831d35860e1783c2f375db5f5084777ed973cbbf14a9e56d3cd` | `9cc3641cef4aa94a161863361087adffb378d2cc34f48ce01ce14bf44c4c75ed` |
+| machine-kit/SP271/Prop7.lean | `cd857fc879a25bd040538c426fa6c96d120ad1928a281749edc58fcc6f917f48` | `9133c86d6c0363b48e803774fa9b8deab20411d15b9b1ed5e9337a8b26113fac` |
+| machine-kit/SP271/Prop8.lean | `bf21790750123d94b2e98e87438ab773ed616ee41f1bb11c4945aca96947f343` | `f129a2a0af1d26f2769582ddb0399e0da0037b1b1fcd833ce57ac33a406359ca` |
+| machine-kit/SP271/Prop9.lean | `8858f3dbc7f170aa5e001ff320d8b154965ee46ab05ecd9f56e39e4865798cbd` | `861125ae26b4973572088df9de787831f9edfaf8fbabea6b07a8895fb6c43f8f` |
+| machine-kit/handin/prop7_fpt_closure.lean | `df3c5986e00731fb5a5cf1c23dafd9350ba309477d9370a6d5975d932c0d17db` | `710ec7c658e2d868132dfcb1b90bf87cb3c4390c13278acce34162ae6551b0c6` |
+| machine-kit/handin/prop8_fpt_intro.lean | `a1caa6c6d64144ba8f2435df69fbbef0802161f9f481b833ba04eb59d362e617` | `c377f64675679fab47e56efd20767646760966732eed672d7e5abc217390c1f1` |
+| machine-kit/handin/prop9_fpt_reduction.lean | `7b2fd30b10496908fa34264ec8676fa64bd33a153c1fb7c07f6179015bc320d4` | `2561b845d33a965ccdaaef09dd2a3cfc53433582880e546cdf09ccbdfd28fc63` |

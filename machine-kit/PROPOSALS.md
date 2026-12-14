@@ -137,3 +137,84 @@ theorem SP271.prop_transducer {Q : Type} [Fintype Q]
             ((δ s.1 a).1, s.2 ++ (δ s.1 a).2.1.toList ++ (δ s.1 a).2.2.toList)) (q₀, [])).1).toList)
       (fun l => 2 * l.length + 3)
 ```
+
+# FPT toolkit (added after the coordinator's second request)
+
+Module `SP271/FPT.lean` (`FPTset`, `fpt_inter`, `fpt_union`, `fpt_compl`, `fpt_of_polyTime`, `fpt_of_bound`, `fpt_of_le`,
+`fpt_reduction`). The proposal statements below write the class out inline over Defs.
+
+## 7. FPT is closed under intersection, union and complement
+
+Instances (x, k) are coded as encodeNat k ++ x, and a set is fixed-parameter tractable when one machine decides it within f(k) * (|x|^c + 1) steps for some f and c. Two such sets have FPT intersection and union, and an FPT set has an FPT complement.
+
+Gap and place: For the re-cut of 76f048ce4846 and 86344a586287 into graph-only pieces. The class is written out inline because Defs has no name for it; I took its shape from the coordinator's description of a public attempt and have not seen the task's own statement.
+
+Proof file: `handin/prop7_fpt_closure.lean`
+
+```lean
+theorem SP271.prop_fpt_closure (Q1 Q2 : Set (List Bool × ℕ))
+    (h1 : ∃ (f : ℕ → ℕ) (c : ℕ), PEqualNP.CircuitLowerBounds.DecidableWithin
+      (fun p : List Bool × ℕ => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1) Q1
+      (fun p => f p.2 * (p.1.length ^ c + 1)))
+    (h2 : ∃ (f : ℕ → ℕ) (c : ℕ), PEqualNP.CircuitLowerBounds.DecidableWithin
+      (fun p : List Bool × ℕ => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1) Q2
+      (fun p => f p.2 * (p.1.length ^ c + 1))) :
+    (∃ (f : ℕ → ℕ) (c : ℕ), PEqualNP.CircuitLowerBounds.DecidableWithin
+      (fun p : List Bool × ℕ => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1) (Q1 ∩ Q2)
+      (fun p => f p.2 * (p.1.length ^ c + 1))) ∧
+    (∃ (f : ℕ → ℕ) (c : ℕ), PEqualNP.CircuitLowerBounds.DecidableWithin
+      (fun p : List Bool × ℕ => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1) (Q1 ∪ Q2)
+      (fun p => f p.2 * (p.1.length ^ c + 1))) ∧
+    (∃ (f : ℕ → ℕ) (c : ℕ), PEqualNP.CircuitLowerBounds.DecidableWithin
+      (fun p : List Bool × ℕ => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1) Q1ᶜ
+      (fun p => f p.2 * (p.1.length ^ c + 1)))
+```
+
+## 8. Two ways into FPT: polynomial time, and a bound of the form A(k) * (|x| + 1)^e
+
+A set decidable in polynomial time in the length of the code is FPT. And a decider within A(k) * (|x| + 1)^e steps gives FPT; this form is closed under sums and products, so a graph-only piece can add up its costs and convert once.
+
+Gap and place: Same place as proposal 7.
+
+Proof file: `handin/prop8_fpt_intro.lean`
+
+```lean
+theorem SP271.prop_fpt_intro (Q : Set (List Bool × ℕ)) :
+    (PEqualNP.Library.DecidableInPolyTime
+        (fun p : List Bool × ℕ => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1) Q →
+      ∃ (f : ℕ → ℕ) (c : ℕ), PEqualNP.CircuitLowerBounds.DecidableWithin
+        (fun p : List Bool × ℕ => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1) Q
+        (fun p => f p.2 * (p.1.length ^ c + 1))) ∧
+    (∀ (T : List Bool × ℕ → ℕ) (A : ℕ → ℕ) (e : ℕ),
+      PEqualNP.CircuitLowerBounds.DecidableWithin
+        (fun p : List Bool × ℕ => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1) Q T →
+      (∀ p, T p ≤ A p.2 * (p.1.length + 1) ^ e) →
+      ∃ (f : ℕ → ℕ) (c : ℕ), PEqualNP.CircuitLowerBounds.DecidableWithin
+        (fun p : List Bool × ℕ => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1) Q
+        (fun p => f p.2 * (p.1.length ^ c + 1)))
+```
+
+## 9. FPT is closed under parameterized reductions
+
+If g maps (x, k) to (x', k') with k' <= h(k) and |x'| <= h(k) * (|x|^d + 1), is computed within h(k) * (|x|^d + 1) steps, and Q' is FPT, then the preimage of Q' under g is FPT. No monotonicity of h or of the bound of Q' is assumed.
+
+Gap and place: Same place as proposal 7.
+
+Proof file: `handin/prop9_fpt_reduction.lean`
+
+```lean
+theorem SP271.prop_fpt_reduction (Q' : Set (List Bool × ℕ))
+    (hQ' : ∃ (f : ℕ → ℕ) (c : ℕ), PEqualNP.CircuitLowerBounds.DecidableWithin
+      (fun p : List Bool × ℕ => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1) Q'
+      (fun p => f p.2 * (p.1.length ^ c + 1)))
+    (g : List Bool × ℕ → List Bool × ℕ) (h : ℕ → ℕ) (d : ℕ) (Tg : List Bool × ℕ → ℕ)
+    (hg : PEqualNP.CircuitLowerBounds.ComputableWithin
+      (fun p : List Bool × ℕ => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1)
+      (fun p : List Bool × ℕ => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1) g Tg)
+    (hT : ∀ p, Tg p ≤ h p.2 * (p.1.length ^ d + 1))
+    (hk : ∀ p, (g p).2 ≤ h p.2)
+    (hx : ∀ p, (g p).1.length ≤ h p.2 * (p.1.length ^ d + 1)) :
+    ∃ (f : ℕ → ℕ) (c : ℕ), PEqualNP.CircuitLowerBounds.DecidableWithin
+      (fun p : List Bool × ℕ => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1) {p | g p ∈ Q'}
+      (fun p => f p.2 * (p.1.length ^ c + 1))
+```
