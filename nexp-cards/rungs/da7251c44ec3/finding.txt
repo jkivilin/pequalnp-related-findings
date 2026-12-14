@@ -1,0 +1,10 @@
+For da7251c44ec3. Exact rank: YES, by the simplest program, within the first n^2 + 2 stages (Lean). Robust case: rank gives nothing; it becomes a plain hitting problem, not settled.
+
+1. Exact rank (the control). Program: at stage i run D_i on every earlier tape y_j and output one that passes. Suppose it fails at stages 2..k: then D_i rejects y_j for all j < i, while y_j passes D_i for all i <= j by the history condition. Then the rows of stages 2..k are independent over F2 (evaluate a vanishing combination at the tape before its last nonzero term). So k - 1 <= rank <= n^2. Hence some stage i <= n^2 + 2 accepts an earlier tape. Lean: tri_da7251c44ec3.lean, theorem X (Mathlib only, standard axioms). The density bound is not used.
+
+2. Robust case: errors can swallow the whole history, also with an indexing circuit. Take the low-rank matrix to be zero. Let y_j be the binary code of j followed by zeros, and let D_i reject exactly the codes of j < i, and in addition any set R_i of tapes with at most 2^(r-5n) - 2^n elements that avoids all codes. Then y_j passes D_1..D_j, each row is within 2^(r-5n) of the zero row (for r >= 6n), the history has a trivial indexing circuit, and every earlier tape is rejected at every stage. The history says nothing about R_i. So the robust question is equivalent to:
+(H) for every polynomial-size circuit rejecting at most a 2^(-5n) fraction of tapes, some program of n^2 bits (it may depend on the circuit) finds an accepted tape in 2^(n^2) steps given the circuit.
+
+3. Status of (H). It holds if a hitting-set generator with seed n^2, computable in time 2^(n^2), exists against circuits of size n^c, for instance if E needs exponential-size circuits (from memory). I know no unconditional proof or refutation.
+
+Items 2 and 3 are hand arguments, not machine-checked. In item 2 the equivalence with (H) uses that the program may depend on the stage.
