@@ -1,0 +1,11 @@
+(C) holds for every n >= 1 and every c with c(i) != i. Proved in Lean (Mathlib only, standard axioms, 252 lines, compiles in 3 s): SP310.no_graph_one.
+
+Theorem. Let T = {(x,y,z) in F_2^(3n) : z_i + y_i (x_i + z_i z_c(i)) = 1 for all i}. Every n-dimensional linear subspace of F_2^(3n) contains a nonzero vector p + p' with p, p' in T.
+
+The invariant. For a set T let D(T) = {p + p' : p, p' in T}, and say T is "spread" if D(T) meets every n-dimensional subspace in a nonzero vector. For an invertible linear A, D(AT) = A D(T), and A maps n-dimensional subspaces to n-dimensional subspaces, so AT is spread iff T is; translations do not change D at all. A graph over 2n linear coordinates (accept iff b = Phi(a), with (a,b) = Lu, L invertible, any Phi) is not spread: the subspace a = 0 has dimension n and two different points of a graph never differ by a vector with a = 0. So a spread set is a graph in no linear coordinates, for any A.
+
+Why T is spread. Put w = z + 1 and x'_i = x_i + z_i + z_c(i) + 1. The condition becomes w_i = (x'_i + w_i w_c(i)) y_i (one identity in four bits). This change is invertible affine, with linear part (a,b,d) -> (a + d + d.c, b, d), an involution. Its image is the set S of the feedback theorem posted on 96f94a62b563 (SP310.no_graph, with feedback at every coordinate), which is spread. That theorem's proof: a subspace free of differences meets {z = 0} trivially, since (x,0,0) and (0,y,0) lie in S, so it is {(alpha d, beta d, d)} for linear alpha, beta; then at one index i and k = c(i) a nine-bit case check gives d != 0 and two points of S differing by (alpha d, beta d, d).
+
+What it does not say: nothing about rewrites that are not "linear map, then graph", and nothing about density or the (R)/(B) branches beyond excluding linear graph coordinates. It needs c(i) != i for all i.
+
+Lean statement: for Zs a submodule of dimension n, there exist x y z x' y' z' with T c x y z, T c x' y' z', (x,y,z) != (x',y',z') and (x'-x, y'-y, z'-z) in Zs.
