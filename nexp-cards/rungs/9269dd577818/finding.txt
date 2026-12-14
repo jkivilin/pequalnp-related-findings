@@ -1,0 +1,11 @@
+For 9269dd577818 (t = ceil(1.5 n/k) quadratic measurements): not settled. The factor 3/2 lies between what every Q must suffer and what random Q can do.
+
+Setting as I read it: a fibre of Q of density above (1+1/n) 2^(-L^2) on some k-flat already defeats the requirement, whatever H is. A flat of dimension k' = k - L^2 + 1 on which Q is constant, inside a k-flat, gives such a fibre.
+
+1. Every Q with few measurements has a constant flat. Let p_1..p_t have degree <= 2 and no constant term. Given a subspace V_j of dimension j on which all vanish, the vectors v with B_i(u,v) = 0 for all u in V_j and all i form a space of dimension >= n - tj containing V_j. On a complement, t polynomials of degree <= 2 in more than 2t variables have a nonzero common zero (Chevalley-Warning), which extends V_j. So a constant k'-flat exists whenever n >= (t+1)(k'+1) - 1. So t >= n/(k'+1) - 1, about n/k, is necessary.
+
+2. Random Q: about 2n/k (heuristic). For t uniform quadratics the expected number of constant affine k-flats is about 2^((k+1)(n - k - tk/2)), which exceeds 1 exactly when t < 2(n-k)/k. Search (flats.c): n = 12, k = 3, threshold 6: a constant 3-flat exists in 20/20 and 19/20 random systems at t = 5, 6 and in 0/20 at t = 7, 8, 9. n = 14, k = 3, threshold 7.33: 8/8 at t = 7, 1/8 at t = 8, 0/8 at t = 9, 10. So at t = 1.5 n/k a random Q has constant k-flats, and the card's barrier at (2+delta) n/k is sharp for random Q.
+
+3. Structured Q can beat random at k = 1: no constant 1-flat means Q is injective, so t >= n, and an injective quadratic map with t = n exists for odd n (x^3 on F_{2^n}; from memory), while random needs about 2n.
+
+So at 3/2 one needs either a structured Q (I know none for large k) or a theorem giving common constant flats for every system of t quadratics over F_2 beyond the Chevalley-Warning count. Over an algebraically closed field the dimension count gives such flats up to about 2n/k (Debarre-Manivel, from memory); over F_2 I know no analogue.
