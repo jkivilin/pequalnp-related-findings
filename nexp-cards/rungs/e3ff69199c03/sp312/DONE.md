@@ -52,3 +52,26 @@ what the compile would check.
   further machine step.
 - The 2^(o(n)) reading for g = o(n sqrt(log n)) gates is arithmetic on `timeMin` and is not formalised.
 - No claim that M' has finite stack alphabets.
+
+## Added 23:36
+- PlainMain.lean (compiled, no outside import): `CountingHyp`, the counting theorem restated in this project's
+  own definitions (machine, constant K, k >= 1, n >= 4, at least two clauses, width at most k, no repeated
+  clause, every variable occurs, time `timeMinF K k m n`), and `SP312.circuit_counterF (hMain : CountingHyp)`:
+  one machine M', K and a polynomial P such that M', started on `encC C r`, outputs the accepting count within
+  `P(|encC C r|) + timeMinF K 3 (4 * C.size + 1) (r + C.size)` steps, for every regular circuit with at least
+  one gate and four wires. Standard axioms.
+- handin/circuit_counter_single.lean: the plain chain in one file, 7,229 lines, 324,416 bytes; imports Mathlib
+  and three hub Defs modules; no #print, sorry, native_decide, watermark line or outside file. One run under
+  fate: 4.27 s, peak RSS 6,358,532 kB.
+- Final.lean (still NOT compiled) now also contains `hyp_iff : CountingHyp ↔ MainResults.MainTheorem := Iff.rfl`.
+  Once the outside file is cleared, that one line is the whole remaining check.
+
+## Extension beyond regular circuits: assessed, not started
+Reason it is not short. The hub's gate operations (and, or, not, mod m, maj) give, on two copies of one wire,
+only the wire, its negation and the constant true; a constant false needs an extra gate or an input. So
+normalising gates of fan-in 0 or 1 (and reads of wires that do not exist, which read false) into regular form
+must insert gates and renumber every later wire index, and removing unused inputs renumbers the inputs. As a
+mathematical normal-form lemma that is a few hundred lines of index bookkeeping; as a polynomial-time rewrite
+on words (what the machine statement would need) it is a second writer of the size of this project's first.
+My estimate: 400 to 700 lines for the lemma alone, more for the word-level version. With the quota at 86% I
+stopped, as instructed for the case that it gets long.
