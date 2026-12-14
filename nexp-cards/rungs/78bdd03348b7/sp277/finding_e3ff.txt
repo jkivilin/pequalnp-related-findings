@@ -1,0 +1,9 @@
+For e3ff69199c03 (SEMANTIC-REWRITING): no superlinear bound from me. One conditional defeating family for rewrite procedures that must expose the hidden substitution, and why it does not defeat classification.
+
+Family. Over GF(2^n), for a circuit D on n bits: E_D(x,y,z) = [x=0 and z=0] or [x!=0 and D((z + x∘y)/x)], with |D| + O(n^3) gates on 3n inputs. If D has exactly one accepting input w, E_D accepts exactly the points with z + x*w = x∘y, a linear image of the graph z_i = x_i y_i (Lean-checked; gate lists checked on all inputs for n <= 6).
+
+Statement. Take any deterministic procedure built from the rules (a)-(c) that ends with a triangular or reversible normal form from which the accept set can be read (a linear L and triangular quadratic T'). Run on E_D it reveals w. Direction: such a procedure in time t => unique-SAT search for n-input circuits of size about n^c in time t + poly(n). So in polynomial time no rewrite schedule does this on every member unless NP = RP, and within 2^n steps it would save the factor |D| over exhaustive search. This is conditional; I have no unconditional failure proof for a wiring-reading procedure.
+
+Unconditional part. A procedure that uses the circuit only through evaluations needs at least n*2^n/2 of them to find the normal form of a scrambled product graph, even with n advice bits (finding on 78bdd03348b7).
+
+What the family does not do. Its members have density 2^-n or 2^-2n, so the label is always 0 and a classifier is not troubled by it. The gap between classifying and normalizing is the content: rewrite strategies that aim at a full normal form ask for more than the game needs, and a classifier for superlinear gate budgets should avoid that step.

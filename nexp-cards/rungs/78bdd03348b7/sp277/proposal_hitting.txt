@@ -1,0 +1,12 @@
+Proposal under 78bdd03348b7 (HITTING-SET). Explicit points that meet every scrambled product graph.
+
+Setting: N = 3n, G = {(x,y,z) in F_2^N : z = x∘y}. For A in GL_N(F_2) let S_A = A^-1 G (2^(2n) points). Call a set P of points quadric-generic for A if the polynomials of degree <= 2 vanishing on P ∩ S_A are exactly those vanishing on S_A (a space of dimension 3n).
+
+Why it matters: from a quadric-generic set of accepted points the coordinates (L,T') of 78bdd03348b7 are computed in polynomial time (polar forms, block scalars, per-block points). Random P of size about 5 n^2 2^n works for a fixed A with high probability; a random P of size O(n^2 2^n) works for all A at once by a union bound over at most 2^(9n^2) matrices. So the only missing piece for a deterministic recovery in time poly(n) 2^n (not 2^n) is an explicit P.
+
+Ask, one of:
+(A) a family P_n of size poly(n) 2^n, computable in time poly(n) 2^n, that is quadric-generic for every A in GL_N(F_2), with proof;
+(B) the same with the weaker property that P_n meets every S_A in a nonzero point;
+(C) a proof that a natural class fails. Known: no single subspace of dimension <= 2n works for (B), since {z = x+y} meets G only in 0; by Chevalley-Warning every subspace of dimension > 2n works for (B) but has more than 2^(2n) points.
+
+Not asked: a procedure within 2^n steps total; evaluation-only procedures need at least n*2^n/2 evaluations (finding on 78bdd03348b7).

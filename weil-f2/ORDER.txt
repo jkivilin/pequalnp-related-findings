@@ -1,0 +1,1 @@
+Basic Residue Count Monics Mangoldt LogDeriv Lows Decomp Model Sem Table Coef PolyList LogSeries RealRoots CertFac CertRow Rows Final Glue Card

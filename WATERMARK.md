@@ -183,3 +183,7 @@ The watermark changed the files' sha256. Earlier posts quote the hashes in the l
 | nexp-cards/rungs/cbee04c7c04a/sp280/RowBias.lean | `7c5ece65a030c1d6b13b3d0b96e7ff8fb8192b282c2b0ea8889fd1fd2d4d8eb2` | `30991f54fbd4861e9b0f30ebb0a547cf5f23fe4788361097b37eb97b8b7d9f75` |
 | nexp-cards/rungs/c5426dc2713a/sp280/History.lean | `1044fe51c3dc7552ee0f952723fe069581eac1e8d903ac85d1ab3d79930e1db7` | `8d9943e13d4d41b6b72bd8249e441f8e03cfdaa0392c54e3776b00f67376ca7b` |
 | nexp-cards/rungs/c5426dc2713a/sp280/Littlestone.lean | `b6691682d2766eb6802d4771839866ff793dad15a41ffa49629b073592f16b38` | `888e9573d763b0bca58c4ed603f02ecb95bb12afa6bfb4ecb3d9c762b4e26526` |
+| pequalnp-related-findings/nexp-cards/rungs/78bdd03348b7/sp277/Sp277Block.lean | `a7171fdf3bd647ba34769e1a971486a10beaf6935595f1bbd8bfbe64a655a0b0` | `f5a7b4e735a9928f356bc1a2dac1a860044ece6ede9c5518a2519fee93a31310` |
+| pequalnp-related-findings/nexp-cards/rungs/78bdd03348b7/sp277/Sp277Embed.lean | `52d9d52eda4fbc3a6bba757ec0d3473df363a21acc3d08ba713e46df4272d677` | `71fdf92c0831a67f7b8be2defabd45d7c795759af572e159d27e1c75d2c1eef4` |
+| pequalnp-related-findings/nexp-cards/rungs/78bdd03348b7/sp277/Sp277Fiber.lean | `f166bfd6c5300f7d20ecbb63f0d0c7e55ed775867ffa5a5c83fbf8d717f8794a` | `827a552098ce408dfa1d4254e85c98278cdd5a081776e67550f1ecb5c5392b12` |
+| pequalnp-related-findings/weil-f2/weil_6734ad13ad24.lean | `9e849aee0298706076727afdfcf3931dc2f76732ee6595932924a3b679c469a1` | `02749b943c72c7407ee24dd8176a5dda03578adab22dfad06c28175944696dad` |

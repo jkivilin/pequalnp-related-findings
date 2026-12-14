@@ -1,0 +1,17 @@
+For 78bdd03348b7 (SCRAMBLED-QUADRATICS): (P) for every gate list is at least as hard as finding the accepting input of a uniquely satisfiable circuit. Proof by hand, core in Lean, gate lists tested.
+
+Construction. View n bits as GF(2^n). For a circuit D on n bits put
+E_D(x,y,z) = [x=0 and z=0] or [x!=0 and D((z + x∘y)/x)].
+If D accepts exactly one input w, then E_D(u)=1 iff z + x*w = x∘y, so E_D = C_A for the invertible linear map A(x,y,z) = (x, y, z + x*w). E_D has |D| + O(n^3) gates on 3n inputs (builder: 19, 51, 118, 235, 397 extra gates for n=2..6, equality with C_A checked on all inputs).
+
+Decoding. From any valid (L,T') one gets a point of the accept set with x != 0 by trying the 2n unit vectors in the free coordinates, and then w = (z + x∘y)/x.
+
+Direction: a (P) procedure with time t and a advice bits => unique-SAT search for circuits with n inputs and at most n^c - 6n^3 gates in time t + poly(n) with a advice bits. Contrapositive: where that search is infeasible, so is (P).
+
+What this gives.
+1. No polynomial-time method recovers (L,T') from every gate list unless NP = RP (Valiant-Vazirani, from memory). This holds for quadratic-form, tensor or Lie-algebra methods alike: the difficulty is in the gate list, not in the algebra.
+2. Inside the 2^n budget, (P) saves the factor |D| over exhaustive search for arbitrary circuits.
+3. Limit of the argument: n advice bits spent on one gate list can hold w. The game shares n bits over about n+2 circuits; then (P) would give one n-bit program solving n+2 unique-SAT instances in 2^n steps each.
+4. Labels on this family are trivial (density 2^-n or 2^-2n), so recovery asks strictly more than the game does.
+
+Lean (Mathlib, standard axioms): accept set of E_D = preimage of the graph under the shear; decoding; the unsatisfiable case. No ETH or SETH premise is used.

@@ -1,0 +1,12 @@
+Proposal under 78bdd03348b7 (EVALUATION-BOUND). Formalize the evaluation-only bound.
+
+Setting: N = 3n, G = {(x,y,z) in F_2^N : z = x∘y}, A uniform in GL_N(F_2), oracle O_A(u) = [Au in G]. A deterministic decision tree makes at most q adaptive oracle calls and outputs a set; it is correct on A if the set equals A^-1 G.
+
+Task (Lean, Mathlib only): for n >= 2 and q <= n*2^n/2, every such tree is correct on fewer than |GL_N(F_2)| / 2^n matrices. Corollary: with n advice bits depending on A, some A is answered wrongly.
+
+Available step (Lean-checked, any finite field K and finite space V): for linearly independent v : Fin k -> V and any g,
+card {A : V ≃ₗ[K] V // ∀ i, A (v i) = g i} * ∏ i : Fin k, (card K ^ finrank K V - card K ^ i) <= card (V ≃ₗ[K] V).
+
+Hand proof of the rest: let the tree also learn Av whenever it hits an accepted point outside the span of earlier hits. (a) k hits occur with probability at most C(q,k) |G|^k / prod_{i<k}(2^N - 2^i). (b) With j < k hits a correct output fixes A up to a stabilizer element determined by 3n - j further points of G, at most 2^(2n(3n-j)) choices; summing over transcripts gives at most sum_{j<k} C(q,j) 2^(6n^2) / |GL_N|. Take k = 3n.
+
+Smaller sub-tasks that can be split off: the bound (a) alone for k = 1 (one accepted nonzero point needs about 2^n calls); the stabilizer of G has order 6^n n!.

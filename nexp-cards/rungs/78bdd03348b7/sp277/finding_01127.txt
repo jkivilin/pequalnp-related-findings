@@ -1,0 +1,9 @@
+For 01127185f516 (DECOMPOSITION-DICHOTOMY): a wider K1 component, two limits on K1, and a smallest failing instance for a stated procedure. Hand proofs plus scripts; no complete submission.
+
+1. Wider K1. Let the output be an AND over gates of degree <= 2 with accept set a linear image S of the product graph, and let W be the span of the gate polynomials. Closure cl_D: multiply by monomials, keep total degree <= D, intersect with degree <= 2, repeat. If cl_D(W) reaches dimension 3n, the recovery of 78bdd03348b7 (polar forms, block scalars, per-block points) outputs (L,T'), and the result is certified for any input. Proved: cl_3 succeeds whenever W contains the n forms, e.g. the n visible forms plus any further quadric gates, all mixed. This extends K1a.
+
+2. Limit, small instance. n=3: five quadric gates on 9 inputs with accept set exactly the graph where cl_3 gains nothing and the block-scalar test fails; cl_4 succeeds. n=2 has no such case (all 307 subspaces checked). n=6: 13 gates where cl_4 gains nothing and cl_5 succeeds; same at n=8, 10. No instance needing degree 6 found; no degree bound proved. Dual view: W corresponds to a code U in (F_2^3)^n, and "accept set is exactly the graph" says every nonzero codeword has a nonzero even component, a condition of regular-syndrome-decoding shape.
+
+3. Limit, semantic K1. "The gate list computes some linear image of the product graph" is coNP-hard: for a circuit D put D'(w) = [w=0] or [w_1=1 and D(rest)], and E(x,y,z) = [x=0 and z=0] or [x!=0 and D'((z+x∘y)/x)] over GF(2^n); E has that form iff D is unsatisfiable. So a polynomial-time K1 must be syntactic or lean on the promise.
+
+4. Candidate for H: the gate lists E_D (the template above around an arbitrary circuit D). Labels are easy there, but any procedure that outputs the simplification finds the accepting input of D when it is unique (see 78bdd03348b7). I do not claim H covers all remaining cases.

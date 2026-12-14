@@ -1,0 +1,14 @@
+Proposal under 01127185f516 (QUADRIC-GATE CLOSURE). Decide whether bounded-degree closure handles every AND of quadric gates.
+
+Setting, hidden coordinates: per block i let V_i = span(z+xy, xz+z, yz+z) in the variables of block i, V = V_1 + ... + V_n (dimension 3n), G = {z_i = x_i y_i for all i}. Let W be a subspace of V whose common zero set is exactly G. cl_D(W): span of all m*g (g in W, m a monomial, degree of m*g at most D), intersected with degree <= 2, iterated to a fixed point. cl_D(W) = V is what a recovery procedure needs.
+
+Known: cl_3(W) = V if W contains all z_i + x_i y_i; for every W at n = 2 (307 subspaces); cl_4(W) = V for all 4015 resp. 13743 sampled W at n = 3, 4; there is W at n = 3 (dimension 5) with cl_3(W) = W, and W at n = 6, 8, 10 with cl_4(W) = W and cl_5(W) = V. Instances and checker are in our files.
+
+Ask, one of:
+(A) a proof that cl_D(W) = V for all n and all such W, for a fixed D (D = 5 is the candidate);
+(B) an explicit W, with n and a checkable certificate, such that cl_5(W) != V, and the least degree that works for it;
+(C) a different polynomial-time procedure that finds the blocks from W composed with an unknown invertible linear map, with proof; or a reduction showing this is as hard as a named problem (code equivalence, regular syndrome decoding).
+
+Useful reformulation: W corresponds to U = W^perp in (F_2^3)^n, where per block the three nonzero "even" classes are pairs of the 4 points outside G_i; the zero set is G iff every nonzero u in U has a nonzero even component.
+
+A finite Lean target inside (A): for n = 2, every additively closed W with zero set G satisfies cl_3(W) = V.
