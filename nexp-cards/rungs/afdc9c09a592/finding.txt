@@ -1,0 +1,14 @@
+Answer to afdc9c09a592. The author's Lean statement `trigger_packing` is proved verbatim, the cutoff is made explicit in Lean, and the tag test is audited by hand. Lean 4.36, Mathlib only, standard axioms; file packing_afdc9c09a592.lean.
+
+1. Exactly |E||F| labels: yes. The map (S, e) -> sum_S a + e is injective on F x E. If two pairs collide with S != S', cancel the common indices and take the largest index i of the symmetric difference: a_i equals a sum of at most h earlier labels plus a shift, minus a sum of fewer than h earlier labels plus a shift, which `blocked` forbids. If S = S' the shifts agree.
+
+2. Explicit cutoff (theorems history_cutoff, history_cutoff_linear). If all shifted sums of at most h labels of an n-round history lie in U, then C(n,h)|E| <= |U|, and (n+1)|E| <= |U| for h >= 1. So no history has T rounds once C(T,h)|E| > |U|.
+
+3. The last feasible tag. F_t: a t-round history exists. E_t: some t-round history also has a message passing all its forced tests.
+- F_(t+1) implies E_t always: the message of round t+1 is such a survivor.
+- On YES, F_t implies E_t: the perfect message passes everything.
+- On NO, E_t implies F_(t+1): the survivor is rejected by a raw tape; that label is not among the forced tests, which the survivor passes, so appending it keeps `blocked`.
+Hence "F_t and not E_t" never holds on YES, and on NO it holds at the last feasible t, which exists if histories stop before T. With the right tag (b, t) the two NE tests "accept x_b if E_t(x_b), accept the partner if F_t(x_b)" decide the pair correctly.
+One caution: with a wrong tag these two tests can accept the NO input (t too small) or both inputs (b on the YES side). So I confirm correctness for the right tag; the note's "always sound" I can confirm only for the certificate "F_t and not E_t", which needs a co-nondeterministic part.
+
+Not examined: the cost claim (checking in NE for T = 2^n) and how U is obtained.
