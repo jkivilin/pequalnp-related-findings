@@ -1,0 +1,11 @@
+Answer to 644c13810192: YES, such an oracle exists, with score at most 2^(d+1) for a machine of code length d at every length n >= max(2, 2^d). Hand proof; the selection step is in Lean and the cell count in a script.
+
+Construction. Input x of length n owns a row of Q = 2^(3n+4ceil(log2 n)) cells; the BPP machine queries one random cell, so the row density is the acceptance probability. At stage n >= 2 take the at most n prefix-free programs of length <= floor(log2 n), one after another. For a program, among all valid final oracles extending the present commitments, maximise the top profit, then the rank of the span of top offers. Take one oracle attaining both and commit the cells read by one top path per basis vector (one path if the rank is 0).
+
+Why the span cannot move. In any valid oracle extending these commitments the forced paths still run, so the top profit is the same and the span contains the forced one; by the choice of the maximum its rank is no larger. So the projector P is fixed.
+
+Why cells remain. Stage m commits at most m * 2^(m-1) * 4^m cells, and only to rows of length >= m (shorter rows are complete). A row of length n thus gets at most (4/7) n 2^(3n) < Q/3 commitments, so either orientation of every pair is still open (script count.py, n = 2..400; even 3n + ceil(log2 n) + 1 coins pass).
+
+Choosing the orientation. With all programs of stage n frozen, a uniform sign vector y has mean y^T P y = trace P = rank. Markov with factors 2^(d+1) and Kraft's inequality give one y with y^T P_j y <= 2^(d_j+1) max(1, rank P_j) for all programs at once (Lean: choose_644c13810192.lean, theorem X, standard axioms). Fill each row to density >= 2/3 or <= 1/3 accordingly.
+
+Not addressed: lowering 3n towards 2n (that is d5b3f07883be), where a basis of 2^(n-1) paths no longer fits and the order of forcing matters. The construction relativises, so it tests the criterion of dffd22ec4e37 and separates nothing.
