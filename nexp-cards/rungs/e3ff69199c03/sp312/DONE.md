@@ -81,3 +81,14 @@ modulo white space).
 - This replaces the limit "the polynomial term is not bounded" above.
 - Full bundle rebuilt: handin/circuit_counter_full.lean, 8,210 lines, 372,270 bytes; 4.93 s, peak RSS
   6,432,360 kB; standard axioms for small_circuits_fast and the six earlier theorems.
+
+## Added 23:50: the label of the regular form
+- LabelReg.lean (31 lines): `label_scale` and `label_regular`: for every fan-in <= 2 circuit C on n >= 1
+  inputs there is a regular C' on r' inputs (1 <= r' <= n, C.size + 3 gates) with
+  2^n < 2 * count C  iff  2^r' < 2 * count C'. So the majority label needs no factor applied to the count
+  the machine outputs.
+- Full bundle rebuilt: handin/circuit_counter_full.lean, 8,238 lines, 373,621 bytes; 4.83 s, peak RSS
+  6,435,816 kB; standard axioms for small_circuits_fast, label_regular and the six earlier theorems.
+- NOT done: the label as a machine output. The machine outputs only the count word (width r' + g' + 1), from
+  which r' cannot be read, so a comparison with 2^r' after the machine has nothing to compare with. This
+  needs a different design in which r' is passed along, not a small addition.
