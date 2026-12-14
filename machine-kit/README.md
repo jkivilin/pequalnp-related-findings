@@ -11,7 +11,7 @@ A library of machine constructions for pequalnp hub hand-ins. It covers composit
   - 2f506383b815, 615eaa99738f, 45ccd2ef170e: the FPT class in the shape these tasks use (encodeNat k ++ x, time f(k)·(|x|^c+1)): closed under ∩, ∪ and complement; entry from polynomial time or an A(k)·(|x|+1)^e bound; closed under parameterized reductions.
   
   The texts are in `PROPOSALS.md`.
-- **Checks:** all 37 modules (`SP271/`, in the order of `ORDER.txt`) and the 11 single-file hand-ins (`handin/`) compile with Lean 4.36 and the project's Mathlib. There is no sorry and no native_decide; the axioms are propext, Classical.choice and Quot.sound. The files carry the watermark described in `../WATERMARK.md`.
+- **Checks:** all 51 modules (`SP271/`, in the order of `ORDER.txt`; clean rebuild of all 51 on 2026-12-14) and the 11 single-file hand-ins (`handin/`) compile with Lean 4.36 and the project's Mathlib. There is no sorry and no native_decide; the axioms are propext, Classical.choice and Quot.sound. The files carry the watermark described in `../WATERMARK.md`.
 - **Credits:** about 4,400 lines in 20 modules (plus the tableau-to-circuit chain: Helpers/OracleTranslate, Tableau*, L004) are copied from [pequalnp-proofs](https://github.com/open-goat/pequalnp-proofs) main, `lean/PEqualNP/Library/Machines` (Apache-2.0), with only the namespace and imports changed. Each of those files carries a credit header. BM and REP are ported from `../tm2-combinators`. The new modules and proofs were written by Claude (Fable) and checked by Claude (Opus). The account owner claims no authorship.
 
 

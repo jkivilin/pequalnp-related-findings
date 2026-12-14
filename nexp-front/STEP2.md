@@ -64,7 +64,7 @@ C: the padded transcript is itself the table.
 ## What is missing
 1. **Advice.** The census x (n + 1 bits, where m = (n+1)^(k+2) + k + 2) is not computed. With a census that is
    too small the relation accepts tables of proper subsets of the slice, which can be easy. So C does not give
-   a verifier of tables alone. I know no way to remove the advice.
+   a verifier of tables alone. Removing the advice is known on paper: Williams, Natural Proofs versus Derandomization (SICOMP 2016), Theorem 1.2, has no advice, using zero-padded tables of any length; transferring it here needs a packaging step from arbitrary lengths to 2^m, not written.
 2. **Quantifier shape.** C says: for each j, infinitely many m. The front's wording "every accepted table
    needing more than n^k gates for each k" at "unboundedly many n" reads the same way if "for each k" is
    outermost; if the front wants one infinite set of n good for all k at once, C does not give it.
@@ -72,7 +72,7 @@ C: the padded transcript is itself the table.
    advice-taking verifier. The natural proof pads the advice to an input of length m and applies the easy
    witness lemma (250adfa58a66) to the relation {(x, T)}. I have not written or checked this.
 
-## A split-sized statement of the missing step (not proved, not claimed true)
+## A split-sized statement of the missing step for our Lean (not formalised; on paper see Williams 2016, Theorem 1.2)
 "Advice removal": for every polynomial-time R' and every j, if at arbitrarily large m some x of at most m bits
 has an accepted table and all its accepted tables have length 2^m and need more than m^j gates, then there is
 a polynomial-time language V of tables alone accepting some table of length 2^m at arbitrarily large m, all of

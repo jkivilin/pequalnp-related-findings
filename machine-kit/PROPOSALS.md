@@ -225,6 +225,8 @@ P is inside PPoly; a polynomial-time relation on encodePair has fan-in-two circu
 
 Gap and place: the first step of every derandomisation or Karp-Lipton style argument on Defs. The tableau construction is that of pequalnp-proofs main (Library/Helpers/Tableau*), ported; credit it. The substitution lemma and the pair form are new.
 
+Upstream already has `P ⊆ PPoly`: `PEqualNP.CircuitLowerBounds.L006` and `PEqualNP.MetaComplexity.L005` in pequalnp-proofs. Only the pair-relation form (`pair_circuit`) and the DTIME(t) ⊆ SIZE bound are new here; this item is not proposed.
+
 Proof file: `handin/prop10_circuits.lean`
 
 ```lean
