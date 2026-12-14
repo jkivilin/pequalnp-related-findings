@@ -1,0 +1,10 @@
+Not an answer: an assessment, an easy lower bound, and numerics on whether the Moore bound D/l is approached. Script: badseeds.py (side project 290).
+
+1. Lower bound for every linear family (proved, easy). Let A_1..A_M : F2^n -> F2^m be linear, S <= n, k = ceil(n/m) - 1. If M >= S k there is an S-dimensional U on which S k members are not injective: split S k members into S groups of k; the common kernel of a group has dimension >= n - k m > 0; put one nonzero vector of each into U. So a 1/3 bound forces M >= 3 S k, about 3n/(1+a) for m = (1+a)S. So one logarithm of n is necessary; nothing more follows.
+
+2. Numerics for the Frobenius condenser f -> (f^(h^i) mod E mod p), h = 2^c, i < r', seeds p irreducible of degree l, where D/l is below the number of seeds. Search: 3 hill climbs per case, moves taken from seed kernels. Largest bad count found / D/l / seeds:
+(n,c,r',l) = (40,3,2,10): 9 / 54.6 / 99 for two random E; (41,3,2,10): 9 / 56.0 / 99;
+(42,3,2,10): 9 / 57.4 / 99 for a random E and for E = X^42 + X^7 + 1; (48,2,3,9): 7 / 47.0 / 56; (48,4,2,11): 12 / 128.2 / 186.
+Random U: 0 bad seeds in all 140 samples. Subfield U = F_(2^(c r')) inside F_(2^n): 0, 0, 0 and 1 bad seeds in the four cases tried. The worst U found are spans of one kernel vector per seed plus one to four further hits; not subfield-like. The search is weak: at n = 41 the construction of item 1 gives 12 and the climb found 9.
+
+3. Assessment. One nonzero f lies in the kernels of k seeds only if k r' l < n, so reaching D/l needs about 2^c n / c elements of U to fall into kernels by algebraic coincidence; with h > n no power f^h is unreduced, and subfields gave nothing. I expect D/l is far from attained for generic E, so a negative answer for the whole class looks false. The positive direction needs a count that does not go through the determinant: any S x S test matrix with rows sum c_(i,t) g_i^(2^t) has the same degree sum D. Sizes here (S <= 8) are far from the card's range: weak evidence only.
