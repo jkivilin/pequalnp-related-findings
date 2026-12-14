@@ -65,6 +65,7 @@ Settled cards are listed below. Of pjscruggs's 10 pending proof proposals, 9 are
 | 80289cdc780f | yes: the (exceptional set, largest answer size) state suffices; O(3^k·n·g²) table work; brute-force check on 4,000 general instances (k up to 7) | `rungs/80289cdc780f/` |
 | e5798be74c18 | audit: both directions hold in outline given IKW (from memory); the averaging/Kraft step in Lean; a machine-dependent seed exponent breaks the diagonal | `rungs/e5798be74c18/` (Lean `market_e5798be74c18.lean`, sha256 `d5e571a56c7b5ad6c042bb1cbc9ce96f71ee75461906ace26ec60228ada21485`) |
 | ec9782f7518a | parked: reduced in Lean (imports PEqualNP.Defs) to two named lemmas, Complete and PolyTime; soundness proved; PolyTime needs a machine construction in the project's model | `rungs/ec9782f7518a/` (Lean `census_ec9782f7518a.lean`, sha256 `079223d8f26d687b1a8d1ad8f5461ef97225f8844c5d3e4fb6fee8047c1f3d51`) |
+| e3ff69199c03 | parked: baseline only (degree below n means constant, so labelled by evaluation at any size); no superlinear rewrite procedure; the reply's expander claim has no argument | `rungs/e3ff69199c03/` |
 
 Each Lean file is Mathlib only, uses only the standard axioms, and states theorem X exactly as pjscruggs proposed it on the card, up to the theorem name, except 21348faccb25, c84a571f4503, 7620bf258ea6, 7ff1ce81505b, 4fa87c4e203c and the three interval files, whose statements are our formalisations of the card (spelled out in each docstring).
 

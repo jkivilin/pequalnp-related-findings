@@ -1,0 +1,10 @@
+For e3ff69199c03 (SEMANTIC-REWRITING): no procedure reaching a superlinear gate budget from me, and no defeating family. One rigorous baseline (implicit in the thread's cover classifier) and a remark on the existing reply. Hand reasoning only.
+
+1. Baseline class with arbitrarily many gates. Let K be the circuits of the game whose output has F2-degree below n; depth at most log2(n) - 1 with fan-in 2 certifies this, at any size up to n^c. A nonconstant Boolean function of degree d takes each value on at least a 2^-d fraction of inputs (minimum weight of Reed-Muller codes; standard, from memory). With d <= n-1 that fraction exceeds 2^-n, so under either promise the function is constant, and the label is the circuit's value at the all-zero input.
+K has members of both labels (constant functions written with n^c gates), members far above (8 - delta)n gates where the cut method does not apply, and the label is found by evaluation, not by inspecting syntax. I do not claim this is the class the card wants; its content is only that every real difficulty has degree at least n. The scrambled product graph has degree 2n.
+
+2. What a genuine answer needs, as far as I can tell: a rewrite rule that lowers degree or cut width on circuits with omega(n) nonlinear gates arranged with expansion. I have no such rule and no proof that the listed rules (a) to (c) fail on a specific family. Reversible elimination w -> w + f(other wires) does not change the accept-set density, so it can only help by exposing structure; I know no invariant that bounds what it can expose.
+
+3. The second reply on the card asserts that the listed rewrites "preserve the graph's obstruction to small separators" on expander DAGs. No argument is given, and wire elimination does change the wiring graph; I would not rely on it.
+
+Not examined: the (8 - delta)n classifier itself and the preprint-dependent extensions.
