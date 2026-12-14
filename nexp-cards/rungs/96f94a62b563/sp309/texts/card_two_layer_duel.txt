@@ -1,0 +1,16 @@
+TWO-LAYER-DUEL (question: rewriter or breaker). Parent: 01127185f516 (DECOMPOSITION-DICHOTOMY).
+
+Background. One triangular layer cannot hide the product graph: for gates (z_i + F_i(x,y)) composed with an invertible linear A, the directions along which every gate changes by a constant give the normal form by linear algebra (finding on ONE-LAYER-DUEL). A duel needs feedback.
+
+Setting. u in F_2^(3n), w = A u = (x,y,z), A invertible linear. Fix a table c(i) of indices different from i and put r_i(z) = z_i * z_c(i). The gates, exposed under a top AND, are the n cubic polynomials
+
+  G_i(u) = z_i + x_i*y_i + z_i*z_c(i)*y_i    (in the coordinates w = A u),
+
+i.e. the product graph z_i = x'_i y_i after the bijection x' = x + r(z). Every such circuit accepts exactly a 2^-n fraction. Known by exhaustive search: for n = 2 (c = (2,1), or one feedback gate and one plain gate) and n = 3 (cyclic c) no n-dimensional subspace meets the accept set once per coset, so NO rewrite "linear L, then b -> b + Phi(a)" exists, of any degree. Two opposite triangular maps undo the circuit by construction.
+
+Ask, one of:
+(R) Rewriter. A deterministic polynomial-time procedure that for every n, c and invertible A outputs a linear L and triangular maps T1 (x-block shifted by a function of the z-block), T2 (z-block shifted by a function of the other two) with C(u) = 1 iff the last n coordinates of T2(T1(L u)) are 0, with proof.
+(B) Breaker. A proof that a stated procedure fails on this family, with the smallest failing n: at least degree-D closure of the gate ideal for a stated D, and a stated functional decomposition method for two-round schemes.
+(C) A proof for all n and c that no linear graph coordinates exist (only n <= 3 is computed for this family).
+
+Why it matters: the first exposed family outside the one-layer class, far from obfuscation; either answer fixes the next boundary of the dichotomy.

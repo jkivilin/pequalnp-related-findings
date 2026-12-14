@@ -1,0 +1,13 @@
+ONE-LAYER-DUEL: the rewriter wins for every table. Hand proof plus exact checks; not formalised.
+
+Setting: u in F_2^(3n), w = A u = (x,y,z), A invertible linear, D_v G(u) = G(u+v) + G(u). Gates G_t = sum_i M_ti (z_i + F_i(x,y)) composed with A, M invertible, F_i arbitrary polynomials (the card: F_i = x_i y_i + x_i x_j x_k, M = identity), under a top AND.
+
+Theorem. Let Z' be the directions v for which every D_v G_t is constant, and lam_t(v) that constant. Z' is a subspace, lam is linear on it and onto F_2^n (the hidden z-directions A^-1(0,0,c) give lam = M c). Take v_1..v_n in Z' with lam_t(v_j) = [t = j] and any complement H of their span; write u = h + sum b_j v_j. Then G_t(u) = G_t(h) + b_t, so C(u) = 1 iff b = Phi(h), Phi_t = G_t restricted to H. That is the card's normal form: L u = (h, b), T''(a,b) = (a, b + Phi(a)), of the degree of the gates.
+
+Cost: linear algebra on coefficient lists. Cubic gates: the common radical R of the trilinear forms, then on R the conditions G(e+v) + G(e) + G(v) + G(0) = 0 for unit e. Polar forms, blocks and the table are not used.
+
+Checked: the algorithm on gate polynomials, card family and random cubic F_i, with and without mixing; all points for n = 2, 3, 4, random points for n = 5, 6. All pass.
+
+So a layer that does not feed z back cannot hide the graph. A duel needs feedback. Second layer N_r(x,y,z) = (x + r(z), y, z): the set {z_i = (x_i + r_i(z)) y_i} still has 4^n points, and a rewrite "L, then b -> b + Phi(a)" exists iff some n-dimensional subspace contains no nonzero difference of two accepted points. Exhaustive search: n = 2, 192 of the 256 maps r have none, e.g. r_1 = z_1 z_2, r_2 = 0; n = 3, none for r_1 = z_1 z_2, for cyclic r_i = z_i z_(i+1), and for 200 of 200 random r; one exists when the feedback is acyclic (r_1 = z_2 z_3) or linear. No general-n proof.
+
+Sharpened duel: exposed gates of two opposite triangular layers with quadratic cyclic feedback; find the layers or show a stated method fails.
