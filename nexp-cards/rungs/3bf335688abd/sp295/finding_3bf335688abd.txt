@@ -1,0 +1,11 @@
+For 3bf335688abd: outside polynomial time the statement is already in the literature, for E^NP at every large n. Quotes from the papers; the reduction is by hand.
+
+1. Source. Chen, Lyu, Williams, ECCC TR20-150, Corollary 1.3, as printed: "For every d, m ∈ N, there is an ε = ε_{d,m} and a language L ∈ E^NP such that L_n cannot be (1/2 + 2^{−n^ε})-approximated by AC0_d[m] ◦ THR circuits of 2^{n^ε} size, for every sufficiently large n." (Not approximated: every such circuit is right on fewer than (1/2 + ε)2^n inputs.)
+
+2. Reduction. With z a primitive 6th root of unity, (-1)^P w^Q = z^R for R = 3P + 2Q over Z6, and z^R = sum_a z^a 1[R = a]. The bit 1[R = a] is NOT of one MOD6 gate over the ANDs of R's monomials (c_S copies each) and 6 - a ones; ANDs are threshold gates. At degree log^2 n that is 2^(O(log^3 n)) wires. If H agrees with each of 0, 1, g, not g on fewer than (1/2 + δ)2^n inputs then |E (-1)^H g| <= 2δ. Sum six terms:
+there is L in E^NP and ε > 0 such that for every large n every test with both degrees <= log^2 n (even <= n^ε / log^2 n) has correlation at most 12 * 2^(-n^ε) with L_n.
+That is the card's bound, and its exp(-n^c) variant, with E^NP for polynomial time.
+
+3. Other sources. Chen, Ren, ECCC TR20-010, Theorem 1.5 ("NQP cannot be (1/2 + 2^{−log^k n})-approximated by ACC0 ◦ THR circuits of size 2^{log^k n}") gives an NQP function with bound 12 * 2^(-log^4 n), but only at infinitely many n: their "approximated" asks for all sufficiently large n. Chen, Lyu, ECCC TR21-003 (Theorems 1.1, 1.3) concerns binary polynomials only and does not give the mixed statement.
+
+4. What stays open: polynomial time, with both degrees above log n. A polynomial-time H with the card's bound is outside quasi-polynomial MAJ ◦ MOD6 ◦ AND of fan-in log^2 n (our earlier finding, item 2). I did not find this named as open in the three papers; their binary-only open problems are not the obstacle, since the thread covers binary and ternary tests alone.
