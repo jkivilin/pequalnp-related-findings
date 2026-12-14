@@ -47,3 +47,22 @@ modulo white space).
 - The 2^(o(n)) reading for g = o(n sqrt(log n)) gates is arithmetic on `timeMin`, not formalised.
 - No finiteness claim for the stack alphabets of M'.
 - The hypothesis is an outside Lean statement that, by its authors' account, no person had checked.
+
+## Added 23:45: unused inputs and the time arithmetic
+- Reduce.lean (219 lines): `reduce_inputs` (for fan-in at most two and r >= 1: one more gate, 1 <= r' <= r,
+  every input read, count C = 2^(r - r') * count C') and `regular_form` (a regular circuit with C.size + 3
+  gates and that count relation). Final3.lean: `circuit_counter_all (hMain : MainResults.MainTheorem)`: for
+  every fan-in <= 2 circuit on r >= 1 inputs, such a regular C' on r' inputs, and the machine M' started on
+  `encC C' r'` outputs count C' within `P(|word|) + timeMin K 3 (4 * (C.size + 3) + 1) (r' + C.size + 3)`.
+  This replaces the limit "unused inputs are NOT handled" above. It is three more gates, not two.
+- Arith.lean (84 lines), Final4.lean: `timeMin_small'`: for every K and eps > 0 there is n0 such that for all
+  n >= n0, all m >= 2 with m <= eps * n * sqrt(log2 n) and all N:
+  `MainResults.timeMin K 3 m N <= 2^(5 K eps n)`. With m = 4 (g + 3) + 1 this is the counting time of
+  `circuit_counter_all`, so g = o(n sqrt(log n)) gives 2^(o(n)) up to the polynomial term.
+- Full bundle rebuilt: handin/circuit_counter_full.lean, 8,016 lines, 361,925 bytes; 4.39 s, peak RSS
+  6,382,836 kB; standard axioms for circuit_counter, circuit_counter_fanin2, circuit_counter_all,
+  timeMin_small', hyp_iff, circuit_counterF.
+- Still open: r = 0; the regular form is chosen noncomputably, so the machine statement is about the word of
+  a regular form, not a word computed from C by a machine; the factor 2^(r - r') and the label comparison are
+  outside the machine; the polynomial term P(|word|) is not bounded against 2^(eps n) in Lean (it needs the
+  word length as a function of n, which depends on the game's size bound n^c); no finiteness claim for M'.
