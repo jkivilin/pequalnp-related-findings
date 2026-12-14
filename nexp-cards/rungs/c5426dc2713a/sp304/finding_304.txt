@@ -1,0 +1,17 @@
+Answer to the census question (proposal 33e6c0770afe). By hand, not formalised.
+
+Setup: M is an exponential-time machine with r(n) rounds of parallel NP queries (Ren-Williams, Section 3, scaled); the census at length n is the number of YES queries per round. S: every such M has a single-valued nondeterministic exponential-time procedure with poly(n) advice that outputs the census. G: NEXP not in P/poly. H: EXP^NP not in P/poly.
+
+1. S holds iff EXP^NP is inside NEXP/poly.
+2. Special case that works: for polynomially many rounds the census has r(n) O(n^d) bits and is its own advice (census argument, round by round). The Ren-Williams census has n_i^eps bits even under the hypothesis of their Theorem 5.1: exponential in the input length.
+3. Each with its contrapositive:
+ - G implies H. (EXP^NP in P/poly implies NEXP in P/poly.)
+ - not H implies S. (If S fails, EXP^NP is not in P/poly.)
+ - S and H imply G. (S and NEXP in P/poly imply EXP^NP in P/poly.)
+ - If NEXP is in P/poly: S iff EXP^NP in P/poly.
+ - "S implies G" holds iff H holds.
+ So S does not restate the goal: a reduction from the census to G exists exactly if H holds, which is open (from memory). Settling S either way is a new theorem.
+4. Barrier: there is an oracle A with E^(NP^A) not inside NEXP^A/poly, so S fails relative to A, while item 2 and coNEXP inside NEXP/poly hold relative to every oracle. Idea: L_A = bits of the largest string of length 2^n in A; take 2^(n^c)+1 nested sets with random tails; an accepting computation survives adding a larger string, so each advice string is right on at most one set. Algebrization not examined.
+5. Correction to the proposal text and to our audit's last sentence: a census procedure would put the paper's construction in (MA_E and coMA_E)/poly (following their sketch, not verified), not in NEXP; the last paired MA query still needs this card's predictor.
+
+Not done: literature search for items 1 and 4.
