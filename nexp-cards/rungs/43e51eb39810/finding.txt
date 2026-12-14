@@ -1,0 +1,11 @@
+For 43e51eb39810: the distance is bounded exactly; no constant-tolerance local decoder found; decoders confined to a line are ruled out. Script: lines.py.
+
+0. Structure. In characteristic 2 the multilinear extension of a Boolean table has coefficients in F2. So the second half is spanned over F2 by the words w -> l(prod_{i in S} w_i), S a set of variables.
+
+1. Distance. For a non-constant table the second half has relative weight between (1/2)(1-1/q)^(n-1) and 1 - (1/2)(1-1/q)^(n-1). Proof: write P = A + w_n B and sum the character (-1)^l(P) over w_n; the sum vanishes unless B = 0, and a nonzero multilinear B vanishes on at most q^(n-1) - (q-1)^(n-1) points. Both ends are attained for (n,q) = (1,4), (2,4), (2,8), (3,8). With the zero half and a possible global flip the relative distance of the whole code is at least (1/4)(1-1/q)^(n-1): above 0.09 for the least q > n+1, about 0.22 for q >= 8n.
+
+2. Lines, least q > n+1. On random lines the restricted code has dimension q-1 in every case computed (n = 4..14): the only relation among the q bits is their parity. Reason: every exponent class mod q-1 has a member below q/2. So a decoder reading one line can use only the XOR of q-1 bits, the known O(1/q) tolerance; no error correction inside a line is possible.
+
+3. Lines, q >= 8n. The dimension on a line equals the number of exponents with a 2-power multiple at most n: 25 of 64 (n=8), 43 and 57 of 128 (n=12, 16). Small q has some redundancy, but that number is q minus the count of cyclic m-bit strings without a run of four zeros, by hand ~q - q^0.95, so the rate tends to 1 and a constant error fraction on a line is not correctable for large q.
+
+4. Not settled: decoders that use planes or larger sets. A subspace of dimension v has redundancy only when 2^v * v! exceeds about log2 q, so its size is slightly superpolynomial in n; I have neither a decoder nor an obstruction there. The card's reply (two points per line, then interpolate) cannot work: symbols are single bits.

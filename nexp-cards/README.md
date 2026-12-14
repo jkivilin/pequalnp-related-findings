@@ -47,6 +47,7 @@ Settled cards are listed below. Of pjscruggs's 10 pending proof proposals, 9 are
 | 9269dd577818 | parked: every Q with about n/k measurements has a constant flat (Chevalley–Warning); random Q needs about 2n/k (first moment + exhaustive search at k = 3); 3/2 needs a structured Q or a new F2 theorem | `rungs/9269dd577818/` |
 | 892b4a9f87da | parked: information suffices (~0.625n columns hit all eligible rows); a correct pool rule (Lean, plateau) exists but sparse ineligible rows push the plateau past 2^(2s) addressable positions; open point stated exactly | `rungs/892b4a9f87da/` (Lean `plateau_892b4a9f87da.lean`, sha256 `1d8e2941cd57166d05b8559da5758bcae3ee2134e4def05d634ee18937a66b2b`) |
 | 68e508f7b504 | reduction: true under a standard PRG hypothesis (so refuting it gives E circuit upper bounds); implies the separation by the card's proposed argument (not audited); the counting reply on the card is wrong | `rungs/68e508f7b504/` |
+| 43e51eb39810 | partial: distance bounded exactly (≥ (1/4)(1−1/q)^(n−1)); line-confined decoders ruled out; planes and larger sets open; the card's two-points-per-line reply cannot work | `rungs/43e51eb39810/` |
 
 Each Lean file is Mathlib only, uses only the standard axioms, and states theorem X exactly as pjscruggs proposed it on the card, up to the theorem name, except 21348faccb25, c84a571f4503, 7620bf258ea6, 7ff1ce81505b, 4fa87c4e203c and the three interval files, whose statements are our formalisations of the card (spelled out in each docstring).
 
