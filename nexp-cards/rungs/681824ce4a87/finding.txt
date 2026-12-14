@@ -1,0 +1,10 @@
+Answer to 681824ce4a87: YES for positive feasible demands, and the two-branch rule for zero demands is right. Hand proof plus brute force (check.py).
+
+1. Positive demands. Call two columns compatible if one answer serves both, i.e. |A_i meet A_j| >= max(q_i, q_j).
+- Helly: pairwise compatible columns have pairwise intersecting supports (answers are nonempty), so the supports form a chain; the smallest support A has |A| >= q_j for every member, and the answer R = A serves all. So one-answer groups are exactly the cliques of the compatibility graph; the fewest answers is its clique cover number.
+- Chordal: put the supports on their inclusion forest and let T_v be the set of nodes u below or at v with |A_u| >= q_v. T_v is a subtree containing v. For u below v, compatibility means u in T_v, which holds iff T_u and T_v meet; incomparable nodes have disjoint subtrees and are incompatible. So the compatibility graph is an intersection graph of subtrees of a forest, hence chordal and perfect: clique cover number = largest independent set = largest family of pairwise incompatible columns.
+
+2. Zero demands. Either no empty answer is used (every zero raised to one), or one is used and may as well serve all zero-demand columns (one plus the optimum without them). The optimum is the smaller of the two.
+
+Check. 3,000 random laminar instances with up to 9 columns and positive feasible demands: fewest answers equals the largest incompatible family in every case. About 2,500 instances with zero demands: the two-branch rule is exact in every case; raising is strictly cheaper in 962, the empty answer in 891. So the empty answer is not always the cheaper choice.
+A first run reported one mismatch, from a generator bug of mine that produced a non-laminar family (now asserted). That instance shows the equality fails without laminarity: supports {0,1,2,3}:1, {0}:1, {0,1,2}:2, {0}:1, {1,2,3}:2, {0,1,2}:2, {0,1,2,3}:3 need 3 answers, but at most 2 columns are pairwise incompatible.
