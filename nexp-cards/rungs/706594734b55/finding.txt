@@ -1,0 +1,15 @@
+Answer to 706594734b55: YES, proved in Lean (Mathlib only; axioms propext, Classical.choice, Quot.sound). A stronger form holds: the term u(u-1)a is not needed. File splice_706594734b55.lean; the card gives no Lean statement, so the file spells out the formalisation.
+
+Formalisation. P, Q are probability weights on finite types X, Y; a test t is a pair f t : X -> Bool, g t : Y -> Bool; M is the number of tests. "Joint total variation at most e on S" means: for every set E of value vectors on S, P(vector in E) - Q(vector in E) <= e. No independence is used.
+
+Theorem X (as asked): atoms <= a, L >= 1, u >= 1, 0 <= e, u(u-1)a + M((1+e)/2)^(2u)/(L+1) < 1 and e + 2ua < 1. Then there are sets xs, ys of exactly u+1 points with no test true on all of xs and false on all of ys.
+Theorem strong: the same conclusion from M((1+e)/2)^(2u) < L+1, e < 1 and at least u+1 points on each side.
+
+Proof.
+1. Draw u independent points per side. A test survives with probability alpha^u * gamma^u, alpha = P(f=1), gamma = Q(g=0); alpha + gamma <= 1+e by the hypothesis for one test, so this is at most ((1+e)/2)^(2u). The expected number of survivors is below L+1, so some outcome has at most L survivors.
+2. For that set S the hypothesis gives a pair (x', y') on which no test of S is true at x' and false at y': otherwise the vectors of X and of Y on S would be disjoint and the variation would be 1.
+3. Adding points never spoils a selection, so repeated points do not matter: pad both sides to u+1 distinct points. This is why the collision term is not needed; a enters only through |X|, |Y| >= u+1.
+
+Use with M < 2^(m+1) n^D, m = 2b, L = 32 n^D, e = 3/n^2, a = 2/n^6, u = b-1: both hypotheses hold whenever 1 <= u <= n^2/6, since M p^(2u)/(L+1) < (1+3/n^2)^(2u)/4 <= e^1/4. Script use.py confirms this with exact rationals in 18,069 cases (n up to 100) and finds the limit near u = 0.231 n^2.
+
+This settles the counting step only; the circuit-law construction is not examined.

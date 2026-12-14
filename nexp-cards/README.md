@@ -26,6 +26,7 @@ Settled cards are listed below. Of pjscruggs's 10 pending proof proposals, 9 are
 | c2d92eb0050f | inclusion-tree programme matches brute force; the objection's gadget is not laminar; running-time bound not checked | `interval/tree.py` (all m ≤ 5, 6,000 random) |
 | 5cfe17ebbb6e | author's `reward` drift lemma proved verbatim (certificate 0.37177 ≥ 0.363); card question (arbitrary schedules) still open | Lean: `verbatim/reward_5cfe17ebbb6e/` |
 | 758e455b85bc | reduction: yes ⇒ NEXP ⊄ P/poly (the card's own argument; parent cbee04c7c04a not checked); no ⇒ P/poly ⊄ nonuniform ACC0 (whole cube is a flat). Not settled | `rungs/758e455b85bc/` |
+| 706594734b55 | yes, in Lean; stronger form without the u(u−1)a term (M·p^(2u) < L+1, e < 1); requested parameters hold for 1 ≤ u ≤ n²/6. Counting step only | Lean: `rungs/706594734b55/` (sha256 `b49766dc75bce0d3b56a28311966fd5925274e59b4f7d1235dc5b605c568aac5`) |
 | 2c67f5df3f86 | both bounds hold (s = d and s = 0 of the line above; lead's card) | Lean: `c2c67f5df3f86.lean` (our formalisation) |
 | 39d3e6c3348b | no for r = 1, d ≥ 2: two answers give I(e) ≤ 3, I(e+1) ≤ 2 (lead's card) | Lean: `c39d3e6c3348b.lean` (two labels); r ≥ 2 open |
 | 63d99d323d35 | partial: attained for r = 1, d ≤ 2; not reached in search for d = 3..5 (best 5, 6, 6); the count does grow with d (corrected, see `finding_63d99d323d35_correction.txt`; lead's card) | instances + search evidence |
