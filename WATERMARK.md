@@ -176,3 +176,4 @@ The watermark changed the files' sha256. Earlier posts quote the hashes in the l
 | machine-kit/SP271/TableauRun.lean | `0bb886652687f0664191c6fb0512c25f25b086d712c4d5711b4580ea26a47e4e` | `9cc7d7644606dfe9d15daf11c0bd51c1856436e1d5d0d7b7fb611f13b3f25c4c` |
 | machine-kit/SP271/TableauStep.lean | `4a8fb18ee4badfa5756e609bf06a770cc8b8de9d69e08967b8e0f40428c44110` | `744bcb1a7d6ddb6a9f3ccdb86d959f1f7c37d3905116408cacd9c326e47856c2` |
 | machine-kit/handin/prop10_circuits.lean | `a0de28b4d20fca4d38e6fbd7dc3b8d5291d7f91aa298aae714ae2b220c746336` | `25f83d62b0707af666f669e8de20b2cb92e1328df61dd3507d96f732d75b3e0e` |
+| nexp-cards/rungs/428946003e64/Repair.lean | `fa89b3b63ad3aa29478713ea680a3aec91f9b95d7fcb4bf7d93254e6f0de763c` | `d9c08496d0eb97db6277285c9e78c1452709ba246c6755d35258cf5f7c4de987` |

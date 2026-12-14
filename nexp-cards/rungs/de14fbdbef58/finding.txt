@@ -1,0 +1,12 @@
+For de14fbdbef58 (collision lemma with adaptive schedules): not settled. I add checked structure of the matrix, two reductions any proof or counterexample must respect, and a heuristic count. Script kernel.py; arguments by hand.
+
+1. The kernel of H. For a 0/1 vector c on the positions (u,v) put w_u(c) = sum of the v with c(u,v) = 1. Then Hc = 0 exactly when sum_u w_u(c) u^j = 0 for all j < d, that is, w(c) lies in the dual of the Reed-Solomon code, whose nonzero words touch at least d+1 columns u. Also rank H = bd, and a nonzero polynomial has at most (1/2 + (d-1)/(2q)) N zero bits in its row. kernel.py checks these for q = 4, 8, 16 and several d (exhaustive at q = 4, random and low-weight tests otherwise): no mismatch; the zero bound is attained.
+
+2. What the adversary can force cheaply. Write a, b for the changes on the x and y side of a candidate pair; the condition is Ha = Hb != 0.
+- Fixed labels by column group (512 groups of columns, the same label on both sides) rule out every pair whose changes share a group. For the remaining pairs w(a) and w(b) have disjoint supports and w(a) + w(b) is a nonzero dual word, so at least d+1 columns change.
+- Taking as colour the first floor(d/4) coefficient blocks of Hx (at most r/4 bits) forces w(a) and w(b) each to touch at least floor(d/4)+1 columns.
+So every admissible pair changes more than q/1024 columns on each side, while the label count stays 1024.
+
+3. Heuristic count, not a proof. If the second label of each position were an independent uniform function of the blank, a pair changing s positions would survive a fixed halving of the labels with probability about 16^-s, while a blank has at least 2^(s log2(2N/s) - 1.25 r) same-colour partners at that distance. At s = N/100 the product is 2^(0.036 N - 1.25 r), huge for large q. So random-looking adaptive schedules do not refute the lemma; a counterexample needs schedules correlated across blanks.
+
+4. Open: a proof for arbitrary schedules, or such a correlated family.

@@ -1,0 +1,9 @@
+For 428946003e64 (simultaneous rank disperser and kernel repair): the repair step is proved in Lean; the size target is met by a counting argument with polynomial size; the construction time is what stays open. Files: Repair.lean (Mathlib only, standard axioms), count.py.
+
+1. Kernel repair, proved (SP274.kernel_repair). Over any field, for a square A and an r-row W: if W is injective on the right kernel of A and maps the left kernel of A onto K^r, then A + W^T W is invertible. When both kernels have dimension r this is the card's claim. Proof: pair (A + W^T W)x = 0 with left-kernel vectors v; this gives (Wv).(Wx) = 0 for all v, so Wx = 0, then Ax = 0, then x = 0.
+
+2. Size is not the obstacle. For a uniformly random binary r x m matrix W and two r-spaces U, V with dim(U ∩ V) = k, the probability that W is injective on both is exactly p(r) p(r-k), where p(j) = prod_{i<=j} (1 - 2^-i) > 0.288. By hand: given that W is a bijection on U, the images of a basis of V outside U are fresh uniform vectors that must complete a fixed k-space. count.py confirms the formula exactly in 21 cases (m <= 5, r <= 3; coordinate subspaces, which is general because W is invariant under invertible changes of basis). So at least 8.3% of all W serve a given pair, there are at most 2^(2rm) pairs, and a family of 16rm + 1 matrices with the property exists for every r <= m. That is polynomial in m.
+
+3. What is open is only the single-exponential construction. The method of conditional expectations over all pairs costs 2^O(rm) time, which is 2^O(m) only for constant r. I have no faster construction, and no obstruction.
+
+4. Suggested sharper question: a family of poly(m) binary r x m matrices, listed in time 2^O(m), such that every pair of r-spaces is served. Equivalently for the kernels: poly(m) subspaces of dimension m - r such that every two r-spaces have a common complement among them.
