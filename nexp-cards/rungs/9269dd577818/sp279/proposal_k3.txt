@@ -1,0 +1,7 @@
+Proposal (extends 9269dd577818): quadratic maps with n/3 outputs and no constant affine 3-flat.
+Statement, as proved in Lean (lean/K3.lean, 754 lines, standard axioms, no sorry), for any field E of characteristic 2:
+(b) diag_no_flat: if theta is not a cube in E, the map (x, z, y) -> y + x^3 + theta z^3 on E^3 is constant on no cube P + span(u1, u2, u3) unless u1, u2, u3 are dependent over F_2.
+(a) trace_no_flat: for a ring endomorphism Phi of E and c with c g^3 never fixed by Phi (g != 0), the same holds for (x, y) -> y + c x^3 + Phi(c x^3) on E^2. hc_of_noncube: the condition holds if c is not a cube and every element fixed by Phi is a cube.
+Use. (b) with E = F_(2^m), m even: n = 3m, t = m. (a) with E = F_(4^m), Phi the 2^m-th power, m odd: then z + Phi(z) is the trace to F_(2^m), so n = 3m, t = m. By hand only: that elements of F_(2^m) are cubes for m odd, and that non-cubes exist in the two cases.
+Checks. Brute force without the reduction at m = 3 (a) and m = 4 (b); cube constants give flats (num/flats.py).
+Possibly known: these are commutator forms of 2-groups of order q^3 with centre of order q; I did not find the statement and searched only briefly (Gow-Quinlan treat isotropic 2-spaces; Buhler-Gupta-Harris the algebraically closed case).

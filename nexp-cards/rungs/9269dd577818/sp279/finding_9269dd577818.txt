@@ -1,0 +1,16 @@
+For 9269dd577818: partial. For flats of dimension 2 and 3, structured quadratic measurements need only n/k + O(1) outputs to have no constant affine k-flat, half of what random ones need, and a new counting bound shows n/k is the floor. For the card's large k this is not settled.
+
+Setting: Q from F_2^n to F_2^t of degree at most 2. A constant affine flat of dimension about k defeats the requirement, so its absence is necessary (not sufficient).
+
+1. Floor for every Q (by hand). If 2^(n - tk) > k 2^(k-1), Q has a constant affine k-flat. Let N_j count the (x, u_1..u_j) whose cube is constant. A (j+1)-cube is two parallel j-cubes in one fibre; Cauchy-Schwarz over the 2^t fibres, plus the fact that a solvable system of tj affine equations has at least 2^(n - tj) solutions, gives N_(j+1) >= 2^(n - t(j+1)) N_j, and cubes with dependent directions number at most k 2^(k-1) N_(k-1). Our Chevalley-Warning count needed n >= tk + t + k; this needs n >= tk + k + log k.
+
+2. Constructions with t = n/k. Q(x, y) = y + G(x) has no constant k-flat iff the alternating form of G has no isotropic k-space.
+k = 2: G = x^3 on F_(2^m) (classical).
+k = 3, m odd: G = Tr(c x^3) from F_(4^m) to F_(2^m), c not a cube.
+k = 3, m even: G = x^3 + theta z^3 on F_(2^m)^2, theta not a cube.
+Proofs by hand, a short field computation each; checked by brute force for n = 6 to 12, where cube constants do give flats.
+k = 4: Tr(x^3) from F_512 to F_8 works (n = 12, t = 3; search only).
+
+3. Limits. These families scale by F_(2^m). For k >= 5 a cubic form in k - 1 >= 4 variables has a zero (Chevalley-Warning), giving an isotropic space of dimension m, so they stop. At k = 4, m = 4 and 5, none of 215 maps from seven families worked at t = n/4.
+
+So the factor 2 of random measurements is not a barrier at small k, and 3/2 is beaten there. For growing k, a construction at (1 + o(1)) n/k or a floor above n/k is open; I know neither. The card's fibre-density condition is not addressed.

@@ -1,0 +1,16 @@
+num/batch2_N10_m3_K4_s1.out: it 21250 best 10440 it 42745 best 9960 it 85215 best 9480 
+num/batch2_N10_m3_K4_s2.out: it 1778 best 10440 it 16921 best 9960 it 28596 best 9480 
+num/batch2_N10_m4_K4_s1.out: it 22 best 0 final 0 best 0 FORMS N=10 m=4 K=4: 9 13 6 5 14 4 14 13 5 15 0 7 14 5 1 2 11 2 4 2 0 5 11 12 4 8 13 4 10 9 12 14 13 14 10 7 5 13 8 1 7 14 10 13 2 
+num/batch2_N10_m5_K3_s1.out: it 11078 best 3136 it 18508 best 2996 final 3948 best 2996 
+num/batch2_N11_m3_K4_s1.out: it 34 best 322920 it 153 best 315240 it 390 best 313320 
+num/batch2_N11_m4_K4_s1.out: it 21553 best 2040 it 75014 best 1920 it 84315 best 1680 
+num/batch2_N11_m5_K3_s1.out: it 5195 best 35700 it 28015 best 35588 it 32086 best 35364 
+num/batch2_N12_m4_K4_s1.out: it 180 best 72600 it 600 best 72120 it 838 best 70680 
+num/batch2_N12_m4_K4_s2.out: it 1060 best 71520 it 3408 best 70920 it 5034 best 67800 
+num/batch2_N3_m2_K2_s1.out: start 6 final 6 best 6 
+num/batch2_N4_m3_K2_s1.out: it 4 best 18 it 17 best 6 final 6 best 6 
+num/batch2_N7_m3_K3_s1.out: it 13 best 308 it 333 best 196 final 308 best 196 
+num/batch2_N8_m3_K3_s1.out: it 4839 best 2660 it 13618 best 1764 final 3108 best 1764 
+num/batch2_N8_m4_K3_s1.out: it 561340 best 0 final 0 best 0 FORMS N=8 m=4 K=3: 7 14 4 14 0 14 5 15 1 11 7 0 9 9 13 10 12 2 3 10 10 15 2 15 6 5 6 14 
+num/batch2_N9_m4_K3_s1.out: it 72 best 3780 it 119 best 3444 it 9101 best 3108 
+17:09

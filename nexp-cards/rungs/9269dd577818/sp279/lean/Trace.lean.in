@@ -1,0 +1,208 @@
+
+/-! ## The statement for `y + c x³ + Φ(c x³)`
+
+`Φ` is a ring endomorphism of a field `E` of characteristic 2 (for `E = F_(q²)` and `Φ` the `q`-th power map,
+`z + Φ z` is the trace to `F_q`). If `c g³` is never fixed by `Φ` for `g ≠ 0`, the map is constant on no cube
+with independent directions. -/
+
+namespace SP279
+
+section trace
+
+variable {E : Type*} [Field E] [CharP E 2]
+
+/-- The fixed field of a ring endomorphism. -/
+def fixF (Φ : E →+* E) : Subfield E where
+  carrier := {z | Φ z = z}
+  mul_mem' := by intro a b ha hb; simp only [Set.mem_ofPred_eq] at *; rw [map_mul, ha, hb]
+  one_mem' := by simp
+  add_mem' := by intro a b ha hb; simp only [Set.mem_ofPred_eq] at *; rw [map_add, ha, hb]
+  zero_mem' := by simp
+  neg_mem' := by intro a ha; simp only [Set.mem_ofPred_eq] at *; rw [map_neg, ha]
+  inv_mem' := by intro a ha; simp only [Set.mem_ofPred_eq] at *; rw [map_inv₀, ha]
+
+theorem mem_fixF (Φ : E →+* E) (z : E) : z ∈ fixF Φ ↔ Φ z = z := Iff.rfl
+
+theorem fixF_perf (Φ : E →+* E) (x : E) (hx : x ^ 2 ∈ fixF Φ) : x ∈ fixF Φ := by
+  have h2 : (2 : E) = 0 := CharTwo.two_eq_zero
+  rw [mem_fixF] at *
+  rw [map_pow] at hx
+  have : (Φ x + x) ^ 2 = 0 := by linear_combination hx + (Φ x * x + x ^ 2) * h2
+  have h0 : Φ x + x = 0 := (pow_eq_zero_iff two_ne_zero).mp this
+  linear_combination h0 - x * h2
+
+/-- Dependence of three elements over the prime field, in characteristic 2. -/
+def DepE (u v w : E) : Prop := u = 0 ∨ v = 0 ∨ w = 0 ∨ u = v ∨ u = w ∨ v = w ∨ u + v = w
+
+/-- **No isotropic 3-space for `x ↦ c x³ + Φ(c x³)`.** -/
+theorem trace_k3 (Φ : E →+* E) (c : E) (hc : ∀ g : E, g ≠ 0 → c * g ^ 3 ∉ fixF Φ) (U : AddSubgroup E)
+    (hU : ∀ u ∈ U, ∀ v ∈ U, c * (u * v * (u + v)) ∈ fixF Φ) (u v w : E) (hu : u ∈ U) (hv : v ∈ U)
+    (hw : w ∈ U) : DepE u v w := by
+  have h2 : (2 : E) = 0 := CharTwo.two_eq_zero
+  unfold DepE
+  by_cases hu0 : u = 0
+  · left; exact hu0
+  have e1 : c * u ^ 3 * ((v / u) ^ 2 + v / u) = c * (u * v * (u + v)) := by field_simp; ring
+  have e2 : c * u ^ 3 * ((w / u) ^ 2 + w / u) = c * (u * w * (u + w)) := by field_simp; ring
+  have e3 : c * u ^ 3 * ((v / u) ^ 2 * (w / u) + v / u * (w / u) ^ 2) = c * (v * w * (v + w)) := by
+    field_simp
+  have core := trace_core (fixF Φ) (fixF_perf Φ) (c * u ^ 3) (v / u) (w / u) (hc u hu0)
+    (by rw [e1]; exact hU u hu v hv) (by rw [e2]; exact hU u hu w hw) (by rw [e3]; exact hU v hv w hw)
+  rcases core with (h | h) | (h | h) | (h | h)
+  · right; left
+    rcases div_eq_zero_iff.mp h with h' | h'
+    · exact h'
+    · exact absurd h' hu0
+  · right; right; right; left
+    exact ((div_eq_one_iff_eq hu0).mp h).symm
+  · right; right; left
+    rcases div_eq_zero_iff.mp h with h' | h'
+    · exact h'
+    · exact absurd h' hu0
+  · right; right; right; right; left
+    exact ((div_eq_one_iff_eq hu0).mp h).symm
+  · right; right; right; right; right; left
+    have := congrArg (fun t => t * u) h
+    simp only [div_mul_cancel₀ _ hu0] at this
+    exact this.symm
+  · right; right; right; right; right; right
+    have := congrArg (fun t => t * u) h
+    simp only [div_mul_cancel₀ _ hu0, add_mul, one_mul] at this
+    linear_combination -this
+
+/-- Non-cube constants: if `c` is not a cube and every element fixed by `Φ` is a cube, the hypothesis of
+`trace_k3` holds. -/
+theorem hc_of_noncube (Φ : E →+* E) (c : E) (hc : ∀ g : E, g ^ 3 ≠ c)
+    (hcube : ∀ f : E, Φ f = f → ∃ h : E, h ^ 3 = f) : ∀ g : E, g ≠ 0 → c * g ^ 3 ∉ fixF Φ := by
+  intro g hg hmem
+  obtain ⟨h, hh⟩ := hcube _ ((mem_fixF Φ _).mp hmem)
+  apply hc (h / g)
+  rw [div_pow, hh, mul_div_assoc, div_self (pow_ne_zero 3 hg), mul_one]
+
+/-- The predicate of `trace_k3` on generators extends to the generated subgroup. -/
+theorem I_closure (Φ : E →+* E) (c u v w : E) (huv : c * (u * v * (u + v)) ∈ fixF Φ)
+    (huw : c * (u * w * (u + w)) ∈ fixF Φ) (hvw : c * (v * w * (v + w)) ∈ fixF Φ) :
+    ∀ x ∈ AddSubgroup.closure ({u, v, w} : Set E), ∀ y ∈ AddSubgroup.closure ({u, v, w} : Set E),
+      c * (x * y * (x + y)) ∈ fixF Φ := by
+  have h2 : (2 : E) = 0 := CharTwo.two_eq_zero
+  have symm : ∀ x y : E, c * (x * y * (x + y)) ∈ fixF Φ → c * (y * x * (y + x)) ∈ fixF Φ := by
+    intro x y h
+    have : c * (y * x * (y + x)) = c * (x * y * (x + y)) := by ring
+    rw [this]; exact h
+  have self : ∀ x : E, c * (x * x * (x + x)) ∈ fixF Φ := by
+    intro x
+    have : c * (x * x * (x + x)) = 0 := by linear_combination (c * x ^ 3) * h2
+    rw [this]; exact (fixF Φ).zero_mem
+  have addl : ∀ x x' y : E, c * (x * y * (x + y)) ∈ fixF Φ → c * (x' * y * (x' + y)) ∈ fixF Φ →
+      c * ((x + x') * y * (x + x' + y)) ∈ fixF Φ := by
+    intro x x' y h h'
+    have : c * ((x + x') * y * (x + x' + y)) = c * (x * y * (x + y)) + c * (x' * y * (x' + y)) := by
+      linear_combination (c * x * x' * y) * h2
+    rw [this]; exact (fixF Φ).add_mem h h'
+  have negl : ∀ x y : E, c * (x * y * (x + y)) ∈ fixF Φ → c * (-x * y * (-x + y)) ∈ fixF Φ := by
+    intro x y h
+    have : c * (-x * y * (-x + y)) = c * (x * y * (x + y)) := by
+      linear_combination (-(c * x * y ^ 2)) * h2
+    rw [this]; exact h
+  have zl : ∀ y : E, c * (0 * y * (0 + y)) ∈ fixF Φ := by
+    intro y; simp only [zero_mul, mul_zero]; exact (fixF Φ).zero_mem
+  have base : ∀ x ∈ ({u, v, w} : Set E), ∀ y ∈ ({u, v, w} : Set E), c * (x * y * (x + y)) ∈ fixF Φ := by
+    intro x hx y hy
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx hy
+    rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl
+    · exact self _
+    · exact huv
+    · exact huw
+    · exact symm _ _ huv
+    · exact self _
+    · exact hvw
+    · exact symm _ _ huw
+    · exact symm _ _ hvw
+    · exact self _
+  have step : ∀ y ∈ ({u, v, w} : Set E), ∀ x ∈ AddSubgroup.closure ({u, v, w} : Set E),
+      c * (x * y * (x + y)) ∈ fixF Φ := by
+    intro y hy x hx
+    induction hx using AddSubgroup.closure_induction with
+    | mem x hx => exact base x hx y hy
+    | zero => exact zl y
+    | add a b _ _ ha hb => exact addl a b y ha hb
+    | neg a _ ha => exact negl a y ha
+  intro x hx y hy
+  induction hy using AddSubgroup.closure_induction with
+  | mem y hy => exact step y hy x hx
+  | zero => exact symm _ _ (zl x)
+  | add a b _ _ ha hb => exact symm _ _ (addl a b x (symm _ _ ha) (symm _ _ hb))
+  | neg a _ ha => exact symm _ _ (negl a x (symm _ _ ha))
+
+/-- The measurement map `(x, y) ↦ y + c x³ + Φ(c x³)`. -/
+def Qt (Φ : E →+* E) (c : E) (v : E × E) : E := v.2 + c * v.1 ^ 3 + Φ (c * v.1 ^ 3)
+
+theorem I_of_square (Φ : E →+* E) (c : E) (P u v : E × E) (hu : Qt Φ c (P + u) = Qt Φ c P)
+    (hv : Qt Φ c (P + v) = Qt Φ c P) (huv : Qt Φ c (P + u + v) = Qt Φ c P) :
+    c * (u.1 * v.1 * (u.1 + v.1)) ∈ fixF Φ := by
+  have h2 : (2 : E) = 0 := CharTwo.two_eq_zero
+  unfold Qt at hu hv huv
+  simp only [Prod.fst_add, Prod.snd_add] at hu hv huv
+  have hS : c * (P.1 + u.1 + v.1) ^ 3 + c * (P.1 + u.1) ^ 3 + c * (P.1 + v.1) ^ 3 + c * P.1 ^ 3 =
+      c * (u.1 * v.1 * (u.1 + v.1)) := by
+    linear_combination (c * u.1 ^ 3 + c * u.1 ^ 2 * v.1 + 3 * c * u.1 ^ 2 * P.1 + c * u.1 * v.1 ^ 2 +
+      3 * c * u.1 * v.1 * P.1 + 3 * c * u.1 * P.1 ^ 2 + c * v.1 ^ 3 + 3 * c * v.1 ^ 2 * P.1 +
+      3 * c * v.1 * P.1 ^ 2 + 2 * c * P.1 ^ 3) * h2
+  rw [mem_fixF, ← hS, map_add, map_add, map_add]
+  rw [hS]
+  linear_combination huv + hu + hv - hS +
+    (2 * Φ (c * P.1 ^ 3) - c * (u.1 * v.1 * (u.1 + v.1)) - u.2 - v.2 + 2 * (c * P.1 ^ 3)) * h2
+
+theorem vert_zero_t (Φ : E →+* E) (c : E) (P s : E × E) (hs : Qt Φ c (P + s) = Qt Φ c P) (h1 : s.1 = 0) :
+    s = 0 := by
+  unfold Qt at hs
+  simp only [Prod.fst_add, Prod.snd_add, h1, add_zero] at hs
+  have : s.2 = 0 := by linear_combination hs
+  exact Prod.ext h1 this
+
+/-- **No constant affine 3-flat for `y + c x³ + Φ(c x³)`**: if the map is constant on the cube
+`P + span(u₁, u₂, u₃)`, the directions are dependent over the prime field. -/
+theorem trace_no_flat (Φ : E →+* E) (c : E) (hc : ∀ g : E, g ≠ 0 → c * g ^ 3 ∉ fixF Φ) (P u₁ u₂ u₃ : E × E)
+    (h1 : Qt Φ c (P + u₁) = Qt Φ c P) (h2 : Qt Φ c (P + u₂) = Qt Φ c P) (h3 : Qt Φ c (P + u₃) = Qt Φ c P)
+    (h12 : Qt Φ c (P + u₁ + u₂) = Qt Φ c P) (h13 : Qt Φ c (P + u₁ + u₃) = Qt Φ c P)
+    (h23 : Qt Φ c (P + u₂ + u₃) = Qt Φ c P) (h123 : Qt Φ c (P + u₁ + u₂ + u₃) = Qt Φ c P) :
+    u₁ = 0 ∨ u₂ = 0 ∨ u₃ = 0 ∨ u₁ = u₂ ∨ u₁ = u₃ ∨ u₂ = u₃ ∨ u₁ + u₂ = u₃ := by
+  have h2v : ∀ s : E × E, s + s = 0 := by
+    intro s; ext <;> simp [CharTwo.add_self_eq_zero]
+  have key := trace_k3 Φ c hc (AddSubgroup.closure ({u₁.1, u₂.1, u₃.1} : Set E))
+    (I_closure Φ c _ _ _ (I_of_square Φ c P u₁ u₂ h1 h2 h12) (I_of_square Φ c P u₁ u₃ h1 h3 h13)
+      (I_of_square Φ c P u₂ u₃ h2 h3 h23))
+    u₁.1 u₂.1 u₃.1 (AddSubgroup.subset_closure (by simp)) (AddSubgroup.subset_closure (by simp))
+    (AddSubgroup.subset_closure (by simp))
+  unfold DepE at key
+  have cancel : ∀ a b : E × E, a + b = 0 → a = b := by
+    intro a b h
+    have := congrArg (fun t => t + b) h
+    simpa [add_assoc, h2v b] using this
+  rcases key with g | g | g | g | g | g | g
+  · left; exact vert_zero_t Φ c P u₁ h1 g
+  · right; left; exact vert_zero_t Φ c P u₂ h2 g
+  · right; right; left; exact vert_zero_t Φ c P u₃ h3 g
+  · right; right; right; left
+    refine cancel _ _ (vert_zero_t Φ c P (u₁ + u₂) (by rw [← add_assoc]; exact h12) ?_)
+    show u₁.1 + u₂.1 = 0
+    rw [g]; exact CharTwo.add_self_eq_zero _
+  · right; right; right; right; left
+    refine cancel _ _ (vert_zero_t Φ c P (u₁ + u₃) (by rw [← add_assoc]; exact h13) ?_)
+    show u₁.1 + u₃.1 = 0
+    rw [g]; exact CharTwo.add_self_eq_zero _
+  · right; right; right; right; right; left
+    refine cancel _ _ (vert_zero_t Φ c P (u₂ + u₃) (by rw [← add_assoc]; exact h23) ?_)
+    show u₂.1 + u₃.1 = 0
+    rw [g]; exact CharTwo.add_self_eq_zero _
+  · right; right; right; right; right; right
+    refine cancel _ _ (vert_zero_t Φ c P (u₁ + u₂ + u₃) (by rw [← add_assoc, ← add_assoc]; exact h123) ?_)
+    show u₁.1 + u₂.1 + u₃.1 = 0
+    rw [g]; exact CharTwo.add_self_eq_zero _
+
+end trace
+
+end SP279
+
+#print axioms SP279.trace_no_flat
+#print axioms SP279.hc_of_noncube

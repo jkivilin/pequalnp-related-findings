@@ -1,0 +1,274 @@
+
+/-! ## The full statement for `x³ + θ z³`
+
+`iso θ p q` says that `p, q ∈ F × F` are perpendicular for the alternating form of `(x, z) ↦ x³ + θ z³`.
+`diag_k3`: if `θ` is not a cube, any three elements of an isotropic additive subgroup are dependent over the
+prime field. So the form has no isotropic 3-space. -/
+
+namespace SP279
+
+variable {F : Type*} [Field F] [CharP F 2]
+
+/-- Perpendicularity for the alternating form of `x³ + θ z³` (characteristic 2). -/
+def iso (θ : F) (p q : F × F) : Prop := p.1 * q.1 * (p.1 + q.1) = θ * (p.2 * q.2 * (p.2 + q.2))
+
+/-- Dependence of three vectors over the prime field, in characteristic 2. -/
+def Dep (p q w : F × F) : Prop := p = 0 ∨ q = 0 ∨ w = 0 ∨ p = q ∨ p = w ∨ q = w ∨ p + q = w
+
+theorem two_v : (2 : F × F) = 0 := by
+  ext <;> simp [CharTwo.two_eq_zero]
+
+theorem first_zero (θ : F) (hθ0 : θ ≠ 0) (U : AddSubgroup (F × F)) (hU : ∀ p ∈ U, ∀ q ∈ U, iso θ p q)
+    (p : F × F) (hp : p ∈ U) (hp1 : p.1 = 0) (hp2 : p.2 ≠ 0) (q w : F × F) (hq : q ∈ U) (hw : w ∈ U) :
+    Dep p q w := by
+  have h2 : (2 : F) = 0 := CharTwo.two_eq_zero
+  have h2v := two_v (F := F)
+  have sec : ∀ x ∈ U, x.2 = 0 ∨ x.2 = p.2 := by
+    intro x hx
+    have h := hU p hp x hx
+    unfold iso at h
+    rw [hp1] at h
+    have h' : θ * (p.2 * x.2 * (p.2 + x.2)) = 0 := by linear_combination -h
+    rcases mul_eq_zero.mp h' with h0 | h0
+    · exact absurd h0 hθ0
+    · rcases mul_eq_zero.mp h0 with h1 | h1
+      · rcases mul_eq_zero.mp h1 with h3 | h3
+        · exact absurd h3 hp2
+        · left; exact h3
+      · right; linear_combination h1 - p.2 * h2
+  have flat : ∀ x ∈ U, ∀ y ∈ U, x.2 = 0 → y.2 = 0 → x = 0 ∨ y = 0 ∨ x = y := by
+    intro x hx y hy hx2 hy2
+    have h := hU x hx y hy
+    unfold iso at h
+    rw [hx2, hy2] at h
+    have h' : x.1 * y.1 * (x.1 + y.1) = 0 := by linear_combination h
+    rcases mul_eq_zero.mp h' with h1 | h1
+    · rcases mul_eq_zero.mp h1 with h3 | h3
+      · left; exact Prod.ext h3 hx2
+      · right; left; exact Prod.ext h3 hy2
+    · right; right
+      refine Prod.ext ?_ (by rw [hx2, hy2])
+      linear_combination h1 - y.1 * h2
+  have shift : ∀ x ∈ U, x.2 = p.2 → (x + p).2 = 0 := by
+    intro x _ hx
+    show x.2 + p.2 = 0
+    rw [hx]; linear_combination p.2 * h2
+  unfold Dep
+  rcases sec q hq with hq2 | hq2 <;> rcases sec w hw with hw2 | hw2
+  · rcases flat q hq w hw hq2 hw2 with h | h | h
+    · right; left; exact h
+    · right; right; left; exact h
+    · right; right; right; right; right; left; exact h
+  · rcases flat q hq (w + p) (U.add_mem hw hp) hq2 (shift w hw hw2) with h | h | h
+    · right; left; exact h
+    · right; right; right; right; left; linear_combination -h + p * h2v
+    · right; right; right; right; right; right; linear_combination h + p * h2v
+  · rcases flat (q + p) (U.add_mem hq hp) w hw (shift q hq hq2) hw2 with h | h | h
+    · right; right; right; left; linear_combination -h + p * h2v
+    · right; right; left; exact h
+    · right; right; right; right; right; right; linear_combination h
+  · rcases flat (q + p) (U.add_mem hq hp) (w + p) (U.add_mem hw hp) (shift q hq hq2) (shift w hw hw2)
+      with h | h | h
+    · right; right; right; left; linear_combination -h + p * h2v
+    · right; right; right; right; left; linear_combination -h + p * h2v
+    · right; right; right; right; right; left; linear_combination h
+
+theorem second_zero (θ : F) (hθ0 : θ ≠ 0) (U : AddSubgroup (F × F)) (hU : ∀ p ∈ U, ∀ q ∈ U, iso θ p q)
+    (p : F × F) (hp : p ∈ U) (hp2 : p.2 = 0) (hp1 : p.1 ≠ 0) (q w : F × F) (hq : q ∈ U) (hw : w ∈ U) :
+    Dep p q w := by
+  have h2 : (2 : F) = 0 := CharTwo.two_eq_zero
+  have h2v := two_v (F := F)
+  have sec : ∀ x ∈ U, x.1 = 0 ∨ x.1 = p.1 := by
+    intro x hx
+    have h := hU p hp x hx
+    unfold iso at h
+    rw [hp2] at h
+    have h' : p.1 * x.1 * (p.1 + x.1) = 0 := by linear_combination h
+    rcases mul_eq_zero.mp h' with h1 | h1
+    · rcases mul_eq_zero.mp h1 with h3 | h3
+      · exact absurd h3 hp1
+      · left; exact h3
+    · right; linear_combination h1 - p.1 * h2
+  have flat : ∀ x ∈ U, ∀ y ∈ U, x.1 = 0 → y.1 = 0 → x = 0 ∨ y = 0 ∨ x = y := by
+    intro x hx y hy hx1 hy1
+    have h := hU x hx y hy
+    unfold iso at h
+    rw [hx1, hy1] at h
+    have h' : θ * (x.2 * y.2 * (x.2 + y.2)) = 0 := by linear_combination -h
+    rcases mul_eq_zero.mp h' with h0 | h0
+    · exact absurd h0 hθ0
+    · rcases mul_eq_zero.mp h0 with h1 | h1
+      · rcases mul_eq_zero.mp h1 with h3 | h3
+        · left; exact Prod.ext hx1 h3
+        · right; left; exact Prod.ext hy1 h3
+      · right; right
+        refine Prod.ext (by rw [hx1, hy1]) ?_
+        linear_combination h1 - y.2 * h2
+  have shift : ∀ x ∈ U, x.1 = p.1 → (x + p).1 = 0 := by
+    intro x _ hx
+    show x.1 + p.1 = 0
+    rw [hx]; linear_combination p.1 * h2
+  unfold Dep
+  rcases sec q hq with hq2 | hq2 <;> rcases sec w hw with hw2 | hw2
+  · rcases flat q hq w hw hq2 hw2 with h | h | h
+    · right; left; exact h
+    · right; right; left; exact h
+    · right; right; right; right; right; left; exact h
+  · rcases flat q hq (w + p) (U.add_mem hw hp) hq2 (shift w hw hw2) with h | h | h
+    · right; left; exact h
+    · right; right; right; right; left; linear_combination -h + p * h2v
+    · right; right; right; right; right; right; linear_combination h + p * h2v
+  · rcases flat (q + p) (U.add_mem hq hp) w hw (shift q hq hq2) hw2 with h | h | h
+    · right; right; right; left; linear_combination -h + p * h2v
+    · right; right; left; exact h
+    · right; right; right; right; right; right; linear_combination h
+  · rcases flat (q + p) (U.add_mem hq hp) (w + p) (U.add_mem hw hp) (shift q hq hq2) (shift w hw hw2)
+      with h | h | h
+    · right; right; right; left; linear_combination -h + p * h2v
+    · right; right; right; right; left; linear_combination -h + p * h2v
+    · right; right; right; right; right; left; linear_combination h
+
+/-- A nonzero element of an isotropic subgroup with a zero coordinate forces dependence. -/
+theorem zero_coord (θ : F) (hθ0 : θ ≠ 0) (U : AddSubgroup (F × F)) (hU : ∀ p ∈ U, ∀ q ∈ U, iso θ p q)
+    (x : F × F) (hx : x ∈ U) (hx0 : x.1 = 0 ∨ x.2 = 0) (q w : F × F) (hq : q ∈ U) (hw : w ∈ U) :
+    Dep x q w := by
+  by_cases hz : x = 0
+  · left; exact hz
+  rcases hx0 with h | h
+  · exact first_zero θ hθ0 U hU x hx h (fun h2 => hz (Prod.ext h h2)) q w hq hw
+  · exact second_zero θ hθ0 U hU x hx h (fun h1 => hz (Prod.ext h1 h)) q w hq hw
+
+/-- **No isotropic 3-space for `x³ + θ z³` when `θ` is not a cube.** -/
+theorem diag_k3 (θ : F) (hθ : ∀ g : F, g ^ 3 ≠ θ) (U : AddSubgroup (F × F))
+    (hU : ∀ p ∈ U, ∀ q ∈ U, iso θ p q) (p q w : F × F) (hp : p ∈ U) (hq : q ∈ U) (hw : w ∈ U) :
+    Dep p q w := by
+  have h2 : (2 : F) = 0 := CharTwo.two_eq_zero
+  have h2v := two_v (F := F)
+  have hθ0 : θ ≠ 0 := fun h => hθ 0 (by rw [h]; ring)
+  by_cases ha : p.1 = 0
+  · exact zero_coord θ hθ0 U hU p hp (Or.inl ha) q w hq hw
+  by_cases ha' : p.2 = 0
+  · exact zero_coord θ hθ0 U hU p hp (Or.inr ha') q w hq hw
+  -- normal form
+  have hpq := hU p hp q hq
+  have hpw := hU p hp w hw
+  have hqw := hU q hq w hw
+  unfold iso at hpq hpw hqw
+  have hθ1 : θ * p.2 ^ 3 / p.1 ^ 3 ≠ 1 := by
+    intro h
+    apply hθ (p.1 / p.2)
+    rw [div_eq_one_iff_eq (pow_ne_zero 3 ha)] at h
+    rw [div_pow, div_eq_iff (pow_ne_zero 3 ha')]
+    exact h.symm
+  have hθ0' : θ * p.2 ^ 3 / p.1 ^ 3 ≠ 0 :=
+    div_ne_zero (mul_ne_zero hθ0 (pow_ne_zero 3 ha')) (pow_ne_zero 3 ha)
+  have e1 : (q.1 / p.1) ^ 2 + q.1 / p.1 = θ * p.2 ^ 3 / p.1 ^ 3 * ((q.2 / p.2) ^ 2 + q.2 / p.2) := by
+    have l : (q.1 / p.1) ^ 2 + q.1 / p.1 = (p.1 * q.1 * (p.1 + q.1)) / p.1 ^ 3 := by field_simp; ring
+    have r : θ * p.2 ^ 3 / p.1 ^ 3 * ((q.2 / p.2) ^ 2 + q.2 / p.2) =
+        (θ * (p.2 * q.2 * (p.2 + q.2))) / p.1 ^ 3 := by field_simp; ring
+    rw [l, r, hpq]
+  have e2 : (w.1 / p.1) ^ 2 + w.1 / p.1 = θ * p.2 ^ 3 / p.1 ^ 3 * ((w.2 / p.2) ^ 2 + w.2 / p.2) := by
+    have l : (w.1 / p.1) ^ 2 + w.1 / p.1 = (p.1 * w.1 * (p.1 + w.1)) / p.1 ^ 3 := by field_simp; ring
+    have r : θ * p.2 ^ 3 / p.1 ^ 3 * ((w.2 / p.2) ^ 2 + w.2 / p.2) =
+        (θ * (p.2 * w.2 * (p.2 + w.2))) / p.1 ^ 3 := by field_simp; ring
+    rw [l, r, hpw]
+  have e3 : q.1 / p.1 * (w.1 / p.1) * (q.1 / p.1 + w.1 / p.1) =
+      θ * p.2 ^ 3 / p.1 ^ 3 * (q.2 / p.2 * (w.2 / p.2) * (q.2 / p.2 + w.2 / p.2)) := by
+    have l : q.1 / p.1 * (w.1 / p.1) * (q.1 / p.1 + w.1 / p.1) = (q.1 * w.1 * (q.1 + w.1)) / p.1 ^ 3 := by
+      field_simp
+    have r : θ * p.2 ^ 3 / p.1 ^ 3 * (q.2 / p.2 * (w.2 / p.2) * (q.2 / p.2 + w.2 / p.2)) =
+        (θ * (q.2 * w.2 * (q.2 + w.2))) / p.1 ^ 3 := by field_simp
+    rw [l, r, hqw]
+  have core := diag_core _ _ _ _ _ hθ0' hθ1 e1 e2 e3
+  -- each outcome produces an element of U with second coordinate 0
+  have fin : ∀ x ∈ U, x.2 = 0 → Dep x p q := fun x hx hx2 =>
+    zero_coord θ hθ0 U hU x hx (Or.inr hx2) p q hp hq
+  unfold Dep at fin ⊢
+  rcases core with (h | h) | (h | h) | (h | h)
+  · -- q.2 = 0
+    have hq2 : q.2 = 0 := by
+      rcases div_eq_zero_iff.mp h with h' | h'
+      · exact h'
+      · exact absurd h' ha'
+    rcases zero_coord θ hθ0 U hU q hq (Or.inr hq2) p w hp hw with g | g | g | g | g | g | g
+    · right; left; exact g
+    · left; exact g
+    · right; right; left; exact g
+    · right; right; right; left; exact g.symm
+    · right; right; right; right; right; left; exact g
+    · right; right; right; right; left; exact g
+    · right; right; right; right; right; right; linear_combination g
+  · -- q.2 = p.2
+    have hx2 : (p + q).2 = 0 := by
+      show p.2 + q.2 = 0
+      rw [div_eq_one_iff_eq ha'] at h
+      rw [h]; linear_combination p.2 * h2
+    rcases zero_coord θ hθ0 U hU (p + q) (U.add_mem hp hq) (Or.inr hx2) p w hp hw with g | g | g | g | g | g | g
+    · right; right; right; left; linear_combination g - q * h2v
+    · left; exact g
+    · right; right; left; exact g
+    · right; left; linear_combination g
+    · right; right; right; right; right; right; exact g
+    · right; right; right; right; left; exact g
+    · right; right; right; right; right; left; linear_combination g - p * h2v
+  · -- w.2 = 0
+    have hw2 : w.2 = 0 := by
+      rcases div_eq_zero_iff.mp h with h' | h'
+      · exact h'
+      · exact absurd h' ha'
+    rcases zero_coord θ hθ0 U hU w hw (Or.inr hw2) p q hp hq with g | g | g | g | g | g | g
+    · right; right; left; exact g
+    · left; exact g
+    · right; left; exact g
+    · right; right; right; right; left; exact g.symm
+    · right; right; right; right; right; left; exact g.symm
+    · right; right; right; left; exact g
+    · right; right; right; right; right; right; linear_combination -g + p * h2v
+  · -- w.2 = p.2
+    have hx2 : (p + w).2 = 0 := by
+      show p.2 + w.2 = 0
+      rw [div_eq_one_iff_eq ha'] at h
+      rw [h]; linear_combination p.2 * h2
+    rcases zero_coord θ hθ0 U hU (p + w) (U.add_mem hp hw) (Or.inr hx2) p q hp hq with g | g | g | g | g | g | g
+    · right; right; right; right; left; linear_combination g - w * h2v
+    · left; exact g
+    · right; left; exact g
+    · right; right; left; linear_combination g
+    · right; right; right; right; right; right; linear_combination -g + p * h2v
+    · right; right; right; left; exact g
+    · right; right; right; right; right; left; linear_combination -g + p * h2v
+  · -- w.2 = q.2
+    have hx2 : (q + w).2 = 0 := by
+      show q.2 + w.2 = 0
+      have : w.2 = q.2 := by
+        have := congrArg (fun t => t * p.2) h
+        simpa [div_mul_cancel₀ _ ha'] using this
+      rw [this]; linear_combination q.2 * h2
+    rcases zero_coord θ hθ0 U hU (q + w) (U.add_mem hq hw) (Or.inr hx2) p q hp hq with g | g | g | g | g | g | g
+    · right; right; right; right; right; left; linear_combination g - w * h2v
+    · left; exact g
+    · right; left; exact g
+    · right; right; right; right; right; right; linear_combination -g + q * h2v
+    · right; right; left; linear_combination g
+    · right; right; right; left; exact g
+    · right; right; right; right; left; linear_combination -g + p * h2v
+  · -- w.2 = q.2 + p.2
+    have hx2 : (p + q + w).2 = 0 := by
+      show p.2 + q.2 + w.2 = 0
+      have : w.2 = q.2 + p.2 := by
+        have := congrArg (fun t => t * p.2) h
+        simpa [div_mul_cancel₀ _ ha', add_mul] using this
+      rw [this]; linear_combination (p.2 + q.2) * h2
+    rcases zero_coord θ hθ0 U hU (p + q + w) (U.add_mem (U.add_mem hp hq) hw) (Or.inr hx2) p q hp hq
+      with g | g | g | g | g | g | g
+    · right; right; right; right; right; right; linear_combination g - w * h2v
+    · left; exact g
+    · right; left; exact g
+    · right; right; right; right; right; left; linear_combination g - w * h2v
+    · right; right; right; right; left; linear_combination g - w * h2v
+    · right; right; right; left; exact g
+    · right; right; left; linear_combination g - p * h2v
+
+end SP279
+
+#print axioms SP279.diag_k3

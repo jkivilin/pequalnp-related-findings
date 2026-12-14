@@ -1,0 +1,4 @@
+Proposal (extends 9269dd577818): a counting floor for quadratic measurements.
+Statement. Let V, T be finite abelian groups and Q : V -> T of degree at most 2 (the second difference Q(x+h+s) - Q(x+h) - Q(x+s) + Q(x) does not depend on x). If 2^(k-1) |T|^k < |V|, there are x and u_1..u_k, each u_i outside the subset sums of the earlier ones, with Q constant on x plus all subset sums. For V = F_2^n, T = F_2^t: a constant affine k-flat exists whenever n >= tk + k.
+Consequence. Any such Q without a constant affine k-flat has t > (n - k)/k. Our Chevalley-Warning count needed n >= tk + t + k for a flat.
+Status. In Lean: lean/Floor.lean, theorem SP279.floor (248 lines, standard axioms, no sorry). Proof: greedy; the base points of a cube contain a coset of a subgroup of index at most |T|^j, and a fibre with more than 2^j points gives a new direction. By hand only: in a group of exponent 2 the condition on the u_i is linear independence.

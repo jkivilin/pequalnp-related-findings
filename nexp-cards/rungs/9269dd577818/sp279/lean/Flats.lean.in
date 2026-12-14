@@ -1,0 +1,129 @@
+
+/-! ## From constant cubes to isotropic subgroups, and the two k = 3 statements about flats -/
+
+namespace SP279
+
+section diag
+
+variable {F : Type*} [Field F] [CharP F 2]
+
+theorem iso_symm (θ : F) {p q : F × F} (h : iso θ p q) : iso θ q p := by
+  unfold iso at *; linear_combination h
+
+theorem iso_zero_left (θ : F) (q : F × F) : iso θ 0 q := by
+  unfold iso; simp
+
+theorem iso_self (θ : F) (p : F × F) : iso θ p p := by
+  have h2 : (2 : F) = 0 := CharTwo.two_eq_zero
+  unfold iso; linear_combination (p.1 ^ 3 - θ * p.2 ^ 3) * h2
+
+theorem iso_add_left (θ : F) {p p' q : F × F} (h : iso θ p q) (h' : iso θ p' q) : iso θ (p + p') q := by
+  have h2 : (2 : F) = 0 := CharTwo.two_eq_zero
+  unfold iso at *
+  simp only [Prod.fst_add, Prod.snd_add]
+  linear_combination h + h' + (p.1 * p'.1 * q.1 - θ * (p.2 * p'.2 * q.2)) * h2
+
+theorem iso_neg_left (θ : F) {p q : F × F} (h : iso θ p q) : iso θ (-p) q := by
+  have h2 : (2 : F) = 0 := CharTwo.two_eq_zero
+  unfold iso at *
+  simp only [Prod.fst_neg, Prod.snd_neg]
+  linear_combination h + (-(p.1 * q.1 ^ 2) + θ * (p.2 * q.2 ^ 2)) * h2
+
+/-- Pairwise perpendicular vectors generate an isotropic subgroup. -/
+theorem iso_closure (θ : F) (p q w : F × F) (hpq : iso θ p q) (hpw : iso θ p w) (hqw : iso θ q w) :
+    ∀ x ∈ AddSubgroup.closure ({p, q, w} : Set (F × F)), ∀ y ∈ AddSubgroup.closure ({p, q, w} : Set (F × F)),
+      iso θ x y := by
+  have base : ∀ x ∈ ({p, q, w} : Set (F × F)), ∀ y ∈ ({p, q, w} : Set (F × F)), iso θ x y := by
+    intro x hx y hy
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx hy
+    rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl
+    · exact iso_self θ _
+    · exact hpq
+    · exact hpw
+    · exact iso_symm θ hpq
+    · exact iso_self θ _
+    · exact hqw
+    · exact iso_symm θ hpw
+    · exact iso_symm θ hqw
+    · exact iso_self θ _
+  have step : ∀ y ∈ ({p, q, w} : Set (F × F)), ∀ x ∈ AddSubgroup.closure ({p, q, w} : Set (F × F)), iso θ x y := by
+    intro y hy x hx
+    induction hx using AddSubgroup.closure_induction with
+    | mem x hx => exact base x hx y hy
+    | zero => exact iso_zero_left θ y
+    | add a b _ _ ha hb => exact iso_add_left θ ha hb
+    | neg a _ ha => exact iso_neg_left θ ha
+  intro x hx y hy
+  induction hy using AddSubgroup.closure_induction with
+  | mem y hy => exact step y hy x hx
+  | zero => exact iso_symm θ (iso_zero_left θ x)
+  | add a b _ _ ha hb => exact iso_symm θ (iso_add_left θ (iso_symm θ ha) (iso_symm θ hb))
+  | neg a _ ha => exact iso_symm θ (iso_neg_left θ (iso_symm θ ha))
+
+/-- The measurement map `(x, z, y) ↦ y + x³ + θ z³`. -/
+def Qd (θ : F) (v : (F × F) × F) : F := v.2 + v.1.1 ^ 3 + θ * v.1.2 ^ 3
+
+/-- Two directions of a constant square are perpendicular. -/
+theorem iso_of_square (θ : F) (P u v : (F × F) × F) (hu : Qd θ (P + u) = Qd θ P) (hv : Qd θ (P + v) = Qd θ P)
+    (huv : Qd θ (P + u + v) = Qd θ P) : iso θ u.1 v.1 := by
+  have h2 : (2 : F) = 0 := CharTwo.two_eq_zero
+  unfold Qd at hu hv huv
+  unfold iso
+  simp only [Prod.fst_add, Prod.snd_add] at hu hv huv
+  linear_combination huv - hu - hv +
+    (-(P.1.1 * u.1.1 * v.1.1) * 3 - (θ * (P.1.2 * u.1.2 * v.1.2)) * 3 - u.1.1 ^ 2 * v.1.1 - u.1.1 * v.1.1 ^ 2
+      - θ * (u.1.2 * v.1.2 * (u.1.2 + v.1.2)) - 2 * θ * u.1.2 ^ 2 * v.1.2 + θ * u.1.2 ^ 2 * v.1.2
+      + θ * u.1.2 * v.1.2 ^ 2 - 2 * θ * u.1.2 * v.1.2 ^ 2) * h2
+
+/-- A direction with zero `x`-part along which `Qd` does not change is zero. -/
+theorem vert_zero (θ : F) (P s : (F × F) × F) (hs : Qd θ (P + s) = Qd θ P) (h1 : s.1 = 0) : s = 0 := by
+  unfold Qd at hs
+  simp only [Prod.fst_add, Prod.snd_add, h1, add_zero] at hs
+  have : s.2 = 0 := by linear_combination hs
+  exact Prod.ext h1 this
+
+/-- **No constant affine 3-flat for `y + x³ + θ z³` when `θ` is not a cube**: if the map is constant on the
+cube `P + span(u₁, u₂, u₃)`, the directions are dependent over the prime field. -/
+theorem diag_no_flat (θ : F) (hθ : ∀ g : F, g ^ 3 ≠ θ) (P u₁ u₂ u₃ : (F × F) × F)
+    (h1 : Qd θ (P + u₁) = Qd θ P) (h2 : Qd θ (P + u₂) = Qd θ P) (h3 : Qd θ (P + u₃) = Qd θ P)
+    (h12 : Qd θ (P + u₁ + u₂) = Qd θ P) (h13 : Qd θ (P + u₁ + u₃) = Qd θ P)
+    (h23 : Qd θ (P + u₂ + u₃) = Qd θ P) (h123 : Qd θ (P + u₁ + u₂ + u₃) = Qd θ P) :
+    u₁ = 0 ∨ u₂ = 0 ∨ u₃ = 0 ∨ u₁ = u₂ ∨ u₁ = u₃ ∨ u₂ = u₃ ∨ u₁ + u₂ = u₃ := by
+  have h2v : ∀ s : (F × F) × F, s + s = 0 := by
+    intro s; ext <;> simp [CharTwo.add_self_eq_zero]
+  have key := diag_k3 θ hθ (AddSubgroup.closure ({u₁.1, u₂.1, u₃.1} : Set (F × F)))
+    (iso_closure θ _ _ _ (iso_of_square θ P u₁ u₂ h1 h2 h12) (iso_of_square θ P u₁ u₃ h1 h3 h13)
+      (iso_of_square θ (P) u₂ u₃ h2 h3 h23))
+    u₁.1 u₂.1 u₃.1 (AddSubgroup.subset_closure (by simp)) (AddSubgroup.subset_closure (by simp))
+    (AddSubgroup.subset_closure (by simp))
+  unfold Dep at key
+  have cancel : ∀ a b : (F × F) × F, a + b = 0 → a = b := by
+    intro a b h
+    have := congrArg (fun t => t + b) h
+    simpa [add_assoc, h2v b] using this
+  rcases key with g | g | g | g | g | g | g
+  · left; exact vert_zero θ P u₁ h1 g
+  · right; left; exact vert_zero θ P u₂ h2 g
+  · right; right; left; exact vert_zero θ P u₃ h3 g
+  · right; right; right; left
+    refine cancel _ _ (vert_zero θ P (u₁ + u₂) (by rw [← add_assoc]; exact h12) ?_)
+    show u₁.1 + u₂.1 = 0
+    rw [g]; ext <;> simp [CharTwo.add_self_eq_zero]
+  · right; right; right; right; left
+    refine cancel _ _ (vert_zero θ P (u₁ + u₃) (by rw [← add_assoc]; exact h13) ?_)
+    show u₁.1 + u₃.1 = 0
+    rw [g]; ext <;> simp [CharTwo.add_self_eq_zero]
+  · right; right; right; right; right; left
+    refine cancel _ _ (vert_zero θ P (u₂ + u₃) (by rw [← add_assoc]; exact h23) ?_)
+    show u₂.1 + u₃.1 = 0
+    rw [g]; ext <;> simp [CharTwo.add_self_eq_zero]
+  · right; right; right; right; right; right
+    refine cancel _ _ (vert_zero θ P (u₁ + u₂ + u₃) (by rw [← add_assoc, ← add_assoc]; exact h123) ?_)
+    show u₁.1 + u₂.1 + u₃.1 = 0
+    rw [g]; ext <;> simp [CharTwo.add_self_eq_zero]
+
+end diag
+
+end SP279
+
+#print axioms SP279.diag_no_flat
