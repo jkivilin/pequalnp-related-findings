@@ -1,0 +1,72 @@
+Card 43e51eb39810: a constant-tolerance local decoder for the least q (paper proof, SP281).
+
+Setting (the card's). n >= 2, q = 2^m with q >= n + 2 (the card's q is the least power of two exceeding n + 1), K = GF(q),
+l : K -> F2 any F2-linear form with l(1) = 1. For y in {0,1}^(2^n) let F = F_y be the multilinear extension;
+in characteristic 2 its coefficients lie in F2. Codeword c(y): q^n zeros, then l(F(w)) for w in K^n.
+Received word r: c(y) or its complement, then at most delta * 2q^n positions changed.
+
+Theorem. If delta <= 1/512 there is a randomized decoder that, for every y, every allowed r and every
+b in {0,1}^n, outputs y_b with probability >= 7/8. It makes O(n q^3 log n) = O(n^4 log n) queries and runs in
+poly(n) time. For q >= 2n a one-level variant makes O(n q^2 log n) queries with the same tolerance.
+
+Notation. delta' <= 2 delta is the error fraction inside the second half, and also bounds the error fraction
+inside the zero half. G_s := dF/dw_s, a multilinear polynomial in the n-1 coordinates other than s, F2
+coefficients, total degree <= n-1. Since F is affine in w_s, F(w) = F(w with w_s := 0) + w_s G_s(w_{-s}).
+
+Lemma 1 (axis lines are Hadamard words). Fix s and w_{-s}. On the axis line {w : w_{-s} fixed} the codeword
+bits are t -> l(A + tB) = l(A) + l(tB), A = F(w_{-s}, 0), B = G_s(w_{-s}). The map (a, B) -> (t -> a + l(tB))
+is injective (l(tB) = 0 for all t forces B = 0, since l is nonzero and t ranges over K). Two words with different
+B differ on exactly q/2 points (a nonconstant F2-affine function on K = F2^m is balanced); words with the same B
+are equal or complementary. So the restriction is the first-order Reed-Muller code RM(1,m): if the received line
+has fewer than q/4 errors, the word nearest up to complement (minimize min(d, q-d)) yields B exactly. A global complement changes only a, never B. Call a line bad if it has >= q/4 errors; in each direction
+at most 4 delta' q^(n-1) of the q^(n-1) lines are bad (Markov).
+
+Lemma 2 (telescoping). For p in K^n and b in {0,1}^n put c_s = (b_1..b_{s-1}, *, p_{s+1}..p_n). Then
+  F(b) = F(p) + sum_{s=1}^{n} (b_s + p_s) G_s(c_s),
+because consecutive hybrid points differ only in coordinate s, where F is affine with slope G_s(c_s). F(b) = y_b
+lies in F2 and l(1) = 1, so  y_b = l(F(p)) + sum_s l((b_s + p_s) G_s(c_s)).
+
+Lemma 3 (two-level self-correction at an arbitrary point). Fix s and any c in K^n (coordinate s unused). Split
+the other n-1 coordinates into T1, T2 with |T1|, |T2| <= ceil((n-1)/2) <= (q-2)/2. Choose v uniform on K^T1 and
+w uniform on K^T2 (zero elsewhere). For t, t' in K* let z = c + t v + t' w. Every coordinate of z other than s is
+uniform and they are independent, so the axis line of z in direction s is uniform: bad with probability
+<= 4 delta'.
+ Inner level, t fixed: t' -> G_s(c + t v + t' w) has degree <= |T2| (only the T2 coordinates move, each affinely).
+ Reed-Solomon of length q-1 and dimension |T2|+1 decodes up to e = floor((q-2-|T2|)/2) errors, and e+1 >=
+ (q-1-|T2|)/2 >= q/4. By Markov the inner decoding of G_s(c + t v) fails with probability <= 4 delta'(q-1)/(q/4)
+ < 16 delta'.
+ Outer level: t -> G_s(c + t v) has degree <= |T1|; its values at t in K* come from the inner level and are wrong
+ only where that failed. The same count gives failure probability < 16 delta' (q-1)/(q/4) < 64 delta'.
+So one round returns G_s(c) with probability > 1 - 64 delta' for EVERY c, using (q-1)^2 axis lines. No
+independence between the points of a line is used, only uniformity of each point.
+
+Decoder. (i) Read 31 positions of the zero half and take the majority as the flip bit f. (ii) Pick p uniform.
+(iii) For s = 1..n run R = ceil(8 ln(32n)) independent rounds of Lemma 3 at c_s and take the most frequent
+answer G'_s. (iv) Output r(p) + f + sum_s l((b_s + p_s) G'_s).
+
+Error. With delta <= 1/512: delta' <= 1/256 and 64 delta' <= 1/4. Rounds are independent given r, each correct
+with probability >= 3/4, so by Hoeffding the majority is wrong with probability <= exp(-R/8) <= 1/(32n) for each
+s. r(p) + f is wrong only if p is corrupted (<= delta' <= 1/256) or f is wrong (31 samples, each wrong with
+probability <= 1/256: < 1/64). Total failure < 1/256 + 1/64 + n/(32n) < 1/8. The flip enters only through r(p):
+Lemma 1 is complement-invariant.
+
+Cost. n R (q-1)^2 axis lines of q bits each, plus 32 reads: O(n q^3 log n). Each line is decoded by a fast
+Walsh-Hadamard transform (O(q log q)), each Reed-Solomon instance by Berlekamp-Welch (O(q^3)).
+
+One-level variant for q >= 2n: a line c + t v with v uniform on all coordinates other than s; the degree is
+<= n-1 <= (q-2)/2, so the same bound with 16 delta' per round and (q-1) axis lines per round.
+
+Remarks.
+- Constants are not optimized; the point is a constant tolerance for every n with the least q.
+- Random-direction lines alone cannot work (earlier finding: on them the binary code keeps only the parity
+  relation); the decoder never reads a random line bit by bit, it reads field values of G_s through axis lines.
+- The bottom points are uniform for every target point, so the Boolean coordinates of the hybrid points cost
+  nothing; splitting the moving coordinates into two halves is what keeps the degree at most n/2 < (q-1)/2.
+
+Simulation (axisdec2.py; one-level axisdec.py). Exact codewords for n=6, q=8 (q = n+2, the tight case of the
+degree bound), n=5, q=8 and n=4, q=16; the same error fraction delta' in both halves; R = 3 rounds, 3 votes.
+Attacks: random positions; whole axis lines set to the word of a wrong derivative (spread over directions, or all
+in direction 1); the points with most Boolean coordinates; axis-aligned slices. At delta' = 0.05 every attack gives
+29-30 of 30 correct (n=6, q=8) and 19-20 of 20 (n=5, q=8; n=4, q=16). At delta' = 0.10 (n=6, q=8): random 20/30,
+lines 25/30, Boolean 27/30, slices 30/30. Log: sim_n6q8.txt. This checks the algebra and shows a margin far
+beyond the proved 1/256; it is not a proof.

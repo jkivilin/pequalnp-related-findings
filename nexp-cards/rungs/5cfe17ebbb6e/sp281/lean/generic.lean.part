@@ -1,0 +1,395 @@
+/-! ## Generic part: cells of width `1/H` (`H = 32 m`), list checkers and one backward step. -/
+
+/-- Cell of `x`: `⌊H x + m⌋` capped at `T = H + m`; cell `T` is `x ≥ 1`. -/
+noncomputable def cell (H m T : ℕ) (x : ℝ) : ℕ := min ⌊(H : ℝ) * x + m⌋₊ T
+
+/-- Largest increment, in units of `1/H`, that leads from cell `i` to cell `j`. -/
+def dm (H T i j : ℕ) : ℕ := if j = T then H else min H (j + 1 - i)
+
+section cells
+variable {H m T : ℕ}
+
+theorem cell_le (x : ℝ) : cell H m T x ≤ T := min_le_right _ _
+
+theorem cell_lb (hH : H = 32 * m) (x : ℝ) (hx : -1/32 ≤ x) :
+    (cell H m T x : ℝ) ≤ (H : ℝ) * x + m := by
+  have hHm : (H : ℝ) = 32 * m := by exact_mod_cast hH
+  have h0 : (0:ℝ) ≤ (H : ℝ) * x + m := by
+    rw [hHm]; have : (0:ℝ) ≤ m := Nat.cast_nonneg _; nlinarith
+  calc (cell H m T x : ℝ) ≤ (⌊(H : ℝ) * x + m⌋₊ : ℝ) := by exact_mod_cast min_le_left _ _
+    _ ≤ (H : ℝ) * x + m := Nat.floor_le h0
+
+theorem cell_ub (x : ℝ) (h : cell H m T x < T) : (H : ℝ) * x + m < cell H m T x + 1 := by
+  have e : cell H m T x = ⌊(H : ℝ) * x + m⌋₊ := by
+    unfold cell at h ⊢
+    omega
+  rw [e]
+  exact Nat.lt_floor_add_one _
+
+theorem cell_mono (_hH : H = 32 * m) {x y : ℝ} (h : x ≤ y) : cell H m T x ≤ cell H m T y := by
+  unfold cell
+  have hHm : (0:ℝ) ≤ (H : ℝ) := Nat.cast_nonneg _
+  exact min_le_min (Nat.floor_mono (by nlinarith)) le_rfl
+
+theorem cell_top (hH : H = 32 * m) (hT : T = H + m) (hm : 0 < m) (x : ℝ) :
+    cell H m T x = T ↔ 1 ≤ x := by
+  have hHpos : (0:ℝ) < (H : ℝ) := by
+    have : 0 < H := by omega
+    exact_mod_cast this
+  constructor
+  · intro h
+    have h1 : T ≤ ⌊(H : ℝ) * x + m⌋₊ := by unfold cell at h; omega
+    have h2 := (Nat.le_floor_iff' (by omega)).mp h1
+    rw [hT] at h2
+    push_cast at h2
+    by_contra hc
+    rw [not_le] at hc
+    nlinarith
+  · intro h
+    have h1 : T ≤ ⌊(H : ℝ) * x + m⌋₊ := by
+      apply Nat.le_floor
+      rw [hT]; push_cast; nlinarith
+    unfold cell
+    omega
+
+theorem cell_pos (hH : H = 32 * m) (hT : T = H + m) (hm : 0 < m) (x : ℝ) :
+    m ≤ cell H m T x ↔ 0 ≤ x := by
+  have hHpos : (0:ℝ) < (H : ℝ) := by
+    have : 0 < H := by omega
+    exact_mod_cast this
+  constructor
+  · intro h
+    have h1 : m ≤ ⌊(H : ℝ) * x + m⌋₊ := by unfold cell at h; omega
+    have h2 := (Nat.le_floor_iff' (by omega)).mp h1
+    by_contra hc
+    rw [not_le] at hc
+    nlinarith
+  · intro h
+    have h1 : m ≤ ⌊(H : ℝ) * x + m⌋₊ := by
+      apply Nat.le_floor
+      nlinarith
+    unfold cell
+    omega
+
+end cells
+
+/-! ### List checkers (evaluated by the kernel) and their soundness. -/
+
+/-- Row check of the line condition for cell `i` against the next table, starting at column `j`. -/
+def rowOK (H T i ap an b e : ℕ) : ℕ → List ℕ → Bool
+  | _, [] => true
+  | j, g :: gs => (i + H < j) ||
+      (Nat.ble (ap * H + b * dm H T i j) (H * (e + g) + an * H) && rowOK H T i ap an b e (j + 1) gs)
+
+/-- Line condition for all rows; `E i` is a per-row additive part of the next table. -/
+def allOK (H T : ℕ) (E : ℕ → ℕ) : ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Bool
+  | i, ap :: aps, an :: ans, b :: bs, g :: gs =>
+      rowOK H T i ap an b (E i) i (g :: gs) && allOK H T E (i + 1) aps ans bs gs
+  | _, _, _, _, _ => true
+
+/-- Value at the right end of each cell. -/
+def relOK (H k : ℕ) : ℕ → List ℕ → List ℕ → List ℕ → List ℕ → Bool
+  | i, f :: fs, ap :: aps, an :: ans, b :: bs =>
+      Nat.ble (f * (H * (64 - k)) + an * (H * (64 - k))) (ap * (H * (64 - k)) + b * (H * k - 2 * (i + 1)))
+        && relOK H k (i + 1) fs aps ans bs
+  | _, _, _, _, _ => true
+
+theorem rowOK_sound {H T i ap an b e : ℕ} : ∀ (L : List ℕ) (j0 : ℕ), rowOK H T i ap an b e j0 L = true →
+    ∀ t, t < L.length → j0 + t ≤ i + H →
+      ap * H + b * dm H T i (j0 + t) ≤ H * (e + L.getD t 0) + an * H := by
+  intro L
+  induction L with
+  | nil => intro j0 _ t ht; simp at ht
+  | cons g gs ih =>
+    intro j0 h t ht hj
+    simp only [rowOK, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
+    rcases h with h | ⟨h1, h2⟩
+    · omega
+    · cases t with
+      | zero => simpa using Nat.le_of_ble_eq_true h1
+      | succ t =>
+        have := ih (j0 + 1) h2 t (by simp at ht; omega) (by omega)
+        simpa [show j0 + 1 + t = j0 + (t + 1) by omega] using this
+
+theorem allOK_sound {H T : ℕ} {E : ℕ → ℕ} : ∀ (aps ans bs gs : List ℕ) (i0 : ℕ),
+    allOK H T E i0 aps ans bs gs = true →
+    ∀ t, t < aps.length → t < ans.length → t < bs.length → ∀ u, t + u < gs.length → u ≤ H →
+      aps.getD t 0 * H + bs.getD t 0 * dm H T (i0 + t) (i0 + t + u)
+        ≤ H * (E (i0 + t) + gs.getD (t + u) 0) + ans.getD t 0 * H := by
+  intro aps
+  induction aps with
+  | nil => intro _ _ _ _ _ t ht; simp at ht
+  | cons ap aps ih =>
+    intro ans bs gs i0 h t h1 h2 h3 u h4 hu
+    cases ans with
+    | nil => simp at h2
+    | cons an ans =>
+      cases bs with
+      | nil => simp at h3
+      | cons b bs =>
+        cases gs with
+        | nil => simp at h4
+        | cons g gs =>
+          simp only [allOK, Bool.and_eq_true] at h
+          cases t with
+          | zero =>
+            have := rowOK_sound (g :: gs) i0 h.1 u (by simpa using h4) (by omega)
+            simpa using this
+          | succ t =>
+            have := ih ans bs gs (i0 + 1) h.2 t (by simp at h1; omega) (by simp at h2; omega)
+              (by simp at h3; omega) u (by simp at h4; omega) hu
+            simp only [List.getD_cons_succ]
+            rw [show i0 + (t + 1) = i0 + 1 + t by omega, show t + 1 + u = (t + u) + 1 by omega,
+              List.getD_cons_succ]
+            exact this
+
+theorem chunk_sound {H T : ℕ} {E : ℕ → ℕ} (Aps Ans Bs Gs : List ℕ) (c i0 : ℕ)
+    (h : allOK H T E i0 ((Aps.drop i0).take c) ((Ans.drop i0).take c) ((Bs.drop i0).take c) (Gs.drop i0) = true)
+    (i j : ℕ) (h1 : i0 ≤ i) (h2 : i < i0 + c) (hA : i < Aps.length) (hN : i < Ans.length)
+    (hB : i < Bs.length) (hij : i ≤ j) (hG : j < Gs.length) (hjH : j ≤ i + H) :
+    Aps.getD i 0 * H + Bs.getD i 0 * dm H T i j ≤ H * (E i + Gs.getD j 0) + Ans.getD i 0 * H := by
+  have := allOK_sound _ _ _ _ i0 h (i - i0) (by simp; omega) (by simp; omega) (by simp; omega) (j - i)
+    (by simp; omega) (by omega)
+  have g1 : ∀ l : List ℕ, ((l.drop i0).take c).getD (i - i0) 0 = l.getD i 0 := by
+    intro l
+    simp [List.getD_eq_getElem?_getD, show i - i0 < c by omega, show i0 + (i - i0) = i by omega]
+  have g2 : (Gs.drop i0).getD (i - i0 + (j - i)) 0 = Gs.getD j 0 := by
+    simp [List.getD_eq_getElem?_getD, show i0 + (i - i0 + (j - i)) = j by omega]
+  rw [g1, g1, g1, g2, show i0 + (i - i0) = i by omega, show i + (j - i) = j by omega] at this
+  exact this
+
+theorem relOK_sound {H k : ℕ} : ∀ (fs aps ans bs : List ℕ) (i0 : ℕ), relOK H k i0 fs aps ans bs = true →
+    ∀ t, t < fs.length → t < aps.length → t < ans.length → t < bs.length →
+      fs.getD t 0 * (H * (64 - k)) + ans.getD t 0 * (H * (64 - k))
+        ≤ aps.getD t 0 * (H * (64 - k)) + bs.getD t 0 * (H * k - 2 * (i0 + t + 1)) := by
+  intro fs
+  induction fs with
+  | nil => intro _ _ _ _ _ t ht; simp at ht
+  | cons f fs ih =>
+    intro aps ans bs i0 h t h1 h2 h3 h4
+    cases aps with
+    | nil => simp at h2
+    | cons ap aps =>
+      cases ans with
+      | nil => simp at h3
+      | cons an ans =>
+        cases bs with
+        | nil => simp at h4
+        | cons b bs =>
+          simp only [relOK, Bool.and_eq_true] at h
+          cases t with
+          | zero => simpa using Nat.le_of_ble_eq_true h.1
+          | succ t =>
+            have := ih aps ans bs (i0 + 1) h.2 t (by simp at h1; omega) (by simp at h2; omega)
+              (by simp at h3; omega) (by simp at h4; omega)
+            simp only [List.getD_cons_succ]
+            rw [show i0 + (t + 1) + 1 = i0 + 1 + t + 1 by omega]
+            exact this
+
+/-! ### One backward step. -/
+
+section step
+variable {H m T : ℕ}
+
+/-- A line below the next table at every reachable pair of cells lies below the next value at every
+real point. -/
+theorem line_le (hH : H = 32 * m) (hT : T = H + m) (hm : 0 < m)
+    (Ap An B : ℕ → ℕ) (G : ℕ → ℕ → ℕ)
+    (hchk : ∀ i ≤ T, ∀ j ≤ T, i ≤ j → j ≤ i + H → Ap i * H + B i * dm H T i j ≤ H * G i j + An i * H)
+    (x δ : ℝ) (hx : -1/32 ≤ x) (h0 : 0 ≤ δ) (h1 : δ ≤ 1) :
+    (Ap (cell H m T x) : ℝ) - An (cell H m T x) + B (cell H m T x) * δ
+      ≤ G (cell H m T x) (cell H m T (x + δ)) := by
+  set i := cell H m T x with hi_def
+  set j := cell H m T (x + δ) with hj_def
+  have hHpos : (0:ℝ) < (H : ℝ) := by
+    have : 0 < H := by omega
+    exact_mod_cast this
+  have hij : i ≤ j := cell_mono hH (by linarith)
+  have hiT : i ≤ T := cell_le x
+  have hjT : j ≤ T := cell_le (x + δ)
+  have hlb : (i : ℝ) ≤ (H : ℝ) * x + m := cell_lb hH x hx
+  have hjH : j ≤ i + H := by
+    by_cases hc : i < T
+    · have hub := cell_ub x hc
+      by_contra hcon
+      rw [not_le] at hcon
+      have h2 : (j : ℝ) ≤ (H : ℝ) * (x + δ) + m := cell_lb hH (x + δ) (by linarith)
+      have h3 : (i : ℝ) + H + 1 ≤ j := by exact_mod_cast (by omega : i + H + 1 ≤ j)
+      nlinarith
+    · omega
+  have hδ : (H : ℝ) * δ ≤ (dm H T i j : ℝ) := by
+    unfold dm
+    split_ifs with hjeq
+    · nlinarith
+    · have hc : j < T := by omega
+      have hub := cell_ub (x + δ) hc
+      have e : ((min H (j + 1 - i) : ℕ) : ℝ) = min (H : ℝ) ((j : ℝ) + 1 - i) := by
+        rw [Nat.cast_min, Nat.cast_sub (by omega)]
+        push_cast
+        rfl
+      rw [e, le_min_iff]
+      constructor
+      · nlinarith
+      · rw [← hj_def] at hub; nlinarith
+  have hc := hchk i hiT j hjT hij hjH
+  have hcR : (Ap i : ℝ) * H + B i * dm H T i j ≤ H * G i j + An i * H := by exact_mod_cast hc
+  have hB : (0:ℝ) ≤ B i := Nat.cast_nonneg _
+  have h5 : (B i : ℝ) * ((H : ℝ) * δ) ≤ B i * dm H T i j := mul_le_mul_of_nonneg_left hδ hB
+  have h6 : ((Ap i : ℝ) - An i + B i * δ) * H ≤ (G i j : ℝ) * H := by nlinarith
+  exact le_of_mul_le_mul_right h6 hHpos
+
+/-- One backward step of the certificate. -/
+theorem stage (hH : H = 32 * m) (hT : T = H + m) (hm : 0 < m)
+    (k : ℕ) (hk8 : 8 ≤ k) (hk : k ≤ 13) (F Ap An B : ℕ → ℕ) (G : ℕ → ℕ → ℕ)
+    (hchk : ∀ i ≤ T, ∀ j ≤ T, i ≤ j → j ≤ i + H → Ap i * H + B i * dm H T i j ≤ H * G i j + An i * H)
+    (hrel : ∀ i < T, F i * (H * (64 - k)) + An i * (H * (64 - k)) ≤
+      Ap i * (H * (64 - k)) + B i * (H * k - 2 * (i + 1)))
+    (htop : B T = 0 ∧ F T + An T ≤ Ap T)
+    {ι : Type} [Fintype ι] (w : ι → ℝ) (x : ℕ → ι → ℝ) (hw : ∀ i, 0 ≤ w i)
+    (hxk : ∀ i, -1/32 ≤ x k i) (hyk : ∀ i, x k i ≤ x (k+1) i ∧ x (k+1) i ≤ x k i + 1)
+    (hdk : ∀ l : ℝ → ℝ, (∀ u, 0 ≤ l u) →
+      0 ≤ ∑ i, w i * l (x k i) * (x (k+1) i - x k i - ((k:ℝ)-2*(x k i+1/32))/(64-k))) :
+    ∑ i, w i * (F (cell H m T (x k i)) : ℝ)
+      ≤ ∑ i, w i * (G (cell H m T (x k i)) (cell H m T (x (k+1) i)) : ℝ) := by
+  have hd := hdk (fun u => (B (cell H m T u) : ℝ)) (fun u => Nat.cast_nonneg _)
+  have hkR : (k:ℝ) ≤ 13 := by exact_mod_cast hk
+  have hk8R : (8:ℝ) ≤ k := by exact_mod_cast hk8
+  have hden : (0:ℝ) < 64 - (k:ℝ) := by linarith
+  have hHpos : (0:ℝ) < (H : ℝ) := by
+    have : 0 < H := by omega
+    exact_mod_cast this
+  have hHm : (H : ℝ) = 32 * m := by exact_mod_cast hH
+  have key : ∀ i, w i * (F (cell H m T (x k i)) : ℝ) + w i * (B (cell H m T (x k i)) : ℝ) *
+      (x (k+1) i - x k i - ((k:ℝ)-2*(x k i+1/32))/(64-k)) ≤
+      w i * (G (cell H m T (x k i)) (cell H m T (x (k+1) i)) : ℝ) := by
+    intro i
+    set c := cell H m T (x k i) with hc_def
+    have hB : (0:ℝ) ≤ B c := Nat.cast_nonneg _
+    have e : x (k+1) i = x k i + (x (k+1) i - x k i) := by ring
+    have hl := line_le hH hT hm Ap An B G hchk (x k i) (x (k+1) i - x k i) (hxk i)
+      (by linarith [(hyk i).1]) (by linarith [(hyk i).2])
+    rw [← e] at hl
+    have hr : (F c : ℝ) ≤ (Ap c : ℝ) - An c + B c * (((k:ℝ)-2*(x k i+1/32))/(64-k)) := by
+      by_cases hcT : c < T
+      · have hub := cell_ub (x k i) hcT
+        rw [← hc_def] at hub
+        have hrel' := hrel c hcT
+        have hcT' : c + 1 ≤ T := hcT
+        have hsub : 2 * (c + 1) ≤ H * k := by
+          have : 2 * (c + 1) ≤ 2 * T := by omega
+          have : 2 * T ≤ H * 8 := by omega
+          have : H * 8 ≤ H * k := Nat.mul_le_mul_left _ hk8
+          omega
+        have c1 : ((64 - k : ℕ) : ℝ) = 64 - (k:ℝ) := by
+          rw [Nat.cast_sub (by omega)]; norm_num
+        have c2 : ((H * k - 2 * (c + 1) : ℕ) : ℝ) = (H:ℝ) * k - 2 * ((c:ℝ) + 1) := by
+          rw [Nat.cast_sub hsub]; push_cast; ring
+        have h3 : ((F c * (H * (64 - k)) + An c * (H * (64 - k)) : ℕ) : ℝ)
+            ≤ ((Ap c * (H * (64 - k)) + B c * (H * k - 2 * (c + 1)) : ℕ) : ℝ) := by
+          exact_mod_cast hrel'
+        simp only [Nat.cast_add, Nat.cast_mul, c1, c2] at h3
+        have hmu : (((k:ℝ)-2*(x k i+1/32))/(64-k)) * (64 - (k:ℝ)) = (k:ℝ)-2*(x k i+1/32) :=
+          div_mul_cancel₀ _ hden.ne'
+        have hD : (0:ℝ) < (H:ℝ) * (64 - (k:ℝ)) := by positivity
+        -- H*(k - 2(x+1/32)) = H k - 2 (H x + m) > H k - 2 (c + 1)
+        have h6 : (H:ℝ) * k - 2 * ((c:ℝ) + 1) ≤ (H:ℝ) * ((((k:ℝ)-2*(x k i+1/32))/(64-k)) * (64 - (k:ℝ))) := by
+          rw [hmu]; nlinarith
+        have h5 : (F c : ℝ) * ((H:ℝ) * (64 - (k:ℝ))) ≤ ((Ap c : ℝ) - An c
+            + B c * (((k:ℝ)-2*(x k i+1/32))/(64-k))) * ((H:ℝ) * (64 - (k:ℝ))) := by
+          nlinarith [mul_le_mul_of_nonneg_left h6 hB]
+        exact le_of_mul_le_mul_right h5 hD
+      · have hcT' : c = T := by have := cell_le (H := H) (m := m) (T := T) (x k i); omega
+        rw [hcT']
+        have hb0 : (B T : ℝ) = 0 := by exact_mod_cast htop.1
+        have ha : ((F T + An T : ℕ) : ℝ) ≤ (Ap T : ℝ) := by exact_mod_cast htop.2
+        push_cast at ha
+        rw [hb0]
+        linarith
+    have hp : (F c : ℝ) + B c * (x (k+1) i - x k i - ((k:ℝ)-2*(x k i+1/32))/(64-k))
+        ≤ G c (cell H m T (x (k+1) i)) := by
+      have e2 : (B c : ℝ) * (x (k+1) i - x k i - ((k:ℝ)-2*(x k i+1/32))/(64-k))
+          = B c * (x (k+1) i - x k i) - B c * (((k:ℝ)-2*(x k i+1/32))/(64-k)) := by ring
+      rw [e2]
+      linarith
+    have e3 : w i * (F c : ℝ) + w i * (B c : ℝ) * (x (k+1) i - x k i - ((k:ℝ)-2*(x k i+1/32))/(64-k))
+        = w i * ((F c : ℝ) + B c * (x (k+1) i - x k i - ((k:ℝ)-2*(x k i+1/32))/(64-k))) := by ring
+    rw [e3]
+    exact mul_le_mul_of_nonneg_left hp (hw i)
+  calc ∑ i, w i * (F (cell H m T (x k i)) : ℝ)
+      ≤ ∑ i, (w i * (F (cell H m T (x k i)) : ℝ) + w i * (B (cell H m T (x k i)) : ℝ) *
+        (x (k+1) i - x k i - ((k:ℝ)-2*(x k i+1/32))/(64-k))) := by
+        rw [Finset.sum_add_distrib]; linarith
+    _ ≤ ∑ i, w i * (G (cell H m T (x k i)) (cell H m T (x (k+1) i)) : ℝ) :=
+        Finset.sum_le_sum (fun i _ => key i)
+
+/-- From the list checkers to the stage hypotheses. -/
+theorem stage_of_lists (hH : H = 32 * m) (hT : T = H + m) (hm : 0 < m)
+    (k : ℕ) (hk8 : 8 ≤ k) (hk : k ≤ 13) (E : ℕ → ℕ) (Fs Aps Ans Bs Gs : List ℕ)
+    (hlen : Fs.length = T + 1 ∧ Aps.length = T + 1 ∧ Ans.length = T + 1 ∧ Bs.length = T + 1 ∧
+      Gs.length = T + 1)
+    (hall : allOK H T E 0 Aps Ans Bs Gs = true) (hrl : relOK H k 0 Fs Aps Ans Bs = true)
+    (htop : Bs.getD T 0 = 0)
+    {ι : Type} [Fintype ι] (w : ι → ℝ) (x : ℕ → ι → ℝ) (hw : ∀ i, 0 ≤ w i)
+    (hxk : ∀ i, -1/32 ≤ x k i) (hyk : ∀ i, x k i ≤ x (k+1) i ∧ x (k+1) i ≤ x k i + 1)
+    (hdk : ∀ l : ℝ → ℝ, (∀ u, 0 ≤ l u) →
+      0 ≤ ∑ i, w i * l (x k i) * (x (k+1) i - x k i - ((k:ℝ)-2*(x k i+1/32))/(64-k))) :
+    ∑ i, w i * (Fs.getD (cell H m T (x k i)) 0 : ℝ)
+      ≤ ∑ i, w i * ((E (cell H m T (x k i)) + Gs.getD (cell H m T (x (k+1) i)) 0 : ℕ) : ℝ) := by
+  obtain ⟨l1, l2, l3, l4, l5⟩ := hlen
+  apply stage hH hT hm k hk8 hk (fun i => Fs.getD i 0) (fun i => Aps.getD i 0) (fun i => Ans.getD i 0)
+    (fun i => Bs.getD i 0) (fun i j => E i + Gs.getD j 0) _ _ _ w x hw hxk hyk hdk
+  · intro i hi j hj hij hjH
+    have := allOK_sound Aps Ans Bs Gs 0 hall i (by omega) (by omega) (by omega) (j - i) (by omega) (by omega)
+    simpa [show i + (j - i) = j by omega] using this
+  · intro i hi
+    have := relOK_sound Fs Aps Ans Bs 0 hrl i (by omega) (by omega) (by omega) (by omega)
+    simpa using this
+  · refine ⟨htop, ?_⟩
+    have := relOK_sound Fs Aps Ans Bs 0 hrl T (by omega) (by omega) (by omega) (by omega)
+    simp only [htop, zero_mul, add_zero, zero_add] at this
+    have hD : 0 < H * (64 - k) := by
+      have : 0 < H := by omega
+      exact Nat.mul_pos this (by omega)
+    have h' : (Fs.getD T 0 + Ans.getD T 0) * (H * (64 - k)) ≤ Aps.getD T 0 * (H * (64 - k)) := by
+      rw [add_mul]; exact this
+    exact Nat.le_of_mul_le_mul_right h' hD
+
+/-- From chunked list checkers to the stage hypotheses. -/
+theorem stage_of_chunks (hH : H = 32 * m) (hT : T = H + m) (hm : 0 < m)
+    (k : ℕ) (hk8 : 8 ≤ k) (hk : k ≤ 13) (E : ℕ → ℕ) (Fs Aps Ans Bs Gs : List ℕ)
+    (hlen : Fs.length = T + 1 ∧ Aps.length = T + 1 ∧ Ans.length = T + 1 ∧ Bs.length = T + 1 ∧
+      Gs.length = T + 1)
+    (c nq : ℕ) (hc : 0 < c) (hcov : T + 1 ≤ nq * c)
+    (hall : ∀ q < nq, allOK H T E (q * c) ((Aps.drop (q * c)).take c) ((Ans.drop (q * c)).take c)
+      ((Bs.drop (q * c)).take c) (Gs.drop (q * c)) = true)
+    (hrl : relOK H k 0 Fs Aps Ans Bs = true)
+    (htop : Bs.getD T 0 = 0)
+    {ι : Type} [Fintype ι] (w : ι → ℝ) (x : ℕ → ι → ℝ) (hw : ∀ i, 0 ≤ w i)
+    (hxk : ∀ i, -1/32 ≤ x k i) (hyk : ∀ i, x k i ≤ x (k+1) i ∧ x (k+1) i ≤ x k i + 1)
+    (hdk : ∀ l : ℝ → ℝ, (∀ u, 0 ≤ l u) →
+      0 ≤ ∑ i, w i * l (x k i) * (x (k+1) i - x k i - ((k:ℝ)-2*(x k i+1/32))/(64-k))) :
+    ∑ i, w i * (Fs.getD (cell H m T (x k i)) 0 : ℝ)
+      ≤ ∑ i, w i * ((E (cell H m T (x k i)) + Gs.getD (cell H m T (x (k+1) i)) 0 : ℕ) : ℝ) := by
+  obtain ⟨l1, l2, l3, l4, l5⟩ := hlen
+  apply stage hH hT hm k hk8 hk (fun i => Fs.getD i 0) (fun i => Aps.getD i 0) (fun i => Ans.getD i 0)
+    (fun i => Bs.getD i 0) (fun i j => E i + Gs.getD j 0) _ _ _ w x hw hxk hyk hdk
+  · intro i hi j hj hij hjH
+    have hq : i / c < nq := Nat.div_lt_of_lt_mul (by rw [Nat.mul_comm]; omega)
+    have h1 : i / c * c ≤ i := Nat.div_mul_le_self i c
+    have h2 : i < i / c * c + c := Nat.lt_div_mul_add hc
+    exact chunk_sound Aps Ans Bs Gs c (i / c * c) (hall _ hq) i j h1 h2 (by omega) (by omega) (by omega)
+      hij (by omega) hjH
+  · intro i hi
+    have := relOK_sound Fs Aps Ans Bs 0 hrl i (by omega) (by omega) (by omega) (by omega)
+    simpa using this
+  · refine ⟨htop, ?_⟩
+    have := relOK_sound Fs Aps Ans Bs 0 hrl T (by omega) (by omega) (by omega) (by omega)
+    simp only [htop, zero_mul, add_zero, zero_add] at this
+    have hD : 0 < H * (64 - k) := by
+      have : 0 < H := by omega
+      exact Nat.mul_pos this (by omega)
+    have h' : (Fs.getD T 0 + Ans.getD T 0) * (H * (64 - k)) ≤ Aps.getD T 0 * (H * (64 - k)) := by
+      rw [add_mul]; exact this
+    exact Nat.le_of_mul_le_mul_right h' hD
+
+end step

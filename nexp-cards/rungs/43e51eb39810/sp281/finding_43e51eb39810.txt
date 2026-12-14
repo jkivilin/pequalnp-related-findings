@@ -1,0 +1,13 @@
+For 43e51eb39810: yes. A local decoder with constant tolerance exists for the card's q (least power of two above n+1). It reads axis-parallel lines, not random ones. Proof and simulation: proof.txt, axisdec2.py.
+
+1. Axis lines. In characteristic 2, F is affine in each w_s: F = A + w_s B with B = G_s(w_-s) = dF/dw_s. On the axis line in direction s the bits are t -> l(A) + l(tB): a first-order Reed-Muller word. Words with different B differ on q/2 points. With fewer than q/4 errors, the nearest word (up to complement) gives the field element B exactly. A global flip changes only l(A).
+
+2. Telescoping. For any p and hybrid points c_s = (b_1..b_s-1, *, p_s+1..p_n): y_b = l(F(p)) + sum_s l((b_s+p_s) G_s(c_s)). The flip affects only the read r(p); the zero half fixes it.
+
+3. G_s at any point c. Split the other n-1 coordinates into halves T1, T2. An outer line moves T1, and each of its points is decoded by an inner line moving T2. Degrees are at most ceil((n-1)/2) <= (q-2)/2, so Reed-Solomon on the q-1 nonzero points corrects about q/4 errors. Every bottom point c + tv + t'w (t, t' nonzero) has its axis line uniform, for every c. At most 4 delta' of the lines are bad (Markov), so a round fails with probability < 64 delta'.
+
+4. Theorem. For delta <= 1/512 of the whole word, every y, every b: success >= 7/8. O(log n) rounds per step, majority, union bound over the n steps. Queries O(n q^3 log n) = O(n^4 log n), poly time. For q >= 2n one level suffices: O(n q^2 log n) queries.
+
+Simulation (exact codewords; n=6, q=8 is the tight case): random errors, whole axis lines set to a wrong derivative (spread or in one direction), points with many Boolean coordinates, axis slices. At error fraction 0.05 in each half, 29-30 of 30 bits decode in every case. A sanity check, not a proof.
+
+Constants are not optimized. Random lines read bit by bit stay too weak (earlier finding), but axis lines expose the field values of G_s. A reviewer suggested splitting the coordinates.

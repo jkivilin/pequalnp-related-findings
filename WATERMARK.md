@@ -190,3 +190,5 @@ The watermark changed the files' sha256. Earlier posts quote the hashes in the l
 | pequalnp-related-findings/weil-f2/weil_sharp_from_weak.lean | `58df771565df81dbd369e5542edbe8df7889d9d7136f703d3fd10f0770a04696` | `6e9fa195cd667db50c4aa31dc2cd7958bdc3128851fa4badbf3efacdd25f1206` |
 | pequalnp-related-findings/weil-f2/weil_general_char2.lean | `f3ad5a795c75500b5a5a77135f636c8f1fa75bb65ef3e3f6df9675d95d9fe3cc` | `fcb1c0ff95e6a3ab79f92194b8f9af21e176c84e14ae067ec5139afd7b51102f` |
 | pequalnp-related-findings/weil-f2/weil_weak_char2.lean | `92ea66ffd9e7ca29764843ad500ecb0ea51365d402b85b53e58c0e3a0edde6be` | `c588b3874a0acc1f91f7a163ed0ea09f8c8ca2a44def5bf5ced6d13520b7ffc8` |
+| pequalnp-related-findings/nexp-cards/rungs/5cfe17ebbb6e/sp281/lean/Reward1024.lean | `d46688982581d45c11669cec549c14f05c15fb96859f264ed23245400508ef32` | `0b5aa3ad31f9fdea3f65ceab0e4809655b0161e6c9e9c3a0d3572fdd9f8bc218` |
+| pequalnp-related-findings/nexp-cards/rungs/5cfe17ebbb6e/sp281/lean/Reward256.lean | `205a48f83821e1218505c43432d4ba66a164c998892e57835b27a29fa94aa2df` | `8419133721caa7fee57d904552fd66e712641ccaacc35c37bbc39163907a35be` |

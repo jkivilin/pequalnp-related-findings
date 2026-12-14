@@ -1,0 +1,56 @@
+Card 3bf335688abd: what the target implies, what is known, and a small extension (paper, SP281).
+
+Test class. T = (-1)^P w^Q, P over F2 and Q over F3 of degree <= d, w = e^(2 pi i/3), z = e^(2 pi i/6).
+
+Proposition 1 (CRT). The test class is exactly {z^R : R a polynomial over Z6 of degree <= d}.
+ Proof. z^3 = -1 and z^2 = w. Given P, Q lift their coefficients to integers; R = 3P + 2Q (mod 6) has degree
+ <= d and z^R = (-1)^P w^Q pointwise. Conversely z^R = z^(3R) z^(-2R) = (-1)^R w^(-R), and R mod 2, -R mod 3
+ are polynomials over F2, F3 of degree <= d.
+
+Proposition 2 (Fourier on Z6). Let H : {0,1}^n -> {0,1}. If |E (-1)^H z^R| < 1/sqrt6 (about 0.408) for every R
+of degree <= d, then H is not g(R(x) mod 6) for any R of degree <= d and any g : Z6 -> {0,1}. If the bound is eps
+for every such R, then H is not the majority of fewer than 1/(sqrt6 eps) functions g_i(R_i mod 6); with
+eps = n^(-omega(1)), H is outside polynomial-size MAJ o MOD6 o AND_d (MOD6 gates with any acceptance set).
+ Proof. If H = g(R) then (-1)^H = G(R) with G = sum_j G^(j) z^(j .), sum_j |G^(j)|^2 = 1, so
+ sum_j |G^(j)| <= sqrt6 and 1 = E (-1)^H G(R) <= sqrt6 max_j |E (-1)^H z^(jR)|; jR has degree <= d. For the
+ majority version use the discriminator lemma (Hajnal et al.): some g_i has correlation >= 1/t with H.
+ Direction: the card's bound at d = log^2 n (even a constant 0.4 at that degree) => H lies outside
+ MOD6 o AND_{log^2 n} of any size (generalized acceptance set). A polynomial-time H as the card asks would
+ therefore be a P function with mod-6 degree omega(log n), in the sense H != g(R mod 6). Contrapositive: if every
+ P function has mod-6 degree <= log^2 n, no such H exists.
+
+Status (what we could check).
+ - CHLLTV (arXiv 2609.28839v2, local copy, comparison paragraph after Cor. 3.4): the earlier exponential-sum bounds
+   [Bou05, GRS05, Cha07] give exp(-Omega(n/C^d)), "worked for composite moduli as well", and give nothing new for
+   d >= log2 n. CHLLTV itself is stated for fields, hence prime powers (side project 280).
+ - From memory, not verified from a primary source (a web search snippet says the same): the best mod-6 degree
+   lower bound for an explicit function is Omega(log n) (Tardos-Barrington, "A lower bound on the mod 6 degree of
+   the OR function", Comput. Complexity 1998; correlation versions by Bourgain 2005 and Green-Roy-Straubing 2005).
+   So the target lies beyond the known techniques; we do not claim it is false or that it implies a separation.
+ - 2026 checks (no composite-modulus correlation bound at degree >= log n found): Krishan-Sarma, MFCS 2026 paper 62
+   (read: symmetric CC0 size bounds for AND; asymmetric case open); arXiv 2612.00720 (Tomar), 2612.09371 (tight
+   majority correlation over F2), ECCC 2026/208 (CHLLTV) seen by title/abstract in earlier passes.
+ - Known for an explicit function outside P: Chen-Ren (ECCC TR20-010, Thm 1.5, read in our copy): for every k
+   some NQP language cannot be (1/2 + 2^(-log^k n))-approximated by 2^(log^k n)-size ACC0 o THR circuits,
+   i.e. at infinitely many n all such circuits fail. If |E (-1)^H z^R| >= eps then some a has
+   |E (-1)^H 1[R=a]| >= eps/6, so the constant circuit or [R = a] agrees with H on 1/2 + eps/12; [R = a] is a
+   depth-2 circuit (AND gates of fan-in <= d into one MOD6 gate with constant inputs) of size 2^(O(log^3 n)).
+   With k = 4 the NQP function has correlation <= 12 * 2^(-log^4 n) with every degree-log^2 n test, at
+   infinitely many n. So polynomial time is the crux. (Chen-Lyu, ECCC TR21-003, abstract checked: an E^NP function
+   with correlation 2^(-d) against F2 polynomials of degree d = sqrt(n)/log n at all large n; F2 only.)
+
+Small extension (paper). The field-control function of c2ee21fec35a (k blocks, c words of F_q, q = 2^b in
+[2c, 4c), L data bits, H = XOR_i Maj_L(y_i) pi(prod_j u_ij)) with L = 256 Dmax^2 + 1 also handles the mirrored
+regime: every test with min(deg P, deg Q) <= c and max <= Dmax has |corr| <= (3/2) exp(-k/2^(c+3)).
+ Proof. Jensen over data, then the c-fold box inequality over the c control columns. A monomial of either phase
+ that misses a column cancels in the alternating corner sum; the phase of degree <= c keeps only data-free
+ monomials; the other keeps a polynomial of degree <= Dmax in the data. The corner XOR of H is
+ XOR_i Maj(y_i) pi(prod_j (u_ij^0 + u_ij^1)); block i is live with probability >= 1/4 independently. Fix the data
+ of dead blocks and apply CHLLTV Cor. 3.4(1) (F2) or 3.4(3) (F3, factor 3/2, base sqrt(2/pi) 8d/sqrt(L) < 1/2).
+ So the same explicit H covers both "ternary small" and "binary small"; with c = gamma log2 n and Dmax = log^2 n
+ the bound is exp(-n^(1-gamma-o(1))).
+Barrier for that method. For unimodular f on U_1 x ... x U_c the box average is >= 1/(|U_1|...|U_{c-1}|) (keep
+only u^0 = u^1 on the first c-1 columns), here >= 2^(-n); so a Jensen + box bound is >= 2^(-n/2^c), trivial once
+c >= log2 n. Reducing a mixed test to a pure one this way needs c >= min(deg P, deg Q). Hence the method stops at
+min degree log2 n; beyond it a different idea is needed (by Proposition 2, one that would give new mod-6 degree
+bounds).

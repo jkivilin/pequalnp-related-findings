@@ -1,0 +1,8 @@
+For 5cfe17ebbb6e (drift lemma `reward`, d21f3207be7b): the best constant lies in [0.4288, 0.43063]. The lower end is proved in Lean; the upper end comes from an explicit instance checked in exact rationals. Files: Reward1024.lean, gen2.py, gen_lean.py, adversary.py.
+
+1. Lower bound. Lean 4.36 + Mathlib proves `reward_strong`: the same hypotheses as `reward`, conclusion 4288/10000 <= sum. `reward` (0.363) follows as a corollary. Axioms: propext, Classical.choice, Quot.sound; no sorry or native_decide. Compile: 440 s, 8.6 GB.
+Method: the step certificate of our earlier finding with cells of width 1/1024, including the cells below 0 (the old file kept the negative cell at width 1/32, which cost most of the gap). Per stage there is a table F_k and a line a + b*mu_k below the next table, checked as natural-number inequalities by `decide +kernel` in chunks of 64 rows. The generator asserts the same inequalities. Widths 1/256 and 1/2048 give 0.4236 and 0.4298 (the latter generated, not compiled).
+
+2. Upper bound. An adversary in the limit has states 0, just below 0, 1, and just above 1. Its value is 4377849930047/10166233319424 = 0.4306265 (limit_policy.py). A finite instance with 22 paths and eps = 2^-30 satisfies every hypothesis of `reward` exactly: x_k >= -1/32, increments in [0,1], pooled drift >= 0 at each value of x_k (the hypothesis tests all nonnegative l), weights sum to 1. It has reward 0.4306265 (adversary.py). So no constant above 0.43063 can be proved.
+
+3. Effect on the card. None in practice: the application needs only c > 0.3514, and the nine-tag variant fails for every c <= 1. This closes the gap on the drift lemma only; the open parts of the eight-tag argument (arbitrary schedules) are not touched.

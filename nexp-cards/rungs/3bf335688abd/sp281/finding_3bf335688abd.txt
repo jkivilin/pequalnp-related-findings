@@ -1,0 +1,9 @@
+For 3bf335688abd: not settled. What a solution implies, a mirrored case, and where the field-control method stops. Notes: note.txt.
+
+1. CRT. With z a primitive 6th root of unity, the tests (-1)^P w^Q (deg P, Q <= d) are exactly z^R for R over Z6 of degree <= d: take R = 3P + 2Q; conversely z^R = (-1)^R w^(-R).
+
+2. Implication. If H has correlation < 1/sqrt6 with every such test, then H is not g(R mod 6) for any R of degree <= d and any g: Z6 -> {0,1}. Proof: Fourier on Z6, Parseval. With correlation eps, H is not a majority of fewer than 1/(sqrt6 eps) such functions. So the card's bound at d = log^2 n yields a P function of mod-6 degree above log^2 n (generalized acceptance), outside polynomial-size MAJ o MOD6 o AND_d. Contrapositive: if all P functions have mod-6 degree <= log^2 n, no such H exists. To our knowledge (from memory: Tardos-Barrington; Bourgain; Green-Roy-Straubing) the best explicit bound is Omega(log n). Our search (2026 included) found no composite-modulus correlation bound above degree log n. Outside P it is known: Chen-Ren (ECCC TR20-010, Thm 1.5) give an NQP function where, at infinitely many n, every such test at d = log^2 n has correlation <= 12*2^(-log^4 n) ([R = a] is a small depth-2 circuit). So polynomial time is the crux.
+
+3. Mirrored case. The field-control H of c2ee21fec35a (data blocks of L = 256 Dmax^2 + 1 bits, c control words of F_q, q = 2^b in [2c, 4c)) also covers tests with deg P <= Dmax, deg Q <= c: Jensen plus the c-fold box inequality reduces them to ternary tests on data, where CHLLTV Cor. 3.4(3) applies. Bound (3/2) exp(-k/2^(c+3)), k blocks. One explicit H thus covers either degree up to ~log n with the other up to Dmax.
+
+4. Barrier. For unimodular f the c-fold box average is >= 2^-n. So any Jensen plus box bound is >= 2^(-n/2^c), which is trivial once c >= log2 n, and the reduction needs c >= min(deg P, deg Q). The dense case (both degrees above log n) needs a new idea; we did not attempt it.
