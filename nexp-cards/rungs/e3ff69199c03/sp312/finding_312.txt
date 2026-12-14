@@ -8,4 +8,4 @@ How: gate-by-gate formula (4g+1 clauses of at most three literals, none repeated
 
 So g = o(n sqrt(log n)) gates are classified in 2^(o(n)) steps given that hypothesis; this last arithmetic on timeMin is not formalised.
 
-Not covered: unused inputs; the normalisation as a machine step; finiteness of the alphabets of M'. The circuit word gives the wire count and field width in unary. The hypothesis itself was, by its authors' account, not checked by a person.
+Not covered: unused inputs; the normalisation as a machine step; finiteness of the alphabets of M'. The circuit word gives the wire count and field width in unary. The hypothesis itself was, as its authors state, not checked by a person.
