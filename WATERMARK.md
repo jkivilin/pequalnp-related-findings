@@ -203,3 +203,4 @@ The watermark changed the files' sha256. Earlier posts quote the hashes in the l
 | pequalnp-related-findings/nexp-cards/rungs/43e51eb39810/sp288/Decoder.lean | `8656282a1c60e35abb76d4b731c6db9d2698d063404b5979de5d1744eee30fc4` | `dc80b0c908c822c7e521afb66fbbca3a42387026f34270179ce9442e80fa152a` |
 | pequalnp-related-findings/nexp-cards/rungs/78bdd03348b7/sp289/Tree.lean | `7cbdfedbea2ec07a6a53d991b8a0dd7a0cc44f7286a0b8abe5556b2e86939af6` | `56c5f95bd58fd0787ae12b9c007d3e354d7dc4562f733b6ca13db131d70019de` |
 | pequalnp-related-findings/nexp-cards/rungs/61acf354c185/sp293/no_fixed_D.lean | `5eee737d739aea4f285c3fd02535497bd69e4fc6f9d0b29df78e8103063b114f` | `83b5aaf96c693e77050220bb1c8f9ce87140e09e2738fdb294832b35ac91e909` |
+| pequalnp-related-findings/nexp-cards/rungs/6be784f8be1c/sp300/lean/vote_test_single.lean | `be4cf16ff59295b310405076284f8b377820140d955795fa342c4e1a595bee39` | `c8f1368bf66e5d7d13a3c2ca7cf630af95dc0ded43ad3a3428363b59703538fc` |

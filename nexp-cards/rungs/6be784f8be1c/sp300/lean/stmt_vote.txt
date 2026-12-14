@@ -1,0 +1,14 @@
+open Finset Classical in
+∀ (K : Type) [Field K] [Fintype K] [DecidableEq K] [CharP K 2] (k : ℕ),
+  Fintype.card K = 2^k → 11 ≤ k →
+  ∃ lam : K, lam ≠ 0 ∧
+  (let q := Fintype.card K
+  let tr := fun x : K => ∑ i ∈ range k, x^((2 : ℕ)^i)
+  let h : K := 1
+  let d : K := lam
+  let vote := fun (s v : K) => if tr (v/s) = 0 then (1 : ℕ) else 0
+  let test := fun (x v : K) => x ≠ 0 ∧ x ≠ h ∧
+    3 ≤ vote x v + vote x (v+d) + vote (x+h) v + vote (x+h) (v+d)
+  (∀ x v, (test (x+h) v ↔ test x v) ∧ (test x (v+d) ↔ test x v)) ∧
+  3 * (univ.filter fun z : K × K => test z.1 z.2).card ≤ q^2 ∧
+  ∀ a : K, q < 2 * (univ.filter fun x : K => test x ((a^2+a)*x)).card)
