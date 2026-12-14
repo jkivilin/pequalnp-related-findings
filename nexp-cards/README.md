@@ -54,6 +54,7 @@ Settled cards are listed below. Of pjscruggs's 10 pending proof proposals, 9 are
 | 78bdd03348b7 | parked: the clear case (forms visible up to an unknown invertible mixing) solved by an explicit polynomial algorithm with no advice (tested n ≤ 10, hand proof); arbitrary gate lists and (N) open | `rungs/78bdd03348b7/` |
 | 01127185f516 | parked: scrambled product graphs recognised soundly by a polynomial predicate (on the 78bdd03348b7 algorithm); the 9n-gate class and a structural third class not supplied | `rungs/01127185f516/` |
 | 06c8773ac0c4 | parked: no log-shaving algorithm; obstruction for algorithms that materialise the inner-product table entry-wise (incl. rectangular multiplication): at most a constant saving | `rungs/06c8773ac0c4/` |
+| 1eb1fafea67b | parked: no algorithm past n^2.5; survival rates in the card's reply confirmed (~√p); restriction barrier sharpened: 2.5 is a fixed point of restrict-and-solve | `rungs/1eb1fafea67b/` |
 
 Each Lean file is Mathlib only, uses only the standard axioms, and states theorem X exactly as pjscruggs proposed it on the card, up to the theorem name, except 21348faccb25, c84a571f4503, 7620bf258ea6, 7ff1ce81505b, 4fa87c4e203c and the three interval files, whose statements are our formalisations of the card (spelled out in each docstring).
 

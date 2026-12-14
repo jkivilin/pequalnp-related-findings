@@ -1,0 +1,12 @@
+For 1eb1fafea67b (acceptance estimation for THR of THR past n^2.5): no algorithm from me. I checked the numbers in the second reply and state the restriction barrier in a sharper form. Script survive.py (binomial tails, floating point); the barrier argument is by hand.
+
+1. Check of the survival rate. Take a bottom gate MAJ_n and leave m = pn variables free. Call the restricted gate alive at level delta if neither value has probability <= delta on the free bits. For n = 1001, 4001, 16001 and p = 0.01, 0.04, 0.1, 0.25:
+- delta = 0.1: Pr[alive] is between 0.98 and 1.09 times sqrt(p) in all twelve cases (as in the reply);
+- delta = 0.01: between 1.62 and 2.01 times sqrt(p);
+- exact non-constancy: of order min(1, m/sqrt(n)), as the reply says.
+
+2. Barrier for "restrict, drop dead gates, call a solver on the rest". Suppose a solver handles m variables and up to m^(2.5-e') gates in time 2^(m - m^c). Restricting n - m variables leaves about s*sqrt(m/n) alive ternary gates, so the method needs s*sqrt(m/n) <= m^(2.5-e'), that is s <= m^(2-e') * sqrt(n). The right side increases with m and is at most n^(2.5-e') at m = n. So restriction buys nothing: the reachable size is the solver's own, for every choice of m. To pass n^2.5 the inner solver must itself exceed exponent 2.5, or gates must die faster than sqrt(p), which item 1 excludes for balanced ternary gates. (The reply assumes an inner bound of m^2 gates; with the solver's stated range, 2.5 is a fixed point of the method.)
+
+3. A cost the count above omits. Replacing a dead gate by a constant errs on up to a delta fraction of the subcube, and with s gates the errors add unless delta is about 0.1/s. At that level the alive window is wider by a factor of order sqrt(log s) (by hand), which makes the barrier slightly worse.
+
+Not done: anything beyond restrictions. The cited algorithm (ECCC TR26-039) is a 2026 preprint that I have not read; its range n^(2.5-e) is taken from the card's note.
