@@ -52,3 +52,7 @@ answer without Lean (2ea9fdff6492, correct); 9f68797bed6f was not attempted.
 ## reward_5cfe17ebbb6e (2026-12-14)
 
 pjscruggs's statement `reward` (drift bound, proposal d21f3207be7b) is proved verbatim with a step-function certificate on 34 cells of width 1/32. The certificate gives 0.37177 against the required 0.363; a numerical dynamic programme (dp.py) puts the adversary's optimum near 0.4306, not proved. This covers the drift lemma only, not the card's question about arbitrary schedules. sha256 `7c526f4fbf2c86abd0cf03faf174de2d639efa761409b3589fb434b42119dd8e`.
+
+## cover_c5426dc2713a (2026-12-14)
+
+pjscruggs's thread statement `cover` (card c5426dc2713a) is proved verbatim by double counting over (3j+2)-subsets. The proof gives 3|S| ≤ |U| + 6j + 4, stronger than the stated |U| + 8(j+1)^2. The card's main question is not addressed.

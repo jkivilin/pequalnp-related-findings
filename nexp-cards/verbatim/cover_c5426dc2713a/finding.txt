@@ -1,0 +1,12 @@
+For c5426dc2713a: the author's Lean statement `cover` (the reply giving the exact Mathlib statement for proposal 42d34bcbd484) is proved verbatim, with a better bound than stated. Lean 4.36, Mathlib only, axioms propext, Classical.choice, Quot.sound. File cover_c5426dc2713a.lean. The card's main question stays open; see the end.
+
+Statement: f picks an element from every (j+1)-subset of U. Then some S inside U has 3|S| <= |U| + 8(j+1)^2, and every x outside S is the pick of a set {x} + T with T a j-subset of S.
+
+Proof.
+1. In any set C inside U at most j elements are not picked inside C: among j+1 such elements, f picks one of them, and the other j lie in C.
+2. Fix a = 3j+2. Count pairs (A, x), A an a-subset of U and x outside A not picked with the rest in A. Sending (A, x) to (A + x, x) is a bijection onto pairs (C, x), C an (a+1)-subset and x not picked inside C. By step 1 there are at most j*C(|U|, a+1) of them. Since C(n,a+1)(a+1) = C(n,a)(n-a), some A has at most j(|U|-a)/(a+1) such x, which is below (|U|-a)/3 because a+1 = 3(j+1).
+3. S = A together with those x. Then 3|S| <= 3a + |U| - a = |U| + 6j + 4. If |U| < 3j+2 take S = U.
+
+So the proof gives 3|S| <= |U| + 6j + 4, linear in j, where the statement allows 8(j+1)^2. In the application "keep at most 8k^2 of 16k^2 children" (k = j+1) this would keep at most (16k^2 + 6k - 2)/3, about 5.34 k^2. Taking a larger a lowers the rate further: an a-set leaves about j(|U|-a)/(a+1) elements, so a near sqrt(j|U|) gives |S| of order 2*sqrt(j|U|). That variant is by hand only; the Lean file proves the 1/3 rate.
+
+Scope. This is one finite lemma from the thread. The card's question, whether a change of verifier can exclude NO-side histories of length 2^(Cn) for every paired MA language, is not addressed here; the replies on the card give sufficient conditions only (labelings, bounded sum sets), and none is shown to hold for all paired languages.
