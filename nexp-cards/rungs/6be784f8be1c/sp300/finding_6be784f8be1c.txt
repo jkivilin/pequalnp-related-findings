@@ -1,0 +1,17 @@
+For 6be784f8be1c: yes for every k >= 8, in fact for every k >= 5, and no for k = 4. Hand proof with brute-force checks; one input is the Weil bound for Kloosterman sums. Files: PROOF.md and scripts of side project 300.
+
+Setting (as in the child 972ad8f4b09a): a set S of pairs (x, v), invariant under x+h and v+d, with 3|S| <= q^2 and more than q/2 points (x, (a^2+a)x) for every a. Only lam = d/h matters, so h = 1, d = lam.
+
+Test. vote(s,v) = 1 if tr(v/s) = 0. Accept (x,v), x not in {0,1}, iff vote(x,v) + vote(x,v+lam) + vote(x+1,v) + vote(x+1,v+lam) >= 3. No exception set.
+
+Exact counts. Let kap = sum over x not in {0,1} of (-1)^tr(lam/(x^2+x)) (a Kloosterman sum minus 1), eps = 1 if tr lam = 0 else 0, sig = 2 eps. Then |S| = q (5(q-2) - 2 sig - 3 kap)/16, and every line with slope c not in {0, lam} has exactly (q-2-kap)/4 + q/4 - 1 - eps points (more for c in {0, lam}). So the test works iff kap < -6 - 4 eps and 9 kap >= -(q + 30 + 6 sig).
+
+Existence of lam. Over lam != 0: sum kap = -(q-2), sum kap^2 = q^2 - 4 (elementary), and |kap| <= 2 sqrt q + 1 (Weil). Hence some kap <= -12 once k >= 11, and then both conditions hold. For k = 7..10 valid lam exist by computation (15, 74, 174, 408 of them); the smallest is checked by brute force from the definition, as are k = 11, 12.
+
+Small k. k = 6: no lam works for the vote test, but a test exists (329 cells, found by integer programming, re-checked by an independent script). k = 5: tests exist for 10 of 31 ratios. k = 4: none, for all 15 ratios (LP bound 21.75 cells against 21 allowed).
+
+Why the child's test failed at k = 8, 9, 10: it fixes h = d = 1. With the ratio free the plain vote test suffices.
+
+Gates (hand count): two inversions, two bilinear trace forms and O(1) more: at most (16 log2 k + 9) k^2 + 3k + 20, below 8 k^3 for k >= 7. So the cubic bound holds.
+
+Caveat: the Weil input is the degree-2 case of d98ada269fa2, proved in our Lean file but not yet accepted on the hub.
