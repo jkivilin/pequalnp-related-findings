@@ -1,0 +1,11 @@
+Can the hub row L-pcx-042 (degree to size for dag-like Res(⊕)) exclude Res(⊕) as a verifier of hard tables? No: for truth-table formulas its conclusion is at most polynomial, whatever degree bound is proved. Statements are from the sources; the calculation is by hand.
+
+1. The row. For a CNF of width w on v variables with no F2 polynomial calculus refutation of degree D, with 32 w <= D and 32 <= D, every Res(⊕) refutation has at least exp(D^2 / (1024 v)) lines.
+
+2. The formulas. Razborov (Annals 181, 2015): "Circuit_t(f_n) an O(1)-CNF of size 2^O(n) encoding the description of a size-t fan-in 2 Boolean circuit"; it has variables y_av and y_aνv for every input a and node v, so v >= 3 t 2^n. His polynomial-calculus result is "Theorem 2.20 ... F be any field with char(F) ≠ 2. Then every PCR refutation of Circuit^⊕_t(f_n) over F must have size exp(t^Ω(1))": a size bound, for the parity-gate variant, outside characteristic 2. So that paper has no F2 degree bound to use.
+
+3. The parameters cannot meet. Circuit_t(f_n) has F2 PC degree O(t log(t n)): a decision tree learns the encoded circuit with O(log t + log n) queries per gate input (binary search on the prefix variables INPUTNODE, INPUTVAR), then reads the 3t values on one input where that circuit errs; decision depth bounds resolution width, which bounds PC degree (standard, from memory). So D <= c t log(t n), and the exponent is at most c^2 t log^2(t n) / (3072 * 2^n): below 1 for t = poly(n), and O(n) for t near 2^n / n, i.e. polynomial in the formula size. A superpolynomial bound would need D^2 larger by a factor of about n 2^n / (t log^2 t).
+
+4. With only the circuit description as variables (about t log t bits) the width condition fails instead: the constraint for one input mentions almost all variables, so w is about v and 32 w <= D is impossible.
+
+So Res(⊕) is not excluded by this route. Whether it has short refutations of Circuit_t(f_n) stays open here. Not read: [AR03] and Krajicek's papers.
