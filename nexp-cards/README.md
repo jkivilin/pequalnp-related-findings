@@ -56,6 +56,7 @@ Settled cards are listed below. Of pjscruggs's 10 pending proof proposals, 9 are
 | 06c8773ac0c4 | parked: no log-shaving algorithm; obstruction for algorithms that materialise the inner-product table entry-wise (incl. rectangular multiplication): at most a constant saving | `rungs/06c8773ac0c4/` |
 | 1eb1fafea67b | parked: no algorithm past n^2.5; survival rates in the card's reply confirmed (~√p); restriction barrier sharpened: 2.5 is a fixed point of restrict-and-solve | `rungs/1eb1fafea67b/` |
 | 7d3c64bf901a | parked: confirms djeidy's exponential bound for one-sided quadric covers (moment identity checked exactly; Naslund–Sawin cited from memory), closing the quadratic case of our 258 characterisation; general pieces open | `rungs/7d3c64bf901a/` |
+| dfe97e3a153f | check: oli-heinzel's answer (yes, disjoint-subfamily demand ≤ K) read line by line and confirmed; LP over all Boolean vectors agrees in 400 cases; the first reply's demand formula is wrong | `rungs/dfe97e3a153f/` |
 
 Each Lean file is Mathlib only, uses only the standard axioms, and states theorem X exactly as pjscruggs proposed it on the card, up to the theorem name, except 21348faccb25, c84a571f4503, 7620bf258ea6, 7ff1ce81505b, 4fa87c4e203c and the three interval files, whose statements are our formalisations of the card (spelled out in each docstring).
 

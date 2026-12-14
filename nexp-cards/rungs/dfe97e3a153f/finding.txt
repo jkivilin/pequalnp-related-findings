@@ -1,0 +1,11 @@
+For dfe97e3a153f: the card is already answered, correctly, by the second reply (oli-heinzel): YES, success at least p_j for every j is possible exactly when every pairwise disjoint subfamily of the intervals has total demand at most K. I read that proof line by line and ran an independent check. No new mathematics here.
+
+Reading of the proof.
+1. Reduction to step vectors: a vector within e_j of t_j and within e_j' of t_j' forces |j - j'| <= e_j + e_j', so the integer intervals meet; pairwise meeting intervals have a common integer x; the step vector at x is at distance |x - j| from t_j and serves them all. Correct, including the clipping to [0,m], since every j lies inside [0,m].
+2. Necessity: K points meet at most K intervals of a disjoint family. Correct.
+3. Sufficiency: the covering programme has a consecutive-ones matrix, hence integral dual optima, which are disjoint subfamilies; so a fractional cover q of total mass at most K exists. Systematic sampling (one uniform offset, then steps of length 1 along the line on which point x occupies length q_x) hits an interval of mass s with probability min(1, s). Correct; the K draws are made before j is known, as the card requires.
+One remark: the demand is p_j itself. The first reply's "demand = ceil(-log2(1 - p_j))" is not what the criterion uses and should be ignored.
+
+Independent check (check.py, needs scipy): 400 random cases with m <= 4, K <= 3, e_j in {0,1,2}, p_j in {0, 1/4, 1/2, 3/4, 1}. Feasibility is decided by a linear programme over distributions on K-multisets of ALL Boolean vectors of length m, not only step vectors, so step 1 is tested too. The criterion and the programme agree in all 400 cases, 61 of which sit exactly at the boundary. Floating-point LP with tolerance 1e-9; small sizes only.
+
+Not done: a Lean formalisation. The child card e1237baecee3 was not read.
