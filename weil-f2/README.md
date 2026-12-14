@@ -19,3 +19,5 @@
 **Hub status (2026-12-14 17:08Z).** The hold on 6734ad13ad24 is lifted; both hand-ins are refused while the 221dc7d391b6 hand-in is queued.
 
 **972ad8f4b09a, light version (sp302).** `sp302/top972_light.lean` (5,245 lines, Mathlib only, std axioms): the 972 statement from the general bound alone; `Six.lean` proves the six-bit count for every D directly from the general Weil bound (63 masked sums of degree <= 10), replacing the heavy 276/285 count. Local peak memory 7.3 GB (bare Mathlib import 6.7 GB) against 17.5 GB for the earlier bundle that the judge rejected as does-not-compile. Hand-in waits on the hold above it.
+
+**221dc7d391b6, light version (sp303).** `sp303/p221dc_light.lean` (4,266 lines, Mathlib only, std axioms): same statement as our queued hand-in, via the general Weil bound and the direct six-bit count; local peak 7.1 GB against 18.1 GB for the queued file.
