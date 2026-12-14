@@ -1,0 +1,10 @@
+Does the NEXP front (26ff15fe71bd, front_iff_ewtop) fall under the locality barrier of Chen, Hirahara, Oliveira, Pich, Rajgopal, Santhanam (ECCC TR19-168)? No. Quotes from the paper; analysis by hand.
+
+1. The barrier, as printed (abstract): "existing magnification theorems unconditionally show that the problems Q considered above admit highly efficient circuits extended with small fan-in oracle gates, while lower bound techniques against weak circuit models quite often easily extend to circuits containing such oracles." Local classes (their Definition 11): circuits with at most q(n) oracle gates of fan-in at most l(n), correct for some oracle. So the barrier needs an unconditional oracle upper bound.
+
+2. Local form of the front. Local circuits: polynomial size, with extra gates computing any fixed function of at most n^eps wires. PPoly is inside local-PPoly, inside SIZE[2^(n^eps) poly]. Counting still gives hard tables.
+- Language to verifier (the census direction): carries over. The proof only reads a prefix of a table and uses it as a characteristic function; oracle gates are untouched; eps changes by a constant factor.
+- Verifier to separation: does not carry over. It needs the easy witness lemma under the weaker hypothesis "NEXP inside local-PPoly", giving witnesses with small local circuits. The known proof collapses EXP to MA by letting Arthur evaluate Merlin's circuit; a local circuit needs oracle tables of 2^(n^eps) bits, which moves the argument to subexponential size (from memory).
+- Mixed form, trivial: a verifier accepting only tables hard for local circuits gives NEXP outside PPoly.
+
+3. Consequence. The front has no unconditional oracle upper bound: "every verifier accepts some table with a small local circuit" is not known. So a verifier analysis that also works against small fan-in oracles is not contradictory; it would prove "NEXP outside local-PPoly", which is stronger. So there is no test of the form "the analysis must fail against local oracles".
