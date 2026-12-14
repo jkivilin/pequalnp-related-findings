@@ -9,7 +9,14 @@ For every D >= 2 the explicit space W_n with n = 4D - 4 has common zero set exac
 n = 16: 1,288 blocks, 3,864 variables (computed by a short script, see PROGRESS.md).
 Status: proof by hand (PROOF.md), resting on one published theorem that I read in the source:
 Impagliazzo, Pudlak, Sgall, ECCC TR97-042, Theorem 2.9 (no polynomial calculus refutation of PHP^m_n of degree
-<= ceil(n/2), any field), with Definitions 1.1 and 1.2. Not in Lean.
+<= ceil(n/2), any field), with Definitions 1.1 and 1.2.
+
+## Lean (added after the first report)
+lean/Reduction.lean (437 lines, Mathlib only; compiled under fate in 4.9 s; standard axioms; no sorry):
+`zero_set` (all n), `reduction` (closure contains d_b of the reference block => refutation of degree 2D),
+`no_fixed_D` (with the degree bound as an explicit hypothesis). The Lean constant is 2D (n = 4D holes), the
+hand proof gives 2D - 2; the Lean family has one implication per block. The degree bound itself is not proved
+in Lean; the hypothesis measures degree on functions on the cube.
 
 ## Evidence (scripts in num/, own code)
 - php.py: zero set exactly G at n = 2 (7 blocks) and n = 3 (18 blocks); cl_3(W_2) = W_2 (17 of 21),
@@ -27,4 +34,4 @@ So the least degree is 4 at n = 2 and at least 5 at n = 3.
 
 ## Files
 PLAN.md, PROOF.md, PROGRESS.md, texts/finding_61acf354c185.txt (1994 bytes, screened), num/php.py,
-num/reduction_check.py, num/php_n3_d4.out.
+num/reduction_check.py, num/php_n3_d4.out, lean/Reduction.lean, texts/proposal_reduction.txt.

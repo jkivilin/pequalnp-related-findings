@@ -1,0 +1,9 @@
+Proposal (extends 61acf354c185): the closure-degree question reduces to the pigeonhole degree bound.
+Lean file lean/Reduction.lean (437 lines, Mathlib only, standard axioms, no sorry), over functions on the cube with values in ZMod 2:
+- P k: span of the monomials on at most k variables. cl D W: the least space containing W and closed under "multiply by a monomial on at most D - 2 variables, span, keep what lies in P 2". PCd d Ax: the least space containing the axioms of degree at most d and closed under multiplying by a variable when the result is in P d.
+- Family: m + 2 pigeons, m + 1 holes; blocks with variables (b, 0), (b, 1), (b, 2); d_b = z_b + x_b y_b; Wn m is spanned by six kinds of explicit generators.
+- zero_set: a point is a common zero of Wn m iff d_b vanishes for every block b.
+- reduction: for D >= 2, if d_b of the reference block lies in cl D (Wn m), then 1 lies in PCd (2 D) (PHPax m), where PHPax m is the axiom set of Impagliazzo, Pudlak, Sgall, Definition 1.2.
+- no_fixed_D: under the hypothesis "1 is not in PCd d (PHPax m) whenever d <= (m + 2) / 2", for every D >= 2 the function d_b is not in cl D (Wn (4 D - 1)).
+The hypothesis is Theorem 2.9 of Impagliazzo, Pudlak, Sgall (ECCC TR97-042) for n = m + 1 holes, with degree measured on functions on the cube (the paper says its bounds hold for the degree after reduction by x^2 = x). It is not proved in the file.
+Differences from the posted finding: the Lean constant is 2 D (so n = 4 D holes) where the hand proof gives 2 D - 2 (n = 4 D - 4); the Lean family uses one implication per block and all ordered pairs of pigeons, so it has more blocks than the family of the scripts.
