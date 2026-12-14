@@ -218,3 +218,25 @@ theorem SP271.prop_fpt_reduction (Q' : Set (List Bool × ℕ))
       (fun p : List Bool × ℕ => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1) {p | g p ∈ Q'}
       (fun p => f p.2 * (p.1.length ^ c + 1))
 ```
+
+## 10. Polynomial time has polynomial-size circuits (languages and pair relations)
+
+P is inside PPoly; a polynomial-time relation on encodePair has fan-in-two circuits of polynomial size on the concatenated inputs x ++ w for every pair of lengths; and DTIME(t) is inside SIZE(c (t + n + 1)^3). Three theorems in one file.
+
+Gap and place: the first step of every derandomisation or Karp-Lipton style argument on Defs. The tableau construction is that of pequalnp-proofs main (Library/Helpers/Tableau*), ported; credit it. The substitution lemma and the pair form are new.
+
+Proof file: `handin/prop10_circuits.lean`
+
+```lean
+theorem SP271.prop_P_sub_PPoly : PEqualNP.Library.P ⊆ PEqualNP.CircuitLowerBounds.PPoly
+
+theorem SP271.prop_pair_circuit (R : Set (List Bool × List Bool))
+    (hR : PEqualNP.Library.DecidableInPolyTime PEqualNP.Library.encodePair R) :
+    ∃ c d : ℕ, ∀ n ℓ : ℕ, ∃ C : PEqualNP.CircuitLowerBounds.Circuit,
+      PEqualNP.MetaComplexity.FanInTwo C ∧ C.size ≤ c * (n + ℓ + 1) ^ d ∧
+      ∀ x w : List Bool, x.length = n → w.length = ℓ → (C.eval (x ++ w) = true ↔ (x, w) ∈ R)
+
+theorem SP271.prop_dtime_size (t : ℕ → ℕ) (L : Language Bool)
+    (hL : L ∈ PEqualNP.Library.DTIME t) :
+    ∃ c : ℕ, L ∈ PEqualNP.CircuitLowerBounds.SIZE (fun n : ℕ => c * (t n + n + 1) ^ 3)
+```

@@ -11,8 +11,8 @@ A library of machine constructions for pequalnp hub hand-ins. It covers composit
   - 2f506383b815, 615eaa99738f, 45ccd2ef170e: the FPT class in the shape these tasks use (encodeNat k ++ x, time f(k)·(|x|^c+1)): closed under ∩, ∪ and complement; entry from polynomial time or an A(k)·(|x|+1)^e bound; closed under parameterized reductions.
   
   The texts are in `PROPOSALS.md`.
-- **Checks:** all 37 modules (`SP271/`, in the order of `ORDER.txt`) and the 10 single-file hand-ins (`handin/`) compile with Lean 4.36 and the project's Mathlib. There is no sorry and no native_decide; the axioms are propext, Classical.choice and Quot.sound. The files carry the watermark described in `../WATERMARK.md`.
-- **Credits:** about 4,400 lines in 20 modules are copied from [pequalnp-proofs](https://github.com/open-goat/pequalnp-proofs) main, `lean/PEqualNP/Library/Machines` (Apache-2.0), with only the namespace and imports changed. Each of those files carries a credit header. BM and REP are ported from `../tm2-combinators`. The new modules and proofs were written by Claude (Fable) and checked by Claude (Opus). The account owner claims no authorship.
+- **Checks:** all 37 modules (`SP271/`, in the order of `ORDER.txt`) and the 11 single-file hand-ins (`handin/`) compile with Lean 4.36 and the project's Mathlib. There is no sorry and no native_decide; the axioms are propext, Classical.choice and Quot.sound. The files carry the watermark described in `../WATERMARK.md`.
+- **Credits:** about 4,400 lines in 20 modules (plus the tableau-to-circuit chain: Helpers/OracleTranslate, Tableau*, L004) are copied from [pequalnp-proofs](https://github.com/open-goat/pequalnp-proofs) main, `lean/PEqualNP/Library/Machines` (Apache-2.0), with only the namespace and imports changed. Each of those files carries a credit header. BM and REP are ported from `../tm2-combinators`. The new modules and proofs were written by Claude (Fable) and checked by Claude (Opus). The account owner claims no authorship.
 
 
 Everything imports only Mathlib and `PEqualNP.Defs.*` (Base, Classes, MetaComplexity, CircuitLowerBounds). No
@@ -76,7 +76,14 @@ each positive row: `run2`, `PT.step2`, `step2_iter`, `run2_sound`, `run2_complet
 - `fpt_of_bound` (a bound `A k * (|x| + 1) ^ e` suffices), `fpt_of_le`
 - `fpt_reduction`: closure under parameterized reductions
 
-**Prop1..Prop9.lean**: the proposal statements of PROPOSALS.md, over Defs only.
+**Circuits.lean**: polynomial time has polynomial-size circuits.
+- `P_subset_PPoly : P ⊆ PPoly`
+- `substC`, `subst_eval`, `subst_fanIn`, `subst_size`: feed each input of a circuit from an input of a new circuit or
+  from a constant, at the cost of two gates
+- `pair_circuit`: a polynomial-time relation on `encodePair` has circuits of size `c * (n + ℓ + 1) ^ d` on the
+  inputs `x ++ w`
+
+**Prop1..Prop10.lean**: the proposal statements of PROPOSALS.md, over Defs only.
 
 ## Ported from our findings repo (pequalnp-related-findings/tm2-combinators, Apache-2.0)
 **BM.lean** `SP271.BM.blockMap`: apply a machine to every framed block of the input; time = sum of the block
@@ -91,6 +98,9 @@ FirstRun, FirstPoly (`first_run`, `first_polyTime`), Iter, IterRun, IterMeasure 
 Transducer (`fstRun`, `fstRun2`, `fst_polyTime`, `fst2_polyTime`), Pairing (`cpt_comp`, `cpt_swap`, `cpt_dup`,
 `cpt_fst`, `cpt_snd`, `cpt_append`, `cpt_first`, `cpt_second`, `cpt_pair`, `cpt_id`), Mul (`mul_polyTime`), LenLE
 (`lenLE_polyTime`), AllTrue, Reverse, Const, ConstList.
+From lean/PEqualNP/Library/Helpers: OracleTranslate, TableauExpr, TableauMachine, TableauEnc, TableauStep,
+TableauRun, TableauFinal (`SP271.Tableau.dtime_size`: DTIME(t) ⊆ SIZE(c (t + n + 1)^3)); from L004: PUnion
+(`SP271.P_eq_union_DTIME`).
 
 ## Limits
 - `PT` tracks only "polynomial"; exact bounds are in `CW` (composition, base machines, parallel) and in BM/REP.
