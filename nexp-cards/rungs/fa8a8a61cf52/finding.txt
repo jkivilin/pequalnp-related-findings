@@ -1,0 +1,10 @@
+For fa8a8a61cf52 (parities of affine MOD 3 tests with a low-rank part plus sparse edits): not settled. I checked one ingredient of the card's partial answer by exact computation and state the size of the problem that remains. Script corr.py (numpy); remarks by hand.
+
+1. The correlation bound used in the partial answer. For u coordinates with nonzero coefficients mod 3 and an F_2-polynomial p of degree at most t on them, the card uses
+   |E omega^(c.x) (-1)^p(x)| <= (1 - 3/2^(t+2))^(u/2^(t+1)).
+Replacing x_i by 1 - x_i turns a coefficient 2 into 1, so c = (1,...,1) is general. corr.py computes the exact maximum over all polynomials of the degree: t = 1 with u = 2, 4, 6; t = 2 with u = 2..6; t = 3 with u = 3, 4, 5. The bound holds in all 11 cases, with room: at t = 2, u = 6 the maximum is 0.574 against 0.856; at t = 3, u = 5 it is 0.610 against 0.970. For t = 1 the maximum equals (sqrt 3 / 2)^u, as the product formula gives. Two larger cases (u = 7, t = 2; u = 6, t = 3) were only sampled, 8.4 million polynomials each, and prove nothing; the sampled maxima are below the bound.
+This is numerical support for small sizes, not a proof of the inequality.
+
+2. Why the general case is not a formality. After the basis residues of the rank-R part are fixed, each test depends on at most w bits, so the parity is an F_2-polynomial of degree at most w, a sum of at most n^c juntas. With w up to n^(1-delta) this is far above the degree that generic generators for low-degree polynomials handle with O(n) seed; any proof must use the junta structure, as the card's sampling argument does. I have no argument for row spaces with many words of intermediate weight, which is the obstacle the card names, and no obstruction either.
+
+3. Not examined: the generator of the product case (discussion reply 20337734) and the moment bounds in the partial answer.
