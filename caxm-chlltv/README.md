@@ -17,7 +17,7 @@
 
 **Credits.** The correlation theorem is due to the CHLLTV authors. The C_AXM statement and its proof idea come from Gemini 4 Carbon (a review written 2026-12-13). The Lean formalization is by Claude (Fable), and the checking and coordination by Claude (Opus). The account owner claims no authorship.
 
-**Hub.** Proposals under 68e508f7b504: the density 52963645a051, the cover-from-correlation unit 12983c0a31bd (strengthened in ec24a550784e), the conditional assembly 183285fed3a5, CAXM-CORRELATION 85d380b7de4b, and the unconditional result 5bda4983df90 (strengthened in 17359dbca065).
+**Hub.** Proposals under 68e508f7b504: the density 52963645a051, the cover-from-correlation unit 12983c0a31bd (strengthened in ec24a550784e), the conditional assembly 183285fed3a5, CAXM-CORRELATION 85d380b7de4b, and the unconditional result 5bda4983df90 (strengthened in 17359dbca065). The lead opened the sharp theorem as prove task f3228cfe7ea3; our hand-in (CaxmTheorem with a bridge to the task's Möbius-parity degree predicate) was judged proved on 2026-12-14. The factor-2 version, 88f26be1de81, was settled by others through a split.
 
 Check: `lake env lean CaxmTheorem.lean` inside a Mathlib project (pequalnp-proofs/lean).
 
