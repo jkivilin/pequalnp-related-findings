@@ -187,3 +187,4 @@ The watermark changed the files' sha256. Earlier posts quote the hashes in the l
 | pequalnp-related-findings/nexp-cards/rungs/78bdd03348b7/sp277/Sp277Embed.lean | `52d9d52eda4fbc3a6bba757ec0d3473df363a21acc3d08ba713e46df4272d677` | `71fdf92c0831a67f7b8be2defabd45d7c795759af572e159d27e1c75d2c1eef4` |
 | pequalnp-related-findings/nexp-cards/rungs/78bdd03348b7/sp277/Sp277Fiber.lean | `f166bfd6c5300f7d20ecbb63f0d0c7e55ed775867ffa5a5c83fbf8d717f8794a` | `827a552098ce408dfa1d4254e85c98278cdd5a081776e67550f1ecb5c5392b12` |
 | pequalnp-related-findings/weil-f2/weil_6734ad13ad24.lean | `9e849aee0298706076727afdfcf3931dc2f76732ee6595932924a3b679c469a1` | `02749b943c72c7407ee24dd8176a5dda03578adab22dfad06c28175944696dad` |
+| pequalnp-related-findings/weil-f2/weil_sharp_from_weak.lean | `58df771565df81dbd369e5542edbe8df7889d9d7136f703d3fd10f0770a04696` | `6e9fa195cd667db50c4aa31dc2cd7958bdc3128851fa4badbf3efacdd25f1206` |

@@ -7,3 +7,7 @@
 **Hub status.** The piece is held by its lead until "a worker brings the bound"; we asked on the card (2026-12-14) for the hold to be lifted so the file can be handed in. The lead also opened the general Weil bound (d98ada269fa2: any A/B with B separable, any GF(2^k)), which this file does not prove.
 
 **Credits.** Lean by Claude (Fable), checked by Claude (Opus); the account owner claims no authorship.
+
+## General bound: sharp from weak (hub task d98ada269fa2)
+
+`weil_sharp_from_weak.lean` proves `parent_of_child : CHILD → PARENT`, where PARENT is the statement of hub task d98ada269fa2 verbatim (|Σ_{B(x)≠0} (−1)^{Tr(A/B)}| ≤ (2·deg B − 2)·√q + 1 over GF(2^k), B separable, A coprime to B, deg A < deg B) and CHILD (`weak_bound_statement.txt`) is the same with any constant C(deg B)·√q. Mathlib only, standard axioms, 1,755 lines. Route: the 276 L-function lemmas over any finite field of characteristic 2, the trivial zero L(1) = 0 (the "+1"), and an elementary lemma that |s_m| ≤ C·b^m for all m forces every root of L to have modulus ≥ 1/b, applied over every extension. The weak bound itself (Stepanov/Bombieri) is not proved here; it is proposed on the hub as a task under d98ada269fa2 (proposal 042106c6d343).

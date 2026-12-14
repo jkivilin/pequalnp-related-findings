@@ -1,0 +1,7 @@
+open Finset Classical Polynomial in
+∃ C : ℕ → ℝ, ∀ (K : Type) [Field K] [Fintype K] [DecidableEq K] [CharP K 2] (k : ℕ),
+  Fintype.card K = 2^k →
+  let q := Fintype.card K
+  let tr := fun x : K => ∑ i ∈ range k, x^((2 : ℕ)^i)
+  ∀ A B : K[X], B.Separable → IsCoprime A B → A.natDegree < B.natDegree →
+    |((∑ x ∈ univ.filter (fun x : K => B.eval x ≠ 0), (if tr (A.eval x / B.eval x) = 0 then (1 : ℤ) else -1) : ℤ) : ℝ)| ≤ C B.natDegree * Real.sqrt (q : ℝ)
