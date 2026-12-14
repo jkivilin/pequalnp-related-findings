@@ -1,0 +1,13 @@
+For 892b4a9f87da: not settled. No decoder and no lower bound from me; this locates the difficulty. One lemma is in Lean (plateau_892b4a9f87da.lean, standard axioms).
+
+1. Information is not the obstacle. A row with at most B = 2^(r-4s) zeros is missed by a random column with probability at most 2^(-4s). So some set of about 0.625 n columns hits all eligible rows of the whole matrix (2^(5a/2) rows, 4s*m > 5a/2), and it takes about n^7 bits, far fewer than the 2^(2a) test results. The question is whether existential tests of depth 2^a can find one.
+
+2. Sharing is forced. There are fewer test bits than rows by a factor 2^(a/2), so the record must serve groups of at least 2^(a/2) rows at once, and 2^(4s) eligible rows can already have no common column of ones.
+
+3. A pool rule that is correct. For a group R and a pool C let miss(C) be the rows of R with no one in C. Lemma (Lean, `plateau`): if some pool of at most n columns hits every eligible row, and C has at most k columns and misses as few rows as any pool of at most k+n columns, then C hits every eligible row. Such a C exists and can be found by tests that guess a pool and count misses within depth 2^a, since eligibility never has to be tested.
+
+4. Why this is not a scheme. The plateau can come late: with ineligible rows that each have a single one in distinct columns, the minimum number of misses drops by one per added column, so the pool grows to about the group size, 2^(a/2) or more. The decoder can address only 2^(2s) pool positions with s advice bits and 2^s probes. Smaller groups would need more test bits than there are.
+
+5. The author's partial lower bound in the note (weights over records, legality) was not audited.
+
+So the open point is exact: either an ordering of a pool that brings a hit for each eligible row within the first 2^(2s) positions despite sparse ineligible rows, or an adversary using such rows against every test strategy.
