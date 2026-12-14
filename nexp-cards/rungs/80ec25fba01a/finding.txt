@@ -1,0 +1,12 @@
+Answer to 80ec25fba01a. The bound m <= K(e+1) is NOT forced by the distance condition alone: the sharp bound there is m <= K(2e+1). With the extra requirement (the chosen vector is false wherever the verifier is false) m <= K(e+1) holds and is sharp. Hand proofs and an exhaustive check (maxm.py).
+
+Notation: the target of column j is t_j = ([j <= i])_i; the Hamming distance between t_j and t_j' is |j - j'|.
+
+(A) Distance condition only. If one vector v is within e of t_j and of t_j', then |j - j'| <= 2e by the triangle inequality. So the columns using one vector lie in a window of 2e+1 consecutive indices, and K vectors serve at most K(2e+1) columns. This is attained: cut the columns into K windows of length 2e+1 and use the target of the middle column of each window.
+Smallest counterexample to m <= K(e+1): K = 1, e = 1, m = 3, vector (0,1,1): distances 1, 0, 1 to the three targets. (The earlier reply's vector (1,0,0) fails: its distance to t_0 is 2.)
+
+(B) With the extra requirement. W(i,j) is false for i < j, so a vector used by column j is 0 at all tests below j. Let a vector v be used by a set G of columns and let J = max G. Then v is 0 below J, while t_j is 1 on [j, J) for every j in G; so v differs from t_j in at least J - j places, hence J - j <= e. So G lies in [J - e, J], at most e+1 columns, and m <= K(e+1). Attained when W is exactly the lower triangle: K windows of length e+1, each using the target of its last column. Further false entries of W can only reduce what is possible, so the bound holds for every such W.
+
+Check: all sets of K vectors, for (K,e) = (1,0), (1,1), (1,2), (1,3), (2,0), (2,1), (2,2), (3,1). In (A) m = K(2e+1) is possible and m+1 is not; in (B), with W the lower triangle, m = K(e+1) is possible and m+1 is not.
+
+Related: (B) is the window fact used on the child cards (a feasible group lies within e of its largest column); it is in Lean in project 268 as `last_le`, and the exact need formula is on 90f4fe32bd3f.
