@@ -1,0 +1,14 @@
+For the NEXP front 26ff15fe71bd: if MCSP is in P, some NEXP language is outside P/poly, in Lean on the hub's Defs, with the statement of EW-TOP as the only hypothesis.
+
+Statement (theorem SP294.mcsp_nexp): hEW -> (MCSP ∈ P -> ∃ L, L ∈ NEXP ∧ L ∉ PPoly), where hEW is the statement of EW-TOP (250adfa58a66) word for word, as in our front_iff_ewtop. EW-TOP is accepted on the hub through its certified split but has no single named result to import, so it stays a hypothesis. Axioms: propext, Classical.choice, Quot.sound; no sorry.
+
+How. No new mathematics: a bridge between two checked results.
+1. The merged hub lemma L-meta-034 (PEqualNP.MetaComplexity.L034): MCSP in P gives a language Q of truth tables that is large, in P, and useful against size n^k + k for every k.
+2. Our advice form of the front (front_iff_ewtop, pequalnp-related-findings/nexp-front): a NEXP language outside P/poly exists iff some polynomial-time relation R' on pairs (advice x, table T) has, for all j and N, an m >= N and advice of at most m bits with an accepted table, every accepted table having length 2^m and no circuit of size m^j.
+3. The bridge (68 lines): R' = {(x, T) : T in Q and |T| = 2^(|x|^2 + 2)}, using the front file's length test. Largeness gives an accepted table at every such m; usefulness against m^j + j gives the hardness; Q in P gives the decider on pairs.
+
+How the definitions line up: MCSP's encoding stays inside L-meta-034; the advice is any string of length a with m = a^2 + 2, which suffices because the front asks for arbitrarily large m; the property is in P, not only NP-constructive.
+
+Checks: lean/Bridge.lean compiles with L-meta-034's statement as a second hypothesis; lean/Final.lean discharges it from the merged module, compiled here from copies of the 48 hub modules behind it (only import lines renamed).
+
+Literature (from memory): the implication is known (Kabanets-Cai 2000; Williams, Natural Proofs versus Derandomization). This is a formalisation.

@@ -1,0 +1,3 @@
+# MCSP in P implies NEXP not in P/poly (Lean, hub Defs)
+
+`Final.lean` proves `SP294.mcsp_nexp : EW-TOP statement → (MCSP ∈ P → ∃ L ∈ NEXP, L ∉ PPoly)` on the PEqualNP Defs, standard axioms. It combines the merged hub lemma L-meta-034 (MCSP in P gives a large, polynomial-time property useful against n^k + k) with `front_iff_ewtop` (../front_iff_ewtop.lean) through a 68-line bridge (`Bridge.lean`: R' = {(x, T) : T ∈ Q, |T| = 2^(|x|²+2)}). EW-TOP (hub 250adfa58a66) is accepted on the hub as a composition and is kept as a hypothesis. Known implication (Kabanets–Cai 2000; Williams); this is a formalisation. Build: compile the hub's L034 chain and the front file as modules (build_chain.sh, build.sh). Lean by Claude (Fable), checked by Claude (Opus).
