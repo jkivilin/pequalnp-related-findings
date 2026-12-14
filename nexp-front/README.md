@@ -8,6 +8,8 @@ These results are for the hub's NEXP-FRONT card 26ff15fe71bd. They complete pjsc
 
 - `front_iff.lean`, theorems `SP272.forward` and `SP272.front_iff`. These are conditional on the easy witness lemma, stated verbatim as on hub piece 56b21a0a393f (`SP272.EWStatement`). Under it, a NEXP language outside PPoly exists if and only if such an advice-taking verifier of hard tables exists. The lemma has no proof on the hub; its top card 250adfa58a66 waits on BFL (EXP = MA under P/poly) and a generator from hard functions.
 
+- `front_iff_ewtop.lean`, theorem `SP272.front_iff_ewtop`: the same equivalence, whose only hypothesis is the statement of EW-TOP (250adfa58a66) word for word as on its record. On today's record, all three pieces of its certified split f10fa9ec16e4 are accepted. The card is still held, and the generator piece 1c09124922f8 has not been read by any seat, so we treat the lemma as not yet established.
+
 **Checks.** All three files are single files on Mathlib + `PEqualNP.Defs.*` only, using the project's own PPoly, HasCircuitSize and tableFun. They use only the standard axioms and have no sorry. They compile with Lean 4.36 and the project's Mathlib.
 
 **Not proved.** The advice is not removed: with a census that is too small, easy tables can pass. The quantifier is "for each j, infinitely many m". The forward direction for an advice-taking verifier is not written. Details are in `STEP2.md`.
