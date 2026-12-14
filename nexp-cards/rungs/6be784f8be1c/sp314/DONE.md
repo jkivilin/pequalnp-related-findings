@@ -38,3 +38,22 @@ Written 2026-12-15 00:10 (local). I posted nothing.
 - The ratio is found by gen_model.py with the stricter Lean window (kap <= -11), not the exact condition of
   the hand proof; for k = 7 that leaves 8 good exponents, for k = 8 it leaves 74.
 - The statement has no fixed hub card; it is the 300 statement at one k.
+
+## Added 00:55: block-cut checks, k = 9 and k = 10
+gen_lean.py K POLY writes ModelB<K>.lean and FinalB<K>.lean: associativity in blocks of about 16k pairs
+("forall b, b / B = i -> forall c, ..."), commutativity from n one-variable checks plus scaling.
+All theorems: propext, Classical.choice, Quot.sound; no sorry, no native_decide. One run each.
+
+| k | polynomial, ratio, kap | single file | lines | time | peak RSS |
+|---|---|---|---|---|---|
+| 8 | 0x11d, g, -18 | handin/vote_test_8_blocks.lean (theorem vote_test_8b) | 1,457 | 36.40 s | 8,609,752 kB |
+| 9 | 0x211, g^3, -34 | handin/vote_test_9.lean | 1,517 | 2:46.10 | 9,477,460 kB |
+| 10 | 0x409, 1, -58 | handin/vote_test_10.lean | 1,757 | 15:34.28 | 20,776,752 kB |
+
+- With SP300.vote_test (k >= 11) and vote_test_7 this covers every k >= 7.
+- k = 10 is heavy: 20.8 GB peak in one file, above the 18G cap asked for (fate did not stop the run). As
+  modules: model 14:54.40 at 13,967,360 kB, final module 33.41 s at 16,481,504 kB. The final module's cost is
+  the evaluation of kap (1,022 traces, each with powers up to 2^9 by repeated multiplication) in one
+  `decide`; cutting that sum into blocks, or a faster power, would lower it. Not done.
+- The limits listed above for the one-piece k = 8 file are replaced by this table; the old
+  handin/vote_test_8.lean (15.8 GB) is kept only for comparison.
