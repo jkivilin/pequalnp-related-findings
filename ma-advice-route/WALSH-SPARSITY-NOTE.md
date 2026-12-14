@@ -113,8 +113,8 @@ Literature cited from memory is marked "from memory". Scripts and logs are liste
   General limit (mine): m parity tests (an affine subspace of codimension ≤ m) always contain a function with ≤ m points of support (take pivot columns).
   That function costs ≤ mk − 1 gates (an OR of minterms). So m probes never exclude every circuit of size mk − 1; a probe obstruction at cap s needs m > (s+1)/k.
 - **Extend the linear-cap obstruction to all fixed multiples ck?** Pushing a little further (towards c = 2) looks plausible with finer charging (cf. Schnorr's 2n − O(1), from memory).
-  But the greedy family is explicit, and its small-support solution is an explicit function. An explicit family excluding ck gates for some c > 3.1 would give an explicit function above the best known
-  explicit lower bound (≈ 3.1n, Li–Yang 2022, from memory). So "all fixed multiples" would be a major new circuit lower bound; I do not expect it from this kind of charging.
+  But the greedy family is explicit, and its small-support solution is an explicit function. An explicit family excluding ck gates for some c > 4 would give an explicit function above the best known
+  explicit B₂ lower bound (4n − O(log n), Mishra–Santhanam, ECCC TR26-260; corrected 2026-12-14 from an earlier ≈ 3.1n, Li–Yang). So "all fixed multiples" would be a major new circuit lower bound; I do not expect it from this kind of charging.
 - **Can a constant-strength restriction family force a larger factor?** Not beyond 2 with the post's cube type when the fixed sets admit a z nonconstant on each (true for the O(log k) half-size family): the 2k−3 construction (§3) then satisfies it.
   In the small exhaustive cases the bound 3k/2 − 1 is not attained: the minimum is 6 = 2k−2 at k = 4 and ≥ 8 = 2k−2 at k = 5.
   So a factor in (1.5, 2] may be reachable by sharper charging.

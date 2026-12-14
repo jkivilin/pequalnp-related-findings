@@ -27,7 +27,7 @@ Counts: F: 20, P: 8, R: 31. Cards with at least one note: 26; with a Lean statem
 | F | M | 2c67f5df3f86 | lead-not-equal | 0 / 0 | interval answers in the triangular verifier |
 | F | M | 39af108a7405 | pjscruggs | 1 / 1 | lexicographic maximisation recovers the true transcript: true (author's answer); his Lean statement `history` is unproved in Lean as far as the thread shows |
 | F | M | 39d3e6c3348b | lead-not-equal | 0 / 0 | same family |
-| F | M | 4c343f9fd7f0 | pjscruggs | 0 / 0 | injectivity / capacity count in an abelian group; plausible, overlapping index sets are the issue |
+| F | M | 4c343f9fd7f0 | pjscruggs | 0 / 0 | injectivity / capacity count in an abelian group; true as proposed (`trigger_packing` in the origin proposal); see README correction |
 | F | M | 6288ffece32c | pjscruggs | 1 / 1 | the author's Lean statement `fresh` (an injection into k bases); not attempted here |
 | F | M | 63d99d323d35 | lead-not-equal | 0 / 0 | same family: realisability of (D, I) values |
 | F | M | 7ff1ce81505b | lead-not-equal | 0 / 0 | an accounting identity for charges; true once the terms are fixed, needs care with the definitions |

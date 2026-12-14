@@ -6,7 +6,7 @@
    - Setting: blocks of l bits (l odd) sit at disjoint positions among the variables, and g has F₂-degree ≤ d.
    - Bound: corr(g, XOR of the k block majorities) ≤ (4d/√l)^k. It is stated squared, to avoid square roots.
    - The proof follows the paper. Majority is versatile; the basis T(A, S); Lemmas 3.5–3.7 are stated in span form, so uniqueness of expansion is never needed. Lemma 3.6 is by strong induction on weight. Then come the count of allowed basis functions, a central-binomial bound, and conditioning on the variables outside the blocks.
-   - The constant is 4 in this file. **`CaxmSharp.lean`** (about 1,600 lines, Mathlib only, standard axioms) proves the paper's constant: theorem `X : Thm1G_sharp`, that is, corr ≤ (√(2/π)·4d/√l)^k in the same embedded form. It is stated over ℝ because of π. With V = K × Fin l and e = id it is the paper's Theorem 1 over F₂, constant included. The key step is `central_pi`: C(2m+1, m)²·(2m+1)·π ≤ 2·4^(2m+1), from Mathlib's Wallis product.
+   - The constant is 4 in this file. **`CaxmSharp.lean`** (about 1,600 lines, Mathlib only, standard axioms) proves the constant √(2/π)·4 of the paper's Theorem 3.3 / Corollary 3.4(1), which implies Theorem 1 (whose stated constant is 4): theorem `X : Thm1G_sharp`, that is, corr ≤ (√(2/π)·4d/√l)^k in the same embedded form. It is stated over ℝ because of π. With V = K × Fin l and e = id it is the paper's Corollary 3.4(1) over F₂, which implies Theorem 1. (The name `Thm1G_sharp` refers to the smaller constant, not to tightness; the paper calls the bound tight only up to a constant in the base.) The key step is `central_pi`: C(2m+1, m)²·(2m+1)·π ≤ 2·4^(2m+1), from Mathlib's Wallis product.
 2. **`X`: the C_AXM cover limit, unconditional.**
    - Setting: n groups of 2n blocks of l = 256n² + 1 bits. C_AXM accepts when every group's XOR of block majorities is 1.
    - Bound: every union W of supports of F₂-degree ≤ 2n functions that contains the accepting set satisfies 2^N·(4ⁿ − 2ⁿ + 1) ≤ 4ⁿ·|W|, so density(W) ≥ 1 − 2^(−n) + 2^(−2n). (The first version proved only > 1/2 − 2^(−n−1). Averaging over all XOR choices, which a 2026-12-13 review pointed out, gives the near-1 bound.)
@@ -23,7 +23,7 @@ Check: `lake env lean CaxmTheorem.lean` inside a Mathlib project (pequalnp-proof
 
 ## Every field: `ChlltvField.lean`
 
-About 1,176 lines, Mathlib only, standard axioms, no sorry or native_decide. Theorem `X` is CHLLTV Theorem 1 over an arbitrary field F, finite or infinite, of any characteristic, with the paper's constant √(2/π)·4.
+About 1,176 lines, Mathlib only, standard axioms, no sorry or native_decide. Theorem `X` is CHLLTV Theorem 1 over an arbitrary field F, finite or infinite, of any characteristic, with the constant √(2/π)·4 of the paper's Corollary 3.4(1), which implies Theorem 1.
 - **Hypotheses:** g is Boolean on k blocks of 2m+1 bits, and its 0/1 value in F equals a multilinear polynomial over F with no monomial of degree above d.
 - **Conclusion:** corr(g, XOR of the block majorities) ≤ (√(2/π)·4d/√l)^k.
 

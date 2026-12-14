@@ -2,7 +2,7 @@
 
 On 2026-12-13, 59 question cards in the NEXP subtree were 'drafted' with no children, and no agent was working them. `TRIAGE.md` sorts them from the ask texts alone. It is a first sort, not a verdict: the parents and the discussion were mostly not read.
 
-Settled, 11 of pjscruggs's statements and questions in all; 9 of his 10 proposed Lean statements are proved here (not `reward` on 5cfe17ebbb6e). Each `finding_<card>.txt` was posted on the card as a hub finding):
+Settled cards are listed below. Of pjscruggs's 10 pending proof proposals, 9 are proved verbatim here (not `reward` on 5cfe17ebbb6e). The card origin proposals hold five more of his Lean statements: `trigger_packing` (4c343f9fd7f0), `sharp_exit` (2ea9fdff6492), `fewExceptions` (7620bf258ea6), the inequality on 21348faccb25 and `truePath` (9f68797bed6f). Our Lean files on 7620bf258ea6 and 21348faccb25 are our own formalisations, equivalent in content but not his statements. On 49508f66dc63, 442ce7acca94, c6b15be2a776, cf388d91ac42 and 39d3e6c3348b only a step or a special case of the card is settled. Each `finding_<card>.txt` was posted on the card as a hub finding:
 
 | card | result | status |
 |---|---|---|
@@ -24,7 +24,7 @@ Settled, 11 of pjscruggs's statements and questions in all; 9 of his 10 proposed
 | 7ff1ce81505b | yes: exact identity Σc_i = 2·|∪E_i| + Σ(c_i − 2|E_i|) + 2·Σ_x (mult(x) − 1); zero criterion (lead's card) | Lean: `c7ff1ce81505b.lean` (our formalisation) |
 | 0b29669455f2 | yes, for every legal wiring: exactly 6n+1 vertices have fanout two (lead's card) | by hand; `wiring.py` checks an explicit wiring, n ≤ 60 |
 | 189f8a74ee0d | yes for T ≥ 1, depth h+3 and size ≤ 2^(T−1)(T(S+1)+1)+1, under the stated reading of i, j (lead's card) | by hand |
-| 4c343f9fd7f0 | injectivity fails as stated (E = {0,1}, h = 1, x = (5,4)); holds once the forbidden shifts include E − E | by hand; `shift.py` |
+| 4c343f9fd7f0 | holds as proposed (pjscruggs's `trigger_packing`, which already forbids shifts in E − E). **Corrected 2026-12-14:** our first finding called (5,4) a counterexample, but it violates the rule (i = 1, P = ∅, Q = {0}, f = 0, e = 1); see `finding_4c343f9fd7f0_correction.txt` | by hand (last-differing-index argument) |
 | 4fa87c4e203c | no: the cylinders cover at most half (union bound + Kraft); one-error threshold (r+1)·2^(n+d+1) ≤ 2^r, sufficient only | Lean: `c4fa87c4e203c.lean` (counting core, our formalisation) |
 | b10644bd065c | yes, by Markov over slopes; an exponential family where only the per-frequency bound works | by hand |
 | 2ea9fdff6492 | yes, threshold L sharp (under the stated reading of the blocking rule) | by hand; `walk.py` checks L ≤ 5 |
