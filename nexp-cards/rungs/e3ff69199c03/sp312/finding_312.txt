@@ -1,0 +1,11 @@
+Conditional classifier at machine level, in Lean (standard axioms), on Mathlib's multi-stack machine.
+
+Hypothesis: MainResults.MainTheorem, the Mathlib-only statement of the Anthropic formal-math/eth development (its definitions inlined unchanged, Apache-2.0): one machine counts the satisfying assignments of every k-CNF with no repeated clause, m >= 2 clauses, n >= 4 variables all occurring, within timeMin C k m n = floor(2^(C min{k m/sqrt(log2 m), k^2 n log2 log2 n/sqrt(log2 n)})) steps.
+
+Theorem SP312.circuit_counter: then there are one machine M', one K and one polynomial P such that for every regular circuit C on r inputs with at least one gate and four wires, M', started on the circuit word encC C r, outputs the number of accepting inputs of C (r+g+1 bits) within P(|encC C r|) + timeMin K 3 (4g+1) (r+g) steps. Regular: every gate reads exactly two earlier wires, every input is read, the output wire exists. SP312.circuit_counter_fanin2: the same for every circuit with gates of fan-in at most two, r >= 1 and every input read, on the word of a normal form with two more gates (same value on every input).
+
+How: gate-by-gate formula (4g+1 clauses of at most three literals, none repeated, every wire variable occurring, count = accepting count); a polynomial-time writer from circuit words to formula words, built from string combinators, proved to output exactly the formula's input word; a polynomial-time function followed by any machine composes with additive polynomial overhead. The label of a game circuit is "2*count > 2^r" (two lemmas).
+
+So g = o(n sqrt(log n)) gates are classified in 2^(o(n)) steps given that hypothesis; this last arithmetic on timeMin is not formalised.
+
+Not covered: unused inputs; the normalisation as a machine step; finiteness of the alphabets of M'. The circuit word gives the wire count and field width in unary. The hypothesis itself was, by its authors' account, not checked by a person.
