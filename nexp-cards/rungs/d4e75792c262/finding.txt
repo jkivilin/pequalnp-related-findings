@@ -1,0 +1,12 @@
+For d4e75792c262 (an explicit family that forces a specified rewrite algorithm over budget): not answered. The card asks the submitter to fix the algorithm; I fixed none and built no counterexample. Below: constraints any answer must meet, and one candidate, marked as such. Hand reasoning only.
+
+1. The existing reply cannot be used. It names a counterexample "at n = 48 with 432 gates" and a cubic expander core with large algebraic immunity, but gives no gate list, no rewrite rules and no computation. The card asks for reproducible gate lists and a checker.
+
+2. Constraints from facts that are certain.
+- Degree: a circuit whose output has F2-degree below n is constant under either promise, so a hard example must have output degree at least n.
+- Visible structure: an AND of n quadratic forms that is a linear image of the product graph is recognised in polynomial time (78bdd03348b7). A hard example must not expose such forms under the top gate.
+- Size: the wire-cut classifier of the thread is stated for up to (8 - delta)n gates, so the example should have between 8n and 9n gates.
+
+3. A candidate family, not certified. Take the product-graph test AND_i [z_i = x_i y_i] (acceptance exactly 2^-n, degree 2n), precompose with a sparse invertible linear map whose graph is an expander (each new variable an XOR of two old ones, about 3n gates), and replace the n equality tests under the AND by a triangular rewriting q_i + r_i * q_(i+1), which keeps the accept set. Gates: about 2n for the q_i, 3n for the map, 2n for the rewriting, n for the AND, about 8n in all; acceptance is exact by construction. Whether a given rewrite algorithm fails on it depends on the algorithm: triangular elimination from the last equation upward undoes the rewriting, so against an algorithm that includes that rule it is not a counterexample.
+
+4. Missing for a real answer: a fixed algorithm with tie rules, a program that runs it, and a certified lower bound on the reachable-state count.
