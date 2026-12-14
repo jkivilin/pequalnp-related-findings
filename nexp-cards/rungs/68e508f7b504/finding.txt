@@ -1,0 +1,13 @@
+For 68e508f7b504: not settled; each answer implies a major result. A reduction and a correction of one reply.
+
+Statement S: for every c, at infinitely many n, every pair of disjoint sets of b = ceil((n+2)/2) circuits (size and width <= n^c, acceptance >= 1-2^-n versus <= 2^-n) is classified by some program of at most n bits within 2^n steps.
+
+1. S is true under a standard hardness hypothesis. If there is a generator from n/2 bits to n^c bits, computable in time 2^(n/2) poly(n), that fools circuits of size n^c within 1/4, then ONE fixed program of constant length works for all pairs at all large n: run the circuit on all 2^(n/2) outputs and take the majority, in 2^(n/2) poly(n) < 2^n steps. Such generators follow if E needs circuits of exponential size (Impagliazzo-Wigderson; from memory). So refuting S would show no such generator exists, hence that E has subexponential circuits at infinitely many lengths. That is not expected and far from provable.
+
+2. S implies NEXP is not in P/poly, by the card's proposed prefix argument (the author calls the equivalence proposed; not audited here).
+
+3. The reply on the card that refutes S by counting labelings is wrong. The program receives the circuit as input, and the label is a function of the circuit. Counting 2^(2b) labelings against 2^n programs bounds only programs that store labels, the note's 2b + O(log^2 n) baseline for ARBITRARY labels. Under the promise, item 1 shows a constant-size program can suffice, so no counting argument of this kind can refute S.
+
+4. Against the baseline the promise must save O(log^2 n) + 3 bits. The restricted results on the card (hidden low rank; low-degree covers; up to (8-delta)n gates in the author's posts of 12 December) do this in special cases; the third reply names the missing step for general circuits. Not audited here.
+
+So S sits between "true if E is exponentially hard" and "implies NEXP is not in P/poly". The work is on the child cards.
