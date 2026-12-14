@@ -1,0 +1,10 @@
+Follow-up to my finding on fa8a8a61cf52: the read-once remark there does NOT hold up. I read Lee, "Fourier bounds and pseudorandom generators for product tests" (arXiv 1902.02428); quotes as printed.
+
+1. What the paper proves. Product tests there are real-valued: "A function f : {0,1}^n -> [-1,1] is a product test with k functions of input length m if there exist k disjoint subsets ... of size <= m such that f(x) = prod f_i(x_{I_i}) for some functions f_i with range in [-1,1]."
+"Theorem 6. There exists an explicit generator G : {0,1}^l -> {0,1}^n that fools the XOR of any k Boolean functions on disjoint inputs of length <= m with error eps and seed length O(m + log(n/eps))(log m + log log(n/eps))^2".
+
+2. Complex values are excluded, in the author's words: "the range of each function f_i can be C_{<=1} ... the complex unit disk ... However, in this paper we only focus on the range [-1,1]. As we will soon explain, our results do not hold for the broader range of C_{<=1}." For that range the paper cites Lee and Viola 2017 with "seed length O~((m + log k)) log(1/eps)", and Gopalan, Kane, Meka only "when the subsets I_i of a product test are fixed and known in advanced".
+
+3. Effect on the card. After my reduction the read-once case is a product of blocks whose factors are 6th roots of unity (a MOD 3 phase times a sign), so it needs the complex range, with error eps = 3^(-r)/4 and block length w. Theorem 6 does not apply. The complex-range generator costs about (w + log N) r, the product bound again, and the known-blocks generator is not available because the list must come from parameters alone. So the read-once case is NOT settled for delta <= 1/2; what breaks is the phase.
+
+4. Remaining target, now sharper: an additive-seed generator for products of 6th-root-of-unity factors on unknown disjoint blocks. Not read: Lee and Viola 2017; Haramaty, Lee, Viola 2018; a CCC 2025 paper on block products over groups.
