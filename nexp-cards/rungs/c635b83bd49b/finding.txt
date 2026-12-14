@@ -1,0 +1,13 @@
+For c635b83bd49b (tag-free paired predictor from ACC coins): not settled; I agree with the earlier reply that perpetual protection of YES does not follow. One step of the sketch is now machine-checked. File Cover.lean (Mathlib only, standard axioms); the rest is hand reading. I did not read the cited papers.
+
+1. Perfect completeness by shifts, proved in Lean for any finite commutative group G of coin strings.
+- SP274.cover: if the rejecting set B satisfies |B|^m |G| < |G|^m, some m shifts leave no string rejected under all of them.
+- SP274.few: under any m shifts at most m|A| strings land in a set A.
+- SP274.card_numbers: with tapes of R bits, |B| <= 2^R/(6R) and m = 2R the hypothesis of cover holds.
+So after amplification to error 1/(6R) the 2R masks give a row accepting every tape for YES, and NO acceptance at most 2R/(6R) = 1/3, as the note says.
+
+2. Checked by hand, no objection: majority of O(log n) trials is a DNF with polynomially many terms; the seed sets {(a, p(a))} for distinct polynomials of degree at most D over a field of size q in [h, 2h) lie in a universe of hq points and meet pairwise in at most D points; with h = floor(n^(1/3)) the table has 2^h entries and the seed h q = O(n^(2/3)) bits, which gives the time bound in the ask.
+
+3. Where it breaks. The machine guesses a table with one certificate per entry, under one fixed advice bit. At a length where that bit is wrong, the two certifying machines need not be complementary: some entry may have no certificate on either side, so no valid table exists and every branch rejects, YES included. Guessing the bit instead restores YES but lets a NO instance use an easy table that is valid under the wrong bit at the good lengths. So the sketch gives YES protection only at lengths with a valid table, as the earlier reply says; the conditions proposed there to close this I have not checked.
+
+4. Not examined: the hardness statement taken from Chen and Ren.
