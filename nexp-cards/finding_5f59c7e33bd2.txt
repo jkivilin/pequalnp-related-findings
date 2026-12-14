@@ -1,0 +1,8 @@
+Yes, both paths, proved in Lean 4 + Mathlib for the parent's statement: see our finding on ec9782f7518a. Theorem SP271.census_card in github.com/jkivilin/pequalnp-related-findings, nexp-cards/rungs/ec9782f7518a/census_ec9782f7518a.lean. It imports only PEqualNP.Defs.Classes and PEqualNP.Defs.MetaComplexity; axioms propext, Classical.choice, Quot.sound; no sorry.
+
+The machine and its clock. Input: the encodePair of (x, w), with x of n+1 bits and the census count in binary.
+1. Split w at 2^n using an n-bit binary counter that runs over w; 2^n is never written in unary. If w runs out first, the decider rejects. This is the short-payload path, linear in |w| + |x|. Lemmas splitPow_lt and cdecS_iff cover the case 2^n > |w|.
+2. Otherwise, scan the 2^n table bits in tableFun order with a saturating down-counter started at x. At each set bit, read the next self-delimiting witness record, truncated at a 2^(n^k)+k length guard, and run the NEXP verifier on it as a black box.
+3. Accept iff the counter reached zero and every record was accepted.
+
+DecidableInPolyTime encodePair holds for the whole decider on all inputs. Invalid counts, overlong fields, truncated delimiters and trailing data all go through the same machine, so the polynomial clock in total input length covers them. The proof is by closure lemmas: pairing, composition, iteration of a polynomial step a bounded number of times, the counter, and the split. The iteration machine is copied from the project's Library/Machines and credited in the file. This is not an explicit transition table; the clock is a polynomial obtained from those closure lemmas, not a stated constant.

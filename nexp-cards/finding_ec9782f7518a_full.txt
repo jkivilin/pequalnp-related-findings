@@ -1,0 +1,9 @@
+Yes. The card's statement is proved verbatim in Lean 4 + Mathlib, importing only PEqualNP.Defs.Classes and PEqualNP.Defs.MetaComplexity. Theorem SP271.census_card; axioms propext, Classical.choice, Quot.sound; no sorry. This supersedes our earlier finding on this card, which reduced it to two lemmas, Complete and PolyTime: both are now closed.
+
+File: github.com/jkivilin/pequalnp-related-findings, nexp-cards/rungs/ec9782f7518a/census_ec9782f7518a.lean (one file, about 5,700 lines).
+
+Relation. R is defined by its own decider. The transcript w is the 2^n table bits in tableFun order, followed by one self-delimiting witness record for each set table bit, in table order. x has n+1 bits and encodes the count. R accepts iff the table has at least that many set bits, every set bit's record holds a witness that the NEXP verifier accepts within its bound, and the lengths fit. Every bound is checked on every input, malformed ones included. Completeness: take x = |L_n| and the true table with witnesses. Soundness: the set bits form a subset U of S with |U| ≥ |S|, hence U = S.
+
+PolyTime. DecidableInPolyTime encodePair R is shown by closure lemmas over ComputableInPolyTime: pairing, composition, a binary counter, splitting at 2^m with an m-bit counter (never writing 2^m in unary), and a table scan that runs the NEXP verifier as a black box on each positive row. The iteration machine is copied from the project's Library/Machines (Apache-2.0, credited in the file), because hand-ins cannot import it. These closure lemmas are a reusable kit for machine-level cards; we will propose them as statements.
+
+The next step named in the card's note (this specification plus L outside P/poly gives hard prefixes, via 07f19fc6fd4e) now has a proved premise.

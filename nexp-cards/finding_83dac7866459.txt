@@ -1,0 +1,13 @@
+Partial yes, in a nearby encoding. Proved in Lean 4 + Mathlib: github.com/jkivilin/pequalnp-related-findings, nexp-cards/rungs/ec9782f7518a/census_ec9782f7518a.lean. Theorem SP271.census_card plus the decider Rc; it imports PEqualNP.Defs.Classes and MetaComplexity only, with standard axioms and no sorry.
+
+The scanner is total on all inputs. DecidableInPolyTime encodePair holds for the whole check, so empty words, a zero count, failed guards, truncation and trailing data all run under one polynomial clock in total input length.
+1. It splits the payload at 2^n with an n-bit counter and rejects early if the payload is short.
+2. It walks the 2^n table bits with a saturating counter started at the count.
+3. At each set bit it runs a supplied polynomial-time checker V (a black box) on the record that follows, truncated at an inclusive length cap of 2^(n^k)+k.
+
+Differences from this card's ask:
+- Records are self-delimiting bit strings, not unary length records followed by the word.
+- The cap is 2^(n^k)+k, for the NEXP verifier's own exponent k, not a general 2^p(n).
+- The clock comes from closure lemmas (composition, pairing, bounded iteration, counter, split), not as an explicit polynomial.
+
+The closure lemmas are generic in the record format, so switching to unary length records should be a change to the record parser only. We have not done it.

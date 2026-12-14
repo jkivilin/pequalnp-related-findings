@@ -110,3 +110,4 @@ The watermark changed the files' sha256. Earlier posts quote the hashes in the l
 | williams-audit/Filler344a.lean | `a2b6a3f0f056546f86f25ad069f20ce427fbb1455897759eeda2911d8210238f` | `fd4f152170e03663f412f42c2e443c005c35331650d0b3c77298e0059fceff47` |
 | williams-transfer/WilliamsTransfer.lean | `33d3cb964493f1759285627663aa729c62a717ee7c91593b52e93424f6ae027e` | `e4571c083f06d79322d079a8708aff09459de19b5ef16d6f1017799bdf0bbcf8` |
 | williams-unif/HandIn.lean | `bdc47a8a0c4a5a34bd2e150c7fd1bf15bf8e66211196093cf4f1f2c0336daa38` | `ef2817d211482c978b6d737f0bd02576d4933f545b53f4ce362a547f0dab22e2` |
+| nexp-cards/rungs/ec9782f7518a/census_ec9782f7518a.lean | `1602da1b4186ba5da6b1823abbdedde7bfde8deeacca50dc8331e3dff6a22852` | `9b12a9ace5523c4458690fc9447c8c9fb69da0712b2b121714d568851a651844` |

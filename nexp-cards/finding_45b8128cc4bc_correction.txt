@@ -1,0 +1,5 @@
+Correction and update to our route map on this card.
+
+Correction: 758e455b85bc was listed as "not placed". That is wrong. Its origin proposal states that a yes answer implies NEXP not in P/poly, via cbee04c7c04a (ACC selectors). It belongs under L1 next to cbee04c7c04a. Its unproved link is the flat-prediction assertion itself. A no answer gives P/poly not in ACC0 instead; that is not the separation.
+
+Update: the uniform census verifier specification on ec9782f7518a is now proved verbatim in Lean (Defs.Classes and MetaComplexity only, standard axioms). It is the premise of the hard-prefix transfer named on that card's note (26ff15fe71bd, using 07f19fc6fd4e for small lengths). So that step's remaining work is the transfer itself, not the verifier.
