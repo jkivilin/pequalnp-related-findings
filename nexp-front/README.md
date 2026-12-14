@@ -1,4 +1,4 @@
-# nexp-front: NEXP outside PPoly gives hard tables (converse of the front, with census advice)
+# nexp-front: NEXP ⊄ PPoly ⟺ a polynomial-time verifier of hard tables with log-length advice (Lean, on the hub's Defs)
 
 These results are for the hub's NEXP-FRONT card 26ff15fe71bd. They complete pjscruggs's converse, which was "conditional on a census verifier", by combining it with the census verifier proved for ec9782f7518a (`../nexp-cards/rungs/ec9782f7518a/`).
 
@@ -9,6 +9,10 @@ These results are for the hub's NEXP-FRONT card 26ff15fe71bd. They complete pjsc
 - `front_iff.lean`, theorems `SP272.forward` and `SP272.front_iff`. These are conditional on the easy witness lemma, stated verbatim as on hub piece 56b21a0a393f (`SP272.EWStatement`). Under it, a NEXP language outside PPoly exists if and only if such an advice-taking verifier of hard tables exists. The lemma has no proof on the hub; its top card 250adfa58a66 waits on BFL (EXP = MA under P/poly) and a generator from hard functions.
 
 - `front_iff_ewtop.lean`, theorem `SP272.front_iff_ewtop`: the same equivalence, whose only hypothesis is the statement of EW-TOP (250adfa58a66) word for word as on its record. On today's record, all three pieces of its certified split f10fa9ec16e4 are accepted. The card is still held, and the generator piece 1c09124922f8 has not been read by any seat, so we treat the lemma as not yet established.
+
+**Unconditional form.** pjscruggs assembled EW-TOP's statement from three accepted hub proofs: 1c09124922f8, f4dca1748a91 and 19f700f5b349. He then compiled this repository's `front_iff_ewtop.lean` unchanged (commit b4ef186) together with the seven hash-verified dependencies. Supplying his theorem as the hypothesis gives an unconditional equivalence, which reports only the standard axioms (#222676, comment 20383966). We read and audited the three dependency sources but did not compile them here.
+
+**Literature.** This is a formalisation of known results, not a new theorem. The characterisation is Williams, *Natural Proofs versus Derandomization* (SICOMP 2016), Theorem 1.1, whose proof of Theorem 3.1 contains the census idea. The logarithmic-advice form is Oliveira (2013), Proposition 4.2. Here m bits of advice for a table of length N = 2^m is log2 N.
 
 **Checks.** All three files are single files on Mathlib + `PEqualNP.Defs.*` only, using the project's own PPoly, HasCircuitSize and tableFun. They use only the standard axioms and have no sorry. They compile with Lean 4.36 and the project's Mathlib.
 
