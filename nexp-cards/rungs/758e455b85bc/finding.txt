@@ -1,0 +1,14 @@
+758e455b85bc: not settled. Each answer would settle a known open problem.
+
+Write Q for the card's assertion: for every polynomial-size family C there are fixed d, M, s, b such that for all large n some affine flat of dimension at least T(n) = 2^(4*ceil(sqrt(log2 n))) carries correlation at least n^-b between C_n and a depth-d, size-n^s ACC[M] circuit.
+
+1. NOT Q implies P/poly is not contained in nonuniform ACC0. If Q fails for C, then for every parameter choice no flat works at infinitely many n. The whole cube is a flat of dimension n >= T(n), so C_n has correlation below n^-b with every such circuit there; in particular C is not computed by ACC circuits. A separation of P/poly from ACC0 is open. So Q cannot be refuted unconditionally today.
+
+2. Q implies NEXP is not in P/poly, by the note's own argument: under containment it builds one polynomial-size family that at infinitely many lengths has negligible ACC correlation on all large flats, for every fixed parameter choice. I checked its shape and its arithmetic, not the parent's proof:
+- the quantifiers fit: Q demands all large n, the hard family fails infinitely often, and modulus (i+1)! at stage i covers every modulus up to i+1;
+- with n = 2^(L^2) + h, L = ceil(log2 h), one gets ceil(sqrt(log2 n)) = L+1 exactly, so T(n) is between 16h^4 and 256h^4 (script params.py, 3,082 values of h, no exception); this dominates h^2 polylog(n).
+The step I did not check is the parent cbee04c7c04a (matching on every flat via the two linear samplers and Chen-Ren TR20-010), which has no independent review on the hub.
+
+3. Where Q is true for easy reasons: families that are constant on some flat of dimension T(n), since a constant is an ACC circuit. From memory: AC0, formulas below quadratic size, low-degree F2 polynomials. Explicit affine extractors for polylogarithmic dimension (Li, from memory) show this cannot cover all of P/poly.
+
+So both answers are hard: yes gives NEXP not in P/poly, no gives P/poly not in ACC0.
