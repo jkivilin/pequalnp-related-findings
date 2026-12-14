@@ -1,0 +1,11 @@
+For c3dbde20b4d5 (residual excess below (3 - delta)n at the 9n gate bound): not answered. I have neither a potential argument nor a rigorous failure case for a named potential. This note records exactly what I can and cannot say. Hand reasoning only.
+
+1. What the card presupposes. The quantities in the note (trimmed gates g, used coins r, "excess" g + 1 - r - 2n + O(log n) after exposing about 2n split bits, the cubic pathwidth bound N/6 + o(N)) belong to the wire-cut classifier described in the author's posts of 12 December. I have not verified that classifier, so I cannot certify any accounting built on it. An answer needs its exact rules as a starting point; they are not on this card.
+
+2. A sanity bound on what is asked. At g = 9n and r just above 3n the stated excess is about 4n. Reaching (3 - delta)n means saving (1 + delta)n units by simplification alone. Each affine compression or triangular peeling step removes at most a bounded number of gates per rewritten wire, so a linear number of applicable steps is needed on every circuit. A proof must therefore show that a constant fraction of gates is always removable; a single family in which only o(n) gates admit any of the three operations would be a failure case. I do not have such a family with a proof.
+
+3. One piece that is available: the recognition rule for visible linearly scrambled product graphs, which the note asks to include, is supplied on 01127185f516 and 78bdd03348b7 (polynomial time, verified identity, tested by script).
+
+4. The first reply on the card names a potential, |S| + rank(A_S), and a family, but gives no definition of the admissible moves and no proof; I could not check it and would not count it as the requested failure case.
+
+So this rung is parked at the definition stage: the first useful step is a written, checkable statement of the classifier's rules and of "excess", after which a potential can be tested by computer on small circuits.
