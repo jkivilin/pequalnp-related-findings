@@ -68,6 +68,7 @@ Settled cards are listed below. Of pjscruggs's 10 pending proof proposals, 9 are
 | e3ff69199c03 | parked: baseline only (degree below n means constant, so labelled by evaluation at any size); no superlinear rewrite procedure; the reply's expander claim has no argument | `rungs/e3ff69199c03/` |
 | c3dbde20b4d5 | parked at the definition stage: the wire-cut classifier's rules and 'excess' are not stated on the card; needs a constant fraction of gates removable | `rungs/c3dbde20b4d5/` |
 | d4e75792c262 | parked: constraints any hard example must meet (degree ≥ n, no visible forms, 8n–9n gates); one uncertified ~8n candidate; the reply's n = 48 example has no gate list | `rungs/d4e75792c262/` |
+| 487d190b7c8f | parked: no log-shaving algorithm; the reply's dyadic decomposition proved (width D sharp; 1.2·10^8 cases) and equality collapse confirmed; together only the constant-K route; one partial target is trivial unless the exponent is independent of c | `rungs/487d190b7c8f/` |
 
 Each Lean file is Mathlib only, uses only the standard axioms, and states theorem X exactly as pjscruggs proposed it on the card, up to the theorem name, except 21348faccb25, c84a571f4503, 7620bf258ea6, 7ff1ce81505b, 4fa87c4e203c and the three interval files, whose statements are our formalisations of the card (spelled out in each docstring).
 

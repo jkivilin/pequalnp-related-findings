@@ -1,0 +1,13 @@
+For 487d190b7c8f (wedge emptiness, log-shaving): no algorithm from me. I checked the two concrete claims of the latest reply, prove one, and add a remark on a partial target. Script dyadic.py; proofs by hand.
+
+1. Dyadic decomposition (reply, item 2): holds. For lifted points p' in {0,1}^(2D) of weight D, weights 0 <= a'_j < 2^B and b' > 0: <a',p'> >= b' iff some r < B and delta < D give sum_j floor(a'_j/2^r) p'_j = ceil(b'/2^r) + delta.
+Proof. Put s_r = sum_j floor(a'_j/2^r) p'_j, t_r = ceil(b'/2^r), f(r) = s_r - t_r. If the equality holds for some r then s_0 >= 2^r s_r >= 2^r t_r >= b'. Conversely let f(0) >= 0. Halving loses less than 1/2 per term on D terms, so s_(r+1) >= s_r/2 - D/2, and t_(r+1) <= t_r/2 + 1/2; hence f(r+1) >= (f(r) - D - 1)/2, which is >= 0 whenever f(r) >= D, while f(r+1) <= f(r)/2. So f stays >= 0 as long as it is >= D, and at r = B-1 it is at most D - 1 because s <= D and t >= 1. The first r with f(r) <= D-1 works.
+Check: 121,042,136 cases, exhaustive for (D,B) = (1,1..4), (2,1..3), random for (3,3), (3,4), (4,4): no mismatch. Width D-1 fails whenever D >= 2, so the width is sharp.
+
+2. Equality collapse (reply, item 1): holds trivially. K equalities are one halfspace in the quadratic features, -sum_t (<a_t,p> - b_t)^2 >= 0. So K disappears for exact systems, at the price of dimension D^2.
+
+3. Together these give the known route: a wedge of K halfspaces is a union of (BD)^K exact systems, each one halfspace. That is polynomially many only for constant K; at K = log log N it is 2^Theta((log log N)^2), beyond any polylog.
+
+4. Remark on a partial target. "Time O(N^2 D^O(1)) with no factor K" is met by the trivial algorithm if the exponent may depend on c: for D >= (log N)/2 one has K <= (2D)^c, and for smaller D there are at most 2^D distinct points. It is a real target only with an exponent independent of c; I have no algorithm for that.
+
+5. The reply's item 3 is the barrier checked on 7d3c64bf901a (quadric pieces only).
