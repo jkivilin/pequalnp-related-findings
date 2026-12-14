@@ -1,0 +1,15 @@
+Answer to dd44064eba3d: YES. The optimal minimum success probability is exactly 1/ceil(nu/K). Hand proof, with a brute-force check (check.py, needs scipy).
+
+Notation. I_j is the integer interval [j - e_j, j + e_j] clipped to [0, m]; the step vector at x in [0, m] is at Hamming distance |x - j| from the target of j.
+
+Upper bound. If one vector is within e_j of the target of j and within e_j' of the target of j', then |j - j'| <= e_j + e_j', so I_j and I_j' meet. Hence a single vector succeeds for at most one column of a pairwise disjoint family. Take a disjoint family of size nu. Some label is chosen by at least ceil(nu/K) of its columns, and for those the success probabilities add up to at most 1, because they all use the same random vector. So some column succeeds with probability at most 1/ceil(nu/K).
+
+Lower bound. Greedy sweep: repeatedly take the interval with the least right end among those not yet pierced and put a point at that end. This gives points x_1 < ... < x_nu that pierce every interval, with nu equal to the largest disjoint family. Let g(j) be the index of the first point in I_j and give column j the label g(j) mod K. Label c draws its vector uniformly among the step vectors at the points x_g with g = c mod K; there are at most ceil(nu/K) of them. Column j succeeds when the point x_g(j) is drawn, so with probability at least 1/ceil(nu/K).
+
+Remarks.
+- For nu <= K every column can succeed with certainty.
+- Per label the value is 1 over the largest disjoint subfamily among its columns; classes by piercing point modulo K are optimal.
+
+Check: 150 random cases with m <= 5, K <= 3, e_j in {0, 1, 2}: all K^m labelings, and for each label a linear programme over laws on ALL Boolean vectors of length m. The optimum equals 1/ceil(nu/K) in every case (nu from 1 to 4). Floating-point LP, small sizes.
+
+The earlier reply on the card reaches the same formula but argues from independence of success events, which the model does not have.
