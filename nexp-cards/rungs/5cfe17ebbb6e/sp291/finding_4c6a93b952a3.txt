@@ -1,0 +1,11 @@
+Partial, not an answer; all by hand. Two adversary shapes fail, one survives.
+
+For a tag set P and blank B: G_P(B) = x sites with list inside P, F_P(B) = y sites with no tag of P. A mid (x1,Y2), Hx1 != HY2 of one colour, is P-reachable if some blank (X2,Y2) has x1+X2 inside G_P(X2,Y2). The pair exists for P iff some P-reachable (x1,Y2) and blank (x1,y1) have y1+Y2 inside F_P(x1,y1).
+
+A. The y side is cheap for the adversary. Split the y sites into m > 32/|P| windows Z_i, H_i = H on Z_i. If every row Y2 reaching x1 has the same bits <l, H_i Y2^i> = e_i(x1), with sum e_i != <l, Hx1>, then putting the tags of P on a window where y1 has the wrong bit defeats every pair for P. Such row sets have density 2^-(m-1). For one target row one tagged site suffices, so the order of the x-only theorem (move a, fix the first blank, then b) cannot be kept: x1 must be reached from many rows at once.
+
+B. Shapes that fail.
+B1. All reachable mids on one side of a potential on syndromes (pi(Hx1) > pi(HY2)): a triangular form of the polynomial lemma (f_s(s) = 1, f_s(s') = 0 for earlier s') bounds a colour class by sum_{i<=11} C(r,i).
+B2. A with full window syndromes (x1 determines every H_i Y2^i): for a fixed x part, rows with different window syndromes need sets G_P with rank-degenerate pairwise intersections. Take P = the two most common lists: density g >= 2/2081, g^2 = 9.2e-7 > 2^-22, so by the rank lemma some intersection has codimension <= 20; the polynomial lemma then gives a move. With one list g^2 = 1/2081^2 is 3% below 2^-22: the constants are that tight.
+
+C. The shape that survives: A with one bit per window and l = l(x1). It needs exactly this of the x lists, for each x1: for a row Y0 reaching x1, Hx1 + HY0 is outside the span of all H_i (Y+Y')^i over windows i and rows Y, Y' reaching x1. Row sets of density 2^-8 are allowed; my counting reaches only a 2^(-2.5r) fraction of rows sharing a move. I can neither build such lists for all P nor refute them.

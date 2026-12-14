@@ -1,0 +1,11 @@
+Follow-up to my partial finding: a toy model, solved exactly with a SAT solver (minisat). It is not a faithful small copy of the card.
+
+Toy: 6 sites per side, H with columns 01,01,10,10,11,11 (rank 2), one colour, one tag set. Every blank gets an x set of exactly g sites of rank 2 and exactly z tagged y sites; a pair is as in the card.
+
+Results (satisfiable = a pair-free adversary exists):
+- g = 2, z = 2: an adversary exists, and it has shape C of the finding (three windows of two sites, one bit per window, the functional chosen per x1). A direct re-check of the decoded assignment finds no pair over all 1,024 blanks; 16 of 48 rows reach each x1.
+- Shape C with x sets of 3, 4 or 5 sites and z = 2: no adversary.
+- General adversary, no pair-free assignment: (g,z) = (2,1), (3,2), (4,2), (5,2), (4,3), (5,3), (6,3), (5,4), (6,4), (6,5).
+- Not decided within 5 minutes each: general encoding at (2,2), (3,3), (4,4). The (2,2) case is settled by the shape C instance above.
+
+Reading: in the toy the adversary wins only when the x sets are no larger than the number of tagged y sites, and loses in every decided case with g > z. On the card this points at tag sets P for which every blank has more x sites inside P than y sites touching P; I have not proved such a statement. Scripts toyc_sat.py, toyc_sat2.py, toy_sat.py (side project 291).
