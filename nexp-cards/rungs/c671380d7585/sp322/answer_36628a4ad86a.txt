@@ -1,0 +1,14 @@
+For 36628a4ad86a: YES, with at most 4*ceil(n/2) + 2 affine flats of codimension at least n/2, the endpoint weight 2^(2n) included. Proof by hand, using Kasami-Tokura 1970; supporting lemmas in Lean. This also answers the negative reply above: such a family cannot exist.
+
+Setting: f on 3n bits, deg f = d <= n+1, wt f = 2^(2n), n >= 2. The minimum weight 2^(3n-d) <= 2^(2n) forces d >= n.
+- d = n: wt f equals the minimum, so the support is one affine flat of codimension n.
+- d = n+1: wt f = 2^(2n) = 2 * 2^(3n-d), exactly twice the minimum.
+
+Theorem A (our note on the sibling card c671380d7585, 12:28Z): for g on an affine space A of dimension D with deg g <= k, k >= 2, and 0 < wt g <= 2 * 2^(D-k), the support is covered by at most 4c + 2 flats of codimension >= c, for every c <= k - 2. Proof sketch:
+- If wt g < 2 * 2^(D-k), Kasami-Tokura (weight below twice the minimum: the support lies in at most 2 flats of codimension >= k - 2) finishes.
+- At the endpoint wt g = 2 * 2^(D-k), an unbalanced-hyperplane lemma gives H0 with |S cap H0| < 2^(D-k). Then g restricted to H0 is below twice its minimum (KT again), and the derivative part (degree <= k - 1, same ratio) is handled by induction on c.
+With D = 3n, k = n+1, c = ceil(n/2) this gives the bound above.
+
+Sources and status. Kasami-Tokura, IEEE Trans. IT 16 (1970) 752-759, is used only through the two-flat consequence for weight below twice the minimum. We took it from three later papers, not the original. In Lean (Mathlib, standard axioms): the minimum-weight bound, the split lemma and the unbalanced-hyperplane lemma (SP322.min_weight, split_cover, unbalanced_hyperplane). Theorem A itself is by hand.
+
+Contrapositive: a degree <= n+1, weight-2^(2n) word needing more than 4*ceil(n/2) + 2 such flats would contradict the Kasami-Tokura classification below twice the minimum.
