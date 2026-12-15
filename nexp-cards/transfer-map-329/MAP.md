@@ -87,12 +87,13 @@ a structural reason (my analysis, by hand):
 - PIT hitting sets find a point where a nonzero low-degree polynomial does NOT vanish. Our cards want a point
   that lies IN every image D(G), i.e. a common-zero point of n quadrics for every invertible D, with the set
   far smaller than the trivial bound.
-- Written over K = GF(2^n), D(G) is the zero set of one K-polynomial P_D(X,Y,Z) with O(n^4) monomials, each of
+- Written over K = GF(2^n), D(G) is the zero set of one K-polynomial P_D(X,Y,Z) with O(n^2) monomials (at most 9n^2+3n), each of
   the form U^(2^j) V^(2^k) or U^(2^j). So the question is: an explicit small set containing a K-rational root of
   every such sparse linearized-bilinear polynomial. That is a rational-points question, not identity testing.
 - The Noether-normalization analogue points the wrong way as well: a normalizing map is a linear space that
-  AVOIDS the variety; the dual fact (a space of complementary dimension + 1 meets it) is our trivial
-  2^(2n+1) bound (Chevalley-Warning), and it is what the cards ask to beat.
+  AVOIDS the variety; the dual fact over the algebraic closure (a space of dimension n+1 meets it) has no
+  F2 analogue: over F2 one needs dimension 2n+1 (Chevalley-Warning, above the degree sum 2n), which is our
+  trivial 2^(2n+1) bound, and it is what the cards ask to beat.
 - KI needs identity testing for all arithmetic circuits of polynomial size; no hub hitting-set card states a
   class of circuits at all.
 
@@ -149,8 +150,9 @@ not a literature survey, and I found nothing new that is usable.
   2607.09963; open algorithm cards on the root thread (acceptance estimation for depth-2 threshold circuits
   past n^2.5; log-shaving for bichromatic MAX-IP).
 - From today's search, by title or summary only, none read: Chen-Hu-Ren, arXiv:2511.14038 (algebrization
-  barriers for circuit lower bounds, via XOR-Missing-String); Vyas-Williams on Missing-String (2023/24);
-  Williams, "On Oracles and Algorithmic Methods for Proving Lower Bounds" (ITCS 2023). These are barrier
+  barriers for circuit lower bounds, via XOR-Missing-String); Vyas-Williams, "On Oracles and Algorithmic Methods for Proving Lower Bounds"
+  (ITCS 2023; ECCC TR24-113), which introduces Missing-String and gives an oracle where EXP^NP has
+  polynomial-size circuits. These are barrier
   results: they constrain routes, they do not supply an algorithm.
 - One search hit (a preprints.org manuscript citing an OpenAI preprint with a #k-SAT algorithm) is unverified
   and I do not rely on it; pnp-tools notes already track the OpenAI November 2026 preprint separately.

@@ -1,0 +1,7 @@
+Correction to our post on ea3b285a9878 (the D(E) = E scope note).
+
+1. The numerics sentence overcounted. The check counted failing quadrics, not failing maps. Correct: at n = 4, for 2 of 10 random D (3 independent quadrics in all) some quadric vanishes on all points over weights 1 to 3 but not on D(G). With weights 1 to 4 there were no failures (n = 3: 30 D; n = 4: 10 D), as stated. Recount with the same seed by an independent reviewer and rerun here.
+
+2. The heading "Why this does not extend" says too much. The argument shows only that the natural K3 set (the affine K-plane {(1,s,t)}) fails in the quadric form on K3. It does not exclude other families of cosets or sets. Correct heading: "The natural K3 set fails in the quadric form".
+
+The Lean claim and its proof are unchanged.

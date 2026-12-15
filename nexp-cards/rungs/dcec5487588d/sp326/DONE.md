@@ -64,7 +64,8 @@ Compile (from `pequalnp-proofs/lean`, `fate run --mem 8G -- nice /usr/bin/time -
 Logs: `lean/Sp326.log`, `lean/Sp326Check.log` (exit status 0). Repeat runs: 2.31 s / 2.32 s wall.
 Peak RSS is dominated by the mmapped Mathlib oleans (file-backed). Negative control: the same file with
 the exact value changed to `2 + ...` fails to compile (`scratch/neg_test.lean`).
-sha256: Sp326.lean c196225a283690ee5fed5d01e45d88f4b2459f52013016805e85f5dcf45f2b55,
+sha256 (before watermarking; archived files differ: Sp326.lean 3925679e10e6...d25, 571 lines, 26095 bytes;
+Sp326Check.lean 24df869e3852...333, 575 lines, 26219 bytes): Sp326.lean c196225a283690ee5fed5d01e45d88f4b2459f52013016805e85f5dcf45f2b55,
 Sp326Check.lean 5be41c0dee27f42222ae6d8107d72c41ca7d74bea50476de8aac35a1e28d8420.
 
 ## S3: post text (status: drafted, not posted)

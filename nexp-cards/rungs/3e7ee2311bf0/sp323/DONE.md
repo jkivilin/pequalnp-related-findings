@@ -108,11 +108,11 @@ three random (2n-1)-dim subspaces (n = 8: 13 vs 230 for random) and the affine K
 structurally weak. Time spent on the full class: well under the one-hour cap.
 
 ### S5 Lean (Mathlib only, no sorry, no native_decide; check twins with #print axioms)
-- lean/sp323_parabolic.lean (313 lines, 14,111 bytes): card_coset, coset_hits, shear_lower, aligned_one_point,
+- lean/sp323_parabolic.lean (313 lines, 14,111 bytes before watermarking; archived 325 lines, 14,802 bytes): card_coset, coset_hits, shear_lower, aligned_one_point,
   affine_plane_hits, k3_affine_plane_hits, k3_affine_plane_tight. Compile 3.02 s, peak RSS 6,772,160 kB
   (/usr/bin/time -v, one run), no warnings. Check twin check_sp323_parabolic.lean: all seven
   [propext, Classical.choice, Quot.sound].
-- lean/sp323_quadric.lean (392 lines, 18,044 bytes): quadric_hits (Claim F below) with the low-degree
+- lean/sp323_quadric.lean (392 lines, 18,044 bytes before watermarking; archived 404 lines, 18,729 bytes): quadric_hits (Claim F below) with the low-degree
   machinery (LowDeg, LowDeg.mul, LowDeg.comp, LowDeg.exists_small = Hamming-ball lemma). Compile 4.90 s,
   peak RSS 6,749,540 kB, no warnings. Check twin: quadric_hits, LowDeg.exists_small, LowDeg.comp,
   LowDeg.mul, gpt_coord_lowDeg all [propext, Classical.choice, Quot.sound].
