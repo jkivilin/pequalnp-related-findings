@@ -80,3 +80,5 @@ num/planes.py is the planner's step-1 script.
 - L7, L10 (random-basis bounds) and L1-L11 are by hand, not in Lean; L10 relies on 320's R2 (by hand).
 - The hill-climb over bases is a weak adversary: best M2/2^n 3.43 (n=8), 3.91 (10), 4.06 (12, the normal start,
   no gain); random starts climb only to 3.70 (10) and 3.83 (12); poly and normal starts barely move.
+
+Note (2026-12-15): the sha256 above for plane_identity.lean refers to the file before watermarking; the archived copy carries a watermark (sha256 f3e9b0e5...).

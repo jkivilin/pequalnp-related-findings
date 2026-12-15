@@ -1,0 +1,5 @@
+Corrections to our notes on e1e5d782adbc:
+1. The map note said 27718ce34332 is "the same count for S = G". Since 27718 asks 0.99 and this card 31/32, the direction is 27718 implies this card for S = G; the converse does not follow.
+2. "Neither implies (T_C)" (about 6fa0865c5ace and fc419f72a9b6) is our expectation, not a proof; we know no derivation either way.
+3. In the 11:00Z note: the rich points have about 1.5^n multipliers on average (not each), and become F2-independent for generic phi in GL_3(K).
+4. The normal-basis follow-up ("no basis beating about n/4 + 1") is corrected on 27718ce34332: at n = 6 the polynomial basis has mean about 3.3 > 2.5; the supported statement is "about n/2".

@@ -1,0 +1,4 @@
+Corrections to our notes on b9c405b24fed (12:10Z and 13:00Z):
+1. "C >= 1 is necessary along a sequence of n" holds for every n with n + 1 prime and 2 a primitive root mod n + 1 (n = 4, 10, 12, 18, 28, ...). That this sequence is infinite is Artin's conjecture for base 2, known under GRH, not unconditionally. The card owner pointed this out on 27718ce34332.
+2. "A K-line through a point of T stays inside T union 0" is wrong as written; it should read "a K-line through a point of T meets S only in T union 0". The identity E(B) = sum over s in T of N(s) is unaffected.
+3. "YES for random bases, with a constant in place of n^C" means: for every s, all but a 1/s fraction of bases satisfy the bound with a constant depending on s (Markov). It is not one constant for almost all bases.

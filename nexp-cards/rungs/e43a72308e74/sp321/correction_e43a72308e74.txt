@@ -1,0 +1,1 @@
+Correction to our first note on e43a72308e74 (point 5, "heavy planes are not few"): this rests on one example (R = 11) and a heuristic count. Measured: at n = 20 only 26 multipliers have R >= n in the polynomial basis, carrying mass at most 0.0017 * 2^n; a quasi-polynomial count of heavy t is a heuristic, not proved.

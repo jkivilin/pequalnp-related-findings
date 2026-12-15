@@ -102,3 +102,5 @@ lean/compile_*.log.
   2^42 (r=3) and 2^57 (r=4) words at m = 6; not attempted. Larger m only by heuristic walks, whose
   acceptance is low for m >= 10.
 - LH and VF data come from random walks; they are evidence, not enumerations.
+
+Note (2026-12-15): the sha256 above for SP322MinWeight.lean refers to the file before watermarking; the archived copy carries a watermark (sha256 e8ef09c3...). The KTA consequence used in Theorem A' needs degree >= 4 (false at degree 3: x1x2x3+x4x5x6+x7x8x9); see correction_c671380d7585.txt.

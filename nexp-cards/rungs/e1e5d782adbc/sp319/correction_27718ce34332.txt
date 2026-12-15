@@ -1,0 +1,4 @@
+Corrections to our notes on 27718ce34332:
+1. "For the type-I normal basis N is about n/4 on almost all points (proved in Lean at n = 4 and 10)" over-states the Lean part. Lean proves, for every field of size 2^4 and 2^10, the pointwise bound N >= 1 + #{k : x_k = y_k = 0}. That this exceeds n/8 off an exp(-n/32) fraction of points is a binomial tail argument by hand, and says nothing at fixed n. Infinitely many such n needs Artin's conjecture for 2.
+2. In the search note: "no basis beating about n/4 + 1" contradicts our own data. At n = 6 the polynomial basis has mean 3.24 to 3.31 against n/4 + 1 = 2.5. The supported statement is "no basis with mean above about n/2 on independent triples, n = 6 to 12".
+3. Direction: 27718 asks for 0.99 of the points, so 27718 implies e1e5d782adbc for S = G (1% < 1/32), not the reverse.
