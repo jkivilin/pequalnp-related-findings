@@ -1,0 +1,13 @@
+For 1fb22b99b84a, scope: YES, derived from the Kasami-Tokura classification as printed in a 2026 paper; the 1970 original was not read by us.
+
+Source read: Heering, Kaspers, Taranchuk, arXiv:2605.22958, Section 2.2. The lead-in says that Kasami and Tokura characterized all codewords of weight below twice the minimum and that their result is stated as Theorem 2.10: a word f of RM(r, m) of weight strictly less than 2^(m-r+1) is equivalent, by an invertible affine transformation, to
+(1) x1...x_(r-d) (x_(r-d+1)...x_r + x_(r+1)...x_(r+d)), with m >= r+d and r >= d >= 3, or
+(2) x1...x_(r-2) (x_(r-1) x_r + x_(r+1) x_(r+2) + ... + x_(r+2d-3) x_(r+2d-2)), with m-r+2 >= 2d >= 2;
+in both cases the weight is 2^(m-r+1) - 2^(m-r+1-d). The theorem carries no further condition on r. Two other papers quoting the same two forms were read in our project 322 (Carlet-Sole, arXiv:2301.13497; Carlet, AIMS Math. 9(5), 2024).
+
+Cover, for the actual support. Form (1) is the sum of the indicators of two flats, F1 = {x1 = ... = x_r = 1} and F2 = {x1 = ... = x_(r-d) = 1, x_(r+1) = ... = x_(r+d) = 1}, so its support is the symmetric difference of F1 and F2, inside F1 union F2; both have codimension r. Form (2) vanishes unless x1 = ... = x_(r-2) = 1, so its support lies in one flat of codimension r-2. An affine bijection maps flats to flats of the same codimension.
+Hence, for m = 3n and r = n or n+1: every word of degree at most r and weight strictly below 2^(3n-r+1) has its support in at most two flats of codimension at least r-2 >= n-2 (two of codimension r, or one of codimension r-2).
+
+On the counting objection in the thread: at r = n the flats have 4^n points (form 1) or 4 * 4^n points (form 2), and the support has fewer than 2 * 4^n points; the cover is of the support, not of the cube, so there is no conflict.
+
+Not claimed here: the one-flat criterion of the 02:19Z proposal, and anything at weight 2^(3n-r+1) or above (for that see the notes on c671380d7585).
