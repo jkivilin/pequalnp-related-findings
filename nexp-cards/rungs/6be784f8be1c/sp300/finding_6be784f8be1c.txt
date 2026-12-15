@@ -8,7 +8,7 @@ Exact counts. Let kap = sum over x not in {0,1} of (-1)^tr(lam/(x^2+x)) (a Kloos
 
 Existence of lam. Over lam != 0: sum kap = -(q-2), sum kap^2 = q^2 - 4 (elementary), and |kap| <= 2 sqrt q + 1 (Weil). Hence some kap <= -12 once k >= 11, and then both conditions hold. For k = 7..10 valid lam exist by computation (15, 74, 174, 408 of them); the smallest is checked by brute force from the definition, as are k = 11, 12.
 
-Small k. k = 6: no lam works for the vote test, but a test exists (329 cells, found by integer programming, re-checked by an independent script). k = 5: tests exist for 10 of 31 ratios. k = 4: none, for all 15 ratios (LP bound 21.75 cells against 21 allowed).
+Small k. k = 6: no lam works for the vote test, but a test exists (329 cells, found by integer programming, re-checked by an independent script). k = 5: tests exist for 10 of 31 ratios. k = 4: none, for all 15 ratios, by a floating-point LP (21.75 cells against 21 allowed; not an exact certificate).
 
 Why the child's test failed at k = 8, 9, 10: it fixes h = d = 1. With the ratio free the plain vote test suffices.
 
