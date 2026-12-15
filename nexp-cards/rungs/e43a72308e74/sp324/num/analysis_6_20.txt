@@ -1,0 +1,232 @@
+n=6 k=1  M2/2^n=2.9584  Sigma/2^n=0.6547  identity M2=3q+1-4(3/2)^n+Sigma err=0.00e+00  sum rule err=0.00e+00
+  max R = 2.828 at t=0x2 (|t|=1, |1/t|=2, wmin=2); (5/4)^n = 3.8
+  class x^(+-j), j<n: 10 multipliers, share of Sigma 0.5566
+  class |t|<=1 or |1/t|<=1: 11 multipliers, share 0.5566
+  class |t|<=2 or |1/t|<=2: 39 multipliers, share 0.8290
+  class |t|<=3 or |1/t|<=3: 55 multipliers, share 0.9380
+  class |t|<=4 or |1/t|<=4: 63 multipliers, share 1.0000
+  by wmin (min |x|+|tx| over disjoint nonzero pairs on the line):
+    w  #{wmin<=w}  bound sum_{j<=w}C(n,j)(2^j-2)  share(wmin<=w)  rest/2^n  max R outside
+     2        10           30  0.5566  0.2903  1.984
+     3        46          150  0.9704  0.0194  1.484
+     4        58          360  0.9994  0.0004  1.109
+     5        60          540  1.0000  0.0000  1.016
+     6        62          602  1.0000  0.0000  1.000
+  sum_t R^{>w}(t)^2/2^n:  w=0(0.05n) 0.6547  w=0(0.10n) 0.6547  w=1(0.20n) 0.6547  w=1(0.25n) 0.6547  w=1(0.30n) 0.6547  w=2(0.40n) 0.3761
+  per-level rho_j = (sum_t N_j^2 - D_j)/(D_j^2/(q-2)), and mass share C(n,j)/2^n of level j:
+    2:5.511 3:1.309 4:0.995 5:0.865 6:0.000
+    max rho_j over levels with mass >= 1%: 5.511
+n=7 k=1  M2/2^n=3.2872  Sigma/2^n=0.8133  identity M2=3q+1-4(3/2)^n+Sigma err=0.00e+00  sum rule err=0.00e+00
+  max R = 3.414 at t=0x2 (|t|=1, |1/t|=2, wmin=2); (5/4)^n = 4.8
+  class x^(+-j), j<n: 12 multipliers, share of Sigma 0.4522
+  class |t|<=1 or |1/t|<=1: 13 multipliers, share 0.4522
+  class |t|<=2 or |1/t|<=2: 51 multipliers, share 0.7081
+  class |t|<=3 or |1/t|<=3: 93 multipliers, share 0.8624
+  class |t|<=4 or |1/t|<=4: 119 multipliers, share 0.9635
+  by wmin (min |x|+|tx| over disjoint nonzero pairs on the line):
+    w  #{wmin<=w}  bound sum_{j<=w}C(n,j)(2^j-2)  share(wmin<=w)  rest/2^n  max R outside
+     2        12           42  0.4522  0.4455  2.336
+     3        70          252  0.8790  0.0984  1.820
+     4       114          742  0.9963  0.0030  1.242
+     5       124         1372  1.0000  0.0000  1.008
+     6       124         1806  1.0000  0.0000  1.008
+  sum_t R^{>w}(t)^2/2^n:  w=0(0.05n) 0.8133  w=0(0.10n) 0.8133  w=1(0.20n) 0.8133  w=1(0.25n) 0.8133  w=2(0.30n) 0.5493  w=2(0.40n) 0.5493
+  per-level rho_j = (sum_t N_j^2 - D_j)/(D_j^2/(q-2)), and mass share C(n,j)/2^n of level j:
+    2:10.000 3:1.840 4:1.136 5:0.998 6:0.886 7:0.000
+    max rho_j over levels with mass >= 1%: 10.000
+n=9 k=1  M2/2^n=3.7618  Sigma/2^n=1.0602  identity M2=3q+1-4(3/2)^n+Sigma err=0.00e+00  sum rule err=0.00e+00
+  max R = 4.975 at t=0x2 (|t|=1, |1/t|=2, wmin=2); (5/4)^n = 7.5
+  class x^(+-j), j<n: 16 multipliers, share of Sigma 0.2951
+  class |t|<=1 or |1/t|<=1: 17 multipliers, share 0.2951
+  class |t|<=2 or |1/t|<=2: 85 multipliers, share 0.5020
+  class |t|<=3 or |1/t|<=3: 245 multipliers, share 0.7085
+  class |t|<=4 or |1/t|<=4: 375 multipliers, share 0.8466
+  by wmin (min |x|+|tx| over disjoint nonzero pairs on the line):
+    w  #{wmin<=w}  bound sum_{j<=w}C(n,j)(2^j-2)  share(wmin<=w)  rest/2^n  max R outside
+     2        16           72  0.2951  0.7473  3.189
+     3       138          576  0.6818  0.3374  2.248
+     4       404         2340  0.9620  0.0403  1.838
+     5       494         6120  0.9990  0.0011  1.303
+     6       506        11328  1.0000  0.0000  1.068
+     7       508        15864  1.0000  0.0000  1.002
+  sum_t R^{>w}(t)^2/2^n:  w=0(0.05n) 1.0602  w=0(0.10n) 1.0602  w=1(0.20n) 1.0602  w=2(0.25n) 0.8663  w=2(0.30n) 0.8663  w=3(0.40n) 0.5656
+  per-level rho_j = (sum_t N_j^2 - D_j)/(D_j^2/(q-2)), and mass share C(n,j)/2^n of level j:
+    2:33.056 3:4.112 4:1.638 5:1.128 6:1.033 7:1.015 8:0.910 9:0.000
+    max rho_j over levels with mass >= 1%: 33.056
+n=10 k=3  M2/2^n=3.9143  Sigma/2^n=1.1386  identity M2=3q+1-4(3/2)^n+Sigma err=0.00e+00  sum rule err=0.00e+00
+  max R = 6.278 at t=0x2 (|t|=1, |1/t|=2, wmin=2); (5/4)^n = 9.3
+  class x^(+-j), j<n: 18 multipliers, share of Sigma 0.2544
+  class |t|<=1 or |1/t|<=1: 19 multipliers, share 0.2544
+  class |t|<=2 or |1/t|<=2: 103 multipliers, share 0.4141
+  class |t|<=3 or |1/t|<=3: 329 multipliers, share 0.5933
+  class |t|<=4 or |1/t|<=4: 643 multipliers, share 0.7679
+  by wmin (min |x|+|tx| over disjoint nonzero pairs on the line):
+    w  #{wmin<=w}  bound sum_{j<=w}C(n,j)(2^j-2)  share(wmin<=w)  rest/2^n  max R outside
+     2        18           90  0.2544  0.8489  3.687
+     3       180          810  0.5975  0.4583  2.413
+     4       676         3750  0.9075  0.1053  1.876
+     5       994        11310  0.9991  0.0010  1.429
+     6      1012        24330  0.9999  0.0001  1.153
+     7      1018        39450  1.0000  0.0000  1.007
+     8      1020        50880  1.0000  0.0000  1.001
+  sum_t R^{>w}(t)^2/2^n:  w=0(0.05n) 1.1386  w=1(0.10n) 1.1386  w=2(0.20n) 0.9817  w=2(0.25n) 0.9817  w=3(0.30n) 0.7096  w=4(0.40n) 0.3905
+  per-level rho_j = (sum_t N_j^2 - D_j)/(D_j^2/(q-2)), and mass share C(n,j)/2^n of level j:
+    2:60.563 3:6.616 4:2.098 5:1.170 6:1.064 7:1.034 8:1.012 9:0.918 10:0.000
+    max rho_j over levels with mass >= 1%: 60.563
+n=11 k=2  M2/2^n=4.0154  Sigma/2^n=1.1839  identity M2=3q+1-4(3/2)^n+Sigma err=0.00e+00  sum rule err=0.00e+00
+  max R = 7.647 at t=0x2 (|t|=1, |1/t|=2, wmin=2); (5/4)^n = 11.6
+  class x^(+-j), j<n: 20 multipliers, share of Sigma 0.1985
+  class |t|<=1 or |1/t|<=1: 21 multipliers, share 0.1985
+  class |t|<=2 or |1/t|<=2: 127 multipliers, share 0.3359
+  class |t|<=3 or |1/t|<=3: 431 multipliers, share 0.4780
+  class |t|<=4 or |1/t|<=4: 969 multipliers, share 0.6567
+  by wmin (min |x|+|tx| over disjoint nonzero pairs on the line):
+    w  #{wmin<=w}  bound sum_{j<=w}C(n,j)(2^j-2)  share(wmin<=w)  rest/2^n  max R outside
+     2        20          110  0.1985  0.9489  4.426
+     3       230         1100  0.4956  0.5972  2.756
+     4      1010         5720  0.8092  0.2259  2.109
+     5      1936        19580  0.9931  0.0081  1.696
+     6      2028        48224  0.9999  0.0001  1.196
+     7      2040        89804  1.0000  0.0000  1.040
+     8      2042       131714  1.0000  0.0000  1.001
+  sum_t R^{>w}(t)^2/2^n:  w=0(0.05n) 1.1839  w=1(0.10n) 1.1839  w=2(0.20n) 1.0648  w=2(0.25n) 1.0648  w=3(0.30n) 0.8413  w=4(0.40n) 0.5369
+  per-level rho_j = (sum_t N_j^2 - D_j)/(D_j^2/(q-2)), and mass share C(n,j)/2^n of level j:
+    2:111.600 3:10.763 4:2.913 5:1.283 6:1.105 7:1.039 8:1.022 9:1.014 10:0.925 11:0.000
+    max rho_j over levels with mass >= 1%: 111.600
+n=12 k=3  M2/2^n=4.0916  Sigma/2^n=1.2180  identity M2=3q+1-4(3/2)^n+Sigma err=0.00e+00  sum rule err=0.00e+00
+  max R = 9.148 at t=0x2 (|t|=1, |1/t|=2, wmin=2); (5/4)^n = 14.6
+  class x^(+-j), j<n: 22 multipliers, share of Sigma 0.1610
+  class |t|<=1 or |1/t|<=1: 23 multipliers, share 0.1610
+  class |t|<=2 or |1/t|<=2: 139 multipliers, share 0.2676
+  class |t|<=3 or |1/t|<=3: 555 multipliers, share 0.4025
+  class |t|<=4 or |1/t|<=4: 1439 multipliers, share 0.5800
+  by wmin (min |x|+|tx| over disjoint nonzero pairs on the line):
+    w  #{wmin<=w}  bound sum_{j<=w}C(n,j)(2^j-2)  share(wmin<=w)  rest/2^n  max R outside
+     2        22          132  0.1610  1.0219  4.898
+     3       282         1452  0.4112  0.7171  3.141
+     4      1556         8382  0.7284  0.3309  2.231
+     5      3680        32142  0.9765  0.0286  1.905
+     6      4064        89430  0.9995  0.0006  1.465
+     7      4092       189222  1.0000  0.0000  1.002
+     8      4092       314952  1.0000  0.0000  1.002
+     9      4092       427152  1.0000  0.0000  1.002
+  sum_t R^{>w}(t)^2/2^n:  w=0(0.05n) 1.2180  w=1(0.10n) 1.2180  w=2(0.20n) 1.1279  w=3(0.25n) 0.9443  w=3(0.30n) 0.9443  w=4(0.40n) 0.6717
+  per-level rho_j = (sum_t N_j^2 - D_j)/(D_j^2/(q-2)), and mass share C(n,j)/2^n of level j:
+    2:206.768 3:17.838 4:4.182 5:1.456 6:1.151 7:1.052 8:1.027 9:1.021 10:1.008 11:0.930 12:0.000
+    max rho_j over levels with mass >= 1%: 206.768
+n=14 k=5  M2/2^n=4.1499  Sigma/2^n=1.2212  identity M2=3q+1-4(3/2)^n+Sigma err=0.00e+00  sum rule err=0.00e+00
+  max R = 13.347 at t=0x2 (|t|=1, |1/t|=2, wmin=2); (5/4)^n = 22.7
+  class x^(+-j), j<n: 26 multipliers, share of Sigma 0.1062
+  class |t|<=1 or |1/t|<=1: 27 multipliers, share 0.1062
+  class |t|<=2 or |1/t|<=2: 199 multipliers, share 0.1810
+  class |t|<=3 or |1/t|<=3: 889 multipliers, share 0.2778
+  class |t|<=4 or |1/t|<=4: 2777 multipliers, share 0.4102
+  by wmin (min |x|+|tx| over disjoint nonzero pairs on the line):
+    w  #{wmin<=w}  bound sum_{j<=w}C(n,j)(2^j-2)  share(wmin<=w)  rest/2^n  max R outside
+     2        26          182  0.1062  1.0915  6.413
+     3       410         2366  0.2745  0.8859  3.826
+     4      2832        16380  0.5135  0.5941  2.679
+     5     10666        76440  0.8516  0.1812  2.145
+     6     16090       262626  0.9966  0.0041  1.784
+     7     16356       695058  1.0000  0.0000  1.337
+     8     16370      1457820  1.0000  0.0000  1.078
+     9     16378      2478840  1.0000  0.0000  1.002
+    10     16380      3501862  1.0000  0.0000  1.000
+  sum_t R^{>w}(t)^2/2^n:  w=0(0.05n) 1.2212  w=1(0.10n) 1.2212  w=2(0.20n) 1.1727  w=3(0.25n) 1.0664  w=4(0.30n) 0.8788  w=5(0.40n) 0.6404
+  per-level rho_j = (sum_t N_j^2 - D_j)/(D_j^2/(q-2)), and mass share C(n,j)/2^n of level j:
+    2:720.088 3:50.473 4:9.622 5:2.307 6:1.370 7:1.087 8:1.037 9:1.019 10:1.016 11:1.012 12:1.004 13:0.939 14:0.000
+    max rho_j over levels with mass >= 1%: 50.473
+n=15 k=1  M2/2^n=4.1437  Sigma/2^n=1.1971  identity M2=3q+1-4(3/2)^n+Sigma err=0.00e+00  sum rule err=0.00e+00
+  max R = 15.390 at t=0x2 (|t|=1, |1/t|=2, wmin=2); (5/4)^n = 28.4
+  class x^(+-j), j<n: 28 multipliers, share of Sigma 0.0775
+  class |t|<=1 or |1/t|<=1: 29 multipliers, share 0.0775
+  class |t|<=2 or |1/t|<=2: 235 multipliers, share 0.1379
+  class |t|<=3 or |1/t|<=3: 1135 multipliers, share 0.2093
+  class |t|<=4 or |1/t|<=4: 3771 multipliers, share 0.3103
+  by wmin (min |x|+|tx| over disjoint nonzero pairs on the line):
+    w  #{wmin<=w}  bound sum_{j<=w}C(n,j)(2^j-2)  share(wmin<=w)  rest/2^n  max R outside
+     2        28          210  0.0775  1.1043  7.358
+     3       486         2940  0.2045  0.9523  4.081
+     4      3704        22050  0.3997  0.7186  2.938
+     5     16830       112140  0.7447  0.3057  2.229
+     6     31354       422450  0.9862  0.0166  2.035
+     7     32702      1233260  0.9999  0.0002  1.833
+     8     32750      2867750  1.0000  0.0000  1.127
+     9     32756      5420300  1.0000  0.0000  1.073
+    10     32762      8489366  1.0000  0.0000  1.016
+  sum_t R^{>w}(t)^2/2^n:  w=0(0.05n) 1.1971  w=1(0.10n) 1.1971  w=3(0.20n) 1.0908  w=3(0.25n) 1.0908  w=4(0.30n) 0.9471  w=6(0.40n) 0.4932
+  per-level rho_j = (sum_t N_j^2 - D_j)/(D_j^2/(q-2)), and mass share C(n,j)/2^n of level j:
+    2:1352.248 3:84.323 4:15.044 5:2.999 6:1.585 7:1.120 8:1.047 9:1.021 10:1.014 11:1.012 12:1.012 13:1.005 14:0.942 15:0.000
+    max rho_j over levels with mass >= 1%: 84.323
+n=17 k=3  M2/2^n=4.1362  Sigma/2^n=1.1663  identity M2=3q+1-4(3/2)^n+Sigma err=0.00e+00  sum rule err=0.00e+00
+  max R = 23.446 at t=0x2 (|t|=1, |1/t|=2, wmin=2); (5/4)^n = 44.4
+  class x^(+-j), j<n: 32 multipliers, share of Sigma 0.0498
+  class |t|<=1 or |1/t|<=1: 33 multipliers, share 0.0498
+  class |t|<=2 or |1/t|<=2: 295 multipliers, share 0.0842
+  class |t|<=3 or |1/t|<=3: 1635 multipliers, share 0.1284
+  class |t|<=4 or |1/t|<=4: 6315 multipliers, share 0.1912
+  by wmin (min |x|+|tx| over disjoint nonzero pairs on the line):
+    w  #{wmin<=w}  bound sum_{j<=w}C(n,j)(2^j-2)  share(wmin<=w)  rest/2^n  max R outside
+     2        32          272  0.0498  1.1082  9.425
+     3       650         4352  0.1295  1.0153  5.411
+     4      5868        37672  0.2564  0.8672  3.518
+     5     34416       223312  0.5148  0.5659  2.573
+     6    102612       990624  0.8878  0.1308  2.095
+     7    130550      3441072  0.9991  0.0010  2.017
+     8    131006      9615812  1.0000  0.0000  1.708
+     9    131046     22013912  1.0000  0.0000  1.212
+    10    131054     41889768  1.0000  0.0000  1.067
+    11    131066     67211064  1.0000  0.0000  1.000
+  sum_t R^{>w}(t)^2/2^n:  w=0(0.05n) 1.1663  w=1(0.10n) 1.1663  w=3(0.20n) 1.1115  w=4(0.25n) 1.0278  w=5(0.30n) 0.9025  w=6(0.40n) 0.7098
+  per-level rho_j = (sum_t N_j^2 - D_j)/(D_j^2/(q-2)), and mass share C(n,j)/2^n of level j:
+    2:4818.750 3:259.079 4:39.565 5:6.161 6:2.327 7:1.252 8:1.077 9:1.026 10:1.013 11:1.008 12:1.007 13:1.007 14:1.006 15:1.002 16:0.948 17:0.000
+    max rho_j over levels with mass >= 1%: 39.565
+n=18 k=3  M2/2^n=4.1243  Sigma/2^n=1.1469  identity M2=3q+1-4(3/2)^n+Sigma err=0.00e+00  sum rule err=0.00e+00
+  max R = 28.302 at t=0x2 (|t|=1, |1/t|=2, wmin=2); (5/4)^n = 55.5
+  class x^(+-j), j<n: 34 multipliers, share of Sigma 0.0384
+  class |t|<=1 or |1/t|<=1: 35 multipliers, share 0.0384
+  class |t|<=2 or |1/t|<=2: 335 multipliers, share 0.0675
+  class |t|<=3 or |1/t|<=3: 1875 multipliers, share 0.0993
+  class |t|<=4 or |1/t|<=4: 7871 multipliers, share 0.1480
+  by wmin (min |x|+|tx| over disjoint nonzero pairs on the line):
+    w  #{wmin<=w}  bound sum_{j<=w}C(n,j)(2^j-2)  share(wmin<=w)  rest/2^n  max R outside
+     2        34          306  0.0384  1.1028  10.850
+     3       740         5202  0.1034  1.0283  7.231
+     4      7308        48042  0.1972  0.9207  3.935
+     5     47716       305082  0.4119  0.6745  2.746
+     6    171508      1456050  0.7953  0.2348  2.251
+     7    259534      5465874  0.9960  0.0045  1.987
+     8    262060     16580406  1.0000  0.0000  1.952
+     9    262118     41376606  1.0000  0.0000  1.292
+    10    262132     86097282  1.0000  0.0000  1.057
+    11    262140    151209186  1.0000  0.0000  1.000
+    12    262140    227210202  1.0000  0.0000  1.000
+  sum_t R^{>w}(t)^2/2^n:  w=0(0.05n) 1.1469  w=1(0.10n) 1.1469  w=3(0.20n) 1.1084  w=4(0.25n) 1.0468  w=5(0.30n) 0.9518  w=7(0.40n) 0.5845
+  per-level rho_j = (sum_t N_j^2 - D_j)/(D_j^2/(q-2)), and mass share C(n,j)/2^n of level j:
+    2:9137.847 3:459.788 4:66.497 5:9.129 6:2.999 7:1.378 8:1.109 9:1.033 10:1.015 11:1.008 12:1.005 13:1.005 14:1.005 15:1.005 16:1.001 17:0.951 18:0.000
+    max rho_j over levels with mass >= 1%: 66.497
+n=20 k=3  M2/2^n=4.0889  Sigma/2^n=1.1015  identity M2=3q+1-4(3/2)^n+Sigma err=0.00e+00  sum rule err=0.00e+00
+  max R = 41.238 at t=0x2 (|t|=1, |1/t|=2, wmin=2); (5/4)^n = 86.7
+  class x^(+-j), j<n: 38 multipliers, share of Sigma 0.0230
+  class |t|<=1 or |1/t|<=1: 39 multipliers, share 0.0230
+  class |t|<=2 or |1/t|<=2: 413 multipliers, share 0.0374
+  class |t|<=3 or |1/t|<=3: 2683 multipliers, share 0.0553
+  class |t|<=4 or |1/t|<=4: 12353 multipliers, share 0.0807
+  by wmin (min |x|+|tx| over disjoint nonzero pairs on the line):
+    w  #{wmin<=w}  bound sum_{j<=w}C(n,j)(2^j-2)  share(wmin<=w)  rest/2^n  max R outside
+     2        38          380  0.0230  1.0763  14.384
+     3       940         7220  0.0563  1.0395  7.513
+     4     10720        75050  0.1119  0.9783  4.780
+     5     82848       540170  0.2389  0.8384  3.168
+     6    403158      2943290  0.5488  0.4970  2.412
+     7    954276     12710810  0.9459  0.0596  2.098
+     8   1048050     44707190  0.9999  0.0001  1.985
+     9   1048458    130366790  1.0000  0.0000  1.961
+    10   1048532    319187422  1.0000  0.0000  1.429
+    11   1048556    662833582  1.0000  0.0000  1.041
+    12   1048558   1178554762  1.0000  0.0000  1.041
+    13   1048570   1813443562  1.0000  0.0000  1.000
+  sum_t R^{>w}(t)^2/2^n:  w=1(0.05n) 1.1016  w=2(0.10n) 1.0965  w=4(0.20n) 1.0537  w=5(0.25n) 1.0037  w=6(0.30n) 0.9102  w=8(0.40n) 0.5636
+  per-level rho_j = (sum_t N_j^2 - D_j)/(D_j^2/(q-2)), and mass share C(n,j)/2^n of level j:
+    2:33112.863 3:1467.469 4:180.490 5:20.529 6:5.547 7:1.820 8:1.217 9:1.052 10:1.020 11:1.008 12:1.004 13:1.003 14:1.003 15:1.003 16:1.003 17:1.003 18:1.000 19:0.955 20:0.000
+    max rho_j over levels with mass >= 1%: 20.529

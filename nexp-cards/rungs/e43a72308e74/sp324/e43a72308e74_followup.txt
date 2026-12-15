@@ -1,0 +1,13 @@
+Follow-up for e43a72308e74, scope: aligned images, pair planes only. Not a proof of part one; the reduction is machine-checked and the remaining statement is exact.
+
+Setting: coordinates in a basis of K = GF(2^n); R(t) = sum over x with x & tx = 0 of 2^(-|x| - |tx|). The plane A_i = t A_j holds 2^n R(t) points of S. Put Sigma = sum over t != 0 of (R(t) - 1)^2; the pair planes contribute exactly 3 q^2 Sigma to the plane variance.
+
+In Lean (one file, Mathlib only, standard axioms, 17 theorems): the plane count 2^n R(t); sum over t of R = 2^(n+1) - (3/2)^n; R(t) = 2^-n sum over subsets A of #{x supported off A with tx supported in A}; Sigma = sum over c != 0 of Q(c), a weighted count of collinear pairs; R(t) <= (5/4)^n; d unit columns give R(t) >= (6/5)^d, for at most n(n-1)/d values of t; the Markov step (the sum of R over R >= T is at most sum R^2 / T); and: the multipliers that have a disjoint pair (x, tx) of total weight <= w number at most sum_{j<=w} C(n,j)(2^j - 2) and add at most that number times (25/16)^n to Sigma.
+
+Consequence (by hand): with w = 0.05 n these multipliers add O(n 2^(0.981 n)) = o(2^n), for every basis. This covers all multipliers with a unit column and all ratios of sparse disjoint vectors, the heavy families seen so far.
+
+Reduction (by hand). N_j(t) = number of x != 0 with x & tx = 0, tx != 0, |x| + |tx| = j; D_j = C(n,j)(2^j - 2) = sum over t of N_j(t). If
+(LB) sum over t != 0 of N_j(t)^2 <= C D_j^2/2^n + C n^c D_j for 0.2 n < j < 0.76 n,
+then Sigma <= C 2^n (1 + o(1)), and part one holds for pair planes with a constant threshold. The other levels are negligible for every basis. Contrapositive: pair planes of ratio >= T holding more than 3 (3 + C) 4^n/T points force (LB) to fail at a middle level.
+
+(LB) is open. Numerics, polynomial basis, every irreducible trinomial, n = 9 to 23: Sigma/2^n between 1.05 and 1.22, decreasing from n = 14; at n = 23 the left side of (LB) is within 1.2 percent of the random value on the main levels.

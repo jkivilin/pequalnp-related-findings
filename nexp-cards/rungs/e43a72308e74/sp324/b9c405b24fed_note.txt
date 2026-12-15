@@ -1,0 +1,6 @@
+Note for b9c405b24fed: how the pair-plane sum relates to E(B). Scope: aligned images, exact inequality, no new bound on E(B).
+
+With q = 2^n, R(t) = sum over x with x & tx = 0 of 2^(-|x| - |tx|) and Sigma = sum over t != 0 of (R(t) - 1)^2, the 3(q - 1) planes A_i = t A_j contribute exactly 3 q^2 Sigma to the plane variance, so by the identity in the earlier note here
+3 q^2 Sigma <= q E(B) + 3 q V_L + 2 q^3 + O(6^n).
+Direction: E(B) <= n^C 4^n together with V_L <= n^C 4^n gives Sigma <= n^C' 2^n. The converse is not claimed: Sigma sees only the pair planes. Contrapositive: a basis with Sigma above every n^C 2^n has E(B) or V_L above every n^C 4^n.
+Sigma is now reduced, with the chain in Lean, to one statement about collinear disjoint pairs at the middle weight levels; see the follow-up on e43a72308e74. Measured Sigma/2^n: 1.05 to 1.22 for the polynomial basis, n = 9 to 23.
