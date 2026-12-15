@@ -1,0 +1,34 @@
+n=1 m=0 parity(odd n, spare bit y_{n-1}): walsh_abs_sum over all 1 nonzero a = {1} target 1+2^m-2^-m = 1 mismatches=0 alpha_support_in_{0,a}=True; graph_deg=1 (claimed <= 3, card bound n+floor(log2 n) = 1) top_monomials=1 (expected 1) monomials=2 (expected 2); coordinate_degrees=[-1]; OK
+n=2 m=1 parity: walsh_abs_sum over all 3 nonzero a = {5/2} target 1+2^m-2^-m = 5/2 mismatches=0 alpha_support_in_{0,a}=True; graph_deg=4 (claimed <= 4, card bound n+floor(log2 n) = 3) top_monomials=3 (expected 3) monomials=9 (expected 9); coordinate_degrees=[3]; OK
+n=3 m=1 parity(odd n, spare bit y_{n-1}): walsh_abs_sum over all 7 nonzero a = {5/2} target 1+2^m-2^-m = 5/2 mismatches=0 alpha_support_in_{0,a}=True; graph_deg=5 (claimed <= 5, card bound n+floor(log2 n) = 4) top_monomials=7 (expected 7) monomials=27 (expected 27); coordinate_degrees=[3]; OK
+n=4 m=2 parity: walsh_abs_sum over all 15 nonzero a = {19/4} target 1+2^m-2^-m = 19/4 mismatches=0 alpha_support_in_{0,a}=True; graph_deg=6 (claimed <= 6, card bound n+floor(log2 n) = 6) top_monomials=30 (expected 30) monomials=146 (expected 146); coordinate_degrees=[3]; OK
+n=5 m=2 parity(odd n, spare bit y_{n-1}): walsh_abs_sum over all 31 nonzero a = {19/4} target 1+2^m-2^-m = 19/4 mismatches=0 alpha_support_in_{0,a}=True; graph_deg=7 (claimed <= 7, card bound n+floor(log2 n) = 7) top_monomials=62 (expected 62) monomials=454 (expected 454); coordinate_degrees=[3]; OK
+n=6 m=3 parity: walsh_abs_sum over all 63 nonzero a = {71/8} target 1+2^m-2^-m = 71/8 mismatches=0 alpha_support_in_{0,a}=True; graph_deg=8 (claimed <= 8, card bound n+floor(log2 n) = 8) top_monomials=189 (expected 189) monomials=2059 (expected 2059); coordinate_degrees=[3]; OK
+n=7 m=3 parity(odd n, spare bit y_{n-1}): walsh_abs_sum over all 127 nonzero a = {71/8} target 1+2^m-2^-m = 71/8 mismatches=0 alpha_support_in_{0,a}=True; graph_deg=9 (claimed <= 9, card bound n+floor(log2 n) = 9) top_monomials=381 (expected 381) monomials=6305 (expected 6305); coordinate_degrees=[3]; OK
+n=8 m=4 parity: walsh_abs_sum over all 255 nonzero a = {271/16} target 1+2^m-2^-m = 271/16 mismatches=0 alpha_support_in_{0,a}=True; graph_deg=10 (claimed <= 10, card bound n+floor(log2 n) = 11) top_monomials=1020 (expected 1020) monomials=25476 (expected 25476); coordinate_degrees=[3]; OK
+n=9 m=4 parity(odd n, spare bit y_{n-1}): walsh_abs_sum over all 511 nonzero a = {271/16} target 1+2^m-2^-m = 271/16 mismatches=0 alpha_support_in_{0,a}=True; graph_deg=11 (claimed <= 11, card bound n+floor(log2 n) = 12) top_monomials=2044 (expected 2044) monomials=77196 (expected 77196); coordinate_degrees=[3]; OK
+n=10 m=5 parity: walsh_abs_sum over all 1023 nonzero a = {1055/32} target 1+2^m-2^-m = 1055/32 mismatches=0 alpha_support_in_{0,a}=True; graph_deg=12 (claimed <= 12, card bound n+floor(log2 n) = 13) top_monomials=5115 (expected 5115) monomials=291149 (expected 291149); coordinate_degrees=[3]; OK
+ALL OK
+	Command being timed: "python3 -I s1_numerics.py 10"
+	User time (seconds): 37.00
+	System time (seconds): 1.76
+	Percent of CPU this job got: 102%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:37.95
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2117520
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2699
+	Minor (reclaiming a frame) page faults: 1730558
+	Voluntary context switches: 18
+	Involuntary context switches: 163
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
