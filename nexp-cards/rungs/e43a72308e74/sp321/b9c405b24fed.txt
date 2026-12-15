@@ -1,0 +1,15 @@
+For b9c405b24fed, scope: YES for random bases, with a constant in place of n^C; OPEN for every basis; and C >= 1 is necessary along a sequence of n.
+
+Write E(B) = sum over K-lines L of |T meet L|^2. A K-line through a point of T stays inside T union 0, so E(B) = sum over s in T of N(s), N(s) = number of a != 0 with a s in T. In the coordinates (x, y, x&y) of the product graph, T is the set of F2-independent triples.
+
+1. Random bases. For n >= 7 the expectation of E(B) over a uniformly random basis is at most 51 * 4^n (argument posted on 27718ce34332: at most 48 degenerate multipliers per point, and the generic ones contribute at most 2). So all but a 1/s fraction of bases have E(B) <= 51 s 4^n.
+
+2. C >= 1 is needed. If n + 1 is prime with 2 a primitive root and B = {g, ..., g^n} with g of order n + 1, every point of T has N(s) >= 1 + (number of positions used by none of the three supports) (Lean for every field of size 2^4 and 2^10; the lemma behind it for all n). That number is about n/4 on average, so E(B) >= (n/4 - o(n)) 4^n for these n.
+
+3. Exact link to planes, every basis. Let S be the aligned image (T plus its points in the three coordinate planes) and h(P) = |S meet P|. Then
+sum over the planes other than the three coordinate planes of (h(P) - q)^2 = q E(B) + 3 q V_L + 2 q^3 + O(6^n), q = 2^n,
+V_L = sum over t != 0 of (L(t) - mean)^2, L(t) = #{u : u & M_t u = 0}. So E(B) <= n^C 4^n is a variance bound for plane counts, up to V_L, which lives in one coordinate plane.
+
+4. Numbers. E(B)/|T| at n = 8: 2.44 (polynomial basis), 1.63 (random basis). Sampled means of N on T up to n = 18: about 1.9 for random bases, up to 7.0 for the basis of point 2.
+
+5. What a proof for every basis has to handle: each of the 2^n generic multipliers works on about a 2^-n fraction of T, so one needs the count for every multiplier up to a polynomial factor of that baseline. Rigidity at density n^-D (26a774b63c2f) does not reach that scale.

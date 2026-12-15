@@ -1,0 +1,17 @@
+For e43a72308e74, scope: YES for random images and for random aligned bases; OPEN for every image and for every aligned basis.
+
+h(P) = nonzero points of S on the plane P, q = 2^n, N(s) = number of a != 0 with a s in S.
+
+1. Every image: sum over all planes of (h(P) + 1 - q)^2 = q (sum over s of (N(s) - 1) + 2q - 2). It comes from sum_P h(P)^2 = |S*|^2 + q sum_s N(s) (Lean, standard axioms: SP321.plane_identity). Since m is the mean of h, sum (h - m)^2 is at most the left side.
+
+2. Random images. The first-moment bound on the parent card gives E sum_s (N(s) - 1) <= q^2, so E sum_P (h - m)^2 <= q^3 + 2 q^2. For all but a 1/s fraction of images the sum over ALL planes is at most s (q^3 + 2 q^2), and for T >= 4 the planes with h >= T q hold at most 2 s (q^2 + 2q)/T points.
+
+3. Aligned images (S = G in a basis of K). Three planes hold 3^n points each. For the others
+E2 = sum (h + 1 - q)^2 = q N_off + 3 q V_L + 2 q^3 + O(6^n),
+N_off = sum of N off the three planes, V_L = variance of the line counts inside a heavy plane. For a random basis E E2 <= 54 q^3 (n >= 12), so for all but a 1/s fraction of bases the planes with h >= T q other than the three hold at most 108 s q^2/T points.
+
+4. Pair planes A_i = t A_j (coordinates along the three letter lines) hold exactly q R(t) points,
+R(t) = sum over u with u & M_t u = 0 of 2^(-|u| - |M_t u|) = 2^-n sum over subsets A of 2^dim(t B_(A^c) meet B_A),
+with sum over t != 0 of (R(t) - 1) = q - 2 (3/2)^n + 1. If sum over t != 0 of R(t)^2 <= C q for every basis, part one holds for all pair planes with a constant threshold. Proved in expectation over bases (5.51 q); measured 2.8 q to 4.13 q, n = 6..20, for polynomial, normal, random and tensor bases.
+
+5. Count versus mass. d unit columns of M_t force R(t) >= 1.2^d, for at most n(n-1)/d values of t. But sums of two shifts are heavy with no unit column (R = 11 at n = 18), so heavy planes are not few; their total mass is small (planes with R >= n hold under 0.006 q^2 points at n = 18).
