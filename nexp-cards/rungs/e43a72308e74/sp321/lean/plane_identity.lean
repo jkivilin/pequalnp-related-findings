@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  e43a72308e74/sp321/lean/plane_identity.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_2f7052e9.
+-/
+
 /-!
 # 321: the plane identity (P) and the K-linear invariance of N
 
@@ -230,3 +237,5 @@ theorem N_image (φ : (Fin 3 → K) ≃ₗ[K] (Fin 3 → K)) (S : Finset (Fin 3 
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, smul_mem_image_iff]
 
 end SP321
+
+-- End of e43a72308e74/sp321/lean/plane_identity.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_2f7052e9

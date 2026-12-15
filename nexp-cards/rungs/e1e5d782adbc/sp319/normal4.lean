@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  e1e5d782adbc/sp319/normal4.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_d42f7931.
+-/
+
 /-!
 # A model of the field with 16 elements
 
@@ -248,11 +255,14 @@ theorem sig_inj (n : ℕ) (k : Fin n) (s : Finset (Fin n)) (hk : k ∉ s) : Set.
     rw [dif_neg h1, dif_pos h1', dif_pos h2] at hv
     simp only at hv
     omega
+-- github.com/jkivilin/pequalnp-related-findings · e1e5d782adbc/sp319/normal4.lean · wm__gh_jkivilin_d42f7931_1
   · have h1' : k.val < i.val := by omega
     have h2' : k.val < j.val := by omega
     rw [dif_neg h1, dif_pos h1', dif_neg h2, dif_pos h2'] at hv
     simp only at hv
     omega
+
+private theorem wm__gh_jkivilin_d42f7931_1 : True := trivial
 
 theorem mul_Phi (n : ℕ) (g : K) (hg : g ^ (n + 1) = 1) (k : Fin n) (s : Finset (Fin n)) (hk : k ∉ s) :
     g ^ (n - k.val) * Phi n g s = Phi n g (s.image (sig n k)) := by
@@ -390,3 +400,5 @@ theorem normal4 (K : Type) [Field K] [Fintype K] [DecidableEq K] (hK : Fintype.c
   exact ⟨A, fun a ha => ⟨(hA a ha).1.ne_zero, (hA a ha).2⟩, hc⟩
 
 end SP319
+
+-- End of e1e5d782adbc/sp319/normal4.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_d42f7931

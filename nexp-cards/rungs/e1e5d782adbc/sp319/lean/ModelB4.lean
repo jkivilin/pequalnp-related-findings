@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  e1e5d782adbc/sp319/lean/ModelB4.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_fa477702.
+-/
+
 /-!
 # A model of the field with 16 elements
 
@@ -179,3 +186,5 @@ instance : CharP F 2 := CharTwo.of_one_ne_zero_of_two_eq_zero one_ne_zero two_eq
 end SP319.B4
 
 #print axioms SP319.B4.card_F
+
+-- End of e1e5d782adbc/sp319/lean/ModelB4.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_fa477702

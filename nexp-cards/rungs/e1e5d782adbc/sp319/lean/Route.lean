@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  e1e5d782adbc/sp319/lean/Route.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_7ba30a2d.
+-/
+
 /-!
 # Two deterministic lemmas (card aa688c14e8c0)
 
@@ -105,3 +112,5 @@ end SP319
 
 #print axioms SP319.route
 #print axioms SP319.quarter
+
+-- End of e1e5d782adbc/sp319/lean/Route.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_7ba30a2d

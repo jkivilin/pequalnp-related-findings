@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  e1e5d782adbc/sp319/normal10.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_580a85ed.
+-/
+
 /-!
 # A model of the field with 1024 elements
 
@@ -248,6 +255,7 @@ theorem blk51 : ∀ b : Fin 1023, b.val / 2 = 51 → ∀ c : Fin 1023,
 set_option maxRecDepth 100000 in
 theorem blk52 : ∀ b : Fin 1023, b.val / 2 = 52 → ∀ c : Fin 1023,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+-- github.com/jkivilin/pequalnp-related-findings · e1e5d782adbc/sp319/normal10.lean · wm__gh_jkivilin_580a85ed_1
 
 set_option maxRecDepth 100000 in
 theorem blk53 : ∀ b : Fin 1023, b.val / 2 = 53 → ∀ c : Fin 1023,
@@ -498,6 +506,7 @@ theorem blk114 : ∀ b : Fin 1023, b.val / 2 = 114 → ∀ c : Fin 1023,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 set_option maxRecDepth 100000 in
+-- github.com/jkivilin/pequalnp-related-findings · e1e5d782adbc/sp319/normal10.lean · wm__gh_jkivilin_580a85ed_2
 theorem blk115 : ∀ b : Fin 1023, b.val / 2 = 115 → ∀ c : Fin 1023,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
@@ -748,6 +757,7 @@ theorem blk176 : ∀ b : Fin 1023, b.val / 2 = 176 → ∀ c : Fin 1023,
 set_option maxRecDepth 100000 in
 theorem blk177 : ∀ b : Fin 1023, b.val / 2 = 177 → ∀ c : Fin 1023,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+-- github.com/jkivilin/pequalnp-related-findings · e1e5d782adbc/sp319/normal10.lean · wm__gh_jkivilin_580a85ed_3
 
 set_option maxRecDepth 100000 in
 theorem blk178 : ∀ b : Fin 1023, b.val / 2 = 178 → ∀ c : Fin 1023,
@@ -998,6 +1008,7 @@ theorem blk239 : ∀ b : Fin 1023, b.val / 2 = 239 → ∀ c : Fin 1023,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 set_option maxRecDepth 100000 in
+-- github.com/jkivilin/pequalnp-related-findings · e1e5d782adbc/sp319/normal10.lean · wm__gh_jkivilin_580a85ed_4
 theorem blk240 : ∀ b : Fin 1023, b.val / 2 = 240 → ∀ c : Fin 1023,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
@@ -1248,6 +1259,7 @@ theorem blk301 : ∀ b : Fin 1023, b.val / 2 = 301 → ∀ c : Fin 1023,
 set_option maxRecDepth 100000 in
 theorem blk302 : ∀ b : Fin 1023, b.val / 2 = 302 → ∀ c : Fin 1023,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+-- github.com/jkivilin/pequalnp-related-findings · e1e5d782adbc/sp319/normal10.lean · wm__gh_jkivilin_580a85ed_5
 
 set_option maxRecDepth 100000 in
 theorem blk303 : ∀ b : Fin 1023, b.val / 2 = 303 → ∀ c : Fin 1023,
@@ -1498,6 +1510,7 @@ theorem blk364 : ∀ b : Fin 1023, b.val / 2 = 364 → ∀ c : Fin 1023,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 set_option maxRecDepth 100000 in
+-- github.com/jkivilin/pequalnp-related-findings · e1e5d782adbc/sp319/normal10.lean · wm__gh_jkivilin_580a85ed_6
 theorem blk365 : ∀ b : Fin 1023, b.val / 2 = 365 → ∀ c : Fin 1023,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
@@ -1748,6 +1761,7 @@ theorem blk426 : ∀ b : Fin 1023, b.val / 2 = 426 → ∀ c : Fin 1023,
 set_option maxRecDepth 100000 in
 theorem blk427 : ∀ b : Fin 1023, b.val / 2 = 427 → ∀ c : Fin 1023,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+-- github.com/jkivilin/pequalnp-related-findings · e1e5d782adbc/sp319/normal10.lean · wm__gh_jkivilin_580a85ed_7
 
 set_option maxRecDepth 100000 in
 theorem blk428 : ∀ b : Fin 1023, b.val / 2 = 428 → ∀ c : Fin 1023,
@@ -1998,6 +2012,7 @@ theorem blk489 : ∀ b : Fin 1023, b.val / 2 = 489 → ∀ c : Fin 1023,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
 set_option maxRecDepth 100000 in
+-- github.com/jkivilin/pequalnp-related-findings · e1e5d782adbc/sp319/normal10.lean · wm__gh_jkivilin_580a85ed_8
 theorem blk490 : ∀ b : Fin 1023, b.val / 2 = 490 → ∀ c : Fin 1023,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
 
@@ -2084,6 +2099,8 @@ theorem blk510 : ∀ b : Fin 1023, b.val / 2 = 510 → ∀ c : Fin 1023,
 set_option maxRecDepth 100000 in
 theorem blk511 : ∀ b : Fin 1023, b.val / 2 = 511 → ∀ c : Fin 1023,
     add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by decide +kernel
+
+private theorem wm__gh_jkivilin_580a85ed_8 : True := trivial
 
 theorem assoc0 (b c : Fin 1023) : add (add (some 0) (some b)) (some c) = add (some 0) (add (some b) (some c)) := by
   have h : b.val / 2 < 512 := by have := b.isLt; omega
@@ -2248,6 +2265,7 @@ theorem assoc0 (b c : Fin 1023) : add (add (some 0) (some b)) (some c) = add (so
   · exact blk157 b hq c
   · exact blk158 b hq c
   · exact blk159 b hq c
+-- github.com/jkivilin/pequalnp-related-findings · e1e5d782adbc/sp319/normal10.lean · wm__gh_jkivilin_580a85ed_9
   · exact blk160 b hq c
   · exact blk161 b hq c
   · exact blk162 b hq c
@@ -2498,6 +2516,7 @@ theorem assoc0 (b c : Fin 1023) : add (add (some 0) (some b)) (some c) = add (so
   · exact blk407 b hq c
   · exact blk408 b hq c
   · exact blk409 b hq c
+-- github.com/jkivilin/pequalnp-related-findings · e1e5d782adbc/sp319/normal10.lean · wm__gh_jkivilin_580a85ed_10
   · exact blk410 b hq c
   · exact blk411 b hq c
   · exact blk412 b hq c
@@ -2600,6 +2619,8 @@ theorem assoc0 (b c : Fin 1023) : add (add (some 0) (some b)) (some c) = add (so
   · exact blk509 b hq c
   · exact blk510 b hq c
   · exact blk511 b hq c
+
+private theorem wm__gh_jkivilin_580a85ed_10 : True := trivial
 
 theorem add_none (x : F) : add x none = x := by cases x <;> rfl
 
@@ -2748,6 +2769,7 @@ So the point `(x, y, x ∩ y)` of the product graph stays on the graph under thi
 namespace SP319
 
 open Finset
+-- github.com/jkivilin/pequalnp-related-findings · e1e5d782adbc/sp319/normal10.lean · wm__gh_jkivilin_580a85ed_11
 
 variable {K : Type*} [CommRing K]
 
@@ -2759,6 +2781,8 @@ def sig (n : ℕ) (k i : Fin n) : Fin n :=
   if h : i.val < k.val then ⟨i.val + (n - k.val), by have := k.isLt; omega⟩
   else if h' : k.val < i.val then ⟨i.val - k.val - 1, by have := i.isLt; omega⟩
   else i
+
+private theorem wm__gh_jkivilin_580a85ed_11 : True := trivial
 
 theorem sig_pow (n : ℕ) (g : K) (hg : g ^ (n + 1) = 1) (k i : Fin n) (hik : i ≠ k) :
     g ^ (n - k.val) * g ^ (i.val + 1) = g ^ ((sig n k i).val + 1) := by
@@ -2945,3 +2969,5 @@ theorem normal10 (K : Type) [Field K] [Fintype K] [DecidableEq K] (hK : Fintype.
   exact ⟨A, fun a ha => ⟨(hA a ha).1.ne_zero, (hA a ha).2⟩, hc⟩
 
 end SP319
+
+-- End of e1e5d782adbc/sp319/normal10.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_580a85ed

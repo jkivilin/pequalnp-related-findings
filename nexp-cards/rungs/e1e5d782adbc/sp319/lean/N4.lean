@@ -1,6 +1,13 @@
 import SP319.Count
 import SP319.ModelB4
 
+/-
+  e1e5d782adbc/sp319/lean/N4.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_7e01586c.
+-/
+
 /-!
 # The normal-basis count for every field with 16 elements
 -/
@@ -39,3 +46,5 @@ theorem normal4 (K : Type) [Field K] [Fintype K] [DecidableEq K] (hK : Fintype.c
 end SP319
 
 #print axioms SP319.normal4
+
+-- End of e1e5d782adbc/sp319/lean/N4.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_7e01586c

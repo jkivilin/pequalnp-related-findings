@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  e1e5d782adbc/sp320/random_images.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_36383b91.
+-/
+
 /-!
 # sp277: the counting step of the evaluation-only bound
 
@@ -213,3 +220,5 @@ theorem triple_count {ι : Type*} [Fintype ι] [DecidableEq V] (T : ι → V →
         rw [Finset.sum_const, Finset.card_univ, smul_eq_mul]; ring
 
 end SP320
+
+-- End of e1e5d782adbc/sp320/random_images.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_36383b91

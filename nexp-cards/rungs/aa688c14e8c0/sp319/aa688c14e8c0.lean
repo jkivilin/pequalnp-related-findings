@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  aa688c14e8c0/sp319/aa688c14e8c0.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_ea67ccf1.
+-/
+
 /-!
 # Two deterministic lemmas (card aa688c14e8c0)
 
@@ -107,3 +114,5 @@ open SP319 in
 theorem X : (∀ (V : Type) [Fintype V] [DecidableEq V] (r d m : ℕ) (D : Fin r → Finset V) (A : Fin r → Fin m → V), (∀ x : V, (Finset.univ.filter (fun i ↦ x ∈ D i)).card ≤ d) → ∃ F : Fin d → Fin m → V → V, ∀ H : Finset V, (∀ i, ∃ x ∈ H, x ∈ D i) → ∀ i j, ∃ k, ∃ x ∈ H, F k j x = A i j) ∧
 (∀ (n : ℕ) (a b c : Fin n → ZMod 2), (a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0) → ∀ t : ZMod 2, 4 ^ n ≤ 4 * (Finset.univ.filter (fun p : (Fin n → ZMod 2) × (Fin n → ZMod 2) ↦ Finset.univ.sum (fun i : Fin n ↦ a i * p.1 i + b i * p.2 i + c i * p.1 i * p.2 i) = t)).card) :=
   ⟨fun V _ _ r d m D A hd => route V r d m D A hd, fun n a b c h t => quarter n a b c h t⟩
+
+-- End of aa688c14e8c0/sp319/aa688c14e8c0.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_ea67ccf1

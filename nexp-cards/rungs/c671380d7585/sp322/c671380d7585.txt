@@ -1,0 +1,15 @@
+For c671380d7585, scope: PROVED for every admissible f except those of degree exactly n+2 with (5/8) 4^n <= wt f <= 4^n; that range is OPEN. Two cited theorems are used; a conditional result covers the rest.
+
+Setting: n >= 2, f on 3n bits, deg f = d <= n+2, 0 < wt f <= 4^n. Then d >= n (minimum weight).
+
+(A) Uses Kasami-Tokura 1970 (a word of weight below twice the minimum lies in at most 2 flats of codim >= degree - 2; taken from three later papers, original not read). If wt f <= 2 * 2^(3n-d), the support is covered by at most 4*ceil(n/2) + 2 flats of codim >= n/2. That is every f except d = n+2 with wt f > 4^n/2.
+(A') Uses in addition Kasami-Tokura-Azumi 1976, Theorem 1 (degree >= 3 and weight below 2.5 times the minimum give a codim-2 flat on which f vanishes). It was read only as quoted in Abbe-Shpilka-Ye, arXiv:2002.03317, with "linear" read as "affine", the only reading under which the quote can hold. Then the same cover holds for wt f < 2.5 * 2^(3n-d).
+Contrapositive: an f needing more flats has d = n+2 and wt f >= (5/8) 4^n (without KTA: wt f > 4^n/2).
+
+Conditional. Hypothesis LH(delta, R): every g of degree <= k, k >= R, whose support S spans its flat A (dim D) with 2 < wt/2^(D-k) <= 4, has a hyperplane H with |S meet H| <= wt/2 - delta 2^(D-k-1). LH for some delta > 0 and R gives the card for n >= 2R with at most (n+2)^ceil(2/delta) (2n+6) flats. LH holds whenever g vanishes on a flat of codim a (delta > 2/(2^a - 1)). LH is false at degree 4 (product of two bent quadratics); this does not affect the card.
+
+In Lean (standard axioms): the minimum-weight bound, d >= n, the split and light-hyperplane lemmas. Not in Lean: (A), (A'), the conditional theorem.
+
+Data: random walks to m = 11 found no word of degree >= 5 violating LH with delta = 1.
+
+Link: if 517c37335864 has a positive answer, (A) applied to each term gives the card.

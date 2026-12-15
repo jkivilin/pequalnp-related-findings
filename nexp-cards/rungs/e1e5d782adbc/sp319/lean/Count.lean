@@ -1,5 +1,12 @@
 import SP319.Normal
 
+/-
+  e1e5d782adbc/sp319/lean/Count.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_d50cb7c5.
+-/
+
 /-!
 # At least `1 + #zeros` multipliers at every point, from a normal-type basis
 -/
@@ -66,3 +73,5 @@ end SP319
 
 #print axioms SP319.normal_count
 #print axioms SP319.good_map
+
+-- End of e1e5d782adbc/sp319/lean/Count.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_d50cb7c5

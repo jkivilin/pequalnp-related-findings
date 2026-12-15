@@ -1,5 +1,12 @@
 import Mathlib
 
+/-
+  e43a72308e74/sp321/lean/check_plane_identity.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_684d5e1e.
+-/
+
 /-!
 # 321: the plane identity (P) and the K-linear invariance of N
 
@@ -236,3 +243,5 @@ end SP321
 #print axioms SP321.smul_mem_image_iff
 #print axioms SP321.N_image
 #print axioms SP321.card_perp_pair
+
+-- End of e43a72308e74/sp321/lean/check_plane_identity.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_684d5e1e
