@@ -1,4 +1,4 @@
-# Card 6be784f8be1c: a paired-shift test exists for every k >= 5 (and none for k = 4)
+# Card 6be784f8be1c: a paired-shift test exists for every k >= 5 (and none for k = 4, by a floating-point LP)
 
 Side project 300, 2026-12-14. Hand proof; the formulas of sections 2-3 are confirmed by brute force from the
 definition for k = 7..12 (num/simple.py --brute), the moment identities for k = 4..10 (num/moments.py).
@@ -76,7 +76,7 @@ kap <= -12 < -6 - 4 eps. By (W) again 9 kap >= -(18 sqrt q + 9) >= -(q + 30) as 
 
 ## 5. Theorem
 For every k >= 5 and every nonzero d in GF(2^k) there is h (independent of b) and a test with (I), (D), (L).
-For k >= 7 it is the vote test of section 2 with h = d/lam, lam as in sections 3-4. For k = 4 there is none.
+For k >= 7 it is the vote test of section 2 with h = d/lam, lam as in sections 3-4. For k = 4 there is none (floating-point LP, not an exact certificate).
 In particular the card's "k >= 8" holds. Dependencies: (W) for k >= 11; brute force for 7 <= k <= 10;
 verified witnesses for k = 5, 6.
 Relation to 972ad8f4b09a: that statement fixes h = d = 1 and adds an exception set; at k = 8, 9, 10 that test

@@ -1,4 +1,4 @@
-(C) holds for every n >= 2 and every c with c(i) != i. Proved in Lean (Mathlib only, standard axioms, 252 lines, compiles in 3 s): SP310.no_graph_one.
+(C) holds for every n >= 2; its core is proved in Lean and the last step is by hand (below) and every c with c(i) != i. Proved in Lean (Mathlib only, standard axioms, 252 lines, compiles in 3 s): SP310.no_graph_one.
 
 Theorem. Let T = {(x,y,z) in F_2^(3n) : z_i + y_i (x_i + z_i z_c(i)) = 1 for all i}. Every n-dimensional linear subspace of F_2^(3n) contains a nonzero vector p + p' with p, p' in T.
 

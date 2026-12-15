@@ -1,4 +1,4 @@
-Theorem behind the two-layer duel: quadratic self-feedback leaves no linear graph coordinates, for every n. Hand proof, also proved in Lean (SP310.no_graph, Mathlib only).
+Theorem behind the two-layer duel: quadratic self-feedback leaves no linear graph coordinates, for every n. Hand proof; the subspace statement is also proved in Lean (SP310.no_graph, Mathlib only; it assumes c(j) != j for every j, which loses nothing for n >= 2 because c matters only on I).
 
 Statement. n >= 2, I a nonempty set of indices, c(i) != i for i in I, r_j(z) = z_j z_c(j) for j in I and 0 otherwise, S = {(x,y,z) in F_2^(3n) : z_j = (x_j + r_j(z)) y_j for all j}. Then every n-dimensional subspace contains a sum of two different points of S. So S is not a graph over any 2n linear coordinates: no rewrite "linear L, then b -> b + Phi(a), accept iff b = 0" exists, for any Phi. Covers cyclic r_i = z_i z_(i+1), every table of the two-layer card, and one feedback gate among plain gates.
 

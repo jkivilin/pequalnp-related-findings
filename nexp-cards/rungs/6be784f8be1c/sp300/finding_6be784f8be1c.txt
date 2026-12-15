@@ -1,4 +1,4 @@
-For 6be784f8be1c: yes for every k >= 8, in fact for every k >= 5, and no for k = 4. Hand proof with brute-force checks; one input is the Weil bound for Kloosterman sums. Files: PROOF.md and scripts of side project 300.
+For 6be784f8be1c: yes for every k >= 8, in fact for every k >= 5, and no for k = 4 (by a floating-point LP, not an exact certificate). Hand proof with brute-force checks; one input is the Weil bound for Kloosterman sums. Files: PROOF.md and scripts of side project 300.
 
 Setting (as in the child 972ad8f4b09a): a set S of pairs (x, v), invariant under x+h and v+d, with 3|S| <= q^2 and more than q/2 points (x, (a^2+a)x) for every a. Only lam = d/h matters, so h = 1, d = lam.
 
