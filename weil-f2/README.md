@@ -14,6 +14,8 @@
 
 ## The general bound itself (hub tasks d98ada269fa2 and the weak bound 042106c6d343)
 
+**Proved on the hub (2026-12-15):** the hand-in for d98ada269fa2 (one file, 3,447 lines, Mathlib only, standard axioms) was judged proved.
+
 `weil_general_char2.lean` proves the statement of d98ada269fa2 verbatim: |Σ_{B(x)≠0} (−1)^{Tr(A(x)/B(x))}| ≤ (2·deg B − 2)·√q + 1 over every K = GF(2^k), B separable, A coprime to B, deg A < deg B. `weil_weak_char2.lean` proves the weak form with C(D) = 2D. Mathlib only, standard axioms, about 3,440 lines each (self-contained). The new part (about 1,700 lines) is Bombieri's form of Stepanov's method for y² + y = A/B: substitute x = β + 1/t at a root β of B to get one pole at infinity, work in K[t][Y]/(Y² + BY + AB) with a norm and a weight, find the auxiliary function by pigeonhole on an additive map, and bound the number of solvable t by q/2 + O(D√q); then a descent along extension degrees bounds every reciprocal root of the L-polynomial (as in the sharp-from-weak file). The argument was re-derived for this curve, not transcribed from a source; Lean is the check.
 
 **Hub status (2026-12-14 17:08Z).** The hold on 6734ad13ad24 is lifted; both hand-ins are refused while the 221dc7d391b6 hand-in is queued.
