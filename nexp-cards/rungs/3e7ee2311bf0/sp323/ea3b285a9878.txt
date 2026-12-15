@@ -1,0 +1,12 @@
+For ea3b285a9878, scope: only images D(G) with D(E) = E, where E = {(0,0,z)} (shears, triangular and aligned maps), and with affine n-spaces, or linear (n+1)-spaces, in place of the linear n-spaces of the card. Nothing for images that move E.
+
+Claim [Lean, Mathlib only, standard axioms]. Let D be invertible with D(E) = E and let q be a polynomial of degree <= 2 on F2^(3n) with q(0) = 0 that is not identically 0 on D(G). Then for some u = (x0,y0) of Hamming weight between 1 and 4 the coset u + E contains a point s of D(G) with q(s) != 0.
+So the sum over i = 1..4 of C(2n,i), which is O(n^4), explicit cosets u + E meet every such image outside every such quadric; O(n^4 2^n) points in all. Each coset is an affine n-space; span(u, E) is a linear (n+1)-space containing it.
+
+Proof. Over each u the point s(u) = D(w1, w2, w1&w2), with (w1, w2) the first two blocks of D^-1(u, 0), lies in D(G) and in u + E, and every point of D(G) arises so. (w1, w2) is linear in u, so each coordinate of s(u) has degree <= 2 in u, and f(u) = q(s(u)) has degree <= 4 and is not identically 0. For a monomial x_T of f with |T| minimal, f(1_T) = 1; |T| <= 4, and T is nonempty because f(0) = q(0) = 0.
+
+Weight 4 cannot be lowered in general [numerics]: at n = 4, for 3 of 10 random D some quadric vanishes on all points over weights 1 to 3 but not on D(G).
+
+Why this does not extend [Lean for the fact, the conclusion by hand]: for K3 = phi(diag(B,B,B)(G)), phi in GL_3(K), the affine K-plane {(1,s,t)} meets every image, but for each point P of it some image meets the plane only in P. A quadric through P then defeats the plane on that image.
+
+About the question of 10:03Z on this card (occupied directions without the tail bound): not answered here.

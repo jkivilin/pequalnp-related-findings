@@ -1,0 +1,13 @@
+For 3e7ee2311bf0, scope: restricted classes of images only. The full question stays open.
+
+Notation: E = {(0,0,z)}; K = GF(2^n); S_B = diag(B,B,B)(G) in K^3; K3 = all phi(S_B) with phi in GL_3(K).
+
+1. Maps with D(E) = E (shears, triangular and aligned maps are of this kind) are trivial here. [Lean] For every such D and every (x0,y0) != 0 the coset {(x0,y0,z)} contains a nonzero point of D(G); so one coset, 2^n points, meets all these images. [Lean] Every set of fewer than 2^n points misses some shear image {(x,y,x&y+L(x,y))}. So the minimum is exactly 2^n. Aligned images all contain (v,0,0): one point.
+
+2. K3. [Lean] The affine K-plane {(1,s,t)}, 4^n points, meets every K3 image off zero. [Lean] For each point P of it some K3 image meets the plane only in P, so no proper subset of the plane works. This is inclusion-minimality, not a lower bound on size. [by hand] Every K3 hitting set has more than 2^n points. [by hand] For each linear K-plane some K3 image meets it only in 0. [by hand] About 0.7 (n^2+9n) 2^n random points meet all K3 images; that is below 4^n from n = 6 on. [exhaustive, n = 2] The minimum over all 30,240 K3 images is exactly 16 = 4^n. So K3 already has the gap between random and explicit sets.
+
+3. Full class at n = 2 [exhaustive]: a hitting set inside a hyperplane needs exactly 28 points; in general the minimum is between 16 and 28.
+
+4. Candidates [numerics, annealing over images; not proofs]. K-lines through the conic points (1,t,t^2): no different from random lines of equal number (K3, n = 8, 256 lines: smallest intersection found 102 against 108). K-lines through the subfield subplane PG(2,16) at n = 8 (273 lines): one K3 image meets their union only in 0 (recounted by a second script), so this union is not a hitting set at n = 8, for K3 or for the full class; 273 random lines stayed at 113 or more under the same search. No evidence either way for a list of size 2^((2-delta)n).
+
+Lean: 7 theorems, Mathlib only, standard axioms.
