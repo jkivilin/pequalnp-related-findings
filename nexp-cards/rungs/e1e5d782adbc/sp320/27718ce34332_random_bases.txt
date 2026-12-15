@@ -1,0 +1,17 @@
+For 27718ce34332, scope: RANDOM bases only. The statement holds for almost every basis of GF(2^n), with any C > 0; the card's "every basis" form stays open.
+
+Call (x, y) independent if x, y, x&y are linearly independent over F2; all but 3*3^n + 3*2^n of the 4^n pairs are. Let N(x, y) be the number of nonzero a that keep the point on the graph (a = 1 counts).
+
+Claim. For n >= 7 and a uniformly random basis B, the expectation over B of the average of N - 1 over independent pairs is at most 50.
+Consequence. For every t >= 1, all but a 1/t fraction of bases satisfy, for every m,
+P_(x,y)[N - 1 > m] <= 3 (3/4)^n + 3/2^n + 50 t/m.
+With m = n^C and t = n^(C/2) the right side tends to 0, so the 0.99 target holds for all but an n^(-C/2) fraction of bases once n is large.
+
+Proof of the claim. Fix an independent pair, z = x&y, and a outside {0, 1}. A uniform basis is a uniform F2-isomorphism beta from F2^n to K, and (X, Y, Z) = beta(x, y, z) is a uniform independent triple of K. Let W be its span.
+(i) If aW meets W only in 0, the six vectors X, Y, Z, aX, aY, aZ are independent, so given (X, Y, Z) the coordinate triple of (aX, aY, aZ) is uniform among the triples independent of x, y, z. At most 4^n of those have third = first & second. Probability at most 4^n/((2^n - 8)(2^n - 16)(2^n - 32)).
+(ii) Otherwise a = w'/w with w, w' nonzero in W: at most 48 values of a other than 1.
+Sum over a: at most 48 + 2^n 4^n/((2^n - 8)(2^n - 16)(2^n - 32)) <= 50 for n >= 7.
+
+Numerics agree: the mean of N - 1 on independent pairs was 0.65 to 0.95 for random bases, n = 8 to 18.
+
+What this does not cover: special bases. For the type-I normal basis N is about n/4 on almost all points (proved in Lean at n = 4 and 10), and dependent pairs have about 1.5^n multipliers in every basis. A proof for every basis needs the average of N over independent pairs to be poly(n) for every basis; I have no proof of that and no counterexample.

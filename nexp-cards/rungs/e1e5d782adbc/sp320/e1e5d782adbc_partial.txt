@@ -1,0 +1,13 @@
+For e1e5d782adbc: still open. Scope of this note: a proof for RANDOM images, a correction about "independent triples", and an exact identity. N(s) = number of a != 0 with a s in S.
+
+1. Random images (proved; core in Lean, standard axioms). For D uniform in GL(3n, 2), the expected number of ordered pairs of different nonzero points of S = D(G) on a common K-line is at most (2^n - 2) 16^n/(8^n - 2) <= 4^n. By Markov, for every m at most a 32/m fraction of images have 4^n/32 points with N - 1 >= m. Only |G| = 4^n is used: for g != g' nonzero and any map T, at most |GL|/(8^n - 2) invertible D satisfy D g' = T(D g). So counterexamples are rare; special images are not covered.
+
+2. Correction: dropping F2-dependent triples is not enough. Let S0 = G in a basis of K and S1 = phi(S0), phi in GL_3(K). N is unchanged, but the 3*3^n rich points of S0 (planes Z = 0, Z = X, Z = Y; about 1.5^n multipliers each) become F2-independent triples of S1. Mean of N over F2-independent points: 2.3 / 3.1 / 3.8 in S0, 7.0 / 8.7 / 11.1 in S1, at n = 5 / 6 / 7. The right exclusion is by K-planes; the bound "7*3^n dependent points" does not remove these.
+
+3. Identity (count pairs of points inside K-planes):
+sum over nonzero s in S of N(s) = 2^-n (sum over K-planes P of |S* meet P|^2 - |S*|^2), S* = S minus 0.
+A plane holds 2^n points of S on average, at most 3^n. So rich lines in bulk mean planes far above 2^n. Target that would give e1e5: (i) planes with more than n^c 2^n points cover fewer than 4^n/64 points of S; (ii) the mean of N over the other points is poly(n). Neither is proved.
+
+4. The mechanism I know outside heavy planes (matrix of a = partial permutation plus rank rho) allows at most about n^2 4^rho / 2 multipliers, by counting ratios of pair sums of basis elements; the normal basis reaches n at rho = 1.
+
+5. Search, images in general position, n = 4 to 6: the best image at n = 5 has all letters on three K-lines, which is point 2; at n = 6 the best mean was 4.0.
