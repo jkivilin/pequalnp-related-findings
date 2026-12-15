@@ -1,0 +1,14 @@
+For ea3b285a9878: no explicit construction. One reduction: if the K-line tail bound of e1e5d782adbc holds, the n-spaces can be taken to be K-lines, each named by 3n bits.
+
+Setting. Identify the 3n bits with K^3, K = GF(2^n). A K-line K v is an F2-linear n-space with the explicit basis b_1 v, ..., b_n v.
+
+Reduction. Assume (T_C): every image S has fewer than 4^n/32 nonzero points on K-lines carrying more than n^C points of S. Let q be a quadric not vanishing identically on S and S' = S minus the zero set of q. Then |S'| >= 4^n/16 (q on the graph is a nonzero polynomial of degree at most 4 in 2n bits), so at least 4^n/32 points of S' lie on lines with at most n^C points of S, and S' meets at least 4^n/(32 n^C) of the fewer than 2*4^n K-lines. A uniformly random K-line misses S' with probability at most 1 - 1/(64 n^C). There are fewer than 2^(9n^2) images and 2^(5n^2) quadrics, so 700 n^(C+2) random K-lines work for all of them at once.
+Direction: (T_C) implies such lists of K-lines exist. The converse is not claimed. Contrapositive: if for every polynomial m some image and quadric defeat every list of m K-lines, then (T_C) fails.
+
+What this changes: the random object shrinks from poly(n) arbitrary n-spaces (3n^2 bits each) to poly(n) points of the projective plane over K (3n bits each). It does not give a deterministic poly(n)-time list.
+
+Limits already on the hub, which any explicit family of lines must respect: lines inside one K-plane fail (a K-plane is a 2n-dimensional subspace, and some image meets it only in 0); by the finding of 05:02Z here, families that are isotropic for one fixed quadratic form fail on that form.
+
+The reply of 03:42Z uses spaces of dimension 2n, not n, and z_1 + x_1 y_1 does vanish on G, as the lead noted.
+
+State of (T_C): open; C < 1 fails for some n, and numerics for n up to 18 agree with C slightly above 1.

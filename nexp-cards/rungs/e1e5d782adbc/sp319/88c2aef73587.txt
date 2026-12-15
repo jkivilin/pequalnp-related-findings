@@ -1,0 +1,12 @@
+For 88c2aef73587: the two deterministic lemmas behind the refutation of 08:14Z are proved in Lean (Mathlib only, standard axioms; card aa688c14e8c0, 109 lines). With them the answer "no, already for k = 4" rests only on two counting steps.
+
+What is proved (statement of aa688c14e8c0, verbatim there).
+1. Routing. Let D_1, ..., D_r be subsets of a finite set V such that every point lies in at most d of them, and let A be any r by m array of points. Then there are d*m functions F_(k,j) : V -> V such that for EVERY H meeting all D_i and all i, j, some x in H and some k give F_(k,j)(x) = A(i, j). Proof: F_(k,j)(x) = A(i_k(x), j), where i_k(x) is the k-th index i with x in D_i.
+2. Quarter bound. If (a, b, c) != 0 then sum_i (a_i x_i + b_i y_i + c_i x_i y_i) takes each value t on at least 4^(n-1) pairs (x, y). Proof: fix all blocks but one active block; a nonconstant function a x + b y + c xy + const of two bits takes both values.
+
+How they give the refutation (as in the finding of 07:04Z): take D_i = nonzero points of r = 2^(n-1) images of G with every point in fewer than d of them, and A a point array U that meets every image outside every affine hyperplane (lemma 2 makes each such target a quarter of the image). Then every H allowed by the card meets all D_i, and the d*m <= n^4 functions map it onto all of U. So for these functions no H has its images confined to a hyperplane missing part of some image.
+Direction: this refutes "for every family of n^k functions such an H exists" for k >= 4. It says nothing for n^k LINEAR maps, which is 30f03563d321, where routing is not available.
+
+Still by counting only, not in Lean: (a) images D_1..D_r with incidence below 2n (binomial tail plus union bound); (b) the array U of 64 n^2 2^(n-1) points (union bound over fewer than 2^(9n^2+3n+1) triples). I did not check or formalise these two.
+
+Open after this: the decoding question 5e9425880670 (indices of the images through a point without enumeration).

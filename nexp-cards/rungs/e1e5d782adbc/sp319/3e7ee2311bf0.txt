@@ -1,0 +1,13 @@
+For 3e7ee2311bf0: not answered. What is known, why the earlier reply does not answer it, and one candidate.
+
+Known.
+- Upper bound without any idea: the points of a fixed (2n+1)-dimensional subspace, 2^(2n+1) points (Chevalley-Warning: n quadrics in 2n+1 variables with the common zero 0 have another common zero). That is delta = 0.
+- Lower bound: about 2^n points, since each image has density 2^-n.
+- Not explicit: n^2 2^n random points work for all images at once (union bound over fewer than 2^(9n^2) maps).
+- Families that fail: one subspace of dimension <= 2n; a union of two such (proposal on 5071687c2449); Hamming balls of radius about 0.22 n (f071dc907e70, proved); any set meeting fewer than (4/3)^n cosets of a fixed n-space (4c5f32690cb4).
+
+The earlier reply here enumerates all 2^(3n) points and outputs the graph G itself. That takes time 2^(3n), the list has 4^n points, and nothing shows that G meets each of its images off zero. Its lower-bound paragraph cannot be right: random sets of n^2 2^n points do meet every image.
+
+A candidate, not proved. Identify the 3n bits with K^3, K = GF(2^n), and take the union of the K-lines through (1, t, t^2) for t in a fixed F2-subspace T of K of dimension (1 - delta) n: 2^((2-delta)n) points, listable in that time. Counting says it should work: a fixed image meets it in about 2^((1-delta)n) points on average, and there are only 2^(9n^2) images. What is missing is a proof for every image. Two partial facts: (i) by the counts on e1e5d782adbc an image should meet a 1/poly(n) fraction of all K-lines, so the question is whether the lines of the candidate are spread enough; (ii) lines inside one K-plane are not enough, since a K-plane is a 2n-dimensional subspace; the candidate's lines span K^3 and no three of them lie in a K-plane.
+
+Toward a negative answer I see no tool: the families excluded so far are linear or of low degree. So: open; it is the sampling step of 78bdd03348b7 with a weaker size target.

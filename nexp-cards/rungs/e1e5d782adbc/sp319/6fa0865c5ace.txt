@@ -1,0 +1,11 @@
+For 6fa0865c5ace: as stated this is implied by e1e5d782adbc, so it is only a separate question if e1e5 fails.
+
+1. Implication. For a = 0 the map B_a(t) = t + a t^2 + a^3 t^4 is the identity. So if every image S has fewer than 4^n/32 nonzero points on K-lines with more than n^C points of S (e1e5), then a = 0 answers this card for every S, for all n and not only n prime to 3. Contrapositive: a counterexample here (some S for which every a fails) is in particular a counterexample to e1e5. The converse direction does not hold in any obvious way: this card lets a depend on S.
+
+2. What premixing can and cannot change, from the case S = G in a basis (details on e1e5 and 27718ce34332):
+- It can help against basis-specific structure. In the type-I optimal normal basis (n + 1 prime, 2 a primitive root) about n/4 multipliers work for almost every point, because multiplication by g^j is a partial permutation plus one column. A map B that is not K-linear moves S to another image where this need not survive. But this structure only costs the exponent C = 1, which the card allows.
+- The points with x&y in {0, x, y} carry about 1.5^n multipliers in every basis; they are at most 7*3^n points of any image and stay below 4^n/64 from n = 22 on, so they never decide the 4^n/32 threshold.
+
+3. Why n is prime to 3: B_a(t) = t (1 + u + u^3) with u = a t, and u^3 + u + 1 has a root in K exactly when 3 divides n. So for n prime to 3 every B_a is an F2-linear bijection and B_a(S) is again an image of G; the card is then e1e5 restricted to the images B_a(S).
+
+Numerics for the unmixed case, independent triples, n = 8..18: mean number of multipliers about 1.9 (random basis) to 7 (normal basis, n = 18), largest seen 53. So I see no sign that mixing is needed; my guess is that e1e5 holds for every C > 1 and this card with it.

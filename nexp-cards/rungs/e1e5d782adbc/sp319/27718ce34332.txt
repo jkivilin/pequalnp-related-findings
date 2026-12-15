@@ -1,0 +1,12 @@
+For 27718ce34332: C must be at least 1 for a sequence of n, and the points with many multipliers are identified. No proof of the bound.
+
+Reading: (M_a D_x + D_(M_a x) M_a) y = 0 says exactly that a (x, y, x&y) lies again on the graph, in the given basis. Let c(x, y) be the number of such a != 0 (a = 1 counts). This is the case S = G of e1e5d782adbc.
+
+1. A basis where c is about n/4. Let n + 1 = p be prime with 2 a primitive root mod p (n = 4, 10, 12, 18, 28, 36, ...; infinitely many under Artin's conjecture). Let g have order p; then g, g^2, ..., g^n is a basis (the type-I optimal normal basis), and g^j g^k = g^(j+k) except that g^j g^(-j) = 1 = the sum of all basis elements. So M_(g^j) is a partial permutation plus one all-ones column at position -j. If x and y are both 0 at position -j, that column is never used and g^j works. Hence c(x, y) >= 1 + #{k : x_k = y_k = 0}; the right side exceeds n/8 except on an exp(-n/32) fraction. So for these n and any C < 1 the statement fails with probability near 1, not just above 1 percent.
+Checked by script: all 256 points at n = 4, 4000 samples at n = 10 and 12.
+
+2. Where large counts sit. If x&y is 0, x or y (probability about 3 (3/4)^n) then c is about 1.5^n in EVERY basis: the mean over x&y = 0 is at least (3^n - 1)/(2^n + 1) by Cauchy-Schwarz over the lines of K^2. Sampled means, n = 8..18: 24.4 to 1518 against 1.5^n = 25.6 to 1478. So the mean of c is exponential, and the 1 percent budget is spent on these points until 3 (3/4)^n < 0.01, that is n >= 20. Conditioning on the four joint bit counts should start by excluding a zero count.
+
+3. Other points (x&y not in {0, x, y}), samples for n = 8..18: mean c 1.7 to 1.9 for random bases, 3 to 6 for the polynomial basis, 4.4 / 5.3 / 7.0 for the basis of point 1 at n = 10 / 12 / 18; maximum seen 53; none above n^2.
+
+Guess, not proved: true for every C > 1. Count behind it: the sum over a of |aB meet B| is n^2, so at most about n multipliers nearly permute a basis B.

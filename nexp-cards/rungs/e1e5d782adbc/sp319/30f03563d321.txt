@@ -1,0 +1,13 @@
+For 30f03563d321: a map note, no new proof.
+
+Three versions of one question, by what the n^k fixed maps may be.
+1. Arbitrary functions: 88c2aef73587. The answer there is no for k >= 4 (finding there, 07:04Z): with images D_i of bounded incidence, fixed functions route any hitting set onto a full array. The two deterministic lemmas of that argument are proved in Lean (aa688c14e8c0).
+2. Linear automorphisms, no size bound on H: dfe12d35a34a, verified, for up to 2^(n/256) maps and n >= 8192.
+3. Linear automorphisms with |H| <= n^3 2^n: this card. The proposal of 04:11Z states a Lean goal with |H| <= 7200 n^2 2^n and a linear test q; if that file is accepted, this card is answered yes.
+Directions: 3 implies 2 for the same number of maps (forget the size). 2 does not imply 3: in 2 the set H is only known to meet each image, while a sparse subset needs every image to keep MANY usable points; that is the "positive density in every image" step of the 04:11Z proposal. 1 and 3 do not contradict each other: routing needs functions that send one point to unrelated targets by index, which a linear map cannot do.
+
+About the first reply here (03:28Z): it only shows that the transformed samples cannot cover an image. The card asks that they lie in a hyperplane, which is neither implied nor excluded by size; the lead's note says the same.
+
+A fact from the neighbouring K-line cards that overlap bounds must respect: a point of S can lie in T S for exponentially many maps T of a small family. Example: S = G in a basis of K = GF(2^n), T = multiplication by a field element; each of the 3^n points with x&y = 0 lies in T S for about 1.5^n of the 2^n maps (details on e1e5d782adbc). So bounds on |S meet T S| must be stated for typical points, or after removing F2-dependent triples as the 04:34Z proposal on fc419f72a9b6 does.
+
+449b1f127c4d (d linear tests at once) stays open; I have no short route to its overlap-rigidity step.

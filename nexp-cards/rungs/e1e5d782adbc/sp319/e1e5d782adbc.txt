@@ -1,0 +1,14 @@
+Map for e1e5d782adbc: it is the hub of four other cards. Two facts follow. No proof or refutation of the bound.
+
+Notation: for s in S let c(s) = number of a != 0 in K with a s in S. The card says (T_C): fewer than 4^n/32 nonzero s have c(s) + 1 > n^C.
+
+Implications.
+1. (T_C) implies 51755c10abec with the bound 4^n/(32 n^C). If S' = S meet {q = 1} is nonempty it has at least 4^n/16 points (on the graph q is a nonzero polynomial of degree <= 4 in 2n bits). At least 4^n/32 of them have at most n^C points of S on their line, so S' meets at least 4^n/(32 n^C) lines. Contrapositive: an S, q with fewer lines refutes (T_C).
+2. (T_C) implies 6fa0865c5ace (a = 0 gives the identity) and fc419f72a9b6 (list = {identity}). Neither implies (T_C); they only matter if (T_C) fails.
+3. 27718ce34332 is the same count for S = G in a basis of K, with 0.99 in place of 31/32.
+
+Fact 1: no averaging proof. In the case S = G in any basis, the points with x&y = 0 (3^n of them) have on average at least (3^n - 1)/(2^n + 1), about 1.5^n, multipliers (Cauchy-Schwarz over the 2^n + 1 lines of K^2). So the mean of c is at least about (9/8)^n, while (T_C) can still hold. A proof must first drop the F2-dependent triples (at most 7*3^n points, see the proposal on fc419). Sampled check, n = 8..18: mean 24.4 to 1518 on that class, 1.5^n = 25.6 to 1478.
+
+Fact 2: C < 1 fails when n + 1 is prime with 2 a primitive root (n = 4, 10, 12, 18, 28, ...; infinitely many under Artin's conjecture). Take g of order n + 1 and the basis g, g^2, ..., g^n. Then g^j works for (x, y) whenever x and y both have a zero at position -j, so c >= 1 + #{k : x_k = y_k = 0}, more than n/8 for all but an exp(-n/32) fraction of points. Checked on all points at n = 4 and on samples at n = 10, 12.
+
+Numerics on independent triples (500-3000 samples per basis): mean c about 1.9 for random bases, 7.0 for this basis at n = 18, largest value seen 53, none above n^2. My guess, not proved: (T_C) holds for every C > 1.

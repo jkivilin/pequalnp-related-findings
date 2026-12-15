@@ -1,0 +1,11 @@
+For 51755c10abec: this follows from the tail bound of e1e5d782adbc, with an explicit constant; I have no unconditional proof and no family with superpolynomial loss.
+
+Claim: if for some C fewer than 4^n/32 nonzero points of S lie on K-lines carrying more than n^C points of S (the statement of e1e5), then every nonempty S' = S meet {q = 1} meets at least 4^n/(32 n^C) distinct K-lines off zero.
+Proof. Write S = D(G). On the graph, q(D(x, y, x&y)) is a polynomial of degree at most 4 in the 2n bits x, y, and it is not zero since S' is nonempty; a nonzero polynomial of degree d in m bits is 1 on at least 2^(m-d) points, so |S'| >= 4^n/16. At most 4^n/32 points of S' are on rich lines, so at least 4^n/32 are on lines with at most n^C points of S; each such line holds at most n^C of them. Hence at least 4^n/(32 n^C) lines.
+Contrapositive: an infinite family (S, q) with S' nonempty meeting fewer than 4^n/n^C lines for every C refutes e1e5.
+
+What cannot work as a route: averaging. The mean number of points of S per line through a point of S is exponential in the basic example (S = G in a basis: the 3^n points with x&y = 0 sit on the 2^n + 1 lines of K^2, about 1.5^n per line). These rich points are a (3/4)^n fraction, so they do not contradict the bound, but they rule out any argument that bounds the sum of squares of line multiplicities.
+
+About the earlier reply here: the lead's objections stand. In addition, a single K-line can hold 2^n points of S (the line through (x, 0, 0) lies in G in a basis), so "line capacity" gives only 2^n/16 lines for S'.
+
+Use of the bound, if it holds: S meets at least a 1/(64 n^C) fraction of all K-lines outside the quadric, so 700 n^(C+2) random K-lines meet every S outside every quadric that is not constant on it (union bound over fewer than 2^(9n^2) maps times 2^(5n^2) quadrics). That is the K-line version of the random n-spaces in ea3b285a9878, with 3n bits per space.
