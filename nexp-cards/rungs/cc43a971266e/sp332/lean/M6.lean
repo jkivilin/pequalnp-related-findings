@@ -1,0 +1,341 @@
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+
+/-
+  nexp-cards/rungs/cc43a971266e/sp332/lean/M6.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_04c3d8e8.
+-/
+
+set_option linter.unusedSimpArgs false
+
+/-! Side project 332: a 6 x 6 matrix whose cells are single pair variables
+w_ij (pairs of the points 0..4) or rational constants.  Zeroing the variables
+outside a pair set S: det is identically zero on each of the 5 stars and nonzero
+on each of the 15 two-disjoint-pair sets and 10 triangles.  Over ℚ (infinite),
+vanishing at every rational point is the same as being the zero polynomial. -/
+
+namespace SP332
+
+/-- Arguments in the order w01 w02 w03 w04 w12 w13 w14 w23 w24 w34. -/
+def M6 (w01 w02 w03 w04 w12 w13 w14 w23 w24 w34 : ℚ) : Matrix (Fin 6) (Fin 6) ℚ :=
+  !![w01, 1, w03, w23, w13, w12;
+    w14, 0, 1, 1, 0, 1;
+    w04, w13, w01, w14, w03, w34;
+    w24, 0, 1, w23, 1, w14;
+    w02, w03, w04, w34, w23, w24;
+    w12, 1, w02, w13, w03, w23]
+
+/-- Star at point 0: only w01, w02, w03, w04 kept. -/
+theorem M6_star0 (a b c d : ℚ) : (M6 a b c d 0 0 0 0 0 0).det = 0 := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+
+/-- Star at point 1: only w01, w12, w13, w14 kept. -/
+theorem M6_star1 (a b c d : ℚ) : (M6 a 0 0 0 b c d 0 0 0).det = 0 := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+
+/-- Star at point 2: only w02, w12, w23, w24 kept. -/
+theorem M6_star2 (a b c d : ℚ) : (M6 0 a 0 0 b 0 0 c d 0).det = 0 := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+
+/-- Star at point 3: only w03, w13, w23, w34 kept. -/
+theorem M6_star3 (a b c d : ℚ) : (M6 0 0 a 0 0 b 0 c 0 d).det = 0 := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+
+/-- Star at point 4: only w04, w14, w24, w34 kept. -/
+theorem M6_star4 (a b c d : ℚ) : (M6 0 0 0 a 0 0 b 0 c d).det = 0 := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+
+theorem M6_pair_w01_w23 : (M6 1 0 0 0 0 0 0 3 0 0).det = (-9) := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_pair_w01_w24 : (M6 3 0 0 0 0 0 0 0 1 0).det = (-9) := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_pair_w01_w34 : (M6 2 0 0 0 0 0 0 0 0 3).det = (-6) := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_pair_w02_w13 : (M6 0 2 0 0 0 3 0 0 0 0).det = 54 := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_pair_w02_w14 : (M6 0 3 0 0 0 0 1 0 0 0).det = (-9) := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_pair_w02_w34 : (M6 0 3 0 0 0 0 0 0 0 1).det = 9 := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_pair_w03_w12 : (M6 0 0 2 0 2 0 0 0 0 0).det = 16 := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_pair_w03_w14 : (M6 0 0 3 0 0 0 1 0 0 0).det = (-27) := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_pair_w03_w24 : (M6 0 0 1 0 0 0 0 0 3 0).det = (-9) := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_pair_w04_w12 : (M6 0 0 0 2 3 0 0 0 0 0).det = (-12) := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_pair_w04_w13 : (M6 0 0 0 3 0 2 0 0 0 0).det = (-18) := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_pair_w04_w23 : (M6 0 0 0 2 0 0 0 3 0 0).det = 42 := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_pair_w12_w34 : (M6 0 0 0 0 1 0 0 0 0 1).det = 1 := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_pair_w13_w24 : (M6 0 0 0 0 0 3 0 0 1 0).det = 27 := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_pair_w14_w23 : (M6 0 0 0 0 0 0 3 2 0 0).det = 36 := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_tri_w01_w02_w12 : (M6 3 1 0 0 3 0 0 0 0 0).det = 9 := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_tri_w01_w03_w13 : (M6 1 0 2 0 0 1 0 0 0 0).det = 2 := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_tri_w01_w04_w14 : (M6 2 0 0 2 0 0 3 0 0 0).det = (-12) := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_tri_w02_w03_w23 : (M6 0 2 2 0 0 0 0 3 0 0).det = (-12) := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_tri_w02_w04_w24 : (M6 0 3 0 2 0 0 0 0 1 0).det = (-6) := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_tri_w03_w04_w34 : (M6 0 0 2 1 0 0 0 0 0 1).det = (-4) := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+-- github.com/jkivilin/pequalnp-related-findings · nexp-cards/rungs/cc43a971266e/sp332/lean/M6.lean · wm__gh_jkivilin_04c3d8e8_1
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+private theorem wm__gh_jkivilin_04c3d8e8_1 : True := trivial
+
+theorem M6_tri_w12_w13_w23 : (M6 0 0 0 0 1 2 0 1 0 0).det = 2 := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_tri_w12_w14_w24 : (M6 0 0 0 0 2 0 3 0 2 0).det = (-12) := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_tri_w13_w14_w34 : (M6 0 0 0 0 0 3 2 0 0 2).det = (-24) := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+theorem M6_tri_w23_w24_w34 : (M6 0 0 0 0 0 0 0 3 2 3).det = (-54) := by
+  simp only [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply,
+    Matrix.submatrix_submatrix, Function.comp_apply, Fin.succ_succAbove_zero,
+    Fin.succ_succAbove_succ, Fin.zero_succAbove, Matrix.det_unique, Fin.default_eq_zero,
+    Finset.univ_unique, Finset.sum_singleton, Fin.val_zero, Fin.val_succ, M6, Matrix.of_apply,
+    Matrix.cons_val_succ, Matrix.cons_val_zero, mul_zero, zero_mul, add_zero, zero_add,
+    mul_one, one_mul, neg_zero, sub_zero, zero_sub]
+  norm_num
+
+/-- All 30 conditions together: the five star identities and one nonzero
+evaluation inside each of the 25 required pair sets. -/
+theorem M6_spec :
+    (∀ a b c d : ℚ, (M6 a b c d 0 0 0 0 0 0).det = 0) ∧
+    (∀ a b c d : ℚ, (M6 a 0 0 0 b c d 0 0 0).det = 0) ∧
+    (∀ a b c d : ℚ, (M6 0 a 0 0 b 0 0 c d 0).det = 0) ∧
+    (∀ a b c d : ℚ, (M6 0 0 a 0 0 b 0 c 0 d).det = 0) ∧
+    (∀ a b c d : ℚ, (M6 0 0 0 a 0 0 b 0 c d).det = 0) ∧
+    (M6 1 0 0 0 0 0 0 3 0 0).det ≠ 0 ∧
+    (M6 3 0 0 0 0 0 0 0 1 0).det ≠ 0 ∧
+    (M6 2 0 0 0 0 0 0 0 0 3).det ≠ 0 ∧
+    (M6 0 2 0 0 0 3 0 0 0 0).det ≠ 0 ∧
+    (M6 0 3 0 0 0 0 1 0 0 0).det ≠ 0 ∧
+    (M6 0 3 0 0 0 0 0 0 0 1).det ≠ 0 ∧
+    (M6 0 0 2 0 2 0 0 0 0 0).det ≠ 0 ∧
+    (M6 0 0 3 0 0 0 1 0 0 0).det ≠ 0 ∧
+    (M6 0 0 1 0 0 0 0 0 3 0).det ≠ 0 ∧
+    (M6 0 0 0 2 3 0 0 0 0 0).det ≠ 0 ∧
+    (M6 0 0 0 3 0 2 0 0 0 0).det ≠ 0 ∧
+    (M6 0 0 0 2 0 0 0 3 0 0).det ≠ 0 ∧
+    (M6 0 0 0 0 1 0 0 0 0 1).det ≠ 0 ∧
+    (M6 0 0 0 0 0 3 0 0 1 0).det ≠ 0 ∧
+    (M6 0 0 0 0 0 0 3 2 0 0).det ≠ 0 ∧
+    (M6 3 1 0 0 3 0 0 0 0 0).det ≠ 0 ∧
+    (M6 1 0 2 0 0 1 0 0 0 0).det ≠ 0 ∧
+    (M6 2 0 0 2 0 0 3 0 0 0).det ≠ 0 ∧
+    (M6 0 2 2 0 0 0 0 3 0 0).det ≠ 0 ∧
+    (M6 0 3 0 2 0 0 0 0 1 0).det ≠ 0 ∧
+    (M6 0 0 2 1 0 0 0 0 0 1).det ≠ 0 ∧
+    (M6 0 0 0 0 1 2 0 1 0 0).det ≠ 0 ∧
+    (M6 0 0 0 0 2 0 3 0 2 0).det ≠ 0 ∧
+    (M6 0 0 0 0 0 3 2 0 0 2).det ≠ 0 ∧
+    (M6 0 0 0 0 0 0 0 3 2 3).det ≠ 0 := by
+  refine ⟨M6_star0, M6_star1, M6_star2, M6_star3, M6_star4, by rw [M6_pair_w01_w23]; norm_num, by rw [M6_pair_w01_w24]; norm_num, by rw [M6_pair_w01_w34]; norm_num, by rw [M6_pair_w02_w13]; norm_num, by rw [M6_pair_w02_w14]; norm_num, by rw [M6_pair_w02_w34]; norm_num, by rw [M6_pair_w03_w12]; norm_num, by rw [M6_pair_w03_w14]; norm_num, by rw [M6_pair_w03_w24]; norm_num, by rw [M6_pair_w04_w12]; norm_num, by rw [M6_pair_w04_w13]; norm_num, by rw [M6_pair_w04_w23]; norm_num, by rw [M6_pair_w12_w34]; norm_num, by rw [M6_pair_w13_w24]; norm_num, by rw [M6_pair_w14_w23]; norm_num, by rw [M6_tri_w01_w02_w12]; norm_num, by rw [M6_tri_w01_w03_w13]; norm_num, by rw [M6_tri_w01_w04_w14]; norm_num, by rw [M6_tri_w02_w03_w23]; norm_num, by rw [M6_tri_w02_w04_w24]; norm_num, by rw [M6_tri_w03_w04_w34]; norm_num, by rw [M6_tri_w12_w13_w23]; norm_num, by rw [M6_tri_w12_w14_w24]; norm_num, by rw [M6_tri_w13_w14_w34]; norm_num, by rw [M6_tri_w23_w24_w34]; norm_num⟩
+
+end SP332
+
+-- End of nexp-cards/rungs/cc43a971266e/sp332/lean/M6.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_04c3d8e8

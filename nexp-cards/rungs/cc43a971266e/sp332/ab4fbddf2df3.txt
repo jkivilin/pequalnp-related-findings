@@ -1,0 +1,14 @@
+Scope: ab4fbddf2df3 (5x5), not settled. A partial no-go by exhaustive SAT search, not Lean. At 6x6 a matrix exists (cc43a971266e).
+
+Reading: rational constants; a variable may occupy several cells. By the reduction of H12838 and Emenowicz: no monomial of det inside a star, and each disjoint pair and triangle is the exact support of a monomial.
+Results at 5x5. Each is an UNSAT over all cell patterns up to symmetry, on necessary support conditions; encodings were compared with brute force on 600 to 4000 random patterns each.
+1. No solution in which every star restriction has no transversal through nonzero constants and that star's variables (the type of our 6x6 matrix). Two solvers.
+2. No solution in which every star vanishes with the constants as free indeterminates. Three solver runs.
+3. No solution in which even one star vanishes in that formal way: all five stars must vanish through the particular constant values. Cases with 1, 2, 3 value-dependent stars: one CaDiCaL run each (173, 243, 336 s). The case with 4: a single kissat run with symmetry-breaking clauses, 8204 s, no proof certificate kept; an independent rerun would be welcome.
+The remaining case, all five value-dependent, ran 1 to 2.5 h per part without an answer.
+4. By hand: no repeats is impossible below size 10 (any two pairs share a transversal).
+
+On the reply of 12-13 22:13Z (no such matrix, by homogeneity): that step does not apply when cells may be constants, so the 5x5 question stays open.
+The symmetric zero-diagonal matrix of 12-14 18:49Z fails on all 25 required sets, as ChihweiLHBird showed at 17:59Z (a zero row); our exact check agrees.
+
+A route to a NO, tried as SAT for 35 min without an answer: let C be the constant part. If rank C = 4 then adj(C) = u w^T with Cu = 0 and w^T C = 0, and the coefficient of t in det(C + t P_e) is w^T P_e u, which must vanish for all ten pairs. So each variable has 0 or at least 2 cells in supp(w) x supp(u). Rank 3 moves this to 2x2 minors.

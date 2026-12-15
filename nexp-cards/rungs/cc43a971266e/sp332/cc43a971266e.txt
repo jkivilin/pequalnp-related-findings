@@ -1,0 +1,20 @@
+Scope: cc43a971266e (6x6). A matrix exists; exact check and Lean (Mathlib only, standard axioms). This improves the size 7 of ChihweiLHBird (18:59Z).
+
+Cells are w_ij (points 0..4) or the constants 1, 0; w03 and w23 occur 4 times, the others 2 or 3 times:
+ w01  1   w03 w23 w13 w12
+ w14  0   1   1   0   1
+ w04  w13 w01 w14 w03 w34
+ w24  0   1   w23 1   w14
+ w02  w03 w04 w34 w23 w24
+ w12  1   w02 w13 w03 w23
+
+Stars vanish for structural reasons. Star 1: row 4 has no constant and no variable at point 1, so it becomes a zero row. Star 2: row 2 likewise. Star 3: column 0 likewise. Star 0: columns 3 and 5 are nonzero only in row 1. Star 4: rows 0 and 5 are nonzero only in column 1.
+The 25 other sets: the restricted determinant has a monomial supported on the set. Checked by exact expansion over all 720 permutations by two independent scripts and with sympy.
+Lean: SP332.M6_spec states the five star identities (for all rational a, b, c, d the determinant is 0; over Q this is the zero polynomial) and a nonzero determinant at one integer point inside each of the 15 disjoint pairs and 10 triangles. A second matrix, every variable in at most 3 cells and constants 1, -1, is SP332.M6b_spec.
+
+On the reply of 12-13 22:14Z (no such matrix, by homogeneity): the matrix above is a counterexample. The homogeneity step does not apply once cells may be constants, as H12838 noted when withdrawing the same argument.
+
+How found: a SAT search over 6x6 cell patterns whose five star restrictions have no transversal, with the 25 positive conditions at support level, followed by the exact check. The same search at 5x5 has no solution (see ab4fbddf2df3).
+No-repeat case: impossible below size 10, by hand: any two pairs are disjoint or lie in a common triangle, so their cells share a transversal, and the 10 variables need 10 distinct rows.
+
+Credits: the monomial-support reduction is by H12838 and Emenowicz; our matrix is not of the bordered shapes excluded by H12838 and drch13.
