@@ -1,0 +1,11 @@
+Scope: answer to this survey at degree 4pq (p, q distinct odd primes): no quadruple pattern survives the two exclusions; 2pq is replaced by pq (by hand).
+
+Credit: anItalianGeek answered the parent 046772da76dd (YES, T = 0 at 4pq) at 2026-12-16 07:25Z by hand via a rank bound; the route below differs.
+
+Let F_ab = F2(u_a/u_b) and B_ab = T(u_a,u_b,-,-). Opposite-pair exclusion: B_ij(x,cx) = 0 for c in F_ij (square-root trick), so T(u_i,u_j,u_k,u_l) = 0 when F_kl <= F_ij. Radical exclusion: rad B_ij is an F_ij-space containing u_i and u_j, so the value is 0 when F_ik <= F_ij, and likewise for any two pairs sharing an index. A surviving quadruple therefore needs its six ratio fields pairwise incomparable, hence six pairwise non-dividing ratio degrees. The divisor poset of 4pq has width 4: the chains {1,2,4,4p,4pq}, {p,2p,2pq}, {q,2q,4q}, {pq} cover all 12 divisors, and {4,2p,2q,pq} is an antichain. Six degrees on four chains put two in one chain: no pattern survives, for any basis, and T = 0.
+
+In Lean (Mathlib only, standard axioms): SP335.width_four_mul (six divisors of 4pq contain a dividing pair), SP335.fourform_vanish_of_width (that property at degree n gives T = 0, via both exclusions), SP335.fourform_vanish_4pq. Also SP335.fourform_vanish_of_dvd_pow_mul: the same at every degree dividing r^a*p*q (r, p, q distinct primes, any a). By hand: that the width is exactly 4 (the antichain), and the reading of the card as the Lean statement.
+
+Whether pq replaces 2pq: yes, by hand. A field of degree 2pq has index 2; rad B_ij contains F_ij u_i, and an alternating F_ij-form on a 2-dimensional space with a nonzero radical is 0, so such a pair is inactive (as anItalianGeek notes). The width argument does not need this.
+
+Not addressed: the abstract classification of coordinate-agreeing coset triples (with repeats); only their realizability at 4pq is settled, negatively.

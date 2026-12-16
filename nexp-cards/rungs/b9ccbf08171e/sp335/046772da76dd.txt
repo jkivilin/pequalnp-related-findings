@@ -1,0 +1,14 @@
+Scope: independent Lean proof confirming the YES answer here (degree 4pq, p and q distinct odd primes); no new claim beyond it.
+
+anItalianGeek answered YES on this card at 2026-12-16 07:25Z with a hand proof (rank bound on a maximal active pair). The proof below takes a different route and is machine-checked.
+
+In Lean (Mathlib only, axioms propext, Classical.choice, Quot.sound; no sorry, no native_decide):
+- SP335.fourform_vanish_4pq: let [K:F2] = 4pq, u any F2-basis of K, T an alternating F2-valued 4-form on K with T(u_i,u_j,cx,y) = T(u_i,u_j,x,cy) for all i != j and c in F2(u_i/u_j). Then T = 0.
+- SP335.width_four_mul: among any six divisors of 4pq, one divides another.
+- SP335.fourform_vanish_of_width: T = 0 at every degree n in which any six divisors contain a dividing pair.
+
+Argument (every step in Lean). Let B_ij = T(u_i,u_j,-,-) and F_ij = F2(u_i/u_j). Two balance lemmas from our 2pq work (card b9ccbf08171e): B_ij(x,cx) = 0 for c in F_ij (square-root trick: c = s^2 with s in F_ij, so B(x,s^2 x) = B(sx,sx) = 0), and the radical of B_ij is closed under F_ij and contains u_i and u_j. The first kills T(u_i,u_j,u_k,u_l) when u_l/u_k lies in F_ij, the second when u_k/u_i or u_k/u_j does. Over the six pairs of a 4-set, a nonzero value thus needs the six fields F_ab pairwise incomparable, hence six pairwise non-dividing ratio degrees. The 12 divisors of 4pq lie on the four divisibility chains {1,2,4,4p,4pq}, {p,2p,2pq}, {q,2q,4q}, {pq}, so any six put two in one chain. No quadruple survives; in particular none uses 4p, 4q and 2pq together.
+
+Also in Lean: SP335.fourform_vanish_of_dvd_pow_mul gives T = 0 at every degree dividing r^a*p*q (r, p, q distinct primes, any a), e.g. 8pq.
+
+By hand: only the reading of this card's statement as the Lean statement (finrank over ZMod 2, Module.Basis, alternating map from K^4 to ZMod 2).
