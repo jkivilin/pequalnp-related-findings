@@ -1,0 +1,52 @@
+# n=42 modulus=0x40000000081 lemma=False reps=2
+prodP(2, 3, 7): dim V = 0 {'local_zero_pairs': 504, 'alive_unknowns': 3108, 'dim': 0} 2.6s
+prodN(2, 3, 7): dim V = 0 {'local_zero_pairs': 504, 'alive_unknowns': 3108, 'dim': 0} 4.4s
+prodP(2, 7, 3): dim V = 0 {'local_zero_pairs': 504, 'alive_unknowns': 3108, 'dim': 0} 2.6s
+prodN(2, 7, 3): dim V = 0 {'local_zero_pairs': 504, 'alive_unknowns': 3108, 'dim': 0} 4.5s
+prodP(3, 2, 7): dim V = 0 {'local_zero_pairs': 504, 'alive_unknowns': 3108, 'dim': 0} 2.5s
+prodN(3, 2, 7): dim V = 0 {'local_zero_pairs': 504, 'alive_unknowns': 3108, 'dim': 0} 4.5s
+prodP(3, 7, 2): dim V = 0 {'local_zero_pairs': 504, 'alive_unknowns': 3108, 'dim': 0} 2.5s
+prodN(3, 7, 2): dim V = 0 {'local_zero_pairs': 504, 'alive_unknowns': 3108, 'dim': 0} 4.5s
+prodP(7, 2, 3): dim V = 0 {'local_zero_pairs': 504, 'alive_unknowns': 3108, 'dim': 0} 2.6s
+prodN(7, 2, 3): dim V = 0 {'local_zero_pairs': 504, 'alive_unknowns': 3108, 'dim': 0} 4.7s
+prodP(7, 3, 2): dim V = 0 {'local_zero_pairs': 504, 'alive_unknowns': 3108, 'dim': 0} 2.6s
+prodN(7, 3, 2): dim V = 0 {'local_zero_pairs': 504, 'alive_unknowns': 3108, 'dim': 0} 4.7s
+prodP(2, 21): dim V = 0 {'local_zero_pairs': 840, 'alive_unknowns': 0, 'dim': 0} 3.7s
+prodN(2, 21): dim V = 0 {'local_zero_pairs': 840, 'alive_unknowns': 0, 'dim': 0} 7.2s
+prodP(21, 2): dim V = 0 {'local_zero_pairs': 840, 'alive_unknowns': 0, 'dim': 0} 4.0s
+prodN(21, 2): dim V = 0 {'local_zero_pairs': 840, 'alive_unknowns': 0, 'dim': 0} 7.7s
+prodP(3, 14): dim V = 0 {'local_zero_pairs': 546, 'alive_unknowns': 3003, 'dim': 0} 3.3s
+prodN(3, 14): dim V = 0 {'local_zero_pairs': 546, 'alive_unknowns': 3003, 'dim': 0} 6.7s
+prodP(14, 3): dim V = 0 {'local_zero_pairs': 546, 'alive_unknowns': 3003, 'dim': 0} 3.7s
+prodN(14, 3): dim V = 0 {'local_zero_pairs': 546, 'alive_unknowns': 3003, 'dim': 0} 7.3s
+prodP(6, 7): dim V = 0 {'local_zero_pairs': 630, 'alive_unknowns': 315, 'dim': 0} 2.8s
+prodN(6, 7): dim V = 0 {'local_zero_pairs': 504, 'alive_unknowns': 3108, 'dim': 0} 4.6s
+prodP(7, 6): dim V = 0 {'local_zero_pairs': 630, 'alive_unknowns': 315, 'dim': 0} 2.7s
+prodN(7, 6): dim V = 0 {'local_zero_pairs': 504, 'alive_unknowns': 3108, 'dim': 0} 4.7s
+lines[2]#0: dim V = 0 {'local_zero_pairs': 840, 'alive_unknowns': 0, 'dim': 0} 11.9s
+lines[2]#1: dim V = 0 {'local_zero_pairs': 840, 'alive_unknowns': 0, 'dim': 0} 11.9s
+lines[3]#0: dim V = 0 {'local_zero_pairs': 819, 'alive_unknowns': 0, 'dim': 0} 11.3s
+lines[3]#1: dim V = 0 {'local_zero_pairs': 819, 'alive_unknowns': 0, 'dim': 0} 11.4s
+lines[6]#0: dim V = 0 {'local_zero_pairs': 756, 'alive_unknowns': 105, 'dim': 0} 10.1s
+lines[6]#1: dim V = 0 {'local_zero_pairs': 756, 'alive_unknowns': 105, 'dim': 0} 10.0s
+lines[7]#0: dim V = 0 {'local_zero_pairs': 735, 'alive_unknowns': 210, 'dim': 0} 9.6s
+lines[7]#1: dim V = 0 {'local_zero_pairs': 735, 'alive_unknowns': 210, 'dim': 0} 9.6s
+lines[14]#0: dim V = 0 {'local_zero_pairs': 588, 'alive_unknowns': 3003, 'dim': 0} 7.4s
+lines[14]#1: dim V = 0 {'local_zero_pairs': 588, 'alive_unknowns': 3003, 'dim': 0} 7.5s
+lines[2, 3]#0: dim V = 0 {'local_zero_pairs': 828, 'alive_unknowns': 0, 'dim': 0} 11.9s
+lines[2, 3]#1: dim V = 0 {'local_zero_pairs': 828, 'alive_unknowns': 0, 'dim': 0} 11.8s
+lines[6, 7]#0: dim V = 0 {'local_zero_pairs': 750, 'alive_unknowns': 150, 'dim': 0} 11.8s
+lines[6, 7]#1: dim V = 0 {'local_zero_pairs': 750, 'alive_unknowns': 150, 'dim': 0} 11.7s
+lines[6, 14]#0: dim V = 0 {'local_zero_pairs': 648, 'alive_unknowns': 2032, 'dim': 0} 11.1s
+lines[6, 14]#1: dim V = 0 {'local_zero_pairs': 648, 'alive_unknowns': 2032, 'dim': 0} 11.5s
+lines[2, 14]#0: dim V = 0 {'local_zero_pairs': 648, 'alive_unknowns': 2072, 'dim': 0} 10.2s
+lines[2, 14]#1: dim V = 0 {'local_zero_pairs': 648, 'alive_unknowns': 2072, 'dim': 0} 10.3s
+lines[2, 7]#0: dim V = 0 {'local_zero_pairs': 766, 'alive_unknowns': 141, 'dim': 0} 11.0s
+lines[2, 7]#1: dim V = 0 {'local_zero_pairs': 766, 'alive_unknowns': 141, 'dim': 0} 11.0s
+lines[3, 7]#0: dim V = 0 {'local_zero_pairs': 765, 'alive_unknowns': 140, 'dim': 0} 11.3s
+lines[3, 7]#1: dim V = 0 {'local_zero_pairs': 770, 'alive_unknowns': 120, 'dim': 0} 11.5s
+lines[2, 6]#0: dim V = 0 {'local_zero_pairs': 780, 'alive_unknowns': 75, 'dim': 0} 11.2s
+lines[2, 6]#1: dim V = 0 {'local_zero_pairs': 780, 'alive_unknowns': 75, 'dim': 0} 11.2s
+rand#0: not a basis, skipped
+rand#1: not a basis, skipped
+# bases with nonzero V: 0 of 50

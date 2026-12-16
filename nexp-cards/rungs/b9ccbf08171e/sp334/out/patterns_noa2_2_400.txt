@@ -1,0 +1,93 @@
+# patterns.py n in [2,400] a2=False even_only=False
+# labels in order of pairs 12 13 14 23 24 34
+n=30 labels=[2, 3, 5, 6, 10, 15] surviving=60
+n=42 labels=[2, 3, 6, 7, 14, 21] surviving=60
+n=60 labels=[2, 3, 4, 5, 6, 10, 12, 15, 20, 30] surviving=336
+n=66 labels=[2, 3, 6, 11, 22, 33] surviving=60
+n=70 labels=[2, 5, 7, 10, 14, 35] surviving=60
+n=78 labels=[2, 3, 6, 13, 26, 39] surviving=60
+n=84 labels=[2, 3, 4, 6, 7, 12, 14, 21, 28, 42] surviving=336
+n=90 labels=[2, 3, 5, 6, 9, 10, 15, 18, 30, 45] surviving=336
+n=102 labels=[2, 3, 6, 17, 34, 51] surviving=60
+n=105 labels=[3, 5, 7, 15, 21, 35] surviving=60
+n=110 labels=[2, 5, 10, 11, 22, 55] surviving=60
+n=114 labels=[2, 3, 6, 19, 38, 57] surviving=60
+n=120 labels=[2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 24, 30, 40, 60] surviving=984
+n=126 labels=[2, 3, 6, 7, 9, 14, 18, 21, 42, 63] surviving=336
+n=130 labels=[2, 5, 10, 13, 26, 65] surviving=60
+n=132 labels=[2, 3, 4, 6, 11, 12, 22, 33, 44, 66] surviving=336
+n=138 labels=[2, 3, 6, 23, 46, 69] surviving=60
+n=140 labels=[2, 4, 5, 7, 10, 14, 20, 28, 35, 70] surviving=336
+n=150 labels=[2, 3, 5, 6, 10, 15, 25, 30, 50, 75] surviving=336
+n=154 labels=[2, 7, 11, 14, 22, 77] surviving=60
+n=156 labels=[2, 3, 4, 6, 12, 13, 26, 39, 52, 78] surviving=336
+n=165 labels=[3, 5, 11, 15, 33, 55] surviving=60
+n=168 labels=[2, 3, 4, 6, 7, 8, 12, 14, 21, 24, 28, 42, 56, 84] surviving=984
+n=170 labels=[2, 5, 10, 17, 34, 85] surviving=60
+n=174 labels=[2, 3, 6, 29, 58, 87] surviving=60
+n=180 labels=[2, 3, 4, 5, 6, 9, 10, 12, 15, 18, 20, 30, 36, 45, 60, 90] surviving=1872
+n=182 labels=[2, 7, 13, 14, 26, 91] surviving=60
+n=186 labels=[2, 3, 6, 31, 62, 93] surviving=60
+n=190 labels=[2, 5, 10, 19, 38, 95] surviving=60
+n=195 labels=[3, 5, 13, 15, 39, 65] surviving=60
+n=198 labels=[2, 3, 6, 9, 11, 18, 22, 33, 66, 99] surviving=336
+n=204 labels=[2, 3, 4, 6, 12, 17, 34, 51, 68, 102] surviving=336
+n=210 labels=[2, 3, 5, 6, 7, 10, 14, 15, 21, 30, 35, 42, 70, 105] surviving=2976
+n=220 labels=[2, 4, 5, 10, 11, 20, 22, 44, 55, 110] surviving=336
+n=222 labels=[2, 3, 6, 37, 74, 111] surviving=60
+n=228 labels=[2, 3, 4, 6, 12, 19, 38, 57, 76, 114] surviving=336
+n=230 labels=[2, 5, 10, 23, 46, 115] surviving=60
+n=231 labels=[3, 7, 11, 21, 33, 77] surviving=60
+n=234 labels=[2, 3, 6, 9, 13, 18, 26, 39, 78, 117] surviving=336
+n=238 labels=[2, 7, 14, 17, 34, 119] surviving=60
+n=240 labels=[2, 3, 4, 5, 6, 8, 10, 12, 15, 16, 20, 24, 30, 40, 48, 60, 80, 120] surviving=2160
+n=246 labels=[2, 3, 6, 41, 82, 123] surviving=60
+n=252 labels=[2, 3, 4, 6, 7, 9, 12, 14, 18, 21, 28, 36, 42, 63, 84, 126] surviving=1872
+n=255 labels=[3, 5, 15, 17, 51, 85] surviving=60
+n=258 labels=[2, 3, 6, 43, 86, 129] surviving=60
+n=260 labels=[2, 4, 5, 10, 13, 20, 26, 52, 65, 130] surviving=336
+n=264 labels=[2, 3, 4, 6, 8, 11, 12, 22, 24, 33, 44, 66, 88, 132] surviving=984
+n=266 labels=[2, 7, 14, 19, 38, 133] surviving=60
+n=270 labels=[2, 3, 5, 6, 9, 10, 15, 18, 27, 30, 45, 54, 90, 135] surviving=984
+n=273 labels=[3, 7, 13, 21, 39, 91] surviving=60
+n=276 labels=[2, 3, 4, 6, 12, 23, 46, 69, 92, 138] surviving=336
+n=280 labels=[2, 4, 5, 7, 8, 10, 14, 20, 28, 35, 40, 56, 70, 140] surviving=984
+n=282 labels=[2, 3, 6, 47, 94, 141] surviving=60
+n=285 labels=[3, 5, 15, 19, 57, 95] surviving=60
+n=286 labels=[2, 11, 13, 22, 26, 143] surviving=60
+n=290 labels=[2, 5, 10, 29, 58, 145] surviving=60
+n=294 labels=[2, 3, 6, 7, 14, 21, 42, 49, 98, 147] surviving=336
+n=300 labels=[2, 3, 4, 5, 6, 10, 12, 15, 20, 25, 30, 50, 60, 75, 100, 150] surviving=1872
+n=306 labels=[2, 3, 6, 9, 17, 18, 34, 51, 102, 153] surviving=336
+n=308 labels=[2, 4, 7, 11, 14, 22, 28, 44, 77, 154] surviving=336
+n=310 labels=[2, 5, 10, 31, 62, 155] surviving=60
+n=312 labels=[2, 3, 4, 6, 8, 12, 13, 24, 26, 39, 52, 78, 104, 156] surviving=984
+n=315 labels=[3, 5, 7, 9, 15, 21, 35, 45, 63, 105] surviving=336
+n=318 labels=[2, 3, 6, 53, 106, 159] surviving=60
+n=322 labels=[2, 7, 14, 23, 46, 161] surviving=60
+n=330 labels=[2, 3, 5, 6, 10, 11, 15, 22, 30, 33, 55, 66, 110, 165] surviving=2976
+n=336 labels=[2, 3, 4, 6, 7, 8, 12, 14, 16, 21, 24, 28, 42, 48, 56, 84, 112, 168] surviving=2160
+n=340 labels=[2, 4, 5, 10, 17, 20, 34, 68, 85, 170] surviving=336
+n=342 labels=[2, 3, 6, 9, 18, 19, 38, 57, 114, 171] surviving=336
+n=345 labels=[3, 5, 15, 23, 69, 115] surviving=60
+n=348 labels=[2, 3, 4, 6, 12, 29, 58, 87, 116, 174] surviving=336
+n=350 labels=[2, 5, 7, 10, 14, 25, 35, 50, 70, 175] surviving=336
+n=354 labels=[2, 3, 6, 59, 118, 177] surviving=60
+n=357 labels=[3, 7, 17, 21, 51, 119] surviving=60
+n=360 labels=[2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 60, 72, 90, 120, 180] surviving=5472
+n=364 labels=[2, 4, 7, 13, 14, 26, 28, 52, 91, 182] surviving=336
+n=366 labels=[2, 3, 6, 61, 122, 183] surviving=60
+n=370 labels=[2, 5, 10, 37, 74, 185] surviving=60
+n=372 labels=[2, 3, 4, 6, 12, 31, 62, 93, 124, 186] surviving=336
+n=374 labels=[2, 11, 17, 22, 34, 187] surviving=60
+n=378 labels=[2, 3, 6, 7, 9, 14, 18, 21, 27, 42, 54, 63, 126, 189] surviving=984
+n=380 labels=[2, 4, 5, 10, 19, 20, 38, 76, 95, 190] surviving=336
+n=385 labels=[5, 7, 11, 35, 55, 77] surviving=60
+n=390 labels=[2, 3, 5, 6, 10, 13, 15, 26, 30, 39, 65, 78, 130, 195] surviving=2976
+n=396 labels=[2, 3, 4, 6, 9, 11, 12, 18, 22, 33, 36, 44, 66, 99, 132, 198] surviving=1872
+n=399 labels=[3, 7, 19, 21, 57, 133] surviving=60
+# done
+
+real	0m0.710s
+user	0m0.351s
+sys	0m0.358s

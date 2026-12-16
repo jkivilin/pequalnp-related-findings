@@ -1,0 +1,14 @@
+# n=10 modulus=0x409; centres = C(n,n/2) elements of weight n/2
+polynomial: centres 252  pairs total 206 (image 206, kernel 0)  max/centre 4 (image 4, kernel 0)  avg/centre 0.817  total/2^n 0.201
+type-I normal: centres 252  pairs total 1260 (image 1260, kernel 0)  max/centre 5 (image 5, kernel 0)  avg/centre 5.000  total/2^n 1.230
+partial-fraction (333) E = 2*inf + 3*10 + 3*11 + 1*111, D(E) = 18: centres 252  pairs total 0 (image 0, kernel 0)  max/centre 0 (image 0, kernel 0)  avg/centre 0.000  total/2^n 0.000
+random #0: centres 252  pairs total 0 (image 0, kernel 0)  max/centre 0 (image 0, kernel 0)  avg/centre 0.000  total/2^n 0.000
+random #1: centres 252  pairs total 0 (image 0, kernel 0)  max/centre 0 (image 0, kernel 0)  avg/centre 0.000  total/2^n 0.000
+random #2: centres 252  pairs total 0 (image 0, kernel 0)  max/centre 0 (image 0, kernel 0)  avg/centre 0.000  total/2^n 0.000
+# n=12 modulus=0x1009; centres = C(n,n/2) elements of weight n/2
+polynomial: centres 924  pairs total 770 (image 770, kernel 0)  max/centre 5 (image 5, kernel 0)  avg/centre 0.833  total/2^n 0.188
+type-I normal: centres 924  pairs total 5544 (image 5544, kernel 0)  max/centre 6 (image 6, kernel 0)  avg/centre 6.000  total/2^n 1.354
+partial-fraction (333) E = 3*inf + 3*10 + 4*11 + 1*111, D(E) = 26: centres 924  pairs total 0 (image 0, kernel 0)  max/centre 0 (image 0, kernel 0)  avg/centre 0.000  total/2^n 0.000
+random #0: centres 924  pairs total 0 (image 0, kernel 0)  max/centre 0 (image 0, kernel 0)  avg/centre 0.000  total/2^n 0.000
+random #1: centres 924  pairs total 0 (image 0, kernel 0)  max/centre 0 (image 0, kernel 0)  avg/centre 0.000  total/2^n 0.000
+random #2: centres 924  pairs total 0 (image 0, kernel 0)  max/centre 0 (image 0, kernel 0)  avg/centre 0.000  total/2^n 0.000

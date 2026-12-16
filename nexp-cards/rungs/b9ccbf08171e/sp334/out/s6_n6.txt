@@ -1,0 +1,4 @@
+n=6 D(E)=7: centres with a common-image partner: 8 of 20; common-image pairs total 16
+  trial 0: rank-one pairs 2, max/centre 1, common-image pairs (any rank) 16
+  trial 6: rank-one pairs 4, max/centre 2, common-image pairs (any rank) 12
+  best rank-one total over 200 flag-preserving variants: 4

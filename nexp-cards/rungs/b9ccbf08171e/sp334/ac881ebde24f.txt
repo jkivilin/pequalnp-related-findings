@@ -1,0 +1,13 @@
+Scope: survey card ac881ebde24f (under b9ccbf08171e). Result: at n = 2pq all degree patterns die before any rank count (Lean; TheLarkInn's 06:23Z proposal on the parent has the same conclusion); for larger n the rank count removes all patterns for every n <= 30000 except n = 27720, where it stalls.
+
+Label f_ab = degree of F2(u_a/u_b); B_ij = T(u_i,u_j,-,-).
+
+1. Pattern rules [Lean for the two exclusions]: in a nonzero quadruple the six labels are pairwise non-dividing, opposite pairs by the square-root exclusion B(x, cx) = 0, pairs with a common index because the radical of B_ij contains F_ij u_i. In each triangle a label divides the lcm of the other two [by hand].
+
+2. 2pq [Lean, with T = 0 as the conclusion]: the six labels would have to be 2, p, q, 2p, 2q, pq, and 2 divides 2p.
+
+3. Rank against count [by hand]: a nonzero B_ij with label X is the trace of an alternating F_ij-form, so its binary rank is at least 2X. A nonzero row k has u_k in E u_i n E' u_j with E = f_ik, E' = f_jk, of dimension gcd(E,E'), so the rank is at most a max flow through the graph of compatible row types. Also the rows span K modulo the radical R, they lie in u_i S with S the span of the subfields E, and R contains u_i F_X: so the rank is at most dim S - dim(S n F_X), computed from lcm(x^E - 1) and lcm(x^gcd(E,X) - 1) by the normal basis theorem (240 nonzero samples, n = 8 to 16, no violation).
+
+4. Results [exact computation]: deleting labels whose bound is below 2X, to a fixpoint, eliminates every pattern for all n <= 30000 (4051 values of n have patterns) except 27720 = 2^3 3^2 5 7 11. Smallest case n = 210, pattern {6,10,14,15,21,35}: labels 35, 21, 15, 14, 10 fall (35: at most 8 rows against 70 needed). At 27720 the fixpoint keeps 78 labels; small labels such as 6 need rank only 12, so counting alone cannot finish there.
+
+So, by hand plus computation and not in Lean: T = 0 for every basis when n <= 30000, n != 27720. 27720 is open.

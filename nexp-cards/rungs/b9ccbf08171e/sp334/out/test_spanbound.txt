@@ -1,0 +1,7 @@
+n=8: cumulative nonzero samples 27, bound tight 0, new < old 0
+n=9: cumulative nonzero samples 91, bound tight 64, new < old 64
+n=10: cumulative nonzero samples 106, bound tight 74, new < old 64
+n=12: cumulative nonzero samples 134, bound tight 87, new < old 83
+n=15: cumulative nonzero samples 204, bound tight 151, new < old 153
+n=16: cumulative nonzero samples 240, bound tight 151, new < old 186
+ALL OK

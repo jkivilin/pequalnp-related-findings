@@ -1,0 +1,90 @@
+(1) single imposed pair (pair (0,1) with u_0 = 1, u_1 of exact degree X; rest random)
+   n=8 X=2 dim=61 pred=61 ok
+   n=8 X=2 dim=61 pred=61 ok
+   n=8 X=2 dim=61 pred=61 ok
+   n=8 X=4 dim=55 pred=55 ok
+   n=8 X=4 dim=55 pred=55 ok
+   n=8 X=4 dim=55 pred=55 ok
+   n=8 X=8 dim=55 pred=55 ok
+   n=8 X=8 dim=55 pred=55 ok
+   n=8 X=8 dim=55 pred=55 ok
+   n=9 X=3 dim=108 pred=108 ok
+   n=9 X=3 dim=108 pred=108 ok
+   n=9 X=3 dim=108 pred=108 ok
+   n=9 X=9 dim=105 pred=105 ok
+   n=9 X=9 dim=105 pred=105 ok
+   n=9 X=9 dim=105 pred=105 ok
+   n=10 X=2 dim=194 pred=194 ok
+   n=10 X=2 dim=194 pred=194 ok
+   n=10 X=2 dim=194 pred=194 ok
+   n=10 X=5 dim=182 pred=182 ok
+   n=10 X=5 dim=182 pred=182 ok
+   n=10 X=5 dim=182 pred=182 ok
+   n=10 X=10 dim=182 pred=182 ok
+   n=10 X=10 dim=182 pred=182 ok
+   n=10 X=10 dim=182 pred=182 ok
+   n=12 X=2 dim=470 pred=470 ok
+   n=12 X=2 dim=470 pred=470 ok
+   n=12 X=2 dim=470 pred=470 ok
+   n=12 X=3 dim=459 pred=459 ok
+   n=12 X=3 dim=459 pred=459 ok
+   n=12 X=3 dim=459 pred=459 ok
+   n=12 X=4 dim=454 pred=454 ok
+   n=12 X=4 dim=454 pred=454 ok
+   n=12 X=4 dim=454 pred=454 ok
+   n=12 X=6 dim=450 pred=450 ok
+   n=12 X=6 dim=450 pred=450 ok
+   n=12 X=6 dim=450 pred=450 ok
+   n=12 X=12 dim=450 pred=450 ok
+   n=12 X=12 dim=450 pred=450 ok
+   n=12 X=12 dim=450 pred=450 ok
+   n=15 X=3 dim=1305 pred=1305 ok
+   n=15 X=3 dim=1305 pred=1305 ok
+   n=15 X=3 dim=1305 pred=1305 ok
+   n=15 X=5 dim=1292 pred=1292 ok
+   n=15 X=5 dim=1292 pred=1292 ok
+   n=15 X=5 dim=1292 pred=1292 ok
+   n=15 X=15 dim=1287 pred=1287 ok
+   n=15 X=15 dim=1287 pred=1287 ok
+   n=15 X=15 dim=1287 pred=1287 ok
+(2) random imposed pair sets, direct check of every solution
+   n=6 |imposed|=2 dim=6 local_zero_pairs=2 checked=6 bad=0
+   n=6 |imposed|=3 dim=5 local_zero_pairs=3 checked=5 bad=0
+   n=6 |imposed|=3 dim=5 local_zero_pairs=2 checked=5 bad=0
+   n=6 |imposed|=4 dim=1 local_zero_pairs=3 checked=1 bad=0
+   n=8 |imposed|=5 dim=18 local_zero_pairs=5 checked=18 bad=0
+   n=8 |imposed|=3 dim=35 local_zero_pairs=3 checked=25 bad=0
+   n=8 |imposed|=9 dim=6 local_zero_pairs=9 checked=6 bad=0
+   n=8 |imposed|=2 dim=41 local_zero_pairs=2 checked=25 bad=0
+   n=10 |imposed|=2 dim=155 local_zero_pairs=2 checked=25 bad=0
+   n=10 |imposed|=4 dim=110 local_zero_pairs=4 checked=25 bad=0
+   n=10 |imposed|=12 dim=29 local_zero_pairs=10 checked=25 bad=0
+   n=10 |imposed|=5 dim=101 local_zero_pairs=5 checked=25 bad=0
+(2b) L1 / L5 on solution spaces of partial systems: for an imposed pair (i,j), every solution
+     vanishes on {i,j,k,l} if u_l/u_k or u_k/u_i lies in F2(u_i/u_j)
+   n=8 |imposed|=7 dim=6 checked entries=438 violations=0
+   n=8 |imposed|=7 dim=10 checked entries=1050 violations=0
+   n=8 |imposed|=7 dim=9 checked entries=828 violations=0
+   n=10 |imposed|=11 dim=35 checked entries=10780 violations=0
+   n=10 |imposed|=11 dim=42 checked entries=11676 violations=0
+   n=10 |imposed|=11 dim=36 checked entries=10368 violations=0
+   n=12 |imposed|=16 dim=78 checked entries=42822 violations=0
+   n=12 |imposed|=16 dim=79 checked entries=49691 violations=0
+   n=12 |imposed|=16 dim=96 checked entries=62208 violations=0
+(3) full hypothesis, random and product bases
+   n=6 random basis: dim V = 0 {'local_zero_pairs': 14, 'alive_unknowns': 0, 'dim': 0}
+   n=6 random basis: dim V = 0 {'local_zero_pairs': 13, 'alive_unknowns': 0, 'dim': 0}
+   n=6 random basis: dim V = 0 {'local_zero_pairs': 15, 'alive_unknowns': 0, 'dim': 0}
+   n=6 product basis: dim V = 0 {'local_zero_pairs': 12, 'alive_unknowns': 0, 'dim': 0}
+   n=8 random basis: dim V = 0 {'local_zero_pairs': 28, 'alive_unknowns': 0, 'dim': 0}
+   n=8 random basis: dim V = 0 {'local_zero_pairs': 28, 'alive_unknowns': 0, 'dim': 0}
+   n=8 random basis: dim V = 0 {'local_zero_pairs': 28, 'alive_unknowns': 0, 'dim': 0}
+   n=10 random basis: dim V = 0 {'local_zero_pairs': 45, 'alive_unknowns': 0, 'dim': 0}
+   n=10 random basis: dim V = 0 {'local_zero_pairs': 45, 'alive_unknowns': 0, 'dim': 0}
+   n=10 random basis: dim V = 0 {'local_zero_pairs': 45, 'alive_unknowns': 0, 'dim': 0}
+   n=10 product basis: dim V = 0 {'local_zero_pairs': 40, 'alive_unknowns': 0, 'dim': 0}
+   n=12 random basis: dim V = 0 {'local_zero_pairs': 66, 'alive_unknowns': 0, 'dim': 0}
+   n=12 random basis: dim V = 0 {'local_zero_pairs': 66, 'alive_unknowns': 0, 'dim': 0}
+   n=12 random basis: dim V = 0 {'local_zero_pairs': 66, 'alive_unknowns': 0, 'dim': 0}
+   n=12 product basis: dim V = 0 {'local_zero_pairs': 36, 'alive_unknowns': 3, 'dim': 0}
+ALL OK

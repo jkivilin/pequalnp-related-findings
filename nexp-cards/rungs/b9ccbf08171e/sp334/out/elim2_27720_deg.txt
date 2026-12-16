@@ -1,0 +1,8 @@
+   n=27720 max-label candidate 4620: SURVIVES (restricted fixpoint keeps 81 labels, 233400 patterns)
+   n=27720 max-label candidate 3465: SURVIVES (restricted fixpoint keeps 78 labels, 190656 patterns)
+   n=27720 max-label candidate 3080: dies (restricted fixpoint keeps 69 labels, 84840 patterns)
+   n=27720 max-label candidate 2772: dies (restricted fixpoint keeps 69 labels, 84840 patterns)
+   n=27720 max-label candidate 2520: dies (restricted fixpoint keeps 69 labels, 84840 patterns)
+   n=27720 max-label candidate 2310: dies (restricted fixpoint keeps 69 labels, 84840 patterns)
+   n=27720 max-label candidate 1980: dies (restricted fixpoint keeps 69 labels, 84840 patterns)
+# stopped by hand at 07:31Z: max-label branching cannot empty a nonempty fixpoint (its max label always survives)

@@ -1,0 +1,5 @@
+  restart 0: total 2 (image 0, kernel 2), max/centre 1
+  restart 5: total 4 (image 4, kernel 0), max/centre 1
+  restart 12: total 6 (image 0, kernel 6), max/centre 2
+  restart 26: total 8 (image 8, kernel 0), max/centre 1
+n=6: best total found 8, best max/centre found 2 [search, lower bound only]

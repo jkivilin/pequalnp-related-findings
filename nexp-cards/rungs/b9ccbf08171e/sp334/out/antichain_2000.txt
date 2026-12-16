@@ -1,0 +1,2 @@
+n <= 2000 with six pairwise non-dividing proper divisors (>1): 111 smallest: [210, 330, 360, 390, 420, 462, 504, 510, 540, 546, 570, 600]
+any 2pq among them: []

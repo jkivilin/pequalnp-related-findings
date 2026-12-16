@@ -1,0 +1,10 @@
+n=210 round 1: labels [2, 3, 5, 6, 7, 10, 14, 15, 21, 30, 35, 42, 70], 24 patterns
+   label 35: flow bound 8 vs needed 70; types/cap [((10, 14), 2), ((14, 10), 2), ((15, 21), 3), ((21, 15), 3)]
+   label 21: flow bound 8 vs needed 42; types/cap [((6, 14), 2), ((14, 6), 2), ((15, 35), 5), ((35, 15), 5)]
+   label 15: flow bound 8 vs needed 30; types/cap [((6, 10), 2), ((10, 6), 2), ((21, 35), 7), ((35, 21), 7)]
+   label 14: flow bound 12 vs needed 28; types/cap [((6, 21), 3), ((10, 35), 5), ((21, 6), 3), ((35, 10), 5)]
+   label 10: flow bound 12 vs needed 20; types/cap [((6, 15), 3), ((14, 35), 7), ((15, 6), 3), ((35, 14), 7)]
+   label 6: flow bound 20 vs needed 12; types/cap [((10, 15), 5), ((14, 21), 7), ((15, 10), 5), ((21, 14), 7)]
+n=210 round 2: labels [6], 0 patterns
+n=210: ALL ELIMINATED (no admissible 4-set pattern remains)
+

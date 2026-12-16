@@ -1,0 +1,19 @@
+# n=4 modulus=0x13; centres = C(n,n/2) elements of weight n/2
+polynomial: centres 6  pairs total 6 (image 6, kernel 0)  max/centre 2 (image 2, kernel 0)  avg/centre 1.000  total/2^n 0.375
+type-I normal: centres 6  pairs total 12 (image 12, kernel 0)  max/centre 2 (image 2, kernel 0)  avg/centre 2.000  total/2^n 0.750
+partial-fraction (333) E = 1*inf + 1*10 + 2*11, D(E) = 4: centres 6  pairs total 2 (image 2, kernel 0)  max/centre 1 (image 1, kernel 0)  avg/centre 0.333  total/2^n 0.125
+random #0: centres 6  pairs total 0 (image 0, kernel 0)  max/centre 0 (image 0, kernel 0)  avg/centre 0.000  total/2^n 0.000
+random #1: centres 6  pairs total 4 (image 2, kernel 2)  max/centre 2 (image 1, kernel 1)  avg/centre 0.667  total/2^n 0.250
+random #2: centres 6  pairs total 0 (image 0, kernel 0)  max/centre 0 (image 0, kernel 0)  avg/centre 0.000  total/2^n 0.000
+# n=6 modulus=0x43; centres = C(n,n/2) elements of weight n/2
+polynomial: centres 20  pairs total 20 (image 20, kernel 0)  max/centre 3 (image 3, kernel 0)  avg/centre 1.000  total/2^n 0.312
+partial-fraction (333) E = 2*inf + 2*10 + 2*11, D(E) = 7: centres 20  pairs total 2 (image 2, kernel 0)  max/centre 1 (image 1, kernel 0)  avg/centre 0.100  total/2^n 0.031
+random #0: centres 20  pairs total 0 (image 0, kernel 0)  max/centre 0 (image 0, kernel 0)  avg/centre 0.000  total/2^n 0.000
+random #1: centres 20  pairs total 0 (image 0, kernel 0)  max/centre 0 (image 0, kernel 0)  avg/centre 0.000  total/2^n 0.000
+random #2: centres 20  pairs total 0 (image 0, kernel 0)  max/centre 0 (image 0, kernel 0)  avg/centre 0.000  total/2^n 0.000
+# n=8 modulus=0x187; centres = C(n,n/2) elements of weight n/2
+polynomial: centres 70  pairs total 74 (image 74, kernel 0)  max/centre 3 (image 3, kernel 0)  avg/centre 1.057  total/2^n 0.289
+partial-fraction (333) E = 2*inf + 2*10 + 2*11 + 1*111, D(E) = 12: centres 70  pairs total 0 (image 0, kernel 0)  max/centre 0 (image 0, kernel 0)  avg/centre 0.000  total/2^n 0.000
+random #0: centres 70  pairs total 0 (image 0, kernel 0)  max/centre 0 (image 0, kernel 0)  avg/centre 0.000  total/2^n 0.000
+random #1: centres 70  pairs total 0 (image 0, kernel 0)  max/centre 0 (image 0, kernel 0)  avg/centre 0.000  total/2^n 0.000
+random #2: centres 70  pairs total 0 (image 0, kernel 0)  max/centre 0 (image 0, kernel 0)  avg/centre 0.000  total/2^n 0.000

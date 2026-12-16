@@ -1,0 +1,39 @@
+# n=105 modulus=0x200000000000000000000000011 lemma=True reps=1
+prodP(3, 5, 7): dim V = 0 {'alive_unknowns': 27720, 'dim': 0} 54.3s
+prodN(3, 5, 7): dim V = 0 {'alive_unknowns': 27720, 'dim': 0} 85.7s
+prodP(3, 7, 5): dim V = 0 {'alive_unknowns': 27720, 'dim': 0} 54.8s
+prodN(3, 7, 5): dim V = 0 {'alive_unknowns': 27720, 'dim': 0} 85.5s
+prodP(5, 3, 7): dim V = 0 {'alive_unknowns': 27720, 'dim': 0} 53.6s
+prodN(5, 3, 7): dim V = 0 {'alive_unknowns': 27720, 'dim': 0} 84.3s
+prodP(5, 7, 3): dim V = 0 {'alive_unknowns': 27720, 'dim': 0} 52.4s
+prodN(5, 7, 3): dim V = 0 {'alive_unknowns': 27720, 'dim': 0} 83.3s
+prodP(7, 3, 5): dim V = 0 {'alive_unknowns': 27720, 'dim': 0} 53.9s
+prodN(7, 3, 5): dim V = 0 {'alive_unknowns': 27720, 'dim': 0} 85.8s
+prodP(7, 5, 3): dim V = 0 {'alive_unknowns': 27720, 'dim': 0} 54.5s
+prodN(7, 5, 3): dim V = 0 {'alive_unknowns': 27720, 'dim': 0} 86.7s
+prodP(3, 35): dim V = 0 {'alive_unknowns': 0, 'dim': 0} 30.7s
+prodN(3, 35): dim V = 0 {'alive_unknowns': 0, 'dim': 0} 30.9s
+prodP(35, 3): dim V = 0 {'alive_unknowns': 0, 'dim': 0} 30.8s
+prodN(35, 3): dim V = 0 {'alive_unknowns': 0, 'dim': 0} 31.2s
+prodP(5, 21): dim V = 0 {'alive_unknowns': 0, 'dim': 0} 30.7s
+prodN(5, 21): dim V = 0 {'alive_unknowns': 0, 'dim': 0} 31.1s
+prodP(21, 5): dim V = 0 {'alive_unknowns': 0, 'dim': 0} 31.0s
+prodN(21, 5): dim V = 0 {'alive_unknowns': 0, 'dim': 0} 31.3s
+prodP(7, 15): dim V = 0 {'alive_unknowns': 0, 'dim': 0} 30.7s
+prodN(7, 15): dim V = 0 {'alive_unknowns': 0, 'dim': 0} 31.2s
+prodP(15, 7): dim V = 0 {'alive_unknowns': 0, 'dim': 0} 30.8s
+prodN(15, 7): dim V = 0 {'alive_unknowns': 0, 'dim': 0} 31.3s
+lines[3]#0: dim V = 0 {'alive_unknowns': 0, 'dim': 0} 32.4s
+lines[5]#0: dim V = 0 {'alive_unknowns': 0, 'dim': 0} 32.2s
+lines[7]#0: dim V = 0 {'alive_unknowns': 0, 'dim': 0} 32.1s
+lines[15]#0: dim V = 0 {'alive_unknowns': 0, 'dim': 0} 31.7s
+lines[21]#0: dim V = 0 {'alive_unknowns': 0, 'dim': 0} 31.2s
+lines[35]#0: dim V = 0 {'alive_unknowns': 0, 'dim': 0} 31.0s
+lines[5, 15]#0: dim V = 0 {'alive_unknowns': 0, 'dim': 0} 32.0s
+lines[5, 7]#0: dim V = 0 {'alive_unknowns': 0, 'dim': 0} 32.2s
+lines[3, 35]#0: dim V = 0 {'alive_unknowns': 0, 'dim': 0} 31.3s
+lines[21, 35]#0: dim V = 0 {'alive_unknowns': 0, 'dim': 0} 31.5s
+lines[15, 21]#0: dim V = 0 {'alive_unknowns': 0, 'dim': 0} 31.5s
+lines[5, 35]#0: dim V = 0 {'alive_unknowns': 0, 'dim': 0} 31.4s
+rand#0: not a basis, skipped
+# bases with nonzero V: 0 of 37

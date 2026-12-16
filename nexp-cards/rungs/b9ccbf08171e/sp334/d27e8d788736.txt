@@ -1,0 +1,9 @@
+Scope: card d27e8d788736; exact rank-one counts for n = 4..12 (data only) and the four-form step of b9ccbf08171e.
+
+1. Type-I normal bases [by hand; counts by exact computation at n = 4, 10, 12]: n+1 prime, 2 primitive mod n+1, basis beta^1..beta^n, beta of order n+1, so 1 = sum of the basis. For a = 1_S and each of the n/2 shifts k in 1..n with n+1-k outside S, b = beta^k a = 1_{S+k} has weight n/2 and the same image; beta^k U_{S^c} and U_{T^c} share the n/2-1 vectors e_{s+k} other than beta^k e_{n+1-k} (all-ones), so the kernels meet in dimension n/2-1 and differ: rank(P_a + P_b) = 1. Computed: exactly n/2 partners per centre, all common image. Total (n/2) binom(n, n/2), about sqrt(n/(2 pi)) 2^n: order n times the family of H12838, consistent with n^C 2^n, and it shows C >= 1/2 is needed.
+
+2. Other bases [exact computation, all ordered pairs]: polynomial basis 6, 20, 74, 206, 770 rank-one pairs at n = 4, 6, 8, 10, 12, all common image, at most 2, 3, 3, 4, 5 per centre (H12838's family gives binom(n-2, n/2-1) of them). Random bases: 0 pairs in 14 of 15 cases (the other, n = 4: 2 image, 2 kernel pairs). All bases at n = 4 (exhaustive): at most 12 pairs, 2 per centre.
+
+3. The superpolynomial pattern classes of 3cb2ac338c5f do not give rank-one pairs here. A common-image partner of a = 1_S needs U_T = (b/a) U_S with b = 1_T, a single ratio 1_T/1_S, while a pattern allows any ratio; rank one also needs the kernels to share a hyperplane. Its partial-fraction basis has 2, 2, 0, 0, 0 rank-one pairs at n = 4..12; at n = 6 and 8, 16 and 24 common-image pairs of any rank but 2 and 0 of rank one; 350 random basis changes keeping all its patterns reached at most 4 (n = 6) and 0 (n = 8).
+
+4. Four-form step: on b9ccbf08171e the hypothesis forces T = 0 for every n < 210 [Lean, with the divisor check by hand] and for n <= 30000 except 27720 [by hand plus computation]. Only this step of TheLarkInn's route was looked at; the rest is not checked here.

@@ -1,0 +1,12 @@
+Scope: card b9ccbf08171e, n = 2pq. Answer: yes, T = 0 for every binary basis u. TheLarkInn's proposal of 06:23Z here states the same theorem (also for p = q or a prime 2) with a different proof; ours was done independently, and what it adds is the general form below and the larger degrees.
+
+Lean (Mathlib only, standard axioms), SP334.fourform_vanish_of_width: K a finite field of characteristic 2, n = [K : F2], u any basis, T an alternating 4-form with T(u_i, u_j, c x, y) = T(u_i, u_j, x, c y) for i != j and c in F2(u_i/u_j). If among any six divisors of n one divides another, then T = 0. SP334.fourform_vanish_2pq is the case n = 2pq, p, q distinct odd primes. By hand: the divisor condition holds for every n < 210 (the largest antichain of divisors is a middle rank; 210 = 2*3*5*7 is the first with six).
+
+Proof. F_ij = F2(u_i/u_j), B_ij = T(u_i, u_j, -, -), alternating with u_i, u_j in its radical.
+(a) B(x, c x) = 0 for c in F_ij: c = s^2 with s in F_ij, and B(x, s s x) = B(s x, s x) = 0. So T(u_i,u_j,u_k,u_l) = 0 if u_l/u_k lies in F_ij.
+(b) The radical of B_ij is closed under F_ij, since B(c u, y) = B(u, c y). So T(u_i,u_j,u_k,u_l) = 0 if u_k/u_i lies in F_ij.
+(c) Hence a nonzero T(u_i,u_j,u_k,u_l) needs the six ratio fields of the 4-set pairwise incomparable, that is, six divisors of n none dividing another. For n = 2pq the chains {1, 2, 2p, 2pq}, {p, pq}, {q, 2q} cover all divisors.
+
+Checks [exact linear algebra over F2, no lemma used]: 62 structured bases at n = 30 give solution space 0.
+
+Larger n [by hand plus exact computation, not Lean]: with two further rules (in each triangle a label divides the lcm of the other two; rank of B_ij at least twice its label against a count of possible rows), every label pattern is removed for all n <= 30000 except n = 27720. Details on ac881ebde24f.
