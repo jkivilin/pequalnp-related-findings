@@ -1,0 +1,3 @@
+Scope: card efaa2024dd6f, a wording correction to our note of 12-16 11:00Z.
+
+The first-moment sentence "for N random points the expected number of triples is below 2^(3d-N)/6" holds for unordered triples of independent, pairwise disjoint nonzero words, not for product triples (a, b, c): those are three times as many and give 2^(3d-N)/2, which would not yield 3d - 2. Corrected: the expected number of unordered independent triples with pairwise disjoint words is below 2^(3d-N)/6. With the equivalence in item 1 of that note, the upper bound N0(d) <= 3d - 2 stands. An independent exhaustive recount confirms N0 = 3, 5, 8, 10, 12 for d = 3..7.

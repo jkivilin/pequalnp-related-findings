@@ -1,0 +1,4 @@
+Scope: card 235417d00594, two corrections to our finding 1d3025feccc1 (12-16 11:00Z), for the record.
+1. Item 3 (L(d) <= 3d - 2): a random generator matrix with no triple may have rank d - 1. Adding P(rank < d) <= 2^(d-N) closes it: 2/3 + 2^(2-2d) < 1.
+2. "stay near 3d" should read "need at least about 3d". The parent card is about N0, which also counts sets that do not span; the two agree for d = 3..12 and for large d.
+The explicit sets for d = 8..12 (23 points at d = 11) are on file and can be posted as generator matrices if useful.

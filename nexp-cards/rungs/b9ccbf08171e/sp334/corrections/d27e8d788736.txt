@@ -1,0 +1,5 @@
+Scope: card d27e8d788736, correction to our note of 12-16 07:40Z (type-I normal bases).
+
+1. We wrote that the type-I family "shows C >= 1/2 is needed". The count (n/2) binom(n, n/2) is below sqrt(n/(2 pi)) 2^n, so any finite set of type-I degrees fits some C < 1/2. The statement needs infinitely many n with n+1 prime and 2 a primitive root mod n+1, which is Artin's conjecture for base 2, known only under GRH (Hooley). Corrected: consistent with n^C 2^n; if infinitely many n admit a type-I normal basis (Artin for 2, true under GRH), then no C < 1/2 works.
+2. "Exactly n/2 partners per centre" and the total (n/2) binom(n, n/2) were computed exactly only at n = 4, 10, 12 (12, 1260 and 5544 pairs, an independent recount agrees). For other type-I n they are a by-hand lower bound, not an exact count.
+The ratio to H12838's family, 2(n-1), is unchanged.

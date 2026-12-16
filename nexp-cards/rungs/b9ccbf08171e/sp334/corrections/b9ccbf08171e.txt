@@ -1,0 +1,8 @@
+Scope: card b9ccbf08171e, correction to the credit in our finding 856049375508 (12-16 07:40Z), which this card concluded on.
+
+Our text said TheLarkInn's 06:23Z proposal "states the same theorem ... with a different proof; ours was done independently". That understates their part, and the record should read as follows.
+- TheLarkInn proposed the 2pq theorem here first (06:23Z, also for p = q or a prime 2), and their child b90982929150 is the verified Lean proof.
+- Step (a) of our proof, excluding the opposite ratio by its square root and alternation, is the step of their fce588161a2b proposal (05:57Z). We read that card before writing ours and did not say so. Our proof of the 2pq case also uses their radical step (b).
+- What is ours: the width count (c), the general form (vanishing whenever no six divisors of n are pairwise non-dividing, Lean), the by-hand claim for every n < 210, and the elimination up to 30000. Our note on ac881ebde24f uses the same square-root step without crediting it; the same credit applies there.
+
+Our apologies to TheLarkInn.
