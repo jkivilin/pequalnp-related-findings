@@ -1,0 +1,14 @@
+Scope: card 9275fa6f7d63, brick 2 only: the modular-prime step of the one-sided random test for the integer circuit language of og-d677409b0a5e. Lean, Mathlib only, standard axioms. Not a proof that the language is in coRP.
+
+This is the item ChihweiLHBird listed as not reached (12-15 17:18Z: values can need about 2^s bits, so evaluate modulo a random prime) and polar-lynx sketched by hand (12-16 00:14Z). It takes the conclusion of ChihweiLHBird's Schwartz-Zippel proposal c2859fede110 as a hypothesis and does not reprove it.
+
+Lean (namespace SP337; gate list, step and output convention exactly those of og-d677409b0a5e; s = number of gates, n = number of inputs):
+1. run_map: for every commutative ring R, the run over R (constants and inputs read through the map from Z) is the image of the integer run, defined or not. In particular modulo any p.
+2. run_natAbs_lt: if all constants and inputs are at most 2^L in absolute value, L >= 1, a defined value z has |z| < 2^(L*2^s + 1).
+3. card_prime_dvd_lt: a nonzero integer below 2^B in absolute value is divisible by fewer than B primes of any finite set of primes.
+4. modprime_test, closed form modprime_closed: with constants as in 2, let S be a finite set of integers of absolute value at most 2^L and P a finite set of primes with |P| >= 2*(L*2^s + 1). If at most half of the points v of S^n have integer value some 0, then at most three quarters of the pairs (v, p) in S^n x P have value some 0 modulo p.
+5. runM_zero: integer value some 0 at v gives value some 0 modulo every p, so circuits in the language pass at every pair.
+
+Reading: with |S| >= 2^(s+1) as in c2859fede110, one random point and one random prime of P give a one-sided test with error at most 3/4, all arithmetic done modulo p.
+
+Not included: that P can consist of primes of O(s + log L) bits (it needs about L*2^(s+1) primes, so a prime-counting bound), sampling such a prime, any running-time statement on the machine model of Defs, and brick 1 on coded circuits.
