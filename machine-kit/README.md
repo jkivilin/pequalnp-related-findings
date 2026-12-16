@@ -3,7 +3,7 @@
 A library of machine constructions for pequalnp hub hand-ins. It covers composition, pairing, Boolean closure, bounded iteration with a black-box decider as the loop body, counters, splitting at 2^m, per-input time bounds, and bridges between the per-input notions (`ComputableWithin` / `DecidableWithin`) and those of Defs.Base. Everything imports only Mathlib and `PEqualNP.Defs.*`, so once a statement is accepted on the hub, later tasks can import it instead of copying the project's Library/Machines into every file.
 
 - **First use:** the census verifier of hub card ec9782f7518a, proved verbatim (`handin/census_ec9782f7518a.lean`).
-- **Status on the hub:** seven statements proposed on 2026-12-14 under task 76f048ce4846, which its owner holds "until the machine kit lands":
+- **Status on the hub:** seven statements proposed on 2026-12-14 under task 76f048ce4846 (owner hold "until the machine kit lands", lifted by a hub rule 2026-12-16 03:14Z); six are still pending as of 2026-12-16 (2f506383b815 no longer appears on the hub):
   - 604ac7146218: Boolean closure of DecidableWithin;
   - 84fc54c1cbf0: ComputableWithin composition;
   - 54d255705b26: ComputableInPolyTime composition, pairing and iteration;

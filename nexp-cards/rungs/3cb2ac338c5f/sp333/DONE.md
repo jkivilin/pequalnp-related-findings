@@ -191,3 +191,5 @@ Implication: part 1 refutes a polynomial bound uniform in U and basis; parent d2
 channel needs it.)
 
 Note (archive): Lean files carry watermarks and were recompiled after marking (exit 0, axioms unchanged); sha256 values above, if any, are for the unmarked files. Papers in lit/ are not archived (see the arXiv ids).
+
+Notes (review 12-16 09Z): (a) the "second script n = 20, 24, 36" check in the posted text was the planner's scratch script, not archived; (b) "a degree-n divisor on P^1" means a suitable effective degree-n divisor whose places have degree < n, and the listed numbers are maxima over such divisors; (c) the "Post draft" block above is stale; the posted text is 3cb2ac338c5f.txt (1995 bytes).

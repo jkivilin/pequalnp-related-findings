@@ -10,3 +10,5 @@ Corrections to our follow-up on e43a72308e74 (pair planes, the C2 chain), from a
 3. The contrapositive count 3 (3 + C) 4^n/T needs a factor (1 + o(1)).
 
 The reduction and its direction are unchanged.
+
+[Review 12-16 09Z, archive only] Item 1 precision: the ratio is within 1.2 percent of 1 only for 11 <= j <= 21 (j = 22: 0.96); inside the stated range 0.2n < j < 0.76n (j = 5..17) that is j = 11..17. Also, "for at most n(n-1)/d values of t" in the original Lean list is a hand Markov step from A7, not a Lean theorem.
