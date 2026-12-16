@@ -151,8 +151,9 @@ not a literature survey, and I found nothing new that is usable.
   past n^2.5; log-shaving for bichromatic MAX-IP).
 - From today's search, by title or summary only, none read: Chen-Hu-Ren, arXiv:2511.14038 (algebrization
   barriers for circuit lower bounds, via XOR-Missing-String); Vyas-Williams, "On Oracles and Algorithmic Methods for Proving Lower Bounds"
-  (ITCS 2023; ECCC TR24-113), which introduces Missing-String and gives an oracle where EXP^NP has
-  polynomial-size circuits. These are barrier
+  (ITCS 2023; ECCC TR24-113), which introduces Missing-String and gives an oracle relative to which SAT is in
+  half-exponential time yet EXP has polynomial-size circuits (the NEXP version is open there; the
+  conference Theorem 1.10 is withdrawn by an erratum). These are barrier
   results: they constrain routes, they do not supply an algorithm.
 - One search hit (a preprints.org manuscript citing an OpenAI preprint with a #k-SAT algorithm) is unverified
   and I do not rely on it; pnp-tools notes already track the OpenAI November 2026 preprint separately.

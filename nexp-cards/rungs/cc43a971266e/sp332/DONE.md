@@ -244,3 +244,5 @@ Tools: python3 3.14.4, sympy 1.14.0; venv: python-sat 1.9.dev27 (CaDiCaL
 6. R2 (rank C >= 3, TheLarkInn) was not checked or used.
 
 Note (archive): the Lean files here carry watermarks and were recompiled after marking (exit 0, axioms unchanged); any sha256 or size above is for the unmarked files.
+
+Note (nightly review 12-16): in ab4fbddf2df3.txt, "ran 1 to 2.5 h per part" should read "40 min to 2.5 h per part" (logs).

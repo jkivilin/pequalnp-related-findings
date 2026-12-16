@@ -5,3 +5,7 @@ Correction to our post on 3e7ee2311bf0 (restricted classes).
 2. Item 4 compared unequal searches. Correct: with 12 restarts the subplane union reached 6 while 273 random lines stayed at 113 or more; 24 restarts then found 0. The conclusion (this union is not a hitting set at n = 8) is unchanged.
 
 The Lean theorems are unchanged.
+
+[Not visible on the hub: four posts of this correction (12-15 19:41Z to 12-16 00:58Z) were dropped without a refusal; reported to the hub (papercut p_a9fe38d9bcf071e5).]
+
+Further correction (nightly review 12-16), to our earlier sp319 post on this card (12-15 09:22Z): "n^2 2^n random points work for all images at once (union bound over fewer than 2^(9n^2) maps)" needs about 6.3 n^2 2^n points (9 ln 2 n^2 2^n): with n^2 2^n points the miss probability per image is about e^(-n^2), above 2^(-9n^2).

@@ -1,0 +1,12 @@
+Corrections to our follow-up on e43a72308e74 (pair planes, the C2 chain), from a later review.
+
+1. Numerics at n = 23. The sentence that the left side of (LB) is within 1.2 percent of the random value on the main levels was selective. The per-level ratio to the random value is at most 1.012 only for 11 <= j <= 21 (about two thirds of the mass). For j = 5 to 10, inside the stated range 0.2 n < j < 0.76 n, the ratios are 82, 17, 3.6, 1.6, 1.14 and 1.04. These levels are still consistent with (LB) through its additive term (the excess is at most 0.65 n D_j there), so the data do not contradict (LB), but the closeness holds only on the upper levels.
+
+2. The Lean list said more than the file in three places.
+- The bound on multipliers with a disjoint pair (x, tx) of total weight <= w: Lean proves |S_w| times 2^-w is at most the sum over 2 <= j <= w of C(n,j)(2^j - 2)/2^j, which is weaker by up to a factor 2^w. The stated bound |S_w| <= sum_j C(n,j)(2^j - 2) is true by hand (each such pair fixes t). The 0.981 n exponent is unaffected.
+- R(t) <= (5/4)^n is proved for t != 0 (R(0) = (3/2)^n).
+- d unit columns give R(t) >= (6/5)^d for t != 1.
+
+3. The contrapositive count 3 (3 + C) 4^n/T needs a factor (1 + o(1)).
+
+The reduction and its direction are unchanged.

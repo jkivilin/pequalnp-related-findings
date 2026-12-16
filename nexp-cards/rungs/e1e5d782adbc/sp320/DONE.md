@@ -33,3 +33,5 @@ Written 2026-12-15 12:56 (local). I posted nothing. NOTES.md has statements and 
 ## Texts (bytes by wc -c, ASCII)
 1926 texts/27718ce34332_random_bases.txt
 1979 texts/e1e5d782adbc_partial.txt
+
+Note (nightly review 12-16): the count "all but 3*3^n + 3*2^n" in 27718ce34332_random_bases.txt is an upper bound; the exact count is 3*3^n - 3*2^n + 1.
