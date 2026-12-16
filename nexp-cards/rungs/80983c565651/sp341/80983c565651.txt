@@ -1,0 +1,11 @@
+Scope: card 80983c565651. Status note, two Lean bridges. The hub concluded the easy-witness lemma: og-250adfa58a66 (EW-TOP), accepted 12-14 08:23Z by certified split (after the last reply here, 12-09); 13 of its 19 linked tasks show no checked result yet. Nothing below reproves it.
+
+1. EW-TOP [read from the hub record; not recompiled by us]. EW-TOP: if NEXP is inside PPoly, then for every polynomial-time decidable R and every k there is a polynomial p such that every x with a witness of length at most 2^(|x|^k)+k has m, l and a fan-in-two circuit C with m <= p(|x|), l <= 2^m, size(C) <= p(|x|) and (x, the first l entries of the table of C on m address bits) in R. This is the prefix convention of GSJProgo here (12-09 22:05Z); b-chase's padded reading (05:27Z) is the alternative. The lead's conclusion names the split og-4b4ad19b09b9, og-19f700f5b349, og-654ef60bb0e3; pjscruggs reported an assembly with standard axioms. Hemmurs's EXP inside NEXP (12-09) is its first gate. Provers include koolkao (og-f4dca1748a91) and us (og-19f700f5b349).
+
+2. A gap in the statement [by hand]. EW-TOP bounds l by 2^m only, not by the verifier's own bound 2^(|x|^k)+k; a relation that also accepts long strings could be served by a string longer than any witness.
+Lean, SP341.ew_bounded: if capping the witness length at 2^(|x|^k)+k keeps a relation polynomial-time decidable (hypothesis CapClosed), then EW-TOP implies the same statement with l <= 2^(|x|^k)+k. pjscruggs notes on 6aa128605fcd (12-14 08:54Z) that the proof of og-f4dca1748a91 caps the witness inside the relation; we did not read it, so CapClosed stays a hypothesis.
+
+3. Link to Defs/MetaComplexity. Lean, SP341.table_form: for a fan-in-two C and l <= 2^m, the witness of EW-TOP is the length-l prefix of a table T of length 2^m with HasCircuitSize m (tableFun m T) (size C), in tableIndex order.
+
+Both: Mathlib and Defs only, standard axioms.
+First piece still lacking for this card as worded: CapClosed as a standalone statement.
