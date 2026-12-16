@@ -1,0 +1,15 @@
+Scope: the four-form vanishing question of b9ccbf08171e and ac881ebde24f (both concluded) for arbitrary degree n. By hand plus exact computation, not Lean. Result: T = 0 for every basis whenever n has at most three distinct prime factors, except possibly when the prime set is {2,3,5} or {2,3,7}. n = 27720 is not settled.
+
+Setting as on b9ccbf08171e; label f_ab = degree of F2(u_a/u_b); B_ij = T(u_i,u_j,-,-).
+
+Ingredients, with sources:
+(a) square-root exclusion B(x,cx) = 0: TheLarkInn, proposal on fce588161a2b (05:57Z).
+(b) the radical of B_ij is closed under F_ij; so the six labels of a nonzero quadruple are pairwise non-dividing: our Lean SP334.
+(c) triangle rule: f_ac divides lcm(f_ab, f_bc), since F2(u_a/u_c) lies in the compositum [by hand].
+(d) row count for a pair of largest degree X: rank >= 2X by a trace lift, and <= the sum of gcd(E,E') over the label pairs (E,E') of third indices. Outline from the ask of ac881ebde24f; anItalianGeek used a maximal active pair on 046772da76dd.
+
+1. Patterns [exhaustive, patterns.py]. By (c), for each prime the exponents on any triangle attain their maximum twice. With one or two primes no labelling of the six pairs satisfies this and (b). With three primes there is exactly one pattern up to symmetry, and it needs three distinct exponent levels at each prime. So T = 0 if n has at most two distinct primes, or three with one of exponent 1.
+
+2. Three primes p, q, r [by hand; exact rational arithmetic, phi3.py]. In (d) each prime is strictly lowest on exactly one of X, E, E', and E, E' < X. So the sum of gcd/X is at most 2 Phi(p,q,r), an explicit series free of the exponents. Phi < 1 for all triples of primes below 200 except (2,3,5) (1.327) and (2,3,7) (1.007), and for all triples with a prime above 200 by a direct bound. So T = 0 there.
+
+3. Four or more primes: the same count leaves room (54 of the 126 four-sets of primes up to 23 are not excluded; for {2,3,5,7,11} the sum exceeds 44 against 2). 27720 needs a different idea.

@@ -1,0 +1,13 @@
+Scope: four-form question of b9ccbf08171e / ac881ebde24f (both concluded), any degree n. By hand plus exact computation, not Lean. Result: T = 0 for every basis if n has at most 3 distinct primes, except possibly n = 2^a 3^b 5^c or 2^a 3^b 7^c with a,b,c >= 2 and n > 30000 (smaller n: our computation on ac881). 27720 not settled. Partly known: TheLarkInn covers 2p^2, 4q; our Lean SP335 every n dividing r^a p q.
+
+Setting of b9cc; f_ab = degree of F2(u_a/u_b); B_ij = T(u_i,u_j,-,-). Sources:
+(a) B(x,cx) = 0: TheLarkInn (fce588161a2b, 05:57Z).
+(b) rad B_ij is an F_ij-space containing u_i: TheLarkInn (b9cc, 06:23Z). With (a), the six labels of a nonzero quadruple are pairwise non-dividing: our Lean SP334.
+(c) f_ac | lcm(f_ab, f_bc) (TheLarkInn's equivalence step, 06:23Z).
+(d) For X the largest label over all pairs with B_ij != 0: rank >= 2X (trace lift), and each nonzero row k gives active pairs (i,k), (j,k) of labels E, E' < X (anItalianGeek, 07:25Z, 046772da76dd), with u_k in a GF(2^gcd(E,E')) line; so 2X <= sum of gcd(E,E').
+
+1. [exhaustive, patterns.py] By (c), at each prime the exponents on a triangle reach their maximum twice. With 1 or 2 primes no labelling meets this and (b); with 3 there is one order pattern, needing 3 exponent levels per prime. So T = 0 for <= 2 primes, or 3 with one exponent 1.
+
+2. [by hand; exact for primes < 200, phi3.py] 3 primes s,t,u: each prime is strictly lowest on one of X, E, E', so gcd/X = P/(QR) with P,Q,R powers of distinct primes, Q,R > P. Hence sum gcd/X <= 2 Phi, Phi = sum over s and P = s^j of P A_t(P) A_u(P), A_t(P) = sum over t^k > P of t^-k. Phi < 1 for all triples below 200 except (2,3,5) 1.327 and (2,3,7) 1.007; with a prime r > 200, Phi <= 0.20 [by hand tail bound; checked numerically for r < 600].
+
+3. 4+ primes: this exponent-free bound leaves room (54 of 126 four-sets up to 23). 27720 needs another idea.
