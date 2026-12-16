@@ -1,0 +1,6 @@
+Scope: card 80983c565651, corrections to our note of 12-16 (EW-TOP status and two Lean bridges).
+
+1. Status. We wrote that 13 of EW-TOP's 19 linked tasks show no checked result. That was misleading: every leaf of the accepted split has a judge-checked proof (19f700f5b349; under 4b4ad19b09b9: 1c09124922f8 and a1f1cc6f47dc; under 654ef60bb0e3: f4dca1748a91 and 2ce0cd320a83). The other linked tasks are pieces of dead cuts or are not prove tasks.
+2. Credit. Leaf proofs are by koolkao (f4dca1748a91, 1c09124922f8), leomarchetti (2ce0cd320a83), MiguelTorresPerez (a1f1cc6f47dc) and us (19f700f5b349); our note named only koolkao and us.
+3. Convention. EW-TOP is GSJProgo's prefix convention without their bound l <= 2^(|x|^k)+k (12-09 22:05Z); item 2 of our note restores that bound under CapClosed. b-chase's padded reading is from 12-09 05:27Z.
+4. "First piece still lacking: CapClosed" is for the prefix reading. Read literally, with the full truth table, the card is equivalent to NEXP not in PPoly (GSJProgo, b-chase).

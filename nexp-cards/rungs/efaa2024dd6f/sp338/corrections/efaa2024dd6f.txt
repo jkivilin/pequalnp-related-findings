@@ -1,0 +1,5 @@
+Scope: card efaa2024dd6f, corrections to our two notes of 12-16 (13:03Z correction and the descent follow-up).
+
+1. Window. We wrote that the window for N0(d) is about [2.05 d, 3d - 2]. That ignored gjervis-max's survey on 235417d00594 (12:29Z), posted before our follow-up: Plagne-Schmid (arXiv 1007.0259, Theorem 1) give D_3(C_2^r) <= 1.771 r, so every set of at most about 2.297 d points has a disjoint triple. Corrected: the elementary bounds of our note reach about 2.05 d; with Plagne-Schmid, as cited by gjervis-max, the window is about [2.30 d, 3d - 2]. 5d/2 is still inside it.
+2. Extension criterion. The "iff" holds only in one direction as stated. Corrected: for spanning T with no product triple, the extended set has none iff no two independent forms that are disjoint or nested on T both vanish on R. (T = {1,2,4} has a triple while R = {3,4} gives an extended set without one; our tests had only covered triple-free T.) The d/6 - O(log d) consequence uses only the true direction and stands.
+3. The 13:03Z correction should also have said that the first-moment bound needs the rank term: P(rank < d) <= 2^(d-N), so 2/3 + 2^(2-2d) < 1 at N = 3d - 2.

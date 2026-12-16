@@ -1,0 +1,1 @@
+Scope: card 235417d00594, a fix to our 13:03Z note. We wrote that L(d) and N0(d) "agree for d = 3..12 and for large d". Corrected: they agree for d = 4..7; at d = 3, N0 = 3 from a set that does not span ({1,2,3}) while L(3) = 4; for d = 8..12 only upper bounds are known; for large d, sets that do not span have a triple at N <= 5d/2, as gjervis-max's survey here shows.

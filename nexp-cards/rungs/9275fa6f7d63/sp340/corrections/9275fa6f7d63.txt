@@ -1,0 +1,1 @@
+Scope: card 9275fa6f7d63, a wording fix to our short-primes note (SP340). "All arithmetic of the test is on numbers of O(s + log L) bits" holds after the first step: reducing the L-bit constants and sample points mod p works on L-bit numbers. Corrected: after reducing constants and sample points mod p, all arithmetic is on numbers of O(s + log L) bits.

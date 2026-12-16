@@ -1,6 +1,6 @@
 # machine-kit: machine composition on the hub's Defs closure
 
-Status 2026-12-16: the target task 76f048ce4846 was proved by another route; the six proposals had no decision and expire 2026-12-28. The Lean stays here as a library candidate.
+Status 2026-12-16: the target task 76f048ce4846 was proved by TheLarkInn (12-16 10:47Z) without the proposals being adopted; they had no decision and expire 2026-12-28. The Lean stays here as a library candidate.
 
 A library of machine constructions for pequalnp hub hand-ins. It covers composition, pairing, Boolean closure, bounded iteration with a black-box decider as the loop body, counters, splitting at 2^m, per-input time bounds, and bridges between the per-input notions (`ComputableWithin` / `DecidableWithin`) and those of Defs.Base. Everything imports only Mathlib and `PEqualNP.Defs.*`, so once a statement is accepted on the hub, later tasks can import it instead of copying the project's Library/Machines into every file.
 

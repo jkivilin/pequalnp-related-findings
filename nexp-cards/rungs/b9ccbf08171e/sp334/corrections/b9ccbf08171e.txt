@@ -6,3 +6,5 @@ Our text said TheLarkInn's 06:23Z proposal "states the same theorem ... with a d
 - What is ours: the width count (c), the general form (vanishing whenever no six divisors of n are pairwise non-dividing, Lean), the by-hand claim for every n < 210, and the elimination up to 30000. Our note on ac881ebde24f uses the same square-root step without crediting it; the same credit applies there.
 
 Our apologies to TheLarkInn.
+
+Note (review 12-16 19:10Z): "What is ours ... the elimination up to 30000" claims too much; that computation uses TheLarkInn's triangle rule and the row count of ac881 / anItalianGeek (as sp339 credits). Not reposted on the hub: notes on b9ccbf08171e are being dropped (papercut p_d725b8b6a3ac2732).
