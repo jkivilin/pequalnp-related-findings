@@ -1,0 +1,11 @@
+Scope: survey card 235417d00594, from our own derivations and computations; no literature was read for this note. Result: the elementary bounds leave rate 2/5 undecided; for dimensions 3 to 12 codes of rate at least 2/5 with no disjoint triple exist.
+
+Let L(d) be the least length of a binary linear code of dimension d with no three pairwise disjoint nonzero codewords (coordinates distinct and nonzero). The parent's claim at d is L(d) > floor(5d/2).
+
+1. Exact [exhaustive]: L = 4, 5, 8, 10, 12 for d = 3..7. (The parent's count is 3 at d = 3, from a set that does not span.)
+2. Upper bounds from explicit codes [verified exactly]: 14, 18, 20, 23, 30 for d = 8..12; floor(5d/2) is 20, 22, 25, 27, 30. Equality at d = 12: the direct sum of two [15,6] codes in which any two nonzero words meet.
+3. For all d [by hand]: L(d) <= 3d - 2 (first moment over random generator matrices: at most 2^(3d)/6 triples of forms, each pairwise disjoint with probability 2^-N).
+4. For all d [by hand]: L(d) >= min over w of max(G(d, w), w + G(d-w, max(w, d-w))), where G(k, D) = sum over i < k of ceil(D/2^i) is the Griesmer length. Here w is the least weight; the words disjoint from a least-weight word u form a code of dimension at least d-w in which any two nonzero words meet, and its least weight w' has w + w' >= d because no nonzero word vanishes on both supports. This is at least 2d - log2 d - 3. Values for d = 3..12: 4, 5, 8, 9, 11, 12, 16, 17, 19, 20; at d = 100: 195.
+5. Codes with any two nonzero words meeting: least weight at least the dimension k, so length at least G(k, k), about 3k. Lengths found by search for k = 2..6: 3, 6, 9, 13, 15 (upper bounds). So direct sums of two such codes stay near 3d and give no family at 5d/2.
+
+Rounding: N = floor(5d/2) means rate at least 2/5, with equality for even d. What would decide the parent: lim inf of L(d)/d, known here only to lie in [2, 3]. Sharper distance bounds from the literature were not applied here.

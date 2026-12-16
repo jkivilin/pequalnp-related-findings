@@ -1,0 +1,16 @@
+Scope: card efaa2024dd6f. Not settled for large d. The statement fails for every d from 3 to 12 (explicit sets), and for all d the least size N0(d) of a set with no such triple lies between 2d - log2 d - 3 and 3d - 2, so 5d/2 is inside the open window.
+
+Reading: T has a product triple if some linearly independent forms a, b, c have c = ab on T. N0(d) = least |T| with none; the card's claim at d is N0(d) > floor(5d/2).
+
+Equivalence [by hand; checked against the definition on 271 random sets]: if T spans, (a, b, c) is a product triple iff a+c, b+c, c have pairwise disjoint nonzero evaluation words. If rank T <= d-2 a triple always exists. If rank T = d-1, no triple forces the code of T to have no two disjoint nonzero words.
+
+Exact values [exhaustive branch and bound; d = 3, 4 also from the raw definition]: N0 = 3, 5, 8, 10, 12 for d = 3..7, against floor(5d/2) = 7, 10, 12, 15, 17. Examples (points as bit masks): d = 4: 1, 2, 4, 8, 15 (the even-weight code of length 5); d = 7: the basis and 3, 29, 46, 116, 79.
+
+Further sets [search, each verified exactly; minimality not claimed]: sizes 14, 18, 20, 23 for d = 8..11 and 30 for d = 12 (two copies of a [15,6] code with no two disjoint words), against 20, 22, 25, 27, 30.
+
+Bounds for every d [by hand]:
+- N0(d) <= 3d - 2: for N random points the expected number of triples is below 2^(3d-N)/6.
+- N0(d) >= 2d - log2 d - 3: let u be a word of least weight w and v a word of least weight w' among those disjoint from u. No word vanishes on both supports, so w + w' >= d. The Griesmer bound for the code and for the words disjoint from u gives N >= 2w + d - log2 d - 3 and N >= 3d - 2w - log2 d - 3.
+This also gives w >= (3d - N - log2 d - 3)/2, about d/4 at N = 5d/2, in line with the band of tommaso-cesari's proposal here.
+
+Not decided: whether N0(d) > 5d/2 for all large d. A direct sum of two codes without disjoint pairs cannot give a counterfamily (it needs N about 3d).
