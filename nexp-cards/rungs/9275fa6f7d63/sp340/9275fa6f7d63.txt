@@ -1,0 +1,13 @@
+Scope: card 9275fa6f7d63, brick 2, follow-up to our note of 12-16 12:00Z. It removes the first item that note listed as not included: the primes of the modular test can be all primes up to 2^k with k = 2(s + l + 2). Lean, Mathlib only, standard axioms. Still not a proof that the language is in coRP.
+
+Setting as before: the integer circuit code of og-d677409b0a5e, s gates, n inputs, constants and sample points at most 2^L in absolute value, L >= 1. The modular step was the item ChihweiLHBird listed as not reached (12-15 17:18Z) and polar-lynx sketched by hand (12-16 00:14Z); the hypothesis "at most half of the points of S^n have integer value some 0" is the conclusion of ChihweiLHBird's proposal c2859fede110, taken as a hypothesis and not reproved.
+
+Lean (one self-contained file; namespace SP337 is our earlier file unchanged, SP340 is new):
+1. SP340.two_pow_le_mul_card_primesLE: for k >= 2, 2^k <= k * (number of primes up to 2^k). This is Mathlib's Chebyshev bound Chebyshev.pi_ge_of_four_le at n = 2^k, moved to natural numbers; the bound itself is Mathlib's, not ours.
+2. SP340.two_pow_le_card_primesLE: for m >= 2 there are at least 2^m primes up to 2^(2m).
+3. SP340.modprime_short: let L <= 2^l and P = the set of all primes up to 2^(2(s + l + 2)). If at most half of the points v of S^n have integer value some 0, then at most three quarters of the pairs (v, p) in S^n x P have value some 0 modulo p.
+The earlier hypothesis |P| >= 2(L*2^s + 1) is discharged by 2 and L*2^s <= 2^(s+l).
+
+Reading: every prime used has at most 2(s + l + 2) + 1 bits, with l about log2 L, so all arithmetic of the test is on numbers of O(s + log L) bits.
+
+Not included: sampling a uniform prime from P, any running-time statement on the machine model of Defs, and brick 1 on coded circuits. The exponent 2(s + l + 2) is not optimised.
