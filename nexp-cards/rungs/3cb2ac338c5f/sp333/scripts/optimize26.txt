@@ -1,0 +1,13 @@
+n=2: max D(E) = 2  E (degree, multiplicity) = [(1, 1), (1, 1)]  C(n,n/2) = 2
+n=4: max D(E) = 4  E (degree, multiplicity) = [(1, 2), (1, 1), (1, 1)]  C(n,n/2) = 6
+n=6: max D(E) = 7  E (degree, multiplicity) = [(1, 2), (1, 2), (1, 2)]  C(n,n/2) = 20
+n=8: max D(E) = 12  E (degree, multiplicity) = [(1, 2), (1, 2), (1, 2), (2, 1)]  C(n,n/2) = 70
+n=10: max D(E) = 18  E (degree, multiplicity) = [(1, 3), (1, 3), (1, 2), (2, 1)]  C(n,n/2) = 252
+n=12: max D(E) = 26  E (degree, multiplicity) = [(1, 4), (1, 3), (1, 3), (2, 1)]  C(n,n/2) = 924
+n=14: max D(E) = 36  E (degree, multiplicity) = [(1, 4), (1, 4), (1, 4), (2, 1)]  C(n,n/2) = 3432
+n=16: max D(E) = 52  E (degree, multiplicity) = [(1, 4), (1, 4), (1, 3), (2, 1), (3, 1)]  C(n,n/2) = 12870
+n=18: max D(E) = 78  E (degree, multiplicity) = [(1, 4), (1, 3), (1, 3), (2, 1), (3, 1), (3, 1)]  C(n,n/2) = 48620
+n=20: max D(E) = 114  E (degree, multiplicity) = [(1, 4), (1, 4), (1, 4), (2, 1), (3, 1), (3, 1)]  C(n,n/2) = 184756
+n=22: max D(E) = 160  E (degree, multiplicity) = [(1, 4), (1, 4), (1, 4), (2, 2), (3, 1), (3, 1)]  C(n,n/2) = 705432
+n=24: max D(E) = 216  E (degree, multiplicity) = [(1, 5), (1, 5), (1, 4), (2, 2), (3, 1), (3, 1)]  C(n,n/2) = 2704156
+n=26: max D(E) = 284  E (degree, multiplicity) = [(1, 6), (1, 5), (1, 5), (2, 2), (3, 1), (3, 1)]  C(n,n/2) = 10400600

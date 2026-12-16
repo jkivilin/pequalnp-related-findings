@@ -1,0 +1,11 @@
+Scope: card 3cb2ac338c5f. Reading: K = GF(2^n), n = 2m, e_1..e_n an F2-basis, U = span(e_i : i in I), |I| = m, P = number of distinct J(d) (d nonzero) of size m. Answer: no polynomial bound; P grows superpolynomially (part 1); exponential growth along a sequence of n is only sketched (part 2).
+
+1. Construction [by hand; checked exactly at n = 8, 30, 34, 48, 72; second script n = 20, 24, 36]. Let K = F2[x]/(f), f irreducible of degree n, q_1..q_2t distinct irreducibles of degree k < n, r = n - 2tk >= 0 even. Basis: x^i (i < r), x^i/q_s(x) (i < k). For a t-set S let q_S = product of q_s over S, J_S = the first r/2 powers plus the blocks of S. Partial fractions give span(e_j : j in J_S) = q_S(x)^(-1) span(1, x, ..., x^(m-1)). So for U = span(e_j : j in J_S0) and d = q_S(x)/q_S0(x), J(d) = J_S: P >= binomial(2t, t). With k = ceil(log2 n) + 1, t = floor(n/(2k)), n >= 16: P >= 2^(n/(log2 n + 2))/(4(n+1)). With prime powers and infinity: P >= number of degree-m subdivisors of a degree-n divisor on P^1: 4, 7, 12, 18, 26, 36, 52 for n = 4..16; 2*10^39 at n = 1024.
+
+2. Exponential version [by hand, sketch]. Riemann-Roch spaces L(D_0 + sum of P_i over S), deg D_0 = 2g-1, on a genus g curve over GF(Q) with rational points P_1..P_N, evaluated at a place of degree 2g+N (so n = (2g+N) log2 Q), give P >= binomial(N, N/2)/h, h the class number. With A(Q) = sqrt(Q)-1 for square Q (Beelen, arXiv 2203.03310, Sec. 1), h <= (sqrt(Q)+1)^(2g) (Ballet-Rolland, arXiv 1103.2161, Sec. 1.1) and Q = 2^12: P >= 2^((0.065 - o(1))n) for infinitely many n. Riemann-Roch and Hasse-Weil from memory. One exact check: y^2+y=x^3 over GF(4), n = 20.
+
+3. Exact maxima [exhaustive]: 4, 7, 12 for n = 4, 6, 8, matching part 1, attained only on orbits of span(1, b, .., b^(m-1)), b generating K. n = 10: 18, the max over the 18 such orbits (others unsearched).
+
+4. Upper bound [Lean]: the d-sum of |J(d)| is n(2^m - 1), so P <= 2^(m+1) - 2.
+
+Part 1 refutes a polynomial bound; the parent d27e8d788736 stays open.

@@ -1,0 +1,14 @@
+n=4 E=[('inf', 2), ('10', 1), ('11', 1)]: D(E)=4 (formula 4), exact P(B,I)=4, predicted subset of patterns: True
+   B = [1, 2, 9, 14]
+n=6 E=[('inf', 2), ('10', 2), ('11', 2)]: D(E)=7 (formula 7), exact P(B,I)=7, predicted subset of patterns: True
+   B = [1, 2, 33, 49, 62, 43]
+n=8 E=[('inf', 2), ('10', 2), ('11', 2), ('111', 1)]: D(E)=12 (formula 12), exact P(B,I)=12, predicted subset of patterns: True
+   B = [1, 2, 142, 71, 244, 167, 186, 105]
+n=10 E=[('inf', 3), ('10', 3), ('11', 2), ('111', 1)]: D(E)=18 (formula 18), exact P(B,I)=18, predicted subset of patterns: True
+   B = [1, 2, 4, 516, 258, 129, 1016, 687, 734, 437]
+n=12 E=[('inf', 4), ('10', 3), ('11', 3), ('111', 1)]: D(E)=26 (formula 26), exact P(B,I)=26, predicted subset of patterns: True
+   B = [1, 2, 4, 8, 2089, 3133, 3639, 4046, 2699, 1657, 1734, 3468]
+n=14 E=[('inf', 4), ('10', 4), ('11', 4), ('111', 1)]: D(E)=36 (formula 36), exact P(B,I)=36, predicted subset of patterns: True
+   B = [1, 2, 4, 8, 8213, 12319, 14362, 7181, 16358, 10939, 9840, 7632, 11684, 7011]
+n=16 E=[('inf', 4), ('10', 4), ('11', 3), ('111', 1), ('1011', 1)]: D(E)=52 (formula 52), exact P(B,I)=52, predicted subset of patterns: True
+   B = [1, 2, 4, 8, 32790, 16395, 40979, 53279, 65508, 21852, 13108, 46794, 28089, 23729, 47458, 29417]

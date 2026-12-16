@@ -1,0 +1,12 @@
+curve y^2+y=x^3 over F4: 8 affine points, group order 9; place of degree 10, K = GF(2^20); basis independent
+4-subsets by group sum: [6, 8, 8, 8, 8, 8, 8, 8, 8]
+  class of sum None: predicted 6 patterns among the J_S; exact P(B, J_S0) = 6; predicted contained: True; no J_S of other sums: True
+  class of sum (810474, 810474): predicted 8 patterns among the J_S; exact P(B, J_S0) = 8; predicted contained: True; no J_S of other sums: True
+  class of sum (0, 1): predicted 8 patterns among the J_S; exact P(B, J_S0) = 8; predicted contained: True; no J_S of other sums: True
+  class of sum (810475, 810474): predicted 8 patterns among the J_S; exact P(B, J_S0) = 8; predicted contained: True; no J_S of other sums: True
+  class of sum (0, 0): predicted 8 patterns among the J_S; exact P(B, J_S0) = 8; predicted contained: True; no J_S of other sums: True
+  class of sum (810474, 810475): predicted 8 patterns among the J_S; exact P(B, J_S0) = 8; predicted contained: True; no J_S of other sums: True
+  class of sum (810475, 810475): predicted 8 patterns among the J_S; exact P(B, J_S0) = 8; predicted contained: True; no J_S of other sums: True
+  class of sum (1, 810474): predicted 8 patterns among the J_S; exact P(B, J_S0) = 8; predicted contained: True; no J_S of other sums: True
+  class of sum (1, 810475): predicted 8 patterns among the J_S; exact P(B, J_S0) = 8; predicted contained: True; no J_S of other sums: True
+all predictions confirmed: True ; max P over these U: 8

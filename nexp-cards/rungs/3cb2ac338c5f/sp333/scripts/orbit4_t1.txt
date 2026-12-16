@@ -1,0 +1,4 @@
+N=4: 2-dim subspaces containing 1: 7, orbit reps under scaling+Frobenius: 2
+rep 0 stab=1 orbit=15 best=4 nodes=10 tests=152 fam: <1,2> <2,4> <3,5> <6,10>
+rep 1 stab=3 orbit=5 best=2 nodes=2 tests=6 fam: <1,6> <2,12>
+overall max (if >= thresh 1): 4

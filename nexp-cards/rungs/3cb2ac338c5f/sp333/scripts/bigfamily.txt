@@ -1,0 +1,9 @@
+n=8: D(E) = 12 (k=1), log2 D = 3.6, log_n D = 1.19, n/log2 n = 2.7, upper bound 2^(n/2+1) has log2 = 5
+n=16: D(E) = 50 (k=2), log2 D = 5.6, log_n D = 1.41, n/log2 n = 4.0, upper bound 2^(n/2+1) has log2 = 9
+n=26: D(E) = 252 (k=2), log2 D = 8.0, log_n D = 1.70, n/log2 n = 5.5, upper bound 2^(n/2+1) has log2 = 14
+n=32: D(E) = 636 (k=3), log2 D = 9.3, log_n D = 1.86, n/log2 n = 6.4, upper bound 2^(n/2+1) has log2 = 17
+n=64: D(E) = 3.638e+04 (k=4), log2 D = 15.2, log_n D = 2.53, n/log2 n = 10.7, upper bound 2^(n/2+1) has log2 = 33
+n=128: D(E) = 4.828e+07 (k=5), log2 D = 25.5, log_n D = 3.65, n/log2 n = 18.3, upper bound 2^(n/2+1) has log2 = 65
+n=256: D(E) = 1.006e+13 (k=6), log2 D = 43.2, log_n D = 5.40, n/log2 n = 32.0, upper bound 2^(n/2+1) has log2 = 129
+n=512: D(E) = 2.65e+22 (k=7), log2 D = 74.5, log_n D = 8.28, n/log2 n = 56.9, upper bound 2^(n/2+1) has log2 = 257
+n=1024: D(E) = 2.061e+39 (k=8), log2 D = 130.6, log_n D = 13.06, n/log2 n = 102.4, upper bound 2^(n/2+1) has log2 = 513

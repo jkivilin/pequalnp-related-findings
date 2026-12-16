@@ -1,0 +1,1 @@
+N=10 walk start P=18 best P=18 accepted moves=258
