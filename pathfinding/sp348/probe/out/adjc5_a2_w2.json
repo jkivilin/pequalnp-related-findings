@@ -1,0 +1,1 @@
+{"name": "adjc5_a2_w2", "n": 5, "table": "ffeaf8c8", "refuted": [1, 2, 3, 4, 5, 6], "open": [], "size": 7, "circuit": [[0, 1, "and"], [0, 3, "or"], [1, 3, "or"], [2, 5, "or"], [4, 6, "and"], [7, 8, "and"], [9, 10, "or"]]}

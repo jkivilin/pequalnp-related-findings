@@ -1,0 +1,1 @@
+{"name": "rnd5_3_a2_w2", "n": 5, "table": "fef0cc00", "refuted": [1, 2, 3, 4], "open": [], "size": 5, "circuit": [[0, 3, "and"], [1, 3, "and"], [2, 5, "or"], [4, 7, "and"], [6, 8, "or"]]}

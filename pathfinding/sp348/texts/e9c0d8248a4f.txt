@@ -1,0 +1,14 @@
+Scope: later work on negation-limited circuits, adding to spmallette's list: three more statements of Kardes, one of Cruz, a limit on their method. None matches the 3T-gate reduction.
+
+Sources (n = input bits; total functions)
+- Kardes, arXiv 2612.00464 v1 (unrefereed).
+  - Polynomial-size circuits for an explicit monotone NP-complete family use at least log n - (2+o(1)) log log n NOT gates. For clique of size (log m)^(3 sqrt(log m)) on m vertices: Omega(sqrt(log m) log log m), against (1/6) log log m [cited: Kardes, Thm 1.2(i),(iii)].
+  - Every monotone family in P/poly has polynomial-size circuits with at most ceil(log n) - c NOT gates, for each fixed c [cited: Kardes, Thm 1.3].
+  - NP is not in P/poly if and only if some single-output family in NP has circuit size with at most ceil(log2(n+1)) - 1 NOT gates that is finite at every length and not polynomially bounded [cited: Kardes, Thm 1.4(ii), Cor. 6.4].
+- Cruz, ECCC TR26-361: a circuit with q NOT gates and s binary gates for the OR of at least 2^q disjoint copies of f, f(0) = 0, gives a monotone circuit for f with at most s + max{q-1, 0} gates [cited: Cruz, abstract; body not read]. Translation: q - 1 added gates, a factor 2^q in input bits.
+
+A limit of the shared method
+- A circuit with r NOT gates splits the inputs monotonically into at most 2^r levels [Lean: merged helper MarkedInversionRank.circuit_rank].
+- Kardes's Lemma 2.1 finds, inside one level, a subcube on which the function is a hard monotone seed [by hand: reading of the proof].
+- Weight blocks of D = ceil((n+1)/2^r) layers are a level structure where every such subcube has dimension below D, and a monotone function of d bits has a monotone circuit of size at most d 2^d. So such arguments give a superpolynomial bound only for r <= log n - log log n - omega(1) [by hand].
+- This bounds the method, not the true complexity. Of the 2 log log n in Thm 1.2(i), one comes from the seed's bound 2^(sqrt m) and one from this limit [by hand].

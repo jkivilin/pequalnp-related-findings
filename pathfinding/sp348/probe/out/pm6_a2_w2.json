@@ -1,0 +1,1 @@
+{"name": "pm6_a2_w2", "n": 6, "table": "feeefaaafcccf000", "refuted": [1, 2, 3, 4], "open": [], "size": 5, "circuit": [[0, 5, "and"], [1, 4, "and"], [2, 3, "and"], [7, 8, "or"], [6, 9, "or"]]}

@@ -1,0 +1,6 @@
+pm6_full size 5 refuted [1, 2, 3, 4] open []
+tri6_a3_w2 size 9 refuted [1, 2, 3, 4, 5, 6, 7, 8] open []
+tri6_full size 9 refuted [1, 2, 3, 4, 5, 6, 7, 8] open []
+Exception in thread Thread-9:
+Exception in thread Thread-9:
+Exception in thread Thread-9:

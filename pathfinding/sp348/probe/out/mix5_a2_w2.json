@@ -1,0 +1,1 @@
+{"name": "mix5_a2_w2", "n": 5, "table": "ffaaf080", "refuted": [1, 2, 3, 4], "open": [], "size": 5, "circuit": [[1, 4, "or"], [0, 5, "and"], [2, 4, "or"], [3, 6, "or"], [7, 8, "and"]]}
