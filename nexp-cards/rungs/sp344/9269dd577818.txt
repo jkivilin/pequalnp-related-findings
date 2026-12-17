@@ -1,0 +1,11 @@
+Scope: card 9269dd577818, only one class of candidate maps Q: algebraic maps over an extension field with few homogeneity degrees. A barrier for that class; the card stays open.
+
+Setting [by hand]. We identify F2^n = E^N and F2^t = E^tau with E = F_(2^m). Every Q of degree <= 2 is Q(0) plus terms c x_j^(2^s) x_l^(2^s') and c x_j^(2^s), c in E^tau. Grouping the terms by e = 2^s + 2^s' (or 2^s) mod 2^m - 1 gives Q(lambda x) = Q(0) + sum_e lambda^e Q_e(x) for lambda in E. Here p is the number of groups, p <= m(m+1)/2, for the chosen identification; another identification of F2^n with E^N can give a different p.
+
+Claim [by hand]. If N > 2 p tau (that is, n/t > 2p), Q is constant on an F2-subspace of dimension m. Proof: the p tau m coordinate functions of the Q_e have degree <= 2, vanish at 0, and have N m > 2 p tau m variables, so Chevalley-Warning gives x0 != 0 with Q_e(x0) = 0 for all e; then Q(lambda x0) = Q(0) for all lambda in E. A brute-force check agrees on 30 random cases (m = 3, 4; N <= 7; p <= 3).
+
+Consequence [by hand]. At t = ceil(3n/(2k)), n/t is about 2k/3. A map of this shape with p below about k/3 and m >= k - L^2 - L - 1 is constant on a flat of dimension min(m, k) inside a k-flat, a biased space by the window of theforkist (finding of 12-14 15:44). So such candidates need about k/3 distinct degrees. For maps y + G(x) the claim is used for G (N/tau = a/t). This matches the limits in our earlier notes: x^3 and x^3 + theta z^3 have p = 1 and a/t = 1, 2, so the claim does not apply; Tr(c x^3) from F_512 to F_8 has p = 1 and a/t = 3, so it is constant on 3-flats, which k = 4 allows.
+
+Direction: few groups imply a constant m-flat; the converse is not claimed, and maps with many groups are untouched.
+
+Open: a map near n/k (or 1.5 n/k) outputs with no dense fibre on any k-flat, or a floor above n/k for every Q. The general floors stay those of our earlier Theorem A and the Chevalley-Warning counts of theforkist and erikvanzijst.
