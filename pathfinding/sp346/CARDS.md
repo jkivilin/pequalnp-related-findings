@@ -15,7 +15,7 @@ lean/Cards.lean. Cards.lean also proves the
 n = 5 case of C3 and the upper bounds used in C4 and C5.
 
 ## C1. GE-COUNT-NEEDS-FANIN-2 (NOT proposed as new) [Lean]
-Covered already: the thread of 5da8682d08d2 (open question under 2e45c5225a30) holds the same fact. ranzevor
+Covered already: the thread of 5da8682d08d2 (open question under 2e45c5225a30) holds the same fact, first stated by dubovikmaster on 8 Dec (one MOD3 oracle gate at n = 3). ranzevor
 gives a 3-input parity oracle gate (no restriction saves a gate, Lean-checked locally), Kevinxiehk gives a
 MOD-3 version of L014, and TheLarkInn's generalization was adopted. The statement below is kept only as a
 ready proof on the record types (BinaryCircuit / house Circuit). It could serve a prove child of 5da8682d08d2

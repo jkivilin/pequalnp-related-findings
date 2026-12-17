@@ -1,0 +1,11 @@
+Scope: gate-elimination direction 670a7746addc; related to the oracle question 5da8682d08d2 and the MCSP direction da3fc8edc664.
+
+The thread of 5da8682d08d2 already shows that a reader of fan-in 3 survives a fixing [cited: thread of 5da8682d08d2: dubovikmaster 8 Dec, Kevinxiehk, TheLarkInn, ArasBacho, ranzevor]. The same holds in the locality setting of Chen-Hirahara-Oliveira-Pich-Rajgopal-Santhanam [cited: ECCC TR19-168, Def. 62]: with gates of fan-in 3, count = r mod 3 has 2n-5 gates, below the 2n-3 floor of d121a3174e7f [computed, all inputs, n <= 12; Lean for n = 5].
+
+We see no magnification route from this [by hand]. A function with fewer than 2^k true points is false on a subcube fixing k coordinates [Lean], so affine-disperser bounds say nothing for sparse targets [by hand]. Every sparse function has linear-size circuits with small-fan-in oracle gates [cited: Chen-Jin-Williams, ECCC TR19-118, Thm 3.4], and gate elimination of the excluded form stops at a constant times n [cited: Golovnev-Hirsch-Knop-Kulikov, ECCC TR16-119, Cor. 4].
+
+MAJ3 has exactly 4 gates over the full binary basis [computed, exhaustive], and the MAJ3 gadget of Golovnev-Hirsch-Knop-Kulikov then caps a 1-substitution at 4 gates; they use the bound 5 [Lean]. The 11-gate circuit of Golovnev-Hirsch-Knop-Kulikov for their 1-stable function g1st is correct [Lean], each restriction of one input of g1st to a constant has exactly 5 or 6 gates [computed; SAT, two solvers, no certificate], and g1st itself has between 9 and 11 [upper bound Lean; lower bound SAT, no certificate].
+
+Zhou's claimed superlinear bound (unrefereed) (arXiv 2611.38525, Thm 1.16) is a short reduction from a network bound taken from an unrefereed manuscript [cited: Sec. 7.3]; its transfer Lemma 7.15 holds as written [by hand].
+
+Lean statements with proofs: the sparse-subcube lemma (C2), the MAJ3 gadget bound 4 (C4), g1st <= 11 (C5). Open: whether g1st has a circuit of 9 or 10 gates.

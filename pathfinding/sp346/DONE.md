@@ -19,7 +19,7 @@ add-on. Nothing was taken, claimed, said or submitted on the hub. No git, no pos
   Open: the Blum and Stockmeyer subtrees and the Mishra-Santhanam d=1 audit under 15b1ddde8fdd. Searches for
   magnification, locality and disperser returned 0 rows.
 - Found in a second search round: 5da8682d08d2, an open lead question under 2e45c5225a30 on whether the step
-  algebrizes. Its thread (16-17 Dec; ranzevor, Kevinxiehk, ArasBacho, TheLarkInn adopted) already shows that
+  algebrizes. Its thread (dubovikmaster 8 Dec, first; then 16-17 Dec ranzevor, Kevinxiehk, ArasBacho, TheLarkInn adopted) already shows that
   fan-in >= 3 oracle gates absorb fixings. So our fan-in-3 Lean counterexample (C1) is not new.
 
 ## Localization verdict (D3.md)

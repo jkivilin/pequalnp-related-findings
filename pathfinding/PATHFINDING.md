@@ -139,8 +139,13 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
 - 5a. Explicit lower bounds for NP functions in general models. Best by gate elimination: 4n - O(log n) gates
   over the full binary basis for a function in P (Mishra-Santhanam, ECCC TR26-260 rev. 1, Lean in
   cslib-frontier); for an NP-complete language itself, (17/7)n - o(n) for a binary encoding of 3-SAT
-  (Yianni-Allahyar, arXiv 2611.30887) [P]; De Morgan formulas n^(3-o(1)) (Tal TR14-048). Barrier: 4n is the
-  limit of the potential-function form of gate elimination (Golovnev-Hirsch-Knop-Kulikov) [S3; project 346].
+  (Yianni-Allahyar, arXiv 2611.30887) [P]; De Morgan formulas n^(3-o(1)) (Tal TR14-048). Barrier: Golovnev-Hirsch-
+  Knop-Kulikov (ECCC TR16-119 rev. 1): gate elimination with m-substitutions and measures gates + alpha *
+  inputs proves only O(n). For 1-substitutions and plain gate count they give at most 5 gates per
+  substitution on f o MAJ3 (4 with a 4-gate MAJ3 circuit, project 346, Lean), and at most 11 + alpha on
+  f o g1st. Mishra-Santhanam Remark 4.3 says the weights of their own potential cannot improve their
+  coefficient 4; that is about their analysis, not a barrier theorem. The hub's elimination step fails
+  with fan-in-3 oracle gates (5da8682d08d2; dubovikmaster first, 8 Dec) [project 346, Fable-reviewed].
   Claimed outside that form [C, 347 N1]: Omega(N (log N)^eta) for a logspace-uniform AC0 language (list
   distinctness; Weis, from OpenAI's omega = 9/4 paper) and for SAT on unit clauses (Zhou, arXiv 2611.38525,
   Thm 1.16), by bounding the volume of exact tensor networks of the truth table. Unrefereed, no human check;
