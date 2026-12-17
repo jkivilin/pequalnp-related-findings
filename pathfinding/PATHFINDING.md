@@ -12,11 +12,13 @@ independent Mazor-Pass ECCC TR26-347]; VP != VNP is claimed by two labs with Lea
 Nothing below uses ETH, SETH or VP != VNP as a premise.
 
 ## 0. Frame
-- NEXP not in P/poly does not give P != NP. The other way: P = NP gives EXP = Sigma2-EXP, which is outside
-  P/poly (Kannan) [as stated by the coordinator; mem]. So every route here must bound NP itself.
+- NEXP not in P/poly does not give P != NP. The other way: P = NP gives EXP = Sigma2-EXP (padding), which is
+  outside P/poly (Kannan; quoted as "Sigma2-EXP not in P/poly" in Aaronson-Wigderson TR08-005, proof of
+  Thm 3.17) [347, Q1]. So every route here must bound NP itself.
 - What "reaching NP" can mean, weakest hypothesis first: (a) NP != coNP (gives P != NP); (b) NP not in P/poly;
   (c) NP not in a restricted class (NC1, formulas, AC0[p]) - progress, not the theorem; (d) a concrete lower
-  bound for an NP function in a general model (4n gates today).
+  bound for an NP function in a general model (4n - O(log n) gates today [P]; N (log N)^eta is claimed [C],
+  see 5a).
 - Barriers that apply to all lines: relativization, natural proofs (if strong pseudorandom functions exist),
   algebrization [S3 table 1.15].
 
@@ -50,15 +52,24 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
 - Strongest implications: Liu-Pass, arXiv 2009.11514: one-way functions exist iff K^t is mildly hard on
   average for some polynomial t [S3]. So average-case hardness of K^t => one-way functions => P != NP; the
   converse direction of the last step is not known. Hirahara (FOCS 2022): partial MCSP is NP-hard under
-  randomized reductions [S3]. Ilango, ECCC TR23-165: SAT reduces to MCSP relative to a random oracle [S3].
-  Hirahara-Nanashima, ECCC TR26-052: NP hard on average iff approximating a minimum-description-length
-  problem is hard on average within about l; no one-way function iff it is easy within O(l) [S3].
+  randomized reductions [347, Q4]. Ilango, ECCC TR23-165: with probability one over a random oracle O, a
+  P/poly reduction from approximate hypergraph vertex cover to MCSP for circuits with O-gates [347, Q5].
+  Hirahara-Nanashima, ECCC TR26-052 (STOC 2026): NP hard on average iff approximating a
+  minimum-description-length problem is hard on average within l/polylog(l); no infinitely-often one-way
+  function iff it is easy within O(l) [347, Q6]. Hu-Lu-Oliveira, ECCC TR25-203 (CCC 2026): MINnKT in BPP iff
+  NP ⊆ BPP, unconditionally [347, N5]. Hirahara-Ilango (FOCS 2025): constant-gap MCSP is NP-hard under
+  quasipolynomial-time Turing reductions, assuming subexponential NIWIs, coNP not in subexponential
+  nondeterministic size, and near-maximal circuit size for P^NP/poly (as described in TR26-091; paper not
+  read) [347, N4].
 - Barriers: Liu-Mazor-Pass, ECCC TR26-051: under derandomization assumptions, hardness of Gap-pMK^tP gives a
-  hard disjoint NP pair, a barrier to its NP-completeness [S3]. NP-hardness of total MCSP under deterministic
-  reductions would itself separate classes (Murray-Williams) [mem]. Worst-case to average-case reductions must
-  be non-relativizing (Goldberg-Hu-Lu-Lyu-Oliveira, ECCC TR26-253) [S3].
-- Smallest real progress: NP-hardness of total MCSP for one more restricted circuit class than is known, or
-  an exact statement of which gap (l^(1-o(1)) against O(l), Hirahara-Nanashima) excludes Pessiland.
+  hard disjoint NP pair, a barrier to its NP-completeness [347, Q7]. NP-hardness of MCSP under polynomial-time
+  reductions gives EXP != ZPP, and under logtime-uniform AC0 reductions gives NP not in P/poly
+  (Murray-Williams, TR14-164, Thms 1.2-1.3) [347, Q8]. Excluding PH-Heuristica is equivalent to the implication
+  "Gap-MINpKT^PH in prBPP => Mild-Gap-MINpKT^PH in prBPP", and an oracle makes that implication fail
+  (Goldberg-Hu-Lu-Lyu-Oliveira, ECCC TR26-253, Thms 1.1 and 1.3; a statement about PH, not NP) [347, Q9].
+- Smallest real progress: remove or weaken one assumption of Hirahara-Ilango (FOCS 2025), or make its
+  reduction polynomial-time or many-one (the open questions listed in TR26-091); or close the
+  l/polylog(l) against O(l) gap of Hirahara-Nanashima, which excludes Pessiland.
 - Hub now: Lean cards on Defs/MetaComplexity: Shannon and Lupanov bounds on the house circuit type; the
   truth-table conventions (our SP341.table_form links EW-TOP to tableFun); statement cards for partial MCSP.
   Machine-level cards (MCSP in NP on the house Turing model) are expensive; avoid them first.
@@ -66,15 +77,23 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
   bounded work is definitions and reading, not progress.
 
 ## 3. Algebraic (VP vs VNP, permanent vs determinant, GCT)
-- Direction: Boolean => algebraic only. Buergisser (2000): a Boolean separation such as #P not in P/poly gives
-  VP != VNP over C under GRH [S3, quoted there from a survey; original not read]. The converse is not known,
-  so VP != VNP, even if the 2026 claims hold, gives no statement about NP [S3 1.5 and C.2].
+- Direction: Boolean => algebraic only. Buergisser (2000): VP_k = VNP_k implies NC/poly = PH/poly, for finite
+  fields unconditionally and for characteristic 0 under GRH. So NP not in P/poly gives VP_F != VNP_F for
+  every finite field F with no hypothesis [347, Q10: abstract and two quoting sources; original not read].
+  The converse is not known, so VP != VNP, even if the 2026 claims hold, gives no statement about NP; it
+  would only confirm a necessary condition for NP not in P/poly.
 - Kabanets-Impagliazzo and the 2026 low-degree-PIT dichotomies have an algebraic branch; if the VP != VNP
   claims hold, that branch is true and the dichotomies say nothing Boolean [S3 C.2; own derivation there].
-- Barriers: occurrence obstructions cannot separate (Ikenmeyer-Panova; Buergisser-Ikenmeyer-Panova) [S3];
-  rank methods (Kush TR26-043; Garlik-Gryaznov-Lu-Santhanam-Tzameret TR26-277) [S3].
+- Barriers: occurrence obstructions cannot separate determinant from padded permanent (Ikenmeyer-Panova;
+  Buergisser-Ikenmeyer-Panova); multiplicity obstructions are not ruled out [347, Q12]. The min-partition
+  rank method cannot give superpolynomial multilinear-ABP bounds (Kush TR26-043, unconditional). GGLST
+  TR26-277 is a provability result (rank-based bounds formalize in VNC^2; PCR cannot prove them) and a
+  barrier only under an algebraic Krajicek-Razborov conjecture [347, Q13].
 - Smallest real progress toward NP: a Boolean analogue of the claimed "compression + asymptotic spectrum +
-  diagonalization" technique. No source claims one [S3 C.3].
+  diagonalization" technique. One is now claimed [C]: Omega(N (log N)^eta) fan-in-2 circuit size for list
+  distinctness (Weis, 25 Nov 2026) and for SAT on unit clauses (Zhou, arXiv 2611.38525, Thms 1.16, 7.22), via
+  the "volume" of exact tensor networks. It is below one log factor and uses nothing about NP; Zhou's
+  Problem 8.7 asks for N^(1+eps) for a language in NP [347, N1]. Moved to 5a.
 - Hub now: the algebraic route card ecc34277ca1d and its children (Baur-Strassen, permanent row expansion);
   our 337/340 PIT bricks. A statement-fidelity audit of the VP != VNP Lean statements is useful but needs the
   user's yes (third-party Lean).
@@ -117,28 +136,52 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
   Distance to P != NP remains very large: Res(xor) is far below Frege.
 
 ## 5. Other lines
-- 5a. Explicit lower bounds for NP functions in general models. Best: 4n - O(log n) gates over the full binary
-  basis (Mishra-Santhanam, ECCC TR26-260, Lean in cslib-frontier) [S3]; formulas n^(3-o(1)) [S3]. Barrier:
-  4n is the limit of the potential-function form of gate elimination (Golovnev-Hirsch-Knop-Kulikov) [S3].
-  Smallest real progress: (4+eps)n for any explicit function, or a gate-elimination argument outside that
-  form. Hub: the MetaComplexity gate-elimination library. Value per effort: MEDIUM (concrete, Lean-friendly,
-  but the barrier is exactly at the current record).
+- 5a. Explicit lower bounds for NP functions in general models. Best by gate elimination: 4n - O(log n) gates
+  over the full binary basis for a function in P (Mishra-Santhanam, ECCC TR26-260 rev. 1, Lean in
+  cslib-frontier); for an NP-complete language itself, (17/7)n - o(n) for a binary encoding of 3-SAT
+  (Yianni-Allahyar, arXiv 2611.30887) [P]; De Morgan formulas n^(3-o(1)) (Tal TR14-048). Barrier: 4n is the
+  limit of the potential-function form of gate elimination (Golovnev-Hirsch-Knop-Kulikov) [S3; project 346].
+  Claimed outside that form [C, 347 N1]: Omega(N (log N)^eta) for a logspace-uniform AC0 language (list
+  distinctness; Weis, from OpenAI's omega = 9/4 paper) and for SAT on unit clauses (Zhou, arXiv 2611.38525,
+  Thm 1.16), by bounding the volume of exact tensor networks of the truth table. Unrefereed, no human check;
+  not a premise. Smallest real progress: a checked statement of the circuit-to-network lemma (Zhou Lemma
+  7.15) on the hub circuit type and an independent reading of Theorem 7.17; or (4+eps)n by gate elimination.
+  Hub: the MetaComplexity gate-elimination library. Value per effort: MEDIUM, rising to HIGH if the claim
+  survives a reading (then the record is no longer at a known barrier).
 - 5b. Bounded arithmetic. Atserias-Mueller, arXiv 2604.25251: S^1_2 is consistent with EXP not in P/poly;
   their open question: is S^1_2 consistent with superpolynomial lower bounds for NP? [S3]. This is evidence
   and guidance, not a route to a proof. Value per effort: LOW-MEDIUM (reading only).
 - 5c. Fine-grained. With ETH reported refuted, routes "from ETH" are closed; the refutations give only
   E^NP not in linear size [S3]. No route to NP.
-- 5d. Wire lower bounds for E^NP (ECCC TR26-167, listing seen [today], not read): not NP.
-I know of no line stronger than 4 for our means.
+- 5d. Wire lower bounds for E^NP (Nag, ECCC TR26-167, single author, [P]): almost-everywhere n^3/polylog
+  wires against SYM∘THR and THR∘THR, with correlation 1/2 + n^(-c). Not NP [347, Q16].
+- 5e. Negation-limited circuits. Fischer: P/poly needs at most Fisch(n) = ceil(log2(n+1)) NOT gates.
+  Kardes, arXiv 2612.00464 [P]: NP not in P/poly iff some single-output NP family has superpolynomial size
+  with Fisch(n) - 1 NOT gates (Thm 1.4(ii)); for monotone NP families any fixed additive distance below
+  ceil(log n) suffices (Thm 1.3); known: superpolynomial size for a monotone NP-complete family up to
+  log n - (2+o(1)) log log n NOT gates (Thm 1.2). Direction: bound at the last O(log log n) negations =>
+  NP not in P/poly. A magnification-type gap; no specific barrier found. Hub cards: Markov's and Fischer's
+  theorems, inversion complexity, exact small-n data. Value per effort: MEDIUM [347, N2].
+- 5f. KRW / formula depth. Chukhin-Kulikov-Mihajlin-Smal, arXiv 2611.36230 [P]: CC(F) <= CC(choose^k_F) +
+  O(log k + log n), proving two Dinur-Meir conjectures and refuting a third in its uniform form. KRW gives
+  P not in NC1, hence only route (c). Value per effort: LOW-MEDIUM (reading) [347, N3].
+- 5g. Karp-Lipton. Hirsch-Volkovich, ECCC TR26-328 [P]: NP ⊆ P/poly implies PH = OL^P_2 = OM; fixed-polynomial
+  lower bounds are known for OMIN, open for OM and for NP. Reading only [347, N6].
+I know of no line stronger than 4 for our means. After the 347 pass: no claim on P vs NP, NP vs coNP or
+NP vs P/poly from any lab or refereed source; the only new content that touches a general model is 5a [C].
 
 ## 6. Ranking (value per effort for pathfinding toward P != NP)
 1. Proof complexity (line 4).
-2. Explicit lower bounds for NP functions (5a) - small, concrete, on existing hub code.
-3. Meta-complexity (2) - definitions and exact reading; feeds 1 and 4.
-4. Hardness magnification (1) - one audit card (localization test), otherwise reading.
-5. Algebraic (3) and fine-grained (5c) - maintenance only.
-The ranking rests on [S3] and memory for several exact statements; project 345 starts by replacing those
-with quotes.
+2. Explicit lower bounds for NP functions (5a) - small, concrete, on existing hub code; first task now is
+   the reading of the claimed superlinear bound (Zhou Sec. 7.3), which decides whether the 4n barrier still
+   frames this line.
+3. Meta-complexity (2) - definitions and exact reading; feeds 1 and 4. MINnKT (TR25-203) is the cleanest
+   statement card.
+4. Negation-limited circuits (5e) and hardness magnification (1) - both are "small gap => NP not in P/poly"
+   statements; 5e has elementary, formalizable ingredients, 1 has the localization audit.
+5. Algebraic (3), fine-grained (5c), KRW (5f), Karp-Lipton (5g) - maintenance and reading only.
+Sections 0, 2, 3, 5 were re-read against sources in project 347 (side-project347_workdir/LITREVIEW.md);
+Section 4 in project 345.
 
 ## 7. Project 345 (first): the proof-complexity route, exact statements and one computation
 Target: turn line 4 into cards. Executor: Opus xhigh, about 4 h, 8 GB per job, own code only, papers only
@@ -177,5 +220,8 @@ Deliverables:
 - D5: three to six hub cards with exact statements; DONE.md; one post-ready text.
 
 ## 9. What I did not do
-No paper was opened today; exact statements marked [S3] or [mem] are not re-read. The two searches were
-shallow. Line 5 may miss something; "anything stronger" would need a proper literature pass.
+Done in project 347 (LITREVIEW.md): [S3]/[mem] statements of Sections 0, 2, 3, 5 re-read; ECCC 2025-2026,
+arXiv cs.CC, STOC/FOCS/CCC/ITCS 2026 lists and three blogs searched. Still not read: Kannan 1982 and
+Buergisser 2000 in the original; Hirahara-Ilango FOCS 2025; the Weis manuscript and the lab preprints
+(GitHub); the ITCS 2027 list. Magnification statements of McKay-Murray-Williams, Chen-Jin-Williams and
+Atserias-Mueller are project 346's.
