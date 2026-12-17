@@ -1,0 +1,10 @@
+Scope: card ae6342909cfd (Res(lin) mod 2, also called Res(+)), the status of its open rung and three statements that fit under it.
+
+1. The unrestricted case named here as the open rung is on the merged record: L-pcx-036 is Braun's size floor for bit pigeonhole in unrestricted Res(+) [cited: Braun arXiv 2609.23015, Thm 1.1; Lean on the record].
+2. The merged record also has Pang's degree-to-size relation for CNFs as L-pcx-042, with 1024 in place of 2048 and D >= 32w [cited: Pang arXiv 2610.00837, Thm 1.1, which needs D >= max{32, 8w}; Lean on the record].
+3. For complete PHP the explicit exp(cn) floor is already merged (php_exp, in the assembly of L-pcx-017). Two statements that would fit as children here:
+ a. bit-PHP with 2^l holes needs at least exp(c 2^l) lines in Res(+), improving L-pcx-036 [cited: Pang, Thm 7.2(e)].
+ b. Pang's Cor. 1.3 for axioms that are disjunctions of parity equations: there is c > 0 with exp(c D^2/n) <= size when no degree-D PC refutation exists and D >= 32w [cited: Pang, Cor. 1.3; it gives exp(Omega(D^2/n)), no explicit constant]. Draft Lean statements of a and b elaborate on the current Defs [Lean, statements only].
+4. Braun's general criterion (Thm 9.1) cannot be tested at sizes small enough for exact computation: bit-PHP n = 4, 8, unary PHP (CNF base n <= 4, functional base n <= 6) and Tseitin mod 2 and mod 3 all have PC refutation degree at most 5, below the least degree 6 it uses [computed, exact F2 closure]. For bit-PHP it first gives a positive bound at l = 21 [computed in floating point, one family of spaces, not exact].
+
+Open: whether 3a and 3b should go in as prove tasks under this card or under a separate Res(+) card.

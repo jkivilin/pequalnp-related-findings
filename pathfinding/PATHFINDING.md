@@ -1,0 +1,181 @@
+# PATHFINDING toward P != NP: lines, barriers, first projects (Fable plan, 2026-12-17 14:27Z)
+
+Purpose: rank the routes that reach NP itself, and brief the first two executor projects (345, 346).
+This is a plan, not a result. No step was executed.
+
+Source labels: [S3] = pnp-tools/research/SCOUT3-pnp-landscape-2026-12-11.md (our own scout of 12-11; abstracts
+and landing pages read then, proofs not); [M329] = quotes obtained for side-project329_workdir/MAP.md (12-15);
+[today] = two web searches on 12-17, which found nothing new on magnification and nothing on NP since 12-11;
+[mem] = from memory, to be re-read before any use; [C] = unrefereed 2026 claim. Hypothesis status, per the
+standing rule: ETH and fixed-k SETH are reported refuted [S3: OpenAI and Anthropic claims of 26 Oct, plus the
+independent Mazor-Pass ECCC TR26-347]; VP != VNP is claimed by two labs with Lean but no human check [S3].
+Nothing below uses ETH, SETH or VP != VNP as a premise.
+
+## 0. Frame
+- NEXP not in P/poly does not give P != NP. The other way: P = NP gives EXP = Sigma2-EXP, which is outside
+  P/poly (Kannan) [as stated by the coordinator; mem]. So every route here must bound NP itself.
+- What "reaching NP" can mean, weakest hypothesis first: (a) NP != coNP (gives P != NP); (b) NP not in P/poly;
+  (c) NP not in a restricted class (NC1, formulas, AC0[p]) - progress, not the theorem; (d) a concrete lower
+  bound for an NP function in a general model (4n gates today).
+- Barriers that apply to all lines: relativization, natural proofs (if strong pseudorandom functions exist),
+  algebrization [S3 table 1.15].
+
+## 1. Hardness magnification
+- Strongest implications (exact, as quoted in [M329]):
+  - Oliveira-Santhanam, ECCC TR18-139, abstract: "if MCSP[2^sqrt(n)] cannot be solved on average with zero
+    error by formulas of linear (or even sub-linear) size, then NP does not have polynomial-size formulas".
+  - Same abstract: if vertex cover of size (log n)^c is not in depth-d AC0 of size m^(1+eps) (for each d some
+    eps), then NP does not have polynomial-size formulas.
+  - Chen-Hirahara-Oliveira-Pich-Rajgopal-Santhanam, arXiv 1911.08297, Sec. 1.1 (C1): MCSP[2^(n^(1/2))/10n,
+    2^(n^(1/2))] not in N^0.01-almost-formulas of size N^1.01 implies NP not in NC1; (E1): (n-k)-Clique not in
+    AC0[m^1.01] for some k = (log n)^C implies NP not in NC1.
+  - McKay-Murray-Williams (STOC 2019) and Chen-Jin-Williams (FOCS 2019): magnification to NP not in P/poly
+    from near-linear lower bounds for search-MCSP-type and sparse problems [mem; exact statements to be read].
+  Direction: weak lower bound for a meta-problem => NP not in NC1 or P/poly. Never the converse.
+- Barrier: locality [M329, CHOPRS Sec. 1.3]: the magnification theorems give circuits with small fan-in
+  oracle gates for the problem, and the known weak-model lower-bound proofs "quite easily handle ... the
+  presence of oracles of small fan-in". Atserias-Mueller, arXiv 2503.24061, "Simple general magnification",
+  is said to give a uniform version that "seems to" avoid it [S3; not read].
+- Smallest real progress: one weak lower bound, in any magnification frontier, whose proof provably fails with
+  small fan-in oracle gates; or the exact statement and status of the Atserias-Mueller version.
+- Hub now: Defs/MetaComplexity has MCSP, HasCircuitSize, natural properties and a gate-elimination library.
+  Lean cards: gap-MCSP as a language; the anti-checker lemma (Lipton-Young type: a function without size-s
+  circuits has a small set of inputs on which every size-s circuit errs) [mem; to be read]; a "localization
+  test" card for the hub's own gate-elimination lemmas (do they survive oracle gates of fan-in n^eps?).
+- Swarm: exact small-n data on MCSP gap instances; reading tasks with exact quotes.
+- Value per effort: MEDIUM-LOW. The theorems need codes and hash families to formalize, and the barrier says
+  the missing step is a new lower-bound technique, which no card can order.
+
+## 2. Meta-complexity
+- Strongest implications: Liu-Pass, arXiv 2009.11514: one-way functions exist iff K^t is mildly hard on
+  average for some polynomial t [S3]. So average-case hardness of K^t => one-way functions => P != NP; the
+  converse direction of the last step is not known. Hirahara (FOCS 2022): partial MCSP is NP-hard under
+  randomized reductions [S3]. Ilango, ECCC TR23-165: SAT reduces to MCSP relative to a random oracle [S3].
+  Hirahara-Nanashima, ECCC TR26-052: NP hard on average iff approximating a minimum-description-length
+  problem is hard on average within about l; no one-way function iff it is easy within O(l) [S3].
+- Barriers: Liu-Mazor-Pass, ECCC TR26-051: under derandomization assumptions, hardness of Gap-pMK^tP gives a
+  hard disjoint NP pair, a barrier to its NP-completeness [S3]. NP-hardness of total MCSP under deterministic
+  reductions would itself separate classes (Murray-Williams) [mem]. Worst-case to average-case reductions must
+  be non-relativizing (Goldberg-Hu-Lu-Lyu-Oliveira, ECCC TR26-253) [S3].
+- Smallest real progress: NP-hardness of total MCSP for one more restricted circuit class than is known, or
+  an exact statement of which gap (l^(1-o(1)) against O(l), Hirahara-Nanashima) excludes Pessiland.
+- Hub now: Lean cards on Defs/MetaComplexity: Shannon and Lupanov bounds on the house circuit type; the
+  truth-table conventions (our SP341.table_form links EW-TOP to tableFun); statement cards for partial MCSP.
+  Machine-level cards (MCSP in NP on the house Turing model) are expensive; avoid them first.
+- Value per effort: MEDIUM. Active in 2026, but its theorems are equivalences between open statements; the
+  bounded work is definitions and reading, not progress.
+
+## 3. Algebraic (VP vs VNP, permanent vs determinant, GCT)
+- Direction: Boolean => algebraic only. Buergisser (2000): a Boolean separation such as #P not in P/poly gives
+  VP != VNP over C under GRH [S3, quoted there from a survey; original not read]. The converse is not known,
+  so VP != VNP, even if the 2026 claims hold, gives no statement about NP [S3 1.5 and C.2].
+- Kabanets-Impagliazzo and the 2026 low-degree-PIT dichotomies have an algebraic branch; if the VP != VNP
+  claims hold, that branch is true and the dichotomies say nothing Boolean [S3 C.2; own derivation there].
+- Barriers: occurrence obstructions cannot separate (Ikenmeyer-Panova; Buergisser-Ikenmeyer-Panova) [S3];
+  rank methods (Kush TR26-043; Garlik-Gryaznov-Lu-Santhanam-Tzameret TR26-277) [S3].
+- Smallest real progress toward NP: a Boolean analogue of the claimed "compression + asymptotic spectrum +
+  diagonalization" technique. No source claims one [S3 C.3].
+- Hub now: the algebraic route card ecc34277ca1d and its children (Baur-Strassen, permanent row expansion);
+  our 337/340 PIT bricks. A statement-fidelity audit of the VP != VNP Lean statements is useful but needs the
+  user's yes (third-party Lean).
+- Value per effort for P != NP: LOW. Keep on maintenance.
+
+## 4. Proof complexity
+- Strongest implications: Cook-Reckhow: NP != coNP iff no propositional proof system is polynomially bounded
+  [S3]; NP != coNP gives P != NP. Pich-Santhanam, "Towards P != NP from Extended Frege lower bounds",
+  arXiv 2312.08163 [S3: title and listing only]: a route from lower bounds for ONE system, Extended Frege, on
+  specific formulas, to P != NP [mem for the shape; exact hypotheses to be read in project 345].
+- Frontier 2026 [S3 1.3]: Braun, arXiv 2609.23015 (Lean-checked): exp(n/(32768 l^2)) lines for DAG-like
+  Res(xor) refutations of bit-PHP, with a generic criterion (Theorem 9.1) that turns a lower bound into the
+  dimension of a "separated" space of low-degree polynomials. Pang, arXiv 2610.00837; Alekseev-Gryaznov-
+  Itsykson-Pitassi-Robere-Tzameret, ECCC TR26-316 (first hard instances for AC0[2]-Frege, for deep formulas).
+  Open: AC0[p]-Frege lower bounds for CNFs; unary PHP in Res(xor); Frege and Extended Frege (nothing known).
+- Barriers: Davis-Robere, ECCC TR26-055 (systems prove lower bounds against themselves; limits one family of
+  routes) [S3]; feasible interpolation fails for strong systems under cryptographic assumptions [mem];
+  natural-proofs-type limits do not apply directly, which is one reason this line is attractive [mem].
+- Smallest real progress: a separated space of useful density for one formula other than bit-PHP (Braun's
+  Remark 9.3 says none is known) [S3]; or an AC0[2]-Frege lower bound for a CNF.
+- Hub now: the merged library already has Defs/ProofComplexity{,Bit,Lin,LinK,PC,PC3,ResK,Moment,Lift,
+  Restrict,Chain,General} (seen in pequalnp-proofs/lean/PEqualNP/Defs today; e.g. BPHP and linRank in
+  ProofComplexityBit). So Lean cards can be stated against existing definitions.
+- Swarm: exact F2 linear algebra per formula and degree is parallel and checkable.
+- Status after project 345 (2026-12-17, quotes in side-project345_workdir/D1.md, Fable-reviewed):
+  - Unary PHP in Res(xor) is NOT open: Pang Thm 7.2(d) covers it, and the hub has L-pcx-017 (explicit
+    exp(cn) as php_exp in its assembly).
+  - Braun Thm 9.1 runs: separated space => size lower bound. It is vacuous at every exactly computable size
+    (PC degree <= 5 < 6); for bit-PHP it first gives a positive bound at l = 21 (floating point).
+  - Davis-Robere TR26-055 is a positive result, not a barrier.
+  - AC0[p]-Frege for CNFs: claimed 14 Dec (Xiao 2612.22450, single author, unrefereed); not a premise.
+  - Pich-Santhanam: hypotheses are S^1_2-provability statements and EF lower bounds for truth-table
+    formulas; nothing computable.
+  - The merged hub already has Braun Thm 1.1 (L-pcx-036), a CNF form of Thm 9.1 (L-pcx-041) and Pang's
+    degree-to-size relation (L-pcx-042). Remaining value: definitions (AC0[p]-Frege per Pang Def 8.1;
+    Tseitin, open defs-draft 810097987478). Res(+) consolidation was posted on ae6342909cfd.
+- Value per effort: HIGH. It is the only line where (i) the target statement is equivalent to a statement
+  about NP (NP != coNP), (ii) 2026 brought new techniques that are AI-friendly and Lean-checked, (iii) the
+  hub has definitions, and (iv) our own strengths (exact linear algebra over F2, moments) apply.
+  Distance to P != NP remains very large: Res(xor) is far below Frege.
+
+## 5. Other lines
+- 5a. Explicit lower bounds for NP functions in general models. Best: 4n - O(log n) gates over the full binary
+  basis (Mishra-Santhanam, ECCC TR26-260, Lean in cslib-frontier) [S3]; formulas n^(3-o(1)) [S3]. Barrier:
+  4n is the limit of the potential-function form of gate elimination (Golovnev-Hirsch-Knop-Kulikov) [S3].
+  Smallest real progress: (4+eps)n for any explicit function, or a gate-elimination argument outside that
+  form. Hub: the MetaComplexity gate-elimination library. Value per effort: MEDIUM (concrete, Lean-friendly,
+  but the barrier is exactly at the current record).
+- 5b. Bounded arithmetic. Atserias-Mueller, arXiv 2604.25251: S^1_2 is consistent with EXP not in P/poly;
+  their open question: is S^1_2 consistent with superpolynomial lower bounds for NP? [S3]. This is evidence
+  and guidance, not a route to a proof. Value per effort: LOW-MEDIUM (reading only).
+- 5c. Fine-grained. With ETH reported refuted, routes "from ETH" are closed; the refutations give only
+  E^NP not in linear size [S3]. No route to NP.
+- 5d. Wire lower bounds for E^NP (ECCC TR26-167, listing seen [today], not read): not NP.
+I know of no line stronger than 4 for our means.
+
+## 6. Ranking (value per effort for pathfinding toward P != NP)
+1. Proof complexity (line 4).
+2. Explicit lower bounds for NP functions (5a) - small, concrete, on existing hub code.
+3. Meta-complexity (2) - definitions and exact reading; feeds 1 and 4.
+4. Hardness magnification (1) - one audit card (localization test), otherwise reading.
+5. Algebraic (3) and fine-grained (5c) - maintenance only.
+The ranking rests on [S3] and memory for several exact statements; project 345 starts by replacing those
+with quotes.
+
+## 7. Project 345 (first): the proof-complexity route, exact statements and one computation
+Target: turn line 4 into cards. Executor: Opus xhigh, about 4 h, 8 GB per job, own code only, papers only
+(no third-party repositories; Braun's Lean repository is third-party and is NOT to be opened).
+Deliverables:
+- D1 [literature check, quotes with the sentence before and after]: Pich-Santhanam arXiv 2312.08163: the
+  main theorems, which formulas, which system, which theory, and the exact direction to P != NP; Braun
+  arXiv 2609.23015: Theorem 1.1, Theorem 9.1, Corollary 9.2, Remarks 9.3 and 9.4, Section 9.1; Pang
+  arXiv 2610.00837 and ECCC TR26-316: main theorems and stated open problems; Davis-Robere TR26-055: what
+  exactly is limited. Search 2026 arXiv/ECCC for anything newer.
+- D2 [reading of hub code, read-only]: what the Defs/ProofComplexity* modules define, and which of D1's
+  statements can be stated on them without new definitions.
+- D3 [exact computation, own code]: Braun's separated-space dimension from Theorem 9.1 for bit-PHP at the
+  smallest sizes (control: must reproduce his density) and for Tseitin (negative control: must be 0), then
+  for unary PHP and one more candidate. Report dimensions exactly; say which runs are exhaustive.
+- D4 [Lean, only if D2 allows]: the statement (not the proof) of the criterion against the hub's
+  definitions, plus one small proved lemma it needs. No sorry in anything called proved.
+- D5: a ranked list of five to ten hub cards (question or prove), each with its exact statement and why it is
+  bounded; DONE.md; one post-ready text.
+Stop conditions: if D1 shows the Pich-Santhanam hypothesis is about formulas far from anything computable,
+say so and keep only the Res(xor) part.
+
+## 8. Project 346 (second): explicit NP lower bounds and the localization test
+Target: lines 5a and 1 on the hub's existing circuit code. Executor: Opus xhigh, about 3 h.
+Deliverables:
+- D1 [literature check with quotes]: Mishra-Santhanam TR26-260 (statement, function, basis, what is in Lean);
+  the Golovnev-Hirsch-Knop-Kulikov barrier (exact form of the excluded arguments); the best bounds for
+  affine dispersers and for the De Morgan basis; Atserias-Mueller arXiv 2503.24061 (exact magnification
+  statement and what it says about locality); McKay-Murray-Williams and Chen-Jin-Williams main theorems.
+- D2 [reading of hub code, read-only]: the gate-elimination lemmas in the MetaComplexity library and which
+  explicit bound the hub already holds.
+- D3 [by hand, then Lean if short]: the localization test: does the hub's strongest gate-elimination lemma
+  still hold when the circuit may use oracle gates of fan-in n^eps? A yes or no with the failing step named.
+- D4 [exact computation]: minimal circuit sizes by exhaustive search for two or three candidate functions at
+  n <= 5 over the full binary basis, to test any proposed potential function. Label exhaustive runs.
+- D5: three to six hub cards with exact statements; DONE.md; one post-ready text.
+
+## 9. What I did not do
+No paper was opened today; exact statements marked [S3] or [mem] are not re-read. The two searches were
+shallow. Line 5 may miss something; "anything stronger" would need a proper literature pass.

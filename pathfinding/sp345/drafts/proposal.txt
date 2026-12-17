@@ -1,0 +1,19 @@
+Scope: Res(+) and AC0[p]-Frege cards for the proof complexity track, from a literature check, exact F2 computations and Lean drafts.
+
+Findings
+- Res(+) size is at least exp(D^2/(2048 n)) for a width-w CNF on n variables with no degree-D PC refutation, D >= max{32, 8w} [cited: Pang 2610.00837, Thm 1.1]; the hub has it with 1024 for 2048 under D >= 32w as L-pcx-042 [Lean].
+- A nonzero space of degree <= B polynomials separated at degree B, the hypothesis of Braun's Thm 9.1, exists only when the system has no degree-B PC refutation [Lean].
+- The instances small enough for exact computation (bit-PHP n = 4, 8; unary PHP with CNF base n <= 4 and functional base n <= 6; Tseitin mod 2 and mod 3) have PC refutation degree at most 5, below the least degree 6 that Thm 9.1 uses, so the criterion cannot be tested on them [computed].
+- For bit-PHP with n = 8, Braun's spaces L1 to L4 are separated at degree 4 [computed], partly outside the range of L-pcx-032 [Lean].
+- Odd-charge Tseitin has separated dimension 0 at degree 3 on K4, K33, the prism and Petersen [computed], as Remark 9.4 says [cited: Braun 2609.23015, Rem. 9.4].
+- An unrefereed single-author preprint from 14 Dec claims AC0[p]-Frege lower bounds for width-3 Tseitin-type CNFs (flow mod q) [cited: Xiao 2612.22450, Thm 1.1]; the hub Defs cannot state it [by hand].
+
+Proposed cards, ranked
+1. Defs ruling: depth-l AC0[p]-Frege as in [cited: Pang 2610.00837, Def. 8.1].
+2. Tseitin mod 2 definition, and a degree-d PC refutation for odd charge and degree <= d [by hand]; a draft definition compiles [Lean].
+3. exp(cn) lower bound for Res(+) refutations of PHP(n+1, n), a corollary of merged L-pcx-043 and L-pcx-053 [by hand; cited: Pang, Thm 7.2(d)].
+4. exp(c 2^l) lower bound for bit-PHP in Res(+) [cited: Pang, Thm 7.2(e)].
+5. Braun's Thm 9.1 for a general covering family; Cor. 9.2 then follows [Lean].
+6. Pang's Cor. 1.3 for axioms that are disjunctions of parity equations, size exp(c D^2/n) for some c > 0 [cited: Pang, Cor. 1.3].
+7. Braun's Thm 5.7 in its stated range 2B - 1 <= 2^l [cited: Braun, Thm 5.7].
+Exact Lean statements for cards 2 to 7 elaborate on the current Defs [Lean].
