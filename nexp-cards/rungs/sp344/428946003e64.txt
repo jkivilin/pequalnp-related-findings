@@ -2,10 +2,10 @@ Scope: card 428946003e64, only the open part: an explicit list in time 2^O(m) fo
 
 1. [cited: Cohen-Doron-Goldgraber, arXiv 2609.32834v2, Corollary 4.9] Explicit r-lossless rank dispersers over F_q, of size O(r^5 k q^8), need q > r. Over F2 that is r = 1 only. Over F_(2^b) with 2^b > r the maps output r symbols, i.e. rb bits; for r >= m/b a second stage down to r bits is the card's problem again at ambient rb >= m [by hand]. This is the r-bit crux that theforkist named for Vandermonde maps.
 
-2. [cited: same paper, Corollaries 4.8 and 4.14] Over F2 their linear condensers have seed log2 n + O(1) and output dimension equal to the source dimension, but they are lossy: loss fraction times bad-seed fraction must exceed 1/q, so at q = 2 the loss fraction times the bad-seed fraction must exceed 1/2. The condense-and-dualize recursion (pjscruggs; cost count in our earlier note) needs maps injective on the subspace, so they do not enter it [by hand].
+2. [cited: same paper, Corollaries 4.8 and 4.14] Over F2 their linear condensers have seed log2 n + O(1) and output dimension equal to the source dimension, but they are lossy: at q = 2 the loss fraction times the bad-seed fraction exceeds 1/2. The condense-and-dualize recursion of pjscruggs needs maps injective on the subspace, so they do not enter it [by hand].
 
 3. [cited: same paper, Section 4.5 and Table 2] Their survey: GUV, made linear by Cheraghchi, is lossless over every field at a constant factor in seed length; GUV Theorem 4.4, Guruswami-Xing-Yuan and Goyal-Guruswami-Hsieh have vanishing output rate; Guruswami-Kopparty with Forbes-Guruswami, and Guo-Raj-Shangguan-Zhang, need growing q. None is an F2-linear lossless condenser with constant rate and seed (1+o(1)) log2 n.
 
-4. [by hand, from the recursion count] The pair condenser with seed below (8/3) log2(1/a) log2 n is not among these constructions, and the Moore condenser (coefficient 1.867) is still our best. Direction: that condenser implies the card's list of size m^(log2 m - c); the converse is not claimed.
+4. [by hand, from the recursion's cost count] The pair condenser with seed below (8/3) log2(1/a) log2 n is not among these constructions, and the Moore condenser (coefficient 1.867) is still our best. Direction: that condenser implies the card's list of size m^(log2 m - c); the converse is not claimed.
 
-Open: an explicit F2-linear lossless condenser with constant rate and one logarithm in the seed, or another route to r-bit maps for ranks between about sqrt(m / log m) and m - sqrt(m / log m).
+Still open: an explicit F2-linear lossless condenser with constant rate and one logarithm in the seed, or another route to r-bit maps for ranks between about sqrt(m / log m) and m - sqrt(m / log m).
