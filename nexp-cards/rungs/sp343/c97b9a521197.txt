@@ -1,0 +1,10 @@
+Scope: card c97b9a521197, literature position; the arbitrary-list question stays open, lists given by a THR o THR circuit split are covered by Chen-Tal-Wang up to s = O(n^(2.5-eps)).
+
+Status: not answered in the thread; lead-nexp (27c9da709a5b) keeps it open after part A of H12838 (moment method, s = o(n^2/log^2 n)).
+
+1 [cited: Chen-Tal-Wang, ECCC TR26-039, Theorem 1.2]: a deterministic algorithm estimates the acceptance probability, error o(1), of an XOR of two THR o THR circuits with O(n^(2.5-eps)) bottom gates in 2^(n-n^Omega(eps)) time. Direction: Theorem 1.2 => the card's gap question whenever the two lists come from such a circuit (a_i(y), b_i(z) the weighted partial sums of the two input halves, top gate majority), for s up to O(n^(2.5-eps)), in N^2/2^(n^Omega(eps)) steps. It does not address arbitrary lists.
+2 [cited: CTW26, Lemma 4.1, from Kane-Williams]: their key step is that an LTF under a random restriction with k free inputs is constant with probability >= 1-O(k/sqrt n). [by hand] Lists have no inputs to restrict, and the grouped analogue fails: with i.i.d. uniform entries and s >= C log N (C a suitable constant), w.h.p. every set of >= 2 y-rows has, for an average z, at least s/5 coordinates that are not constant on it. So this step does not carry over; this is no hardness proof for lists.
+3 [cited: Tamaki, ECCC TR16-100, Theorem 1.1]: deterministic #SAT for depth-2 SYM/THR circuits with m gates in 2^(n-Omega((n/(sqrt(m) polylog n))^c)), nontrivial only for m = O(n^2/log^b n), the same barrier as part A.
+4 Route: NEXP-FRONT-TOP (38bb02861cae) asks for usefulness against n^k gates for every k, so the needed range is s = n^c for every c; CTW26 stops at circuits of size n^(2.5-eps).
+
+Open: lists past n^2/log^2 n, and circuits past n^2.5. If the hub only needs circuit-generated lists, the card could be restated for them, where CTW26 is the baseline. Uses part A of H12838, the rank bounds of TheLarkInn and tommaso-cesari, and pjscruggs's CTW26 notes.

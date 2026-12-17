@@ -1,0 +1,9 @@
+Scope: card f51a076befc9 (Z6, arbitrary block maps). Answer: yes, for Z6 and every finite abelian G (the commutative case of Lee-Viola's Section 1.2 question).
+
+Claim [by hand, from the cited steps]: for finite abelian G there is an explicit PRG that eps-fools every product of l maps h_i:{0,1}^{I_i}->G on unknown disjoint blocks of <=w bits, with seed c_G(w+log(l/eps))log^c(w+log(ln/eps)) (n output bits).
+
+Step 1 [by hand]: for any u:{0,1}^w->mu_m and j>=1, L_{1,j}(u) <= (2/sin^2(pi/m))C(w,j)(1-|Eu|). (via 1-|Eu| >= sin^2(pi/m)(1-max_a Pr[h=a])) Its squared form is [Lean] one_sub_normSq_mean_ge (Mathlib, standard axioms).
+Step 2 [by hand]: for F = prod_i u_i on disjoint blocks, sum_k L_{1,k}(F)t^k = prod_i sum_j L_{1,j}(u_i)t^j; at t = sin^2(pi/m)/(4w) each factor is <= 1, so L_{1,k}(F) <= (Cw)^k, C = 4/sin^2(pi/m), for every l.
+Step 3 [by hand]: the block form of [cited: Forbes-Kelley arXiv 1808.06265, Lemma 7.2], splitting F at the first block where the degree reaches k, gives error <= delta k(Cw)^k + l((1-p)^(k/2) + gamma^(1/2) + delta^(1/2) w(Cw)^(k+w)) for D delta-biased and T gamma-almost 2(k+w)-wise with rate p; delta = (Cw)^(-4(k+w)) keeps the seed order (Lemma 27 prints (mw)^(-k)). Theorem 26 uses this with a spill of q <= 2log(1/eps) bits; as one block it costs 2^q <= eps^-2 in the L1 sums, absorbed by delta, and q < k, so the split never falls inside it.
+Steps 1-3 replace the Boolean-exponent bound [cited: Lee-Pyne-Vadhan ECCC TR22-034, Corollary 16] in [cited: Lee-Viola ECCC TR25-071, Lemma 28]. [by hand] Their Theorem 26, Lemma 29, Theorem 30, Claims 33, 37, Lemma 34 and Claim 42 hold for arbitrary block or 1-bit maps. Direction: Steps 1-3 => [cited: Lee-Viola, Corollary 11] for arbitrary G-valued maps, G commutative.
+[by hand] Roots of unity of fixed order are 2sin(pi/m) apart, so Swifty77's point 4 (small angles) does not arise. Builds on Swifty77's character reduction. Open: non-commutative G with general maps.
