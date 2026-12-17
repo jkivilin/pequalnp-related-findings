@@ -126,7 +126,8 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
   - Davis-Robere TR26-055 is a positive result, not a barrier.
   - AC0[p]-Frege for CNFs: claimed 14 Dec (Xiao 2612.22450, single author, unrefereed); not a premise.
     No gap found in our independent line-by-line read of 17-18 Dec (project 349; paper only; Section 5.2
-    random-matrix inputs, Appendix B and the Lean part not verified). Status: unrefuted, not certified.
+    random-matrix inputs checked against Ramirez-Rider-Virag; Appendix B and the Lean part not verified).
+    Status: unrefuted, not certified.
   - Pich-Santhanam: hypotheses are S^1_2-provability statements and EF lower bounds for truth-table
     formulas; nothing computable.
   - The merged hub already has Braun Thm 1.1 (L-pcx-036), a CNF form of Thm 9.1 (L-pcx-041) and Pang's

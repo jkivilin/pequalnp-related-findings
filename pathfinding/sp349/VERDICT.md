@@ -2,8 +2,8 @@
 arXiv 2612.22450 v1 (14 Dec 2026, single author, unrefereed; 16 pages). Read from papers/ (PDF text).
 
 ## Verdict
-NO GAP FOUND. Sections 2, 3, 4 and Appendix A check out line by line by hand. Section 5 checks out
-conditional on two cited random-matrix facts that I did not look up. Appendix B (an alternative proof of the
+NO GAP FOUND. Sections 2, 3, 4 and Appendix A check out line by line by hand. Section 5 checks out;
+its two random-matrix inputs were checked against the cited source on 18 Dec (Section 8). Appendix B (an alternative proof of the
 spectral gap) and the Lean development were not checked. This is one reader's check of a three-day-old
 preprint claiming a long-open result; it is not a certification. I would describe the status as
 "unrefuted after an independent line-by-line read", not as "verified".
@@ -136,3 +136,31 @@ comment, erratum or follow-up.
 - The AI-use statement says "reviewed by the authors"; the paper has one author.
 - Proposition 3.2 is stated for width at most three; the width enters only through (A.2) and the degree
   count for input clauses.
+
+## 8. Addendum (18 Dec): the two random-matrix inputs of Section 5.2, against the source
+Source read: Ramirez, Rider, Virag, "Beta ensembles, stochastic Airy spectrum, and a diffusion",
+arXiv math/0607331 v4 (papers/rrv.txt): the law (1.1), Theorem 1.1 and Proposition 3.5 with the surrounding
+sentences.
+- Law. (1.1) there is the density proportional to exp(-beta sum lambda_k^2 / 4) prod |lambda_j - lambda_k|^beta,
+  and "When beta = 1, 2 or 4 this is the joint density of eigenvalues for the Gaussian orthogonal, unitary,
+  or symplectic ensembles". Xiao's A has entries of mean square 1/b, so sqrt(b) A has matrix density
+  proportional to exp(-tr M^2 / 2), which is (1.1) at beta = 2 [by hand]. Matches "The eigenvalues of
+  sqrt(b) A have joint law (1.1) ... with parameter 2".
+- Theorem 1.1 as printed: "With probability one, for each k >= 0 the set of eigenvalues of H_beta has a
+  well-defined (k + 1)st lowest element Lambda_k. Moreover, let lambda_1 >= lambda_2 >= ... denote the
+  eigenvalues of the Hermite beta-ensemble. Then the vector (n^(1/6) (2 sqrt(n) - lambda_l))_{l = 1..k}
+  converges in distribution as n -> infinity to (Lambda_0, Lambda_1, ..., Lambda_{k-1})."
+  With n = b and eigenvalues sqrt(b) lambda_l(A): n^(1/6)(2 sqrt(n) - sqrt(b) lambda_l(A)) =
+  b^(2/3)(2 - lambda_l(A)) [by hand]. This is the convergence Xiao uses, for k = 2, jointly.
+- Proposition 3.5 as printed: "The H_beta eigenvalues are a.s. distinct with no accumulation point." So
+  Lambda_0 < Lambda_1 almost surely, and b^(2/3)(lambda_1 - lambda_2) converges in law to an almost surely
+  positive variable; hence it exceeds b^(-1/12) with probability tending to one [by hand]. The gap
+  b^(-3/4) of (5.2) follows. lambda_1 >= 1 and the norm bound follow from lambda_1 -> 2 and the symmetry
+  A -> -A of the law [by hand].
+- Top eigenvector. No source is needed: the density depends on tr(A^2) only, so the law is invariant under
+  conjugation by every unitary; the spectrum is simple almost surely; hence the law of the top eigenline is
+  invariant under the unitary group, which makes the moduli of its coordinates those of a normalized
+  standard complex Gaussian vector [by hand].
+Result: both inputs are used correctly. Section 5.2 no longer rests on anything I have not read, apart from
+the refereed status of the cited theorem itself (J. AMS 2011 per Xiao's reference list). Appendix B and the
+Lean development remain unread. The verdict is unchanged: no gap found.
