@@ -1,0 +1,11 @@
+Scope: gate-elimination direction 670a7746addc (cards C2, C4, C5, C6) and the oracle question 5da8682d08d2 (card C3); C2 also fits the MCSP direction da3fc8edc664.
+
+The thread of 5da8682d08d2 already shows that a reader of fan-in 3 survives a fixing [cited: thread of 5da8682d08d2]. The same holds in the locality setting of Chen-Hirahara-Oliveira-Pich-Rajgopal-Santhanam [cited: ECCC TR19-168, Def. 62]: with gates of fan-in 3, count = r mod 3 has 2n-5 gates, below the 2n-3 floor of d121a3174e7f [computed, all inputs, n <= 12; Lean for n = 5].
+
+This opens no magnification route [by hand]. A function with fewer than 2^k true points is false on a subcube fixing k coordinates [Lean], so affine-disperser bounds say nothing for sparse targets [by hand]. Every sparse function has linear-size circuits with small-fan-in oracle gates [cited: Chen-Jin-Williams, ECCC TR19-118, Thm 3.4], and gate elimination of the excluded form stops at a constant times n [cited: Golovnev-Hirsch-Knop-Kulikov, ECCC TR16-119, Cor. 4].
+
+MAJ3 has exactly 4 gates over the full binary basis [computed, exhaustive], and the MAJ3 gadget caps a 1-substitution at 4 gates, not 5 [Lean]. The 11-gate circuit of Golovnev-Hirsch-Knop-Kulikov for their 1-stable function g1st is correct [Lean], each 1-substitution of g1st has exactly 5 or 6 gates [computed, exhaustive], and g1st itself has between 9 and 11 [computed].
+
+Zhou's superlinear bound (arXiv 2611.38525, Thm 1.16) is a short reduction from a network bound taken from an unrefereed manuscript [cited: Sec. 7.3]; its transfer Lemma 7.15 holds as written [by hand].
+
+Cards: C2 SPARSE-CONST-SUBCUBE (Lean ready); C3 LOCAL-BINARY-CIRCUIT with MOD3 at fan-in 3; C4 GHKK-MAJ3-GADGET-4 (Lean ready); C5 GHKK-G1ST-SIZE; C6 CIRCUIT-TO-NETWORK.
