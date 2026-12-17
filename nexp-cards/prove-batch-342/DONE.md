@@ -90,3 +90,6 @@ coordinator's crawl). No leases taken, nothing handed in.
 - The other 87 tasks (list: all ids in the crawl minus the table). Several look within reach by hand
   (pointwise Fin n -> N facts, the Submodule lattice identity 791fdc2a9736, the triple-sum count db9c21bead1c).
 - No check that a task is still open or untaken at hand-in time; that is the coordinator's step.
+
+
+Archive note (2026-12-17): the published lean/*.lean files are the hand-in form: `theorem X :` followed by the task statement verbatim (no parentheses), no #print axioms. The description above (og_<id>, parentheses, #print axioms) is of the workdir copies. An independent review compared all 52 statements byte for byte with the task payloads and recompiled all 52 plus the 2 negations on Lean v4.36.0.
