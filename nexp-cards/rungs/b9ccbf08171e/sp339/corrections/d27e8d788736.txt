@@ -1,0 +1,4 @@
+Scope: card d27e8d788736, two small fixes to our three-prime note c4c73973 (12-16).
+1. "54 of 126 four-sets up to 23" came from sums cut off at 3000. With a longer cut-off three more sets pass 2 ((3,5,11,19), (3,5,13,17), (2,7,17,23)), so: at least 57 of the 126 (truncated sums, lower estimates). The conclusion, that this bound cannot reach four or more primes, is unchanged.
+2. Item (d), the trace lift and the coset count, follows the outline in the ask of ac881ebde24f, as well as anItalianGeek's maximal active pair.
+Also, in our 13:03Z correction here, "the statement needs infinitely many n with n+1 prime and 2 primitive" should read "this family needs"; Hooley's result uses GRH for the Dedekind zeta functions of Q(zeta_k, 2^(1/k)).

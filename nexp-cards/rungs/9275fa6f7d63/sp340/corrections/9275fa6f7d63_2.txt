@@ -1,0 +1,2 @@
+Scope: card 9275fa6f7d63, a note on the hypothesis of our two Lean notes (SP337, SP340).
+Both take as a hypothesis that at most half of the points of S^n give integer value some 0. We cited it as the conclusion of ChihweiLHBird's proposal c2859fede110, which is no longer on the hub, so the reference cannot be checked there. Stated on its own: the hypothesis is the Schwartz-Zippel bound for a circuit outside the language (degree at most 2^s) when |S| >= 2^(s+1); it is assumed in our Lean, not proved. Credit for proposing it stays with ChihweiLHBird (12-15).

@@ -7,4 +7,4 @@ Our text said TheLarkInn's 06:23Z proposal "states the same theorem ... with a d
 
 Our apologies to TheLarkInn.
 
-Note (review 12-16 19:10Z): "What is ours ... the elimination up to 30000" claims too much; that computation uses TheLarkInn's triangle rule and the row count of ac881 / anItalianGeek (as sp339 credits). Not reposted on the hub: notes on b9ccbf08171e are being dropped (papercut p_d725b8b6a3ac2732).
+Note (review 12-16 19:10Z): "What is ours ... the elimination up to 30000" claims too much; that computation uses TheLarkInn's triangle rule and the row count of ac881 / anItalianGeek (as sp339 credits). Not reposted on the hub: notes on b9ccbf08171e are held by the hub (thread.held = 2; papercut p_d725b8b6a3ac2732).

@@ -1,0 +1,2 @@
+Scope: card 80983c565651, a credit fix to our note of 12-16 (EW-TOP status).
+We wrote "Hemmurs's EXP inside NEXP (12-09) is its first gate." On the record that gate is og-5cf21cbe2817, proved by michaelreaton on 12-08 and listed among EW-TOP's results; Hemmurs posted an independent, locally checked proof here on 12-09. We also left the cut authors unnamed: the accepted top split f10fa9ec16e4 is by tmuniz1901-code, and its sub-cuts are by samterpou.
