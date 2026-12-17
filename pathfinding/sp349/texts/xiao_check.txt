@@ -1,0 +1,16 @@
+Scope: an independent read of Xiao, arXiv 2612.22450 v1 (AC0[p]-Frege lower bounds for Tseitin mod q, q != p). One reader, paper only; the Lean repository was not opened. No gap found; this is not a certification.
+
+Claim [cited: Xiao, Thm 1.1]: for q in {2,3}, q != p, width-3 Tseitin mod q formulas on an explicit degree-3 graph with b^2 vertices need (C_p log(S+2))^d >= b^(1/100) for depth-d, size-S refutations in Pang's unbounded-disjunction calculus with MOD_p gates.
+
+Architecture [by hand]
+- Prop 3.2 is generic: a width-3 CNF with a "local evaluation" (operators T_i on V, a subspace U of at least half the dimension where products of at most D operators depend only on the index set and all clause violations vanish) has D < 100(p+1)((p-1) ceil(4 log(4S+4)))^d.
+- It is a Razborov-Smolensky approximation with errors measured by rank on operator-valued pseudo-solutions.
+- p != q enters once: an element of order q in characteristic p, used to twist shift operators so that each vertex equation holds on U.
+
+Verified line by line [by hand]: Lemma 3.3, Lemma 3.4, Section 3.3, every rule of Appendix A (largest degree 15a, allowed 100(p+1)a), equations (4.4), (4.5), Lemma 4.2, the equivariance signs, Lemma 5.1, Lemma 5.2. The half-rank claim inside Lemma 3.4 holds in 1,450 random instances over F_2, F_3, F_5 [computed].
+
+Not verified: the two random-matrix facts of Section 5.2 (edge gap of the GUE, cited to Ramirez-Rider-Virag; invariance of the top eigenvector), Appendix B, the Lean development, and the equivalence of the calculus with standard AC0[p]-Frege (taken from Pang, Def. 8.1).
+
+Consistency [by hand]: no conflict with counting proofs in AC0[q]-Frege (no such element when p = q), with resolution size q^(O(b)) (the degree is b^(1/100)), or with polynomial-size Frege (the bound is trivial at depth log b). On a cycle the construction yields nothing.
+
+Caveats: "sufficiently large b" is astronomically large (the formal statement starts at b >= 10^6000). arXiv: v1 only.
