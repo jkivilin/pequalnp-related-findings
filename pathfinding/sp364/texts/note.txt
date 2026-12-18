@@ -1,0 +1,10 @@
+Scope: fifth follow-up to the spectral-decoder finding in this thread. On Xiao's own graph G_b (Section 5.1), the Lean chain now needs no statement about sparse random graphs; two statements about the GUE remain.
+
+Lean theorem (Mathlib only, no sorry, standard axioms only): for every depth-d refutation of size S of Tseitin mod q on G_b (q = 2 or 3, any charge, p prime not dividing q), L < 100(p+1)((p-1) ceil(4 ln(4S+4)))^d, provided numeric conditions on b, L and the parameters hold and two hypotheses about the normalized GUE (diagonal N(0,1/b), off-diagonal parts N(0,1/(2b))):
+- HypGap: the top two eigenvalues differ by at least b^(-3/4) except with probability deltaG. Cited as Xiao cites it (Ramirez-Rider-Virag; his Appendix B); not proved here.
+- HypHaar: the moduli of the top eigenvector have the law of a normalized complex Gaussian vector. A classical fact; its proof needs uniqueness of the invariant law on the sphere, not formalized.
+Proved in Lean: the norm bound and lambda1 >= 1 (failure below 1e-20 for b >= 1e6), and delocalization (5.3) from HypHaar.
+
+A second reader checked both hypotheses are true as formalized and that the numeric conditions hold jointly at explicit parameters (e.g. b = 1e100, q = 3, L = 1e6). Because every refutation has at least b^2 lines, the statement has content at depth 1 only from about b = 1e94 (q = 3) or 1e98 (q = 2), as with Xiao's own astronomically large b.
+
+Xiao's row-and-column perturbations needed stronger forms of two earlier lemmas; those hold. This is a formal check of the non-spectral part of Xiao's Theorem 1.1 for q in {2, 3}, made from the paper only. It is not a proof of his theorem: the gap is assumed, and the proof system is our formalization of the rules printed in an unrefereed paper.
