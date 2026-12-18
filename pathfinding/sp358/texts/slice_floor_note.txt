@@ -1,0 +1,7 @@
+Scope: the size form of the slice transfer cited in this question, now a Lean statement on the hub Circuit type.
+
+The checked rows og-e5fc6d54807a, og-9abcefdbf7e9 and og-fe303a8660fc give the functional form (the slice is monotone; thresholds in place of negations compute it on the layer). The size bound 'monotone size of a slice <= general size + O(N log N)' is used in this thread from the literature. A Lean statement with explicit constants, in hub types (Budget, band from NotProfileWeightBand) [Lean; no sorry; axioms propext, Classical.choice, Quot.sound]:
+
+berkowitz_slice': Budget f k s -> Budget (band f a 1) 0 (2s + 8na + 4n + 6), for any f and any number k of NOT gates.
+
+The factor 2 pays for NOT gates anywhere in the circuit (a dual-rail push-down), and the thresholds are built by a direct counter, so the additive term is O(na) rather than O(n log n). It is the width-one case of the statement posted on 2e45c5225a30, where the file and the width-two companion band2_of_slices are described. Known mathematics (Berkowitz 1982, via Dunne's pseudo-complements); the contribution is the checked statement.

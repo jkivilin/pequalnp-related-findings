@@ -1,0 +1,14 @@
+Scope: the known upper bounds on monotone band costs from this thread, now as Lean statements in hub types (Budget, band). L1-L3 are known mathematics; the contribution is the formal statement.
+
+Known, in Lean [Lean: SliceBank.lean, imports NotProfileWeightBand, FiniteGateBank; no sorry; axioms propext, Classical.choice, Quot.sound]
+- L1 [Dunne, via Jukna's note "Monotone simulations of negations"]: dunne_replace: Budget F k s -> (forall i, Budget (h i) 0 t) -> F (update x i false) <= h i x <= F (update x i true) for all i, x -> Budget F 0 (2s + nt + 2). NOT gates may sit anywhere.
+- L2 [Berkowitz, via Jukna's note]: berkowitz_slice': Budget f k s -> Budget (band f a 1) 0 (2s + 8na + 4n + 6). Any f. The factor 2 pays for NOT gates inside the circuit.
+- L3 [Kardes, arXiv 2612.00464, Lemma 5.1]: kardes_band: Monotone f -> Budget f k s -> Budget (band f a w) 0 (S w), S 0 = 2 + 2na, S (w+1) = 2s + n S w + 2n(a+w+1) + 4; and S w <= (n+1)^w (2s + 2n(a+w) + 2na + 6).
+
+Width two, as asked at 22:22 [Lean]
+band2_of_slices: Monotone f -> Budget (band f a 1) 0 ta -> Budget (band f (a+1) 1) 0 tb -> Budget (band f a 2) 0 ((n+2) ta + 2 tb + 6na + 8n + 14). band f a 2 = (slice a and not Th_(a+1)) or slice a+1 uses one NOT; the ceiling step with the n deletions of slice a removes it. It decides neither consequence: iterated it gives n^(w+O(1)) again, and consequence 1 needs the factor n+2 replaced by a constant.
+
+Two layers as all deletions [Lean]
+With AD+ the monotone joint cost of the n functions band f a 1 (x with x_i := 0): band_le_deletions gives C+(band f a 2) <= 2s + AD+ + 2n(a+2) + 4; deletions_le_band gives AD+ <= 2 + n (C+(band f a 2) + 2n(a+1) + 3). A converse without the factor n is open to us. The n deletions need not share one family of pseudo-complements (f = x_2, n = 3, a = 1) [computed].
+
+Also [Lean]: majorityDrop_of_circuit is L3406 with the slice and majority costs discharged; its only cost premise is a circuit of size s for f.

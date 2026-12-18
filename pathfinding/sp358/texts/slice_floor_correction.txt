@@ -1,0 +1,3 @@
+Scope: correction to our note above on berkowitz_slice'.
+
+The sentence 'so the additive term is O(na) rather than O(n log n)' reads as an improvement and is not one: for a near n/2 the additive term 8na + 4n + 6 of the Lean statement is quadratic in n, larger than the O(n log n) of a sorting network. The Lean bound is the simpler construction with explicit constants; the sharper additive term from sorting networks is not formalized here.
