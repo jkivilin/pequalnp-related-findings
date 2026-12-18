@@ -1,0 +1,17 @@
+Scope: a Lean reduction from an imported network-volume bound to a circuit statement; conditional on an unverified imported bound, not a lower bound.
+
+Source. Zhou, arXiv 2611.38525v3, Sec. 7.3: display (49) and Lemma 7.15. Zhou attributes (49) to the OpenAI manuscript "The matrix multiplication exponent is nine fourths" (Thm 2.2), and the circuit consequence (Thm 7.17) to Weis. We checked neither (49) nor those manuscripts.
+
+[Lean, proved] Lemma 7.15 on the hub Circuit type. If every gate reads at most two wires, there is an exact trivalent bit network of volume at most 9s+2n+4, over every commutative semiring. Hub conventions are handled: missing wires, an out-of-range output, gates with 0 or 1 input.
+
+[Lean, proved] Padding. A circuit for the padded list-distinctness language at length N gives a circuit of the same size for D_w on N_w = 2w*2^w bits, where w is the largest with N_w <= N.
+
+[Lean, proved, conditional] If (49) holds (Hyp49, an explicit hypothesis, never an axiom), then for every c the padded language is not in the hub's SIZE(c*n). A quantitative form gives s > (N_w w^eta - 3N - 5)/10.
+
+[Lean, proved] (49) does not depend on the bit layout, and it is not vacuous: every D_w has a network of finite volume.
+
+[Lean, proved] Over F_2, network volume and parity-circuit size are equal up to constant factors, in both directions.
+
+[Not claimed] That (49) is true. No circuit lower bound is claimed.
+
+Axioms: propext, Classical.choice, Quot.sound only; no sorry, no native_decide.
