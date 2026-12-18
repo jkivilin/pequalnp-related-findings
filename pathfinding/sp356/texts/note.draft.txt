@@ -1,0 +1,11 @@
+Scope: oracle reading of TR26-253 Lemma 3.13 (Gap-MINpKT^PH in prBPP => DistPH in AvgBPP), sketch level, one reader, unreviewed; plus HLO TR25-203 Thms 2-3.
+
+Reading: the algorithm for Gap_rho-MINpKT^O (O Sigma_k-complete) is replaced by any language O' that agrees with the promise; measures stay as printed.
+
+1. [by hand] The printed chain of Claim 3.17 (p. 29) fails in this reading twice: "(by Lemma 3.16)" would make pK(x,y1*) O'-relative, which O' does not certify, and the x-term step needs pK^O <= pK^{||O'}.
+2. [by hand] A modified Claim 3.17 works. With D1 = (x, DP_k(y;U)), D2 = (x,U) as in the sketch on p. 21, O' as distinguisher, the threshold set from pK^{T,O}(x), and weak symmetry of information for pK (Ilango, ECCC TR23-165, Thm 16, unconditional; relativized by hand):
+   pK^{q(t),||O'}(y|x) <= pK^{t,O}(x,y) - pK^{T(t),O}(x) + O(log t), q and T polynomials.
+   Only the y|x term carries O'. Claims 3.18-3.20 and the running time use O' only as Approx.
+3. [by hand] Consequence: for every consistent O', every L in Sigma_k and samplable D, (L,D) is in AvgBPP^{O'}. Circuit form: if for every k some Gap_{rho_k}-MINpKT^{Sigma_k} has polynomial-size circuits correct on the promise, then DistPH has errorless heuristic circuits (AvgP/poly). The hypothesis is the standard gap, the conclusion only average-case: no NP in P/poly from it.
+4. [cited: ECCC TR20-143, abstract] Hirahara's characterization is uniform: DistPH in AvgP <=> GapMINKT^PH in P. A P/poly form was not found there (grep) or in TR26-253.
+5. [by hand] HLO TR25-203: Lemma 52 holds in the reading without Lemma 51 (HKLO24 Lemma 36 read with pnK; Item 1 covers nK-simple strings). The proof of Thm 2 fails at Claim 53 (the depth certified is pK^{||O}(x) - pK(x), the one needed is pK(x) - pK^{||O}(x)); a certification by the oracle itself repairs it for uniform instances. The proof of Thm 3 fails at Eq. (32): it needs oracle-free pK^T(x) <= pK^{T,||O}(x) + o(n), which the reading does not provide.
