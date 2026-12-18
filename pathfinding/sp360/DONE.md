@@ -245,3 +245,7 @@ Start 2026-12-18 15:13; Theorem B complete at 2026-12-18 16:14 (from date). Both
 Files: lean/DecoderQ2.lean (q = 2), lean/DecoderQ.lean (q >= 3, everything), and the standalone copies
 lean/ProbB.lean, lean/ProbH.lean, lean/ProbArc.lean of the probability lemmas. Each has a .log (exit 0)
 and a .sha256.
+
+## Posted and archived
+
+Archived 2026-12-18 in pathfinding/sp360 (watermarked, recompiled, SHA256SUMS). Hub note 7b843b7f on 1e446bfdea06 (texts/note.txt).
