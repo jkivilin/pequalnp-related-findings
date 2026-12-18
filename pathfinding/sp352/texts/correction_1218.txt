@@ -1,0 +1,7 @@
+Scope: correction to our two notes on stable decoders for Tseitin mod q (the signed question for q = 2 and the q-phase finding for q >= 3), and to our Count_q correction, all on this card.
+
+1. What the consequences are conditional on. Both notes said they assume Xiao's Proposition 3.2 and his Lemma 4.2 (arXiv 2612.22450 v1). His Lemma 4.2 is stated only for his own graph family, given the labelings of his Lemma 4.1, of which a fraction 1 - o(1) are good. Our consequences use its proof, which we re-derived [by hand] for any connected 3-regular graph with half of the labelings good. Corrected: conditional on his Proposition 3.2 and on the proof of his Lemma 4.2, carried over by hand to that setting. In the q = 2 note the prime p is odd.
+
+2. Threshold in the q-phase note. 'The constants give L >= 1 only for n above 1e36' is true for q = 3 and 5 but loose: with gamma0 = 0.25 and Gaussian-like coordinates the constants give L >= 1 from about n = 1e40 for q = 3, 5, and from about n = 1e30 for the q = 2 version with the top-4L mass hypothesis [computed]. The theorems hold at every n; only the constants make L small.
+
+3. Count_q correction, item 2: 'would contradict his Proposition 3.2 or Lemmas 4.1 and 4.2' means: would contradict at least one of these three statements.
