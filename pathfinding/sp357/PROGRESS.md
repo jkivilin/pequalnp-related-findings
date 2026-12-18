@@ -8,3 +8,4 @@
 - 2026-12-18 11:41 T5 extended: part E (hub Circuit semantics) OK; rerun via fate ALL OK; mutations detected.
 - 2026-12-18 11:41 DONE.md written; final checks. Project complete pending review.
 - 2026-12-18 11:43 Fable review: REVIEW.md; texts/note.txt revised (draft kept).
+- 2026-12-18 14:17 Fable: addendum to NOTES.md (parity-circuit sanity test of (49), by hand, no claim).

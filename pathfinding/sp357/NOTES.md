@@ -443,3 +443,19 @@ Result: nothing found that confirms by independent check, disputes or retracts.
 - Whether the news reports' description of [Ope26d, Thm 2.2] (t copies, every finite field) matches the
   manuscript: we did not open it.
 - No concrete error was found in Section 7.3. Nothing is said here about (49) being true or false.
+
+---------------------------------------------------------------------------------------------------
+## Addendum (Fable, 2026-12-18 14:17): a sanity test of (49) through the parity-circuit equivalence
+[by hand; one reader; no claim about (49)]
+By the equivalence in T2, a parity-nondeterministic fan-in-2 circuit of size O(N_w) (gates plus witness
+bits) for list distinctness D_w would contradict (49). Two obvious attempts, neither of which gives one:
+- Guess a colliding pair (i, j) and check that words i and j are equal: size O(N_w) with two multiplexers.
+  With existential nondeterminism this decides NON-distinctness. With parity it computes the number of
+  colliding pairs mod 2, which is not the indicator (three equal words give 3 pairs, two disjoint
+  collisions give 2).
+- Use a unique witness: for a list of distinct words there is exactly one permutation that sorts it
+  strictly, and none otherwise (the identity behind Zhou's Lemma 7.20). Applying a guessed permutation to
+  the list costs about N_w log N_w gates through a switching network, and the switch settings of such a
+  network are not unique for a given permutation, so the parity count is not controlled either.
+So these attempts stop at about N log N. That is consistent with (49) and is no evidence for it. Tiny
+cases (N = 4, 16) cannot distinguish N from N (log N)^eta.
