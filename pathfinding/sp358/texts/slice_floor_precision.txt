@@ -1,0 +1,4 @@
+Scope: two precisions to our note above on the size form of the slice transfer.
+
+1. Rows: og-e5fc6d54807a (the slice is monotone), og-1ab461d2ecbf (pseudo-complements) and og-9abcefdbf7e9 (thresholds in place of negations) give the functional form; og-fe303a8660fc is the KW-game observation. None of them states a size bound, and the merged library has none.
+2. berkowitz_slice' is posted on 2e45c5225a30 as its own statement (L2 there), not as a special case of the width-w statement, which needs a monotone f and has a larger constant.

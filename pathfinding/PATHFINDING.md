@@ -158,18 +158,18 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
   f o g1st. Mishra-Santhanam Remark 4.3 says the weights of their own potential cannot improve their
   coefficient 4; that is about their analysis, not a barrier theorem. The hub's elimination step fails
   with fan-in-3 oracle gates (5da8682d08d2; dubovikmaster first, 8 Dec) [project 346, Fable-reviewed].
-  The 4n barrier frames gate elimination, not the record, if the claim in 0(d) holds. 5a stays work on
-  verified bounds; no record-chasing on (4+eps)n until the imported bound is checked by others. The claimed
-  bound is below N^(1+eps), concerns AC0-type functions (the hard SAT instances are unit clauses), and is
-  not a route to NP. Over F_2 the network volume equals parity-nondeterministic circuit size up to constants
-  (gates plus witness bits; two readers, possibly known), so the imported bound is a parity-circuit bound.
   Claimed outside that form [C, 347 N1]: Omega(N (log N)^eta) for a logspace-uniform AC0 language (list
   distinctness; Weis, from OpenAI's omega = 9/4 paper) and for SAT on unit clauses (Zhou, arXiv 2611.38525,
-  Thm 1.16), by bounding the volume of exact tensor networks of the truth table. Unrefereed, no human check;
-  not a premise. Smallest real progress: a checked statement of the circuit-to-network lemma (Zhou Lemma
-  7.15) on the hub circuit type and an independent reading of Theorem 7.17; or (4+eps)n by gate elimination.
-  Hub: the MetaComplexity gate-elimination library. Value per effort: MEDIUM, rising to HIGH if the claim
-  survives a reading (then the record is no longer at a known barrier).
+  Thm 1.16), by bounding the volume of exact tensor networks of the truth table. Unrefereed; no independent
+  check found (Weis reports a Lean check of his own; a secondary report credits Zamir and Williams with the
+  Boolean consequence); not a premise. Project 357 followed every step from the imported bound (49) to the
+  circuit bound; the claim holds only on condition of (49). Project 359: the conditional Lean theorem.
+  The 4n barrier frames gate elimination, not the record, if (49) holds. 5a stays work on verified bounds;
+  no record-chasing on (4+eps)n until (49) is checked by others. The claimed bound is below N^(1+eps),
+  concerns AC0-type functions (the hard SAT instances are unit clauses), and is not a route to NP. Over F_2
+  the network volume is Theta(gates + witness bits + N) of a parity-nondeterministic circuit (two readers,
+  possibly known), so (49) is a parity-circuit bound. Hub: the MetaComplexity gate-elimination library.
+  Value per effort: MEDIUM.
 - 5b. Bounded arithmetic. Atserias-Mueller, arXiv 2604.25251: S^1_2 is consistent with EXP not in P/poly;
   their open question: is S^1_2 consistent with superpolynomial lower bounds for NP? [S3]. This is evidence
   and guidance, not a route to a proof. Value per effort: LOW-MEDIUM (reading only).

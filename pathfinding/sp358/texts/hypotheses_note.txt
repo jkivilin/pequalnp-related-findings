@@ -1,0 +1,3 @@
+Scope: hypotheses of the two-layer statements in our finding above (band vs all-deletions cost), stated in full.
+
+band_le_deletions: Monotone f -> Budget f k s -> MBudget n n (deletions f a 1) t -> Budget (band f a 2) 0 (2s + t + 2n(a+2) + 4). Here MBudget is a multi-output form of Budget (one NOT-free fan-in-2 circuit computing all n functions band f a 1 with x_i := 0), defined in the same Lean file. deletions_le_band carries the same Monotone f hypothesis. The width-two statement band2_of_slices is now filed as a proposal through the tree, with band and weight written out. The hub's checked functional rows on slices (og-e5fc6d54807a, og-1ab461d2ecbf, og-9abcefdbf7e9) sit under this direction too; the Lean file adds the size forms.

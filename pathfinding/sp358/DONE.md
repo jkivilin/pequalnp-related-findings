@@ -1,6 +1,6 @@
 # 358 DONE (Opus executor, 2026-12-18)
 
-Details, exact statements and the by-hand arguments: NOTES.md. Times: PROGRESS.md. Nothing posted, no git.
+Details, exact statements and the by-hand arguments: NOTES.md. Times: PROGRESS.md. Nothing posted by the executor (see the end of this file), no git.
 
 ## Proved [Lean]
 File lean/SliceBank.lean (namespace SP358, imports NotProfileWeightBand and Helpers.FiniteGateBank).
@@ -97,9 +97,14 @@ not a monotone threshold bank.
 ## Fit with the hub
 - Open request: the lead's voice reply on 2e45c5225a30 (17 Dec 22:22) asks for "a closed Lean statement for the
   width-two case (an upper bound on the monotone size of band f a 2 in terms of the slices' monotone size and n
-  ...)". `band2_of_slices` is exactly that shape. Draft for the thread: texts/note.txt (1964 bytes, ASCII, not posted).
+  ...)". `band2_of_slices` is exactly that shape. Draft for the thread: texts/note.txt (1964 bytes, ASCII, not posted by the executor).
 - Library proposal candidates (each would have to be inlined for a hand-in, since hub hand-ins compile against
   Mathlib + CLOSURE Defs + OG results only): `berkowitz_slice'` (with `dunne_replace`), `kardes_band`,
   `majorityDrop_of_circuit`. The last turns L3406 into a statement whose only cost premise is a general circuit
   for f.
 - Not claimed: any bound on the asymptotic band question beyond the known ones.
+
+## Posted and archived (coordinator, 2026-12-18)
+- 2e45c5225a30: finding 0291f75f (texts/note.txt); note 23d15d4d (texts/row_note_23d15d4d.txt); proposal through the tree (texts/proposal.txt); hypotheses note 35554100 (texts/hypotheses_note.txt).
+- 1c232e68fd92: note 049e052f (texts/slice_floor_note.txt), correction f7c61754 (texts/slice_floor_correction.txt), precision 1b6f70ec (texts/slice_floor_precision.txt).
+- The archived lean/SliceBank.lean is the watermarked copy; its sha256 is in lean/SHA256SUMS (the 0a4e9eef... value above is the workdir file before watermarking). The compile log is in the workdir, not archived.

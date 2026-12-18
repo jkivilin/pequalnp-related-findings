@@ -1,0 +1,1 @@
+BAND-TWO-FROM-SLICES (closed, Lean-proved in finding 0291f75f): weight x = #ones; band f a w x = 0 if weight<a, 1 if weight>=a+w, else f x. For monotone f on n bits: if band f a 1 and band f (a+1) 1 have NOT-free fan-in-2 circuits of sizes ta, tb, then band f a 2 has one of size (n+2)ta+2tb+6na+8n+14.

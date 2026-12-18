@@ -1,0 +1,1 @@
+Proposed row (width two, closed): for monotone f, Budget (band f a 1) 0 ta and Budget (band f (a+1) 1) 0 tb give Budget (band f a 2) 0 ((n+2) ta + 2 tb + 6na + 8n + 14). Proved in Lean (band2_of_slices, finding above). Upper side of consequence 1 with factor n+2; decides neither consequence.
