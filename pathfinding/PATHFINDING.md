@@ -17,8 +17,10 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
   Thm 3.17) [347, Q1]. So every route here must bound NP itself.
 - What "reaching NP" can mean, weakest hypothesis first: (a) NP != coNP (gives P != NP); (b) NP not in P/poly;
   (c) NP not in a restricted class (NC1, formulas, AC0[p]) - progress, not the theorem; (d) a concrete lower
-  bound for an NP function in a general model (4n - O(log n) gates today [P]; N (log N)^eta is claimed [C],
-  see 5a).
+  bound for an NP function in a general model (best verified for general fan-in-2 circuits: 4n - O(log n) by
+  gate elimination [P]; claimed, unrefereed, not checked by us: Omega(N (log N)^eta) for an explicit AC0
+  language (Weis; Zhou arXiv 2611.38525 Sec. 7.3), conditional on one imported bound (OpenAI manuscript,
+  Thm 2.2); we followed every step from that bound to the circuit bound, project 357; see 5a).
 - Barriers that apply to all lines: relativization, natural proofs (if strong pseudorandom functions exist),
   algebrization [S3 table 1.15].
 
@@ -156,6 +158,11 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
   f o g1st. Mishra-Santhanam Remark 4.3 says the weights of their own potential cannot improve their
   coefficient 4; that is about their analysis, not a barrier theorem. The hub's elimination step fails
   with fan-in-3 oracle gates (5da8682d08d2; dubovikmaster first, 8 Dec) [project 346, Fable-reviewed].
+  The 4n barrier frames gate elimination, not the record, if the claim in 0(d) holds. 5a stays work on
+  verified bounds; no record-chasing on (4+eps)n until the imported bound is checked by others. The claimed
+  bound is below N^(1+eps), concerns AC0-type functions (the hard SAT instances are unit clauses), and is
+  not a route to NP. Over F_2 the network volume equals parity-nondeterministic circuit size up to constants
+  (gates plus witness bits; two readers, possibly known), so the imported bound is a parity-circuit bound.
   Claimed outside that form [C, 347 N1]: Omega(N (log N)^eta) for a logspace-uniform AC0 language (list
   distinctness; Weis, from OpenAI's omega = 9/4 paper) and for SAT on unit clauses (Zhou, arXiv 2611.38525,
   Thm 1.16), by bounding the volume of exact tensor networks of the truth table. Unrefereed, no human check;
