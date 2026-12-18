@@ -137,6 +137,14 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
     No gap found in our independent line-by-line read of 17-18 Dec (project 349; paper only; Section 5.2
     random-matrix inputs checked against Ramirez-Rider-Virag; Appendix B and the Lean part not verified).
     Status: unrefuted, not certified.
+  - Spectral decoders for Tseitin mod q (351-363, findings repo sp351-sp363): formal in Lean end to end,
+    conditional only on spectral hypotheses (S1-S3) for at least (1 - deltaS) of the labelings. Chain:
+    Theorems A/B with the by-hand constants (360/361) -> premise of Xiao Lemma 4.2 (361) -> Lemma 4.2 on
+    any graph with n >= 2 (362) -> Prop 3.2 over all refutations, paper's constants, on the printed
+    Section 2.2 rules (363; second reader: at least as strong as printed, simulates resolution). Open:
+    the spectral statement itself (no graph shown; Fable: no checkable restricted form known; cycles fail
+    (D), unsigned expanders cover one gauge class only); whether Xiao's printed rules = Pang Def 8.1.
+    A conditional theorem, not a lower bound.
   - Pich-Santhanam: hypotheses are S^1_2-provability statements and EF lower bounds for truth-table
     formulas; nothing computable.
   - The merged hub already has Braun Thm 1.1 (L-pcx-036), a CNF form of Thm 9.1 (L-pcx-041) and Pang's
