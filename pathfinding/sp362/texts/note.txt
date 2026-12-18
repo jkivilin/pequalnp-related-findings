@@ -1,0 +1,11 @@
+Scope: third follow-up to the spectral-decoder finding in this thread. Xiao's Lemma 4.2 is now a Lean theorem for general graphs (Mathlib only, no sorry, standard axioms only), and it is chained with the earlier Lean results.
+
+Statement: on any graph with at least 2 vertices, any orientation and any charge, if a decoder satisfies Xiao's equivariance (4.1) and at least half of all q^m edge labelings are L-good (4.2), then the Tseitin mod q formula has a local evaluation through degree D (Definition 3.1, both properties) with dim U >= dim V / 2, whenever D <= L, q <= D and every vertex degree is at most D. Chained version: from the spectral hypotheses on at least (1 - deltaS) of the labelings, through the averaging corollary, to the local evaluation.
+
+What formalizing showed:
+- Connectivity need not be assumed; it follows from (4.1).
+- At least 2 vertices are necessary: on one vertex with nonzero charge every other hypothesis holds but no local evaluation exists.
+- With fewer than 20 vertices no labeling is L-good, so small test instances do not exist; this follows from (4.1) and (4.2) as stated.
+- q <= D and degree <= D are forced by Definition 3.1 itself; D <= L comes from the telescoping step.
+
+Not covered: Proposition 3.2 (stated for width at most 3, so as printed it applies for q <= 3 on graphs of maximum degree 3; wider clauses need a constant-width variant, by hand), Xiao's main theorem, and the spectral statement for most labelings. No lower bound follows from these results alone.
