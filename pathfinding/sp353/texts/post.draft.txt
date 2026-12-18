@@ -1,0 +1,9 @@
+Scope: Hu-Lu-Oliveira, ECCC TR25-203 (CCC 2026), Theorem 1: directions, limits, and the machine-free part of the proof.
+
+1. [cited: Thm 1, p. 4] "MINnKT in BPP <=> NP subseteq BPP". nK^t(x) is the least size of a program whose runs on all guesses w in {0,1}^t give x or bottom in t steps, some run giving x. The hard direction assumes a "strongly efficient" model (Def. 12), with composition costing time t1 + p(t2) + p(|x|+|y|+|z|).
+2. [cited: Thm 33] Easy direction: MINnKT is in Sigma2^p, and NP in BPP gives PH in BPP [Ko82]. [by hand] NP membership is not shown; the all-guesses clause is universal.
+3. [cited: Lemma 47, Thm 34] Hard direction: if MINnKT is in BPP, every SAT witness y of x has pK^{p(n)}(y|x) <= log|A_x| + log p(n), and a universal sampler finds witnesses. [by hand] That SAT algorithm makes no MINnKT queries; the MINnKT algorithm serves only as a distinguisher inside the analysis. [cited: p. 4] "our result does not provide a Karp-reduction from an NP-complete problem to MINnKT."
+4. [by hand] Directions: MINnKT not in BPP <=> NP not in BPP. MINnKT not in P => P != NP, as for every problem in PH. The converse holds under BPP = P and is not known otherwise. The paper says nothing about P/poly.
+5. [by hand] Nondeterminism enters through language compression (Thm 4: guess, then check a hash value). For MINKT the matching compression for pK^t is open; [cited: Thm 5] average-case pK^t compression for sets in P implies Unary-NP in BPP.
+6. [cited: TR26-253, Thms 1.1, 1.3] For pK with PH oracles, the implication "standard gap easy => mild gap easy" is equivalent to excluding PH-Heuristica and fails relative to an oracle.
+7. [by hand] The proof has no "small description iff small cover" core of the L-meta-047/054 kind. [Lean] Machine-free pieces compile with standard axioms: hash isolation with GF(2)-linear seeds (core of Thm 4), Lemma 43 for any complexity measure, the counting behind Lemma 36, and the telescoping step of Lemma 47.

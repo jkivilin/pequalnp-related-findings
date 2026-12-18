@@ -1,0 +1,60 @@
+Hub card drafts for side project 353 (Hu-Lu-Oliveira, ECCC TR25-203). Not posted. ASCII.
+Each card: one statement; then why it is bounded and what it depends on.
+
+=== Card 1. NK-DESC-COUNT (definition card; Mathlib only; known: Buhrman-Fortnow-Laplante 2001,
+Hu-Lu-Oliveira 2025, Lemma 36)
+Statement. For out : List Bool -> List Bool -> Option (List Bool) (program, guess -> output, none
+for bottom, runs over t steps already cut to none) and t : Nat, put
+  Describes out t d x := (forall w : Fin t -> Bool, out d (List.ofFn w) = none \/
+    out d (List.ofFn w) = some x) /\ exists w : Fin t -> Bool, out d (List.ofFn w) = some x,
+  NKLe out t x s := exists d : List Bool, d.length <= s /\ Describes out t d x.
+Prove: for every out, t, L and finite set S of strings with NKLe out t x L for all x in S,
+S.card <= 2 ^ (L + 1) - 1.
+Why bounded: one definition and a pigeonhole count; a description describes at most one string
+(proved here as describes_unique and card_described_le; the remaining step is counting lists of
+length at most L).
+Depends on: Mathlib only. Machine-free; nK^t of the paper is NKLe with out = a fixed clocked
+nondeterministic universal machine.
+
+=== Card 2. MINNKT-EXISTS-FORALL (definition card; Defs/Base; known: Hu-Lu-Oliveira 2025,
+Theorem 33)
+Statement. For a fixed polynomial-time clocked universal machine with a guess input (the hub's
+clocked simulator interface of records dc59d5d7e0da / cbbdb81db546, extended by one guess
+argument), MINnKT := {1^s 0 1^t 0 x : NKLe out_t t x s} equals
+{y : exists c, c.length <= q(|y|) /\ forall w : Fin t -> Bool, (y, c, w) in V} for some polynomial
+q and some V decidable in polynomial time (encodePair twice).
+Why bounded: the certificate is (program, accepting guess); the universal part checks one guess per
+call; the work is the polynomial-time simulation clause, already handled for K^t on the hub.
+Depends on: Defs/Base (DecidableInPolyTime, encodePair); a guess-extended universal machine
+(new). No Sigma2 class is needed: the card states the exists-forall form directly.
+
+=== Card 3. LANG-COMPRESS-LINEAR (prove card, Mathlib only; known: Hu-Lu-Oliveira 2025,
+Theorem 4, second proof; proved in this project)
+Statement. For n k : Nat, A : Finset (Fin n -> ZMod 2) with 4 * A.card <= 2 ^ k, and x in A:
+4 * #{M : Matrix (Fin k) (Fin n) (ZMod 2) | not Describes (fun v w => if w in A /\ M w = v then
+some w else none) (M x) x} <= Fintype.card (Matrix (Fin k) (Fin n) (ZMod 2)).
+Why bounded: a union bound over y in A, y != x, with #{M : M y = M x} * 2^k <= #matrices
+(shift M by a rank-one matrix on a coordinate where y - x is 1). Proved, about 120 lines.
+Depends on: Mathlib only. Meaning: for three quarters of the seeds, k bits describe x
+nondeterministically; this is the unconditional compression the hardness proof rests on.
+
+=== Card 4. LIFTED-AVERAGING (prove card, Mathlib only; known: Hu-Lu-Oliveira 2025, Lemma 43;
+proved in this project)
+Statement. For any c : List Bool -> Nat, x, m, l, integer s, rationals 0 <= alpha, 0 <= gamma <= 1:
+if at least (1 - alpha) 2^m strings w in {0,1}^m have at least gamma 2^l strings r in {0,1}^l with
+c(x ++ w ++ r) <= s + l, then at least (gamma - alpha) 2^(m+l) strings u in {0,1}^(m+l) have
+c(x ++ u) <= (s - m) + (m + l).
+Why bounded: double counting over pairs (w, r) and the injectivity of Fin.append; no machine.
+Proved, about 50 lines.
+Depends on: Mathlib only. Meaning: the paper's "symmetry of information surrogate" holds for every
+complexity measure; the machine enters only in the matching upper bound (Lemma 42).
+
+=== Card 5. HLO-THEOREM-1 (cited card; outside statement, not on the library)
+Statement. Cited: Hu, Lu, Oliveira, ECCC TR25-203 (CCC 2026), Theorem 1: on a strongly efficient
+computational model (Definition 12: efficient simulation, efficient universality, guess and coin
+extension, composition with time t1 + p(t2) + p(|x|+|y|+|z|)), MINnKT in BPP <=> NP subseteq BPP.
+Directions: NP not in BPP => MINnKT not in BPP, and MINnKT not in BPP => NP not in BPP.
+Why bounded: no proof asked; the card fixes the exact statement and both directions for later
+reference.
+Depends on: BPP, which the library does not define; on the hub the probabilistic side would be
+stated with explicit coins and counting, as the N31 records do.

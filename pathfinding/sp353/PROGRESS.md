@@ -1,0 +1,13 @@
+# Side project 353: progress
+- 02:23Z executor (Opus) started; paper copied to papers/eccc_TR25-203/. Reading.
+- 02:23Z read paper Sections 1-4, 6, App. A-B (text); next: PDF formula check, hub Defs/cards
+- 02:28Z hub Defs, L-meta-047/054/055/021/023, thread 0f09 read; TR26-253 (GHLLO, follow-up) read for gap/relativization quotes
+- 02:33Z D1/D2 reading done; Lean HLOCore.lean drafted, compiling
+- 02:35Z lean/HLOCore.lean compiles clean (12 theorems, standard axioms, no sorry); log in lean/HLOCore.compile.log
+- 02:38Z NOTES.md D1+D2 written (quotes page-checked); next D3 text, cards, post
+- 02:39Z D3 section appended to NOTES.md
+- 02:40Z texts/cards.txt (5 cards) and texts/post.txt written (1969 bytes after trimming)
+- 02:44Z D5 toy (scripts/toy_isolation.py) running; writing DONE.md
+- 02:46Z DONE.md drafted; D5 toy rerun with faster exact DP (first version stopped after one set for running time)
+- 02:56Z D5 toy finished (5 sets, all checks >= 3/4); NOTES D5 and DONE.md updated; handing back
+- 2026-12-18 04:59 Fable review: REVIEW.md written; texts/post.txt revised (draft kept as post.draft.txt).

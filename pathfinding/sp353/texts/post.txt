@@ -1,0 +1,9 @@
+Scope: Hu-Lu-Oliveira, ECCC TR25-203 (CCC 2026), Theorem 1: directions, limits, and the machine-free part of the proof.
+
+1. [cited: Thm 1, p. 4] "MINnKT in BPP <=> NP subseteq BPP". nK^t(x) is the least size of a program whose runs on all guesses w in {0,1}^t give x or bottom in t steps, some run giving x. The hard direction assumes a "strongly efficient" model (Def. 12).
+2. [cited: Thm 33] Easy direction: MINnKT is in Sigma2^p, and NP in BPP gives PH in BPP. [by hand] NP membership is not shown; the all-guesses clause is universal.
+3. [cited: Lemma 47, Thm 34] Hard direction: if MINnKT is in BPP, every SAT witness y of x has pK^{p(n)}(y|x) <= log|A_x| + log p(n), and a universal sampler finds witnesses. [by hand] The SAT algorithm itself never calls MINnKT; the MINnKT algorithm is a distinguisher inside the analysis, stored in the descriptions. [cited: p. 4] "our result does not provide a Karp-reduction from an NP-complete problem to MINnKT."
+4. [by hand] Directions: MINnKT not in BPP <=> NP not in BPP. MINnKT not in P => P != NP, as for every problem in PH. The converse holds under BPP = P and is not known otherwise.
+5. [by hand; our reading, not stated in the paper] The hypothesis enters only through Lemmas 41 and 46, as oracle-style calls. With MINnKT as an oracle the proof seems to give SAT in RP^MINnKT, hence MINnKT in P/poly <=> NP subseteq P/poly.
+6. [by hand] Nondeterminism enters through language compression (Thm 4: guess, then check a hash value). For MINKT the matching compression for pK^t is open; [cited: Thm 5] its average-case form for sets in P implies Unary-NP in BPP.
+7. [by hand] The proof has no "small description iff small cover" core of the L-meta-047/054 kind. [Lean] Machine-free pieces compile with standard axioms: hash isolation with GF(2)-linear seeds (core of Thm 4), Lemma 43 for any complexity measure, the counting behind Lemma 36, and the telescoping step of Lemma 47.
