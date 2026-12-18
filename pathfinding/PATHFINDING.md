@@ -43,7 +43,8 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
 - Hub now: Defs/MetaComplexity has MCSP, HasCircuitSize, natural properties and a gate-elimination library.
   Lean cards: gap-MCSP as a language; the anti-checker lemma (Lipton-Young type: a function without size-s
   circuits has a small set of inputs on which every size-s circuit errs) [mem; to be read]; a "localization
-  test" card for the hub's own gate-elimination lemmas (do they survive oracle gates of fan-in n^eps?).
+  test" card for the hub's own gate-elimination lemmas: done in project 346 (they fail already at fan-in 3;
+  known on 5da8682d08d2; pathfinding/sp346).
 - Swarm: exact small-n data on MCSP gap instances; reading tasks with exact quotes.
 - Value per effort: MEDIUM-LOW. The theorems need codes and hash families to formalize, and the barrier says
   the missing step is a new lower-bound technique, which no card can order.
