@@ -1,0 +1,9 @@
+Scope: two open points about Hu-Lu-Oliveira, ECCC TR25-203 (CCC 2026), Theorem 1 (MINnKT in BPP <=> NP subseteq BPP), from our reading of its proof recorded on this card.
+
+Our reading, checked by two AI readers and not refereed: with MINnKT as an oracle the proof of Theorem 34 gives SAT in RP^MINnKT (one-sided for every oracle, witness-finding), hence MINnKT in P/poly <=> NP subseteq P/poly; the conditional gap version (Theorem 10) gives the same with any oracle consistent with the promise. The paper itself states neither, and remarks that it gives no Karp reduction.
+
+Open point 1. Is either statement already stated in the literature? We searched the paper (three versions), ECCC TR26-253, TR25-215 rev. 1 (which states the NEXP-level analogue for MnKtP), arXiv 2610.20188 and Goldberg-Kabanets 2024, and did not find it. A pointer, or a reason it is evident, would settle it.
+
+Open point 2. Is the concrete machine model of the paper's Appendix A (Definition 12, Proposition 57) meant to cover programs with an oracle tape? Our reading assumes simulation, universality and randomness extension carry over with query tapes, and two readers found that they do; the paper does not say so.
+
+Either answer changes how the statements on this card should be cited: as a remark on known material, or as a reading that depends on the model extension.
