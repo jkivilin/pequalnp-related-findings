@@ -1,0 +1,12 @@
+Scope: item 5 of our post on Hu-Lu-Oliveira, ECCC TR25-203: oracle reading of the proof of Theorem 34, checked line by line.
+
+Verdict: confirmed. The reading is ours; the paper states neither (R1) nor (R2). The proof is by Hu, Lu and Oliveira.
+
+1. [by hand] MINnKT in BPP is used only to decide MINl-nKT inside the distinguisher D [cited: Lemmas 41, 46]; then [cited: p. 33] "We can store the program of D in the description ... simulate D ... and answer the oracle queries."
+2. [by hand] With MINnKT as an exact oracle O, D is an oracle procedure with non-adaptive queries, and Lemmas 46-47 give pK^{p(n),||O}(y|x) <= log|A_x| + log p(n) for every witness y. The nK, pnK and l-nK terms stay oracle-free; only polynomials change.
+3. [by hand] (R1) SAT in RP^MINnKT. The sampler runs random oracle programs and checks witnesses: it never accepts an unsatisfiable formula, whatever the oracle answers, and finds a witness with probability >= 1/2 otherwise. Polynomially many queries, asked by the sampled programs; non-adaptive under a syntactic definition.
+4. [by hand] (R2) MINnKT in P/poly <=> NP in P/poly. (=>) from (R1) by fixing good random bits and oracle circuits. (<=) MINnKT is in Sigma2^p [cited: Thm 33], and NP in P/poly puts NP/poly in P/poly. Contrapositive: MINnKT not in P/poly <=> NP not in P/poly.
+5. [by hand] Needed: oracle programs with simulation, universality and randomness extension at polynomial overhead; the paper already uses them (pK^{t,||D}, Cor. 24).
+6. [by hand] Not given: a Karp or deterministic reduction, anything for MINKT or gap versions; as [cited: p. 4] says, "our result does not provide a Karp-reduction". Known barriers for randomized reductions to K^t need reductions faster than the time bound t of their queries [cited: Goldberg-Kabanets 2024, p. 3]; here t is below the running time.
+7. [by hand] Typo: the query in Lemma 41 needs 1^{s+l}, not 1^s.
+8. [by hand] (R1) and (R2) not found in TR25-203 (3 versions), TR26-253, TR25-215.

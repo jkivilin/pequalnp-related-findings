@@ -1,0 +1,11 @@
+# Side project 354: plan stage. 2026-12-18 05:02 PLAN.md written by Fable; executor to be launched by the coordinator.
+- 2026-12-18 05:03 executor (Opus) started; PLAN.md, 353 REVIEW/post read; paper copied to papers/eccc_TR25-203/
+- 2026-12-18 05:05 read paper text: Sec 1.2-1.3, 2.2-2.5, 3.1-3.2, 4 (all of 4.2), App. A; next: PDF page check of formulas, then T1
+- 2026-12-18 05:08 PDF pages 14,15,17,18,27,31-35 checked against text; TR26-253 Sec 1.3, 3.1.2, 6 read; starting T1 notes + T4 fetches
+- 2026-12-18 05:11 fetched TR25-203 rev2 (2026-07-05) + CCC 2026 LIPIcs version: Sec 4.2 text unchanged (eq. numbers +2 in rev2, Lemma 41 typo kept); TR25-215 rev1, GK24 (APPROX/RANDOM 2024) fetched; T1/T2 worked by hand, no step fails so far
+- 2026-12-18 05:13 T4 searches done (3 web queries; arXiv 2610.20188 grepped); writing NOTES.md
+- 2026-12-18 05:16 NOTES.md written (T1-T4, table, verdict confirmed); checking page refs, then DONE.md and texts/note.txt
+- 2026-12-18 05:17 texts/note.txt written (1996 bytes, ASCII, banned-word check clean); next DONE.md
+- 2026-12-18 05:18 DONE.md written. Verdict: confirmed (R1, R2), changes internal (polynomials, pK^{.,||O}). Handing back.
+- 2026-12-18 05:18 note.txt final size 1980 bytes (item 1 relabelled [by hand] + [cited])
+- 2026-12-18 05:20 Fable review: REVIEW.md written; texts/note.txt revised (draft kept as note.draft.txt).

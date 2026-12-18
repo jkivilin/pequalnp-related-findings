@@ -1,0 +1,12 @@
+Scope: item 5 of our post on Hu-Lu-Oliveira, ECCC TR25-203: the oracle reading of the proof of Theorem 34, checked line by line and reviewed.
+
+Verdict: confirmed, as a reading of their proof. The paper states neither (R1) nor (R2); the proof is by Hu, Lu and Oliveira.
+
+1. [by hand] "MINnKT in BPP" is used only to decide MINl-nKT inside the distinguisher D [cited: Lemmas 41, 46]; then [cited: p. 33] "We can store the program of D in the description ... simulate D ... and answer the oracle queries."
+2. [by hand] With MINnKT as an exact oracle O, D is an oracle procedure with non-adaptive queries, and Lemmas 46-47 give pK^{p(n),||O}(y|x) <= log|A_x| + log p(n) for every witness y. The nK, pnK and l-nK terms stay oracle-free; only polynomials change.
+3. [by hand] (R1) SAT in RP^MINnKT. The sampler runs random oracle programs and checks witnesses: it never accepts an unsatisfiable formula, whatever the oracle answers, and otherwise finds a witness with probability >= 1/2. Polynomially many queries, asked by the sampled programs.
+4. [by hand] (R2) MINnKT in P/poly <=> NP in P/poly. (=>) from (R1), fixing good random bits and inserting oracle circuits. (<=) MINnKT is in Sigma2^p [cited: Thm 33], and NP in P/poly puts NP/poly in P/poly.
+5. [by hand] Needed: oracle programs with simulation, universality and randomness extension at polynomial overhead; the paper already uses such programs (pK^{t,||D}, Cor. 24). That its concrete model (Appendix A) keeps these properties with query tapes was checked by one reader only.
+6. [by hand] Not given: a Karp or deterministic reduction, anything for MINKT or gap versions.
+7. Context [cited: Goldberg-Hu-Lu-Lyu-Oliveira, ECCC TR25-215 rev. 1, p. 4]: for the Levin-type measure, "MnKtP not in SIZE[poly] if and only if NEXP not subseteq SIZE[poly]". (R2) is the NP-level counterpart; we did not find it or (R1) stated in TR25-203 (three versions), TR26-253 or TR25-215.
+8. [by hand] Typo: the query in Lemma 41 needs 1^{s+l}, not 1^s.
