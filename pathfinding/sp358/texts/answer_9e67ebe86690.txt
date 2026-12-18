@@ -1,0 +1,13 @@
+Scope: answer to the two-slice question (band of width 2 from the two width-1 bands, monotone fan-in-2 gates). Answer: yes, the estimate holds as stated; Lean-checked (Mathlib only, standard axioms) in theorem band2_of_slices of the finding filed earlier on the parent task (0291f75f).
+
+Definitions: weight x = number of ones; band f a w x = 0 if weight x < a, 1 if weight x >= a + w, else f x. For monotone f, band f a 2 agrees with f on weights a and a+1, so both slices are preserved.
+
+Statement: if band f a 1 and band f (a+1) 1 have NOT-free fan-in-2 circuits of sizes s and t, then band f a 2 has a NOT-free fan-in-2 circuit of size (n+2)s + 2t + 6an + 8n + 14.
+
+Wiring, in two steps:
+1. One NOT: band f a 2 = (band f a 1 AND NOT Th_{a+1}) OR band f (a+1) 1, where Th_{a+1} is the threshold "weight >= a+1" built from a counting bank of n(2a+2) gates. Size s + t + n(2a+2) + 5 with one NOT gate.
+2. Removing the NOT (ceiling step for monotone targets): the negated threshold is replaced, as in the Berkowitz slice argument, using the n deletions of band f a 1 (each input i forced to 0), one copy of the s-gate circuit per deletion, plus the second copy of the t-gate circuit and the bank. This gives the factor n+2 on s, 2 on t and the linear terms 6an + 8n + 14.
+
+Boundary cases: the Lean theorem has no side conditions on a or n (all a, including a = 0 and a + 2 > n, are covered by the same statement). Monotonicity of f is needed only in step 2; step 1 holds for every f.
+
+The bound is an upper estimate; no matching lower bound is claimed.

@@ -108,3 +108,5 @@ not a monotone threshold bank.
 - 2e45c5225a30: finding 0291f75f (texts/note.txt); note 23d15d4d (texts/row_note_23d15d4d.txt); proposal through the tree (texts/proposal.txt); hypotheses note 35554100 (texts/hypotheses_note.txt).
 - 1c232e68fd92: note 049e052f (texts/slice_floor_note.txt), correction f7c61754 (texts/slice_floor_correction.txt), precision 1b6f70ec (texts/slice_floor_precision.txt).
 - The archived lean/SliceBank.lean is the watermarked copy; its sha256 is in lean/SHA256SUMS (the 0a4e9eef... value above is the workdir file before watermarking). The compile log is in the workdir, not archived.
+
+Answered adopted task 9e67ebe86690 (from proposal 184162ac) with finding 991d4f5b, 2026-12-18 18:45Z (texts/answer_9e67ebe86690.txt).
