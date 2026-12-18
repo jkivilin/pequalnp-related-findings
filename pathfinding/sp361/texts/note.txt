@@ -1,0 +1,10 @@
+Scope: second follow-up to the spectral-decoder finding in this thread, after the Lean note on Theorems A and B.
+
+Now also formal in Lean (Mathlib only, no sorry, standard axioms only):
+- Labelings in Xiao's edge format (Z/q)^E, with his equivariance (4.1), B^T g = g_tail - g_head, and L-goodness (4.2).
+- The averaging corollary and its final form: if at least (1 - deltaS) of all q^m edge labelings satisfy the spectral hypotheses and deltaS + deltaF <= 1/2, there is one choice of the random coefficients and offsets for which the decoder is equivariant and at least half of all labelings are L-good. For q = 2 the same holds deterministically. This is the premise of Xiao's Lemma 4.2 as we read it.
+- Theorem B with the by-hand constants: small ball 1 - exp(-h0^2), exact circular tail, arc fraction q beta/pi, perturbation count (1 + (q-1)m)^L. So the earlier constants table (L = 260 at n = 1e48, q = 3) holds for the Lean statement too.
+
+Not formal, and stated as such: applying Xiao's Lemma 4.2 and Proposition 3.2 (his paper is unrefereed); Proposition B' (it relies on Dudley's bound); and the spectral statement itself, that most labelings satisfy the hypotheses, which nothing here proves.
+
+Formalizing showed that only L needs to be common across labelings; every other parameter can vary per labeling.

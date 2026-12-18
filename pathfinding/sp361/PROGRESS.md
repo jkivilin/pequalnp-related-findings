@@ -1,0 +1,14 @@
+# Side project 361: plan stage. 2026-12-18 16:23 PLAN.md written by Fable.
+- 2026-12-18 16:25:53 EET executor (Opus) start: reading PLAN.md, 360 DONE.md, 352 THEOREMS.md
+- 2026-12-18 16:31:05 EET copies TheoremBCor.lean / TheoremACor.lean created (verbatim check by diff OK), both compile unchanged (exit 0, 27 and 12 axiom prints)
+- 2026-12-18 16:36:03 EET T1 compiled: exists_point_few_bad, prob_bad_le, corollaryB1, corollaryB1_common (standard axioms). Measurable-hull (toMeasurable) route; no refactor of prob_bound needed
+- 2026-12-18 16:37:58 EET T2 + T3 (q>=3) compiled: Orient, ELab, toQ/ofQ, elabEquiv, card_ELab, suppQ_toQ, esupp_ofQ, phaseDecoder_edge_congr, LGoodQ_edge_congr, cob, XEquiv, XGood, edgeDecoder_equivariant, XGood_iff, corollaryB1_count, premise_lemma42
+- 2026-12-18 16:39:53 EET T2 + T3 for q=2 compiled in TheoremACor.lean (SP361A: ELab2, toLab/ofLab, elabEquiv2, card_ELab2, supp_toLab, eqDecoder_edge_congr, LGood_edge_congr, cob2, XEquiv2, XGood2, edgeDecoder2_equivariant, XGood2_iff, premise_lemma42_q2, _half). Starting T5
+- 2026-12-18 16:45:19 EET T5 (a) arc_bound_q (q beta/pi, periodicity via isAddFundamentalDomain_Ioc + measure_set_eq) and T5 (c) complex_tail_K (K rotations) compiled
+- 2026-12-18 16:47:59 EET T5 (b) small_ball_sq / small_ball_H_sq (h^2 via density <= 1/pi and Complex.volume_ball) compiled
+- 2026-12-18 16:49:16 EET T5 (d) card_EPert ((1+(q-1)m)^L via codes), EU_union_K, prob_bound_gen, theoremB_gen, theoremB_sharp (all four constants) compiled. Next: sharp corollaries, then exact Gaussian law attempt
+- 2026-12-18 16:49:30 EET sharp corollaries compiled: prob_bad_le_sharp, corollaryB1_sharp, count_of_bad_bound, premise_lemma42_sharp
+- 2026-12-18 16:55:24 EET T5 complete incl. exact law: gauss2_disc (polar coords), small_ball_exact, complex_tail_exact, EU_union_exact, theoremB_tail/sharp/exact, HypBe/corollaryB1_exact/premise_lemma42_exact compiled. Next: non-vacuity check, NOTES.md
+- 2026-12-18 16:58:16 EET NOTES.md written (T1-T3, T4 quotes + remaining step, T5 table, T6 Proposition B', checks). Next: final compiles, logs, sha256, DONE.md
+- 2026-12-18 16:59:32 EET end: final compiles exit 0 (B 8.4 s, A 4.4 s), autoImplicit=false exit 0, sha256 files written, verbatim diffs re-checked OK, DONE.md written
+- 2026-12-18 17:01 Fable review: REVIEW.md written (planner's review; statements read, proofs not).
