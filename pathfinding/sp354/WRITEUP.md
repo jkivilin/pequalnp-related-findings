@@ -87,8 +87,9 @@ into the sampler.
 - No Karp reduction and no deterministic reduction: the reduction samples programs and random strings.
 - Nothing for MINKT (deterministic K^t): language compression (Theorem 4) and Lemma 44 use nondeterministic
   programs.
-- Nothing for gap or average-case versions: Lemma 41 needs exact answers on instances whose YES and NO
-  sides differ only in a probability threshold.
+- Nothing for the unconditional gap version (Gap-MINnKT) or for average-case versions: Lemma 41 needs exact
+  answers on instances whose YES and NO sides differ only in a probability threshold. (The conditional gap
+  version, Theorem 10 of [HLO], is a separate proof and does carry over; see project 355.)
 - MINnKT is not shown to be in NP; (R1) is hardness, not completeness.
 - No lower bound. (R2) is an equivalence between two open statements.
 

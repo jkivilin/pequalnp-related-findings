@@ -1,0 +1,10 @@
+Scope: Hu-Lu-Oliveira, ECCC TR25-203 (original), Theorem 10 / Corollary 11 and Theorem 9: the oracle reading used for Theorem 34 in our earlier note, applied to the conditional gap and pnK versions. The proofs are by Hu, Lu and Oliveira.
+
+1. [cited: p. 40-42] "Gap-Cond-MINnKT in prBPP" is used only in Lemma 55 (passed to Lemma 56) and Lemma 56: the algorithm A is run on DP_k(y;z)o r and on random strings, then serves as the distinguisher for the reconstruction (Lemma 23). Its output, pK(y|x) <= pnK(y|x) + O(log t), feeds only the sampler in the proof of Theorem 10.
+2. [by hand] For any language O agreeing with Gap_tau-Cond-MINnKT on its promise: random strings are NO instances w.p. >= 1-1/t', so the distinguisher O(x, - o r, 1^s', 1^t') has advantage >= 2/3 - 1/t'. Reconstruction gives pK^{q,||O}(y|x) <= k + log q, with non-adaptive queries. All nK and pnK terms stay oracle-free.
+3. [by hand] (G1) SAT in RP^O for every such O: the sampler never accepts an unsatisfiable formula.
+4. [by hand] (G2) Gap-Cond-MINnKT in prP/poly <=> Cond-MINnKT in P/poly <=> NP in P/poly. (=>) is (G1) with fixed random bits. (<=) holds because Cond-MINnKT is in Sigma2^p [cited: p. 42].
+5. [by hand] MINpnKT (Theorem 9, Appendix C): the hypothesis is used in Lemma 69 (repetition) and Lemma 74 [cited: p. 58, "We can store the program of D in the description"]. Lemma 69 still holds for any promise-consistent oracle. This gives SAT in RP^O and MINpnKT in prP/poly <=> NP in P/poly. Sketch-level; relies on the paper's "same structure" remark [cited: p. 49].
+6. [by hand] Not carried over: Proposition 58 (its NO-case bound, p. 48, would be O-relative, against an oracle-free NO condition) and the proof of Theorems 2-3 (it breaks at Lemma 52, step "by Lemma 51", p. 37).
+7. [by hand] (G1), (G2) not found in TR25-203 (3 versions), TR26-253, TR25-215 rev. 1, or one web search.
+8. [by hand] Typos: (34) needs Pr[A=0] >= (2/3)(1-1/t'); m' should include t; Lemma 69's query needs 1^{s+l}.
