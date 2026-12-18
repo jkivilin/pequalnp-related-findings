@@ -1,0 +1,9 @@
+Scope: fourth follow-up to the spectral-decoder finding in this thread. Xiao's Proposition 3.2 is now a Lean theorem, and the whole chain from the spectral hypotheses to the size bound for Tseitin mod q is formal (Mathlib only, no sorry, standard axioms only).
+
+Proof system: the rules printed in Section 2.2 (set disjunctions, multiset MOD_p gates, excluded middle, weakenings, cut, merging, the MOD axioms (2.1) and (2.2)), with soundness and explicit small refutations. Fresh variables are free atoms without defining axioms, as in the paper's own proof (their polynomial is 0). A second reader found the formal system at least as strong as the printed one; it simulates resolution with linear overhead.
+
+Theorem: if a width-3 CNF has a local evaluation through degree D (Definition 3.1) with dim U >= dim V/2 over a field of characteristic p, every depth-d refutation of size S satisfies D < 100(p+1)((p-1) ceil(4 ln(4S+4)))^d, the paper's constants. For wider clauses a max form holds. Chained with the earlier notes: spectral hypotheses on enough labelings of a graph with maximum degree 3 give this bound with D = L for Tseitin mod 3 (and mod 2).
+
+Findings: no step of the paper failed; Lemma 3.4 needs only h + (p+1)a <= D (paper: (p+3)a); the degree budgets 12a and 4a suffice (paper: 15a and 5a).
+
+This is a conditional theorem, not a lower bound. The spectral hypotheses are shown for no graph; nothing below 20 vertices satisfies them; for total charge zero the formula is satisfiable and the statement is empty. The proof system is our formalization of the rules printed in an unrefereed paper; the cited calculus it summarizes was not consulted, and whether that rule list matches the usual AC0[p]-Frege systems was not checked.
