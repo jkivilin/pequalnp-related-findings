@@ -1,0 +1,11 @@
+Scope: stable decoders for Tseitin mod q, q >= 3, on bounded-degree graphs; extends the q = 2 signed note; conditional on Xiao, arXiv 2612.22450 (unrefereed).
+
+Setting [by hand]. G is connected and Delta-regular with n vertices and m edges; A(c) is Hermitian with entry zeta^(c_e) on edge e. The decoder uses a unit maximiser w of min over |J| <= 2L of w_{-J}^* A(c) w_{-J}, one per gauge class, fixes its phase by H(w) = sum alpha_i J_q(w_i) and rounds phases with fixed random offsets (Xiao, Sec. 5.4).
+
+Theorem [by hand]. If lam1 >= 1, g = lam1 - lam2 > 0, the 4L largest |v_i|^2 sum to at most mu, at most tau n coordinates have |v_i| < eps0/sqrt(n), and, for beta <= pi/q, tau + q beta/pi + t0 + 2L/n + 2 rho E0/(eps0^2 sin^2(beta/2)) <= 1/20, where E0 = (2 lam1 + Delta) mu and rho = max(1/lam1, 2/g), then c fails to be L-good with probability at most h0^2 + exp(L ln(1+(q-1)m) - h0^2 sin^2(q beta/2)/((1+2q)^2 eta^2)) + exp(-2 n t0^2) over the auxiliary randomness, with eta^2 = O(E0/g).
+
+Size of L [by hand]. With g ~ n^(-2/3) and Gaussian-like coordinates, L ~ n^(1/6)/log n. The loss against q = 2 (L ~ n^(1/3)/log n) comes only from the union bound over perturbations in the phase step; chaining over the top eigenspace gives n^(1/4) under an extra edge-rigidity hypothesis [by hand, sketch].
+
+Corollary [by hand; conditional on Xiao's Prop. 3.2, in constant-width form for q >= 5, and Lemma 4.2]. If 3/4 of the labelings of 3-regular G_n meet these hypotheses at these scales, then depth-d AC0[p]-Frege refutations of Tseitin mod q (prime q != p) have size exp(n^((1/6 - o(1))/d)). Contrapositive: smaller refutations would refute the spectral hypotheses or one of Xiao's two statements.
+
+Evidence [computed, floating point]. Random 3-regular graphs, uniform q-th roots of unity, q = 3, 5, n up to 2*10^5: n^(2/3) gap median 0.6 to 0.9; top-coordinate masses and small-coordinate fractions match complex Gaussian values. Not a proof; no source found proves these hypotheses for q >= 3.
