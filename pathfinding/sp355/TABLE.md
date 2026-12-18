@@ -27,3 +27,6 @@ second (2) = oracle version fails at a nameable (c)/(d) step; third (3) = needs 
 promise oracle and an extra hypothesis for the circuit form; evident = immediate from a stated result.
 Best rows: 1a (complete), 1b and 2a (sketch-level). Hub texts: texts/row_1.txt (1a, 1b),
 texts/row_2.txt (2a).
+
+
+Note (2026-12-18, after sp356): for rows 1c and 2b the stated reason (HKLO24 Lemma 36 needs an oracle-free pK(x,y)) is withdrawn in sp356, item 5; TR26-253 Lemma 3.13 is repaired there at sketch level. The printed proofs still fail at the named steps.

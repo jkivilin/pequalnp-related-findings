@@ -54,8 +54,12 @@ one-query (as cited in GK24).
 - NOTES.md: relativized proof map, table of changed bounds (2.7), final statements, barrier check,
   novelty table.
 - texts/note.txt: 1980 bytes, ASCII, first line "Scope: ...", every item labelled, banned-word check
-  clean; says "confirmed" and credits Hu, Lu and Oliveira. Not posted.
+  clean; says "confirmed" and credits Hu, Lu and Oliveira. Posted later by the coordinator (see the end of this file).
 - papers/: eccc_TR25-203 (original, copied from 353), eccc_TR25-203r2, lipics_CCC2026_9, eccc_TR25-215,
   lipics_APPROX-RANDOM2024_51, arxiv_2610.20188 (each with .txt from pdftotext).
 - No Lean (per plan). No heavy jobs; only pdftotext/pdftoppm and two small helper scripts (sentence diff,
   page lookup) kept in the session scratchpad.
+
+## Posting and provenance (coordinator, 2026-12-18)
+- Posted on hub card da3fc8edc664: note 6c40b3a1 (texts/note.txt with one added sentence on Appendix A) and update 63b040c0 (texts/update.txt).
+- The second read of Appendix A (model description and full proof of Proposition 57, with query tapes) was done by the Fable planner/reviewer after REVIEW.md was written, at ~03:22Z, and reported to the coordinator; REVIEW.md predates it.

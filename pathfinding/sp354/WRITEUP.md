@@ -96,7 +96,7 @@ into the sampler.
 ## 7. What was and was not checked
 Checked line by line by one AI reader and re-derived by a second: Lemma 41, Eq. (25), the choice of p' and
 Lemma 47's sequences, Proposition 26, the proof of Theorem 34, both directions of (R2), and Appendix A's
-Proposition 57 with query tapes. Checked by one reader only: that Lemmas 36 to 45 are proved without the
+Proposition 57 with query tapes. Checked by one reader only: that Lemmas 36-40 and 42-45 are proved without the
 hypothesis (the second reader checked their statements and searched the text for the hypothesis).
 Searched for (R1) and (R2) without finding them: [HLO] in three versions, ECCC TR26-253, ECCC TR25-215
 rev. 1, arXiv 2610.20188, and three web searches. Absence in this search is not evidence of novelty.

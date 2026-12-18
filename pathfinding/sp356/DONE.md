@@ -55,3 +55,5 @@ Theorem 3: OBSTRUCTION STATED PRECISELY for this proof. [by hand]
 ## Not done
 No Lean, no posting, no git. Not read: [Hir21], [IL90], HKLO24 Proposition 11, HLO Lemma 56; [Hir20]
 abstract and grep only (fetched to papers/eccc_TR20-143/).
+
+Posting (coordinator): this project was posted on the hub after this file was written; see the sp356 row of ../README.md.

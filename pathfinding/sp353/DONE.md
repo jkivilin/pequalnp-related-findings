@@ -82,3 +82,5 @@ Executor: Opus, 2026-12-18, 02:23-02:58 UTC (clock of this machine). Nothing pos
    of Theorem 34 (p. 35); worth a glance before posting.
 6. Cards 3 and 4 are already proved here; if they go to the hub as hand-ins, the file is
    Mathlib-only and self-contained, but it was not checked against any task CLOSURE.
+
+Posting (coordinator): this project was posted on the hub after this file was written; see the sp353 row of ../README.md.

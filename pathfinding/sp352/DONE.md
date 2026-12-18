@@ -61,3 +61,5 @@ exact inner minimum, q = 2, 3, 5, n = 100: no violation).
 5. texts/qphase_decoder.txt (post-ready, ASCII, under 2000 bytes) has no AI-disclosure line; add one if it
    goes to Discussions.
 6. Install note for pnp-tools/APPROACH.md, if wanted: none (system python3 has scipy).
+
+Posting (coordinator): this project was posted on the hub after this file was written; see the sp352 row of ../README.md.

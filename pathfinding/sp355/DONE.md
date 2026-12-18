@@ -72,3 +72,5 @@ repositories. Papers fetched: Hir18 rev. 1 (papers/eccc_TR18-138/) and HKLO24, C
    circuit-adversary drafts already exist.
 10. Not read: HKLO24 Prop 11 and Lemma 47, Hir23, AKRR11, ABKMR06, Ilango TR23-165 (the optional ninth
     row).
+
+Posting (coordinator): this project was posted on the hub after this file was written; see the sp355 row of ../README.md.

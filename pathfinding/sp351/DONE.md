@@ -21,3 +21,5 @@ Not done
   deletions was never computed numerically.
 - Sources cited through the review and not opened by me: Huang-Yau CPAM 2024 Theorem 1.4; Huang-Xu arXiv
   2610.37463.
+
+Posting (coordinator): this project was posted on the hub after this file was written; see the sp351 row of ../README.md.

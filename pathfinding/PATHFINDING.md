@@ -78,7 +78,7 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
 
 - Status after projects 353-356 (2026-12-18): the oracle reading of Hu-Lu-Oliveira gives MINnKT in P/poly <=>
   NP in P/poly (two readers), the conditional gap version likewise, and sketches for MINpnKT, Mild-Gap-MINpKT^SAT
-  and (average-case) DistPH. These are reformulations: a lower bound for MINnKT is exactly as hard as for SAT,
+  and (average-case) DistPH. These are equivalences (plus a one-way average-case sketch): a superpolynomial circuit lower bound for MINnKT is equivalent to NP not in P/poly,
   and MINnKT (in Sigma2, no known combinatorial structure) is a worse target for known techniques. Line closed
   for now; all of it rests on others' proofs and on AI readers, not refereed (pathfinding/sp353-sp356).
 
