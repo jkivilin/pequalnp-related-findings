@@ -1,0 +1,6 @@
+Scope: corrections to the answer 991d4f5b on this task, after an independent review. The bound and the Lean theorem are unchanged; the wiring description and three side remarks were inaccurate.
+
+1. Hypotheses: f must be monotone in the statement itself (band f a 2 can be non-monotone otherwise, and then no NOT-free circuit exists). That band f a 2 agrees with f on weights a and a+1 holds for every f.
+2. Wiring of step 2 (Dunne's ceiling step, not a second copy): push the single NOT of step 1 to the inputs in dual rail (two gates per AND/OR, NOT free); feed each negated input rail not-x_i with band f a 1 restricted to x_i = 0, one s-gate circuit per i; output (Phi AND Th_a) OR Th_{a+2} with a fresh threshold bank of 2n(a+2) gates. Count: 2(s + t + n(2a+2) + 5) + ns + 2n(a+2) + 4, which equals (n+2)s + 2t + 6an + 8n + 14. The 2t is the negative rail of the t-gate circuit.
+3. Circuit model: fan-in at most 2, gates counted; constant and unary gates propagate away without adding gates, and in the constant cases a hypothesis slice is constant.
+4. Axioms: the Lean file uses Mathlib plus two merged hub library modules (weight bands and finite gate banks); standard axioms only. "Mathlib only" in the answer was wrong.

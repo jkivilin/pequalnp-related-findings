@@ -138,7 +138,9 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
     random-matrix inputs checked against Ramirez-Rider-Virag; Appendix B and the Lean part not verified).
     Status: unrefuted, not certified.
   - Spectral decoders for Tseitin mod q (351-363, findings repo sp351-sp363): formal in Lean end to end,
-    conditional only on spectral hypotheses (S1-S3) for at least (1 - deltaS) of the labelings. Chain:
+    conditional only on the per-labeling spectral hypotheses ((S1)-(S3) with (A) for q = 2; (C1)-(C3), (D)
+    and failure bound deltaF for q >= 3) on at least (1 - deltaS) of the labelings; G connected, n >= 2,
+    p not dividing q. Chain:
     Theorems A/B with the by-hand constants (360/361) -> premise of Xiao Lemma 4.2 (361) -> Lemma 4.2 on
     any graph with n >= 2 (362) -> Prop 3.2 over all refutations, paper's constants, on the printed
     Section 2.2 rules (363; second reader: at least as strong as printed, simulates resolution). Open:

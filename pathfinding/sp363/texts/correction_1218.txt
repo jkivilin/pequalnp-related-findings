@@ -1,0 +1,8 @@
+Scope: corrections to the four Lean notes in this thread on the spectral-decoder chain (7b843b7f, aa415b76, 8fecf923, 82653ef8), after an independent review. No theorem changes; these are missing conditions and imprecise wording.
+
+1. Characteristic condition: every chained statement needs p not dividing q (p != 3 for Tseitin mod 3, p != 2 for mod 2), as in Xiao's Theorem 1.1; Tseitin mod p has short AC0[p]-Frege refutations, so p = q is excluded. The local evaluation of Lemma 4.2 is over a field with a primitive q-th root of unity (characteristic p not dividing q).
+2. Graph conditions in the chained versions: G connected and at least 2 vertices. "Connectivity need not be assumed" holds for Lemma 4.2 itself only (it follows from (4.1)); the chained theorem assumes it.
+3. "No labeling is L-good below 20 vertices" needs some vertex of degree at most L, as in the lemma (with L = 0 on a triangle every labeling is good).
+4. Theorem B also assumes condition (D), with boundary fraction q beta/pi + t0 in the exact version ((q+1) beta/pi + t0 in the first one). The 0.32 check on the complete graph was a floating-point check by hand, not a Lean instance. In the first, weaker constants the first L >= 1 moved from n = 10^36.8 to 10^37.5; with the exact constants it is unchanged.
+5. deltaF is Theorem B's failure bound; the averaging corollary assumes deltaS + deltaF <= 1/2 and G connected.
+6. Depth convention: the empty disjunction and empty MOD gates count as depth 1, as the text of Section 2.2 reads; under a convention counting them as 0, the bound holds with d + 1 in place of d.

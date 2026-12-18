@@ -146,3 +146,5 @@ Measured wall clock, start to end: 1 h 03 min 45 s.
 ## Posted and archived
 
 Archived 2026-12-18 in pathfinding/sp363 (watermarked, recompiled, SHA256SUMS; includes the second reader's strength tests). Hub note 82653ef8 on 1e446bfdea06 (texts/note.txt).
+
+Correction note 42311220 on 1e446bfdea06 (texts/correction_1218.txt), after the 6-hourly review.

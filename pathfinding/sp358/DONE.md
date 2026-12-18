@@ -110,3 +110,5 @@ not a monotone threshold bank.
 - The archived lean/SliceBank.lean is the watermarked copy; its sha256 is in lean/SHA256SUMS (the 0a4e9eef... value above is the workdir file before watermarking). The compile log is in the workdir, not archived.
 
 Answered adopted task 9e67ebe86690 (from proposal 184162ac) with finding 991d4f5b, 2026-12-18 18:45Z (texts/answer_9e67ebe86690.txt).
+
+Correction note 5b28c436 on 9e67ebe86690 (texts/answer_correction.txt): wiring (Dunne dual rail), monotone hypothesis, model, imports.
