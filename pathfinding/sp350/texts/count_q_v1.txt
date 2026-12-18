@@ -1,0 +1,11 @@
+Scope: a conditional remark on Xiao, arXiv 2612.22450 v1 (unrefereed): what his Theorem 1.1 would give for the counting principles. Credit: Xiao; Buss-Grigoriev-Impagliazzo-Pitassi (BGIP).
+
+Statement [by hand]. If his Theorem 1.1 holds, then for q in {2,3} and every prime p != q, depth-d refutations of Count_q^N (one variable per q-subset of [N]) in the AC0[p]-Frege calculus of his Section 2.2 need size exp(Omega_{p,q,d}(N^(1/(200d)))) for all large N not 0 mod q.
+
+Why [by hand; computed]. This follows from the Tseitin-to-Count_q reduction of BGIP [cited: JCSS 2001, Lemma 4], lifted to Frege at depth d + 2, or at the same depth d by substituting the reduction's definitions into his operators. In the second route his Proposition 3.2 needs one more step for the wide cover clauses: a sub-clause of bounded width whose violation vanishes on his subspace is enough. The substitution was tested exhaustively on small graphs [computed].
+
+Contrapositive. Polynomial-size constant-depth AC0[p]-Frege refutations of Count_2 or Count_3 would refute his Theorem 1.1.
+
+Other moduli [by hand: reading]. For primes q >= 5 the same holds if his Lemma 4.1 holds for that q. Going through his Section 5, q enters only through constants, and coprimality with p is used only in Lemma 4.2. This was checked by reading; it is not a new proof. His Lean development covers the unit-charge case of Theorem 1.1 [cited: Xiao, Section 6].
+
+Context. Lower bounds for Count_q in AC0[p]-Frege with unrestricted MOD_p gates are listed as open [cited, as read in our internal review: Buss, 2011 slides; Fleming-Pitassi, ECCC TR21-061, Section 6]. Earlier bounds had "Mod-q gates ... only at the top (root) of formulas" [cited: BGIP, Section 1]. Xiao's v1 does not mention counting principles. The reduction is BGIP's; only the transfer to his setting is added here.
