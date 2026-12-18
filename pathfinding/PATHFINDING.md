@@ -76,6 +76,12 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
 - Value per effort: MEDIUM. Active in 2026, but its theorems are equivalences between open statements; the
   bounded work is definitions and reading, not progress.
 
+- Status after projects 353-356 (2026-12-18): the oracle reading of Hu-Lu-Oliveira gives MINnKT in P/poly <=>
+  NP in P/poly (two readers), the conditional gap version likewise, and sketches for MINpnKT, Mild-Gap-MINpKT^SAT
+  and (average-case) DistPH. These are reformulations: a lower bound for MINnKT is exactly as hard as for SAT,
+  and MINnKT (in Sigma2, no known combinatorial structure) is a worse target for known techniques. Line closed
+  for now; all of it rests on others' proofs and on AI readers, not refereed (pathfinding/sp353-sp356).
+
 ## 3. Algebraic (VP vs VNP, permanent vs determinant, GCT)
 - Direction: Boolean => algebraic only. Buergisser (2000): VP_k = VNP_k implies NC/poly = PH/poly, for finite
   fields unconditionally and for characteristic 0 under GRH. So NP not in P/poly gives VP_F != VNP_F for
