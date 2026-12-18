@@ -1,0 +1,31 @@
+# Side project 360: decoder theorems of 351/352 in Lean (Fable executes). Start 2026-12-18 15:13.
+- 15:15 Lemma0.lean compile attempt 3
+- 15:16 lemma0 and theoremA_core compile (std axioms). Next: graph wrapper (labelings, gauge, decoder, L-good), Proposition 1.
+- 15:20 theoremA (graph form), signedAdj_low (F1), exists_maximiser compile. Decoder definition relaxed at zero coordinates (needed for the equivariant decoder). Next: gauge covariance, equivariant decoder, Proposition 1.
+- 15:21 gauge covariance, eqDecoder (351 Sec. 10 decoder), eqDecoder_spectral, eqDecoder_equivariant (connected G), theoremA_eqDecoder compile. Next: Proposition 1.
+- 2026-12-18 15:22 part 1 complete: DecoderQ2.lean compiles (exit 0), DONE.md part 1 written. Next: Theorem B.
+- 15:24 DecoderQ.lean: complex lemma0 compile attempt
+- 15:27 DecoderQ.lean: complex lemma0, lemma0_count, arg_close, theoremB_core compile (exit 0).
+- 2026-12-18 15:29 both files compile; DONE.md updated (review additions, part 2 core, list of what is not formalized).
+- 15:32 DecoderQ.lean: theoremB_core restated without a rounding rule; graph wrapper (QLab, phaseAdj, Jq, H, IsPhaseDecoder, LGoodQ, theoremB_graph) compiles.
+- 2026-12-18 15:33 DONE.md updated (graph form of Theorem B, Mathlib survey).
+- 2026-12-18 15:39 second review's fixes 1, 2, 4 applied (explicit selection W, hU over suppQ <= L and W only, phaseAdj_low, small_of_condD, theoremB_cond); DONE.md rewritten for part 2.
+- 15:43 exists_maximiser (complex), gauge covariance, H_gauge, root_arg_small, sector_unique compile. Next: phase decoder by choice on gauge classes.
+- 2026-12-18 15:44 phaseDecoder, phaseDecoder_isPhaseDecoder, phaseDecoder_equivariant, theoremB_phaseDecoder compile (exit 0); DONE.md updated.
+- 15:45 probabilistic part started: ProbB.lean (Hoeffding count for E_B).
+- 2026-12-18 15:47 ProbB.lean: count_tail (Hoeffding count), subG_gaussian, gaussian_linear_tail compile (exit 0). DONE.md part 3 written with the remaining named steps U1-U4, H1, B1, B2, F.
+- 2026-12-18 15:50 U1 complex_tail (ProbB.lean) and U2 Jq_lipschitz, norm_Jq (DecoderQ.lean) compile. Remaining: U3, U4, H1, B1, B2, F.
+- 2026-12-18 15:51 U3 dist_whole (Lemma 0 (iii), first half) compiles in DecoderQ.lean. Next: merge the probability lemmas into DecoderQ.lean and prove the union bound for E_U.
+- 2026-12-18 15:52 U4 EU_one, EU_union compile; probability lemmas merged into DecoderQ.lean (exit 0). Remaining: U5, H1, B1, B2, F.
+- 2026-12-18 15:57 refactor: alignPhase (explicit aligning phase) in lemma0, lemma0_count, theoremB_core, theoremB_graph/cond/phaseDecoder; hU no longer quantifies over phases. Compiles.
+- 2026-12-18 15:57 aligned_close compiles; DecoderQ.lean exit 0; DONE.md updated. Remaining: U5 count, H1, B1, B2, F.
+- 2026-12-18 15:58 F part 1: gammaExp, Pert, uSel, BndSet, GoodEvent, good_of_events compile (on the three events, c is L-good for phaseDecoder).
+- 2026-12-18 16:00 F part 2: prob_bound compiles (hSB and hARC as explicit hypotheses); DecoderQ.lean exit 0; DONE.md updated.
+- 2026-12-18 16:01 theoremB_prob (combined statement) compiles; DecoderQ.lean exit 0.
+- 2026-12-18 16:03 prob_bound and theoremB_prob generalised to any finite covering family (S, u). Next: the count via codes.
+- 2026-12-18 16:04 U5 count (exists_code, CodeSet_card, CodeSet_cover) and theoremB_final compile; DecoderQ.lean exit 0.
+- 2026-12-18 16:08 H1 started: ProbH.lean (covariance of linear functionals of a product Gaussian).
+- 2026-12-18 16:11 H1 done: small_ball_lin, small_ball_H, theoremB_smallball compile (only hARC unproved); file header and DONE.md refreshed.
+- 2026-12-18 16:11 B1 started: arc bound for offsets uniform on (-pi, pi].
+- 2026-12-18 16:14 B1 done: good_angle, arc_bound (ProbArc.lean), theoremB_uniform in DecoderQ.lean (exit 0): Theorem B with no probabilistic hypothesis. DONE.md updated with the table of constant differences.
+- 2026-12-18 16:21 final review clean; doc-only fixes (DecoderQ.lean header, DONE.md); recompiled, new sha256. No further edits.

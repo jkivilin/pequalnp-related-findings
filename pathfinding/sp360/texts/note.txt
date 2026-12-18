@@ -1,0 +1,15 @@
+Scope: follow-up to the spectral-decoder finding in this thread (Theorems A and B on decoders for random signings, conditional on spectral hypotheses S1-S3). Both theorems are now formal in Lean against Mathlib only, with no sorry and standard axioms only.
+
+What is formal:
+- Theorem A (q = 2): for any labeling whose signed adjacency matrix satisfies the spectral hypotheses and condition (A), the labeling is L-good (Xiao's (4.2)) for every spectral decoder; an explicit equivariant decoder (Xiao's (4.1)) is built and shown to qualify. Proposition 1 (no linear decoder) in matrix form.
+- Theorem B (q >= 3): the phase-fixing decoder is built, shown equivariant on connected graphs, and for Gaussian coefficients with independent N(0,1/2) parts and offsets uniform on the circle,
+  P*(c not L-good) <= 4 h0^2/pi + (1+2mq)^L * 4 exp(-(h0 sin(q beta/2))^2 / (2 (1+2q)^2 eta2)) + exp(-2 n t0^2),
+  with 2m ordered adjacent pairs. The probabilistic steps (Hoeffding, Gaussian tails, small ball, arc bound) are proved, not assumed.
+
+What stays as hypotheses: the spectral conditions on the matrix (S1-S3 in the forms used), exactly as in the by-hand statements. Nothing is claimed about random graphs satisfying them.
+
+Differences found by formalizing: lambda1 >= 1 and the fraction tau are not needed; the perturbed matrix needs only agreement off the changed rows and columns; the second eigenvalue enters through one quadratic-form inequality, so any upper bound on lambda2 works. The Lean constants are weaker than the by-hand ones: L at n = 1e48, q = 3 is 121 against 260; the n^(1/6) growth and the threshold near n = 1e37 are unchanged.
+
+Non-vacuity check: the complete graph with n = 1e9, q = 3, L = 1 meets every hypothesis with right side about 0.32.
+
+Sources are in the related-findings repository under pathfinding/sp360.
