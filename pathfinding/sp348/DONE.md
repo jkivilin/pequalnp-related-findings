@@ -1,6 +1,6 @@
 # Side project 348: done (2026-12-17). Negation-limited circuits as a route to NP not in P/poly
 
-Planned and executed by Fable. Nothing was posted. Details and proofs: NOTES.md. Times: PROGRESS.md.
+Planned and executed by Fable. Posted by the coordinator: e9c0d8248a4f (28319188) and 2e45c5225a30 (8635aa6e). Details and proofs: NOTES.md. Times: PROGRESS.md.
 
 ## Outcome in one paragraph
 Kardes's bounds are not improved. The O(log log n) gap is located: one log log n comes from the monotone
@@ -61,7 +61,7 @@ What is consolidation: the drop bound and the sorted inverter already exist on t
 convention and form. Possibly new to the hub: the abstract converse of Markov's theorem. NegComp r is weaker
 than "a circuit with r NOT gates" in the converse direction (branches need not share gates).
 
-## Texts (post-ready, not posted)
+## Texts (posted on e9c0d8248a4f and 2e45c5225a30)
 - texts/e9c0d8248a4f.txt (1,981 bytes): later work with parameter translations, and Proposition B.
 - texts/2e45c5225a30.txt (2,000 bytes): thin interpolation as a question in the hub's terms.
 

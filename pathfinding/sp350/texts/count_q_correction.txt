@@ -1,0 +1,9 @@
+Scope: three corrections to our conditional remark on Xiao arXiv 2612.22450 and Count_q, posted on this card.
+
+1. What the remark is conditional on. The exponent 1/(200d) at the same depth d uses his proof, not only its statement: his Proposition 3.2 (in our wide-clause form) and his Lemmas 4.1 and 4.2. From his Theorem 1.1 as a statement alone, the BGIP reduction lifted to Frege gives N^(1/(200(d+2))) at depth d + 2; that lifting is a sketch, not written out [by hand]. Corrected statement: if his Proposition 3.2 and Lemmas 4.1 and 4.2 hold, then for q in {2,3} and every prime p != q, depth-d refutations of Count_q^N in his calculus need size exp(Omega_{p,q,d}(N^(1/(200d)))) for all large N not 0 mod q.
+
+2. The contrapositive needs p != q. Corrected: for a prime p != q, polynomial-size constant-depth AC0[p]-Frege refutations of Count_q (q in {2,3}) would contradict his Proposition 3.2 or Lemmas 4.1 and 4.2. For p = q, AC0[q]-Frege refutes Count_q in polynomial size by counting.
+
+3. Citations for "open". Buss (2011 slides) lists exactly this as an open problem: polynomial-size constant-depth Frege proofs with mod p gates of the Count_q principles [cited]. Fleming-Pitassi (ECCC TR21-061, concluding remarks) list any lower bound for bounded-depth Frege with mod p gates as open and conjecture Tseitin mod 2 hard for p != 2; they do not name Count_q [cited]. Our earlier remark attributed the Count_q question to both.
+
+The mathematics of the substitution and the wide-clause step is unchanged; a second independent read agreed with both.

@@ -1,5 +1,5 @@
 # Side project 349: done (2026-12-18 00:27)
-Independent check of Xiao, arXiv 2612.22450 v1. Planned and executed by Fable. Nothing posted.
+Independent check of Xiao, arXiv 2612.22450 v1. Planned and executed by Fable. Posted by the coordinator on hub card 1e446bfdea06 (56747b32); the random-matrix inputs were checked afterwards (VERDICT.md section 8), so the posted text is more cautious than the verdict.
 - VERDICT.md: no gap found. Sections 2-4 and Appendix A verified by hand line by line; Section 5 verified
   conditional on two cited random-matrix facts; Appendix B and the Lean development not checked.
 - scripts/rank_half.py [computed, exact arithmetic mod p]: the inner claim of Lemma 3.4 holds in 1,450 random

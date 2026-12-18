@@ -164,8 +164,8 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
 - 5d. Wire lower bounds for E^NP (Nag, ECCC TR26-167, single author, [P]): almost-everywhere n^3/polylog
   wires against SYM∘THR and THR∘THR, with correlation 1/2 + n^(-c). Not NP [347, Q16].
 - 5e. Negation-limited circuits. Fischer: P/poly needs at most Fisch(n) = ceil(log2(n+1)) NOT gates.
-  Kardes, arXiv 2612.00464 [P]: NP not in P/poly iff some single-output NP family has superpolynomial size
-  with Fisch(n) - 1 NOT gates (Thm 1.4(ii)); for monotone NP families any fixed additive distance below
+  Kardes, arXiv 2612.00464 [P]: NP not in P/poly iff some single-output NP family has size with Fisch(n) - 1
+  NOT gates that is finite at every input length and superpolynomial (Thm 1.4(ii), Cor. 6.4); for monotone NP families any fixed additive distance below
   ceil(log n) suffices (Thm 1.3); known: superpolynomial size for a monotone NP-complete family up to
   log n - (2+o(1)) log log n NOT gates (Thm 1.2). Direction: bound at the last O(log log n) negations =>
   NP not in P/poly. A magnification-type gap; no specific barrier found. Hub cards: Markov's and Fischer's

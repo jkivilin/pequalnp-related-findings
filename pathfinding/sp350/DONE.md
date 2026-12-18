@@ -1,5 +1,5 @@
 # Side project 350: done. First written at 2026-12-18 02:27 (final update after the independent review, see the last section)
-Planned and executed by Fable. Nothing posted. All results are CONDITIONAL on Xiao, arXiv 2612.22450 v1.
+Planned and executed by Fable. Posted by the coordinator on 1e446bfdea06 (57d24bd3, text with one quote rephrased); correction note 9cf18e0b after the nightly review (condition is on his proof, not Theorem 1.1 alone; contrapositive needs p != q; Fleming-Pitassi do not name Count_q). All results are CONDITIONAL on Xiao, arXiv 2612.22450 v1.
 
 Done
 - Literature: Buss-Grigoriev-Impagliazzo-Pitassi (journal version) read for the status of counting
@@ -10,7 +10,7 @@ Done
   conditional corollary S >= exp(Omega(N^(1/(200d)))). NOTES.md Section 3; scripts/count_reduction.py passes
   exhaustively on 10 instances.
 - All q coprime to p [by hand]: step table for Lemma 4.1 with general q. NOTES.md Section 4.
-- texts/count_q.txt: post-ready, rewritten after the review, 1,844 bytes (wc -c).
+- texts/count_q.txt: post-ready, rewritten after the review, 1,838 bytes as posted (1,844 before one quote was rephrased) (wc -c).
 
 Not done
 - The Pang bridge is a sketch marked NOT proved (NOTES.md Section 5). Making it precise needs a single space
