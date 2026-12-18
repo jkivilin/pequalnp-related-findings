@@ -144,7 +144,9 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
     Section 2.2 rules (363; second reader: at least as strong as printed, simulates resolution). Open:
     the spectral statement itself (no graph shown; Fable: no checkable restricted form known; cycles fail
     (D), unsigned expanders cover one gauge class only); whether Xiao's printed rules = Pang Def 8.1.
-    A conditional theorem, not a lower bound.
+    A conditional theorem, not a lower bound. On Xiao's own G_b (364) the sparse-graph premise is
+    replaced by two GUE statements (top gap >= b^(-3/4), cited; top eigenvector uniform mod phase);
+    content only from b ~ 1e94 (depth 1).
   - Pich-Santhanam: hypotheses are S^1_2-provability statements and EF lower bounds for truth-table
     formulas; nothing computable.
   - The merged hub already has Braun Thm 1.1 (L-pcx-036), a CNF form of Thm 9.1 (L-pcx-041) and Pang's
