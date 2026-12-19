@@ -8,7 +8,8 @@ and landing pages read then, proofs not); [M329] = quotes obtained for side-proj
 [today] = two web searches on 12-17, which found nothing new on magnification and nothing on NP since 12-11;
 [mem] = from memory, to be re-read before any use; [C] = unrefereed 2026 claim. Hypothesis status, per the
 standing rule: ETH and fixed-k SETH are reported refuted [S3: OpenAI and Anthropic claims of 26 Oct, plus the
-independent Mazor-Pass ECCC TR26-347]; VP != VNP is claimed by two labs with Lean but no human check [S3].
+independent Mazor-Pass ECCC TR26-347]; our 311/373 reading of the Anthropic eth folder found the Lean statement
+faithful (s_3 = 0) and not vacuous, and its core steps hold; no build, kernel check not reproduced by us; VP != VNP is claimed by two labs with Lean but no human check [S3].
 Nothing below uses ETH, SETH or VP != VNP as a premise.
 
 ## 0. Frame
@@ -218,7 +219,7 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
 - 5b. Bounded arithmetic. Atserias-Mueller, arXiv 2604.25251: S^1_2 is consistent with EXP not in P/poly;
   their open question: is S^1_2 consistent with superpolynomial lower bounds for NP? [S3]. This is evidence
   and guidance, not a route to a proof. Value per effort: LOW-MEDIUM (reading only).
-- 5c. Fine-grained. With ETH reported refuted, routes "from ETH" are closed; the refutations give only
+- 5c. Fine-grained. With ETH reported refuted (statement and core proof read by us in 373), routes "from ETH" are closed; the refutations give only
   E^NP not in linear size [S3]. No route to NP.
 - 5d. Wire lower bounds for E^NP (Nag, ECCC TR26-167, single author, [P]): almost-everywhere n^3/polylog
   wires against SYM∘THR and THR∘THR, with correlation 1/2 + n^(-c). Not NP [347, Q16].

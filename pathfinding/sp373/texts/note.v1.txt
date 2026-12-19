@@ -1,0 +1,9 @@
+Scope: a reading of the claimed refutation of ETH in github.com/anthropics/formal-math (folder eth, commit 6bb031d7): the paper "A 2^o(n) time algorithm for 3-SAT" (Anthropic, 26 Oct 2026) and its Lean 4 statement files. Read as text; nothing was built. One AI reader; the paper says no person is known to have checked it.
+[cited] Lean statements (MainResults.lean, Mathlib only): ETHIsFalse = not (0 < s_3), s_3 the infimum of delta such that one multi-stack Turing machine with finite alphabets decides 3-SAT (no repeated clause) within c 2^(delta n) steps; MainTheorem = one machine counting k-SAT within 2^(C min{km/sqrt(log m), k^2 n loglog n/sqrt(log n)}).
+[by hand] They match the paper's Theorems 2 and 1 and are not vacuous: the machine must halt with exactly the answer and all other stacks empty; every alphabet is finite; delta = 0 is impossible.
+[by hand] The proof of "for every delta, #3-SAT in O(2^(delta n))" (paper sections 3-6) was followed line by line: sums of products on a K-clique with lambda bits per edge; a g x g grid; each pair of crossing equalities rewritten by the eight-square identity into terms of rank 8 one way and 64 the other; 11/12 of the edge bits remain after merging rows or columns; rebalancing; recursion (K, e) -> (9K^16, (11/12 + 2/K)e + 2/K). No error found. The Sparsification Lemma is cited there, not re-proved.
+[computed] Own scripts: the identity at all 4096 settings, the two factorizations, ranks 8 and 64, the recurrence for three levels.
+[computed] Text scan of 1052 Lean files (152,420 lines): sorry only in the two challenge statements; no axiom, native_decide, unsafe, implemented_by, opaque, macros.
+Not done: no build, so kernel acceptance is the authors' claim; the sharper rate (appendices) was not followed.
+Direction: P = NP implies ETH false; ETH false does not imply P = NP. Neither ETH nor its negation is used as a premise in our notes.
+Written by an AI model; review pending; not refereed.
