@@ -167,3 +167,15 @@ n, A, B.
   It does not settle thin interpolation and would not move the curve of 369.
 - Not attempted: a proof or a refutation. Exact sizes stop at about 10 gates, so a family with
   growing excess, if there is one, may lie beyond what the search can certify.
+
+## 7. Addendum: the K_{n-2} family in model 1 [computed] (placed after section 8 in the file)
+A = the complete graph on n-2 of the n vertices, B = its upper shadow; lean encoding, cap
+300 s per size, sizes up to 12, run under fate (scope fate-job-sp371b). All sizes exact (every
+smaller size refuted, none left open):
+   n = 5: La = Lb = 1, B = 4,  excess 2    (model 2: 0, 0, 0)
+   n = 6: La = Lb = 1, B = 7,  excess 5    (model 2: 0, 0, 0)
+   n = 7: La = Lb = 1, B = 10, excess 8    (model 2: 0, 0, 0); the glued search took 1754 s
+   n = 8: slices 1 and 1; the glued size was still being searched when this was written.
+The glued function is Thr_2 on the n-2 clique variables; 4, 7, 10 fit 3(n-2) - 5. So in
+model 1 the excess on this family grows by 3 per variable through n = 7, and it is 0 in
+model 2, where that threshold is a free input. Suggestive only, like everything in this file.
