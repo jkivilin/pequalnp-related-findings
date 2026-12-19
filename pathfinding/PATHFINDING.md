@@ -159,6 +159,8 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
     size exp(b^(O(1/d))): no method crosses the threshold with Tseitin, and local evaluation as a black box
     cannot beat D^(O(1)/d). For q = 2 the lower-bound shape was known (GIRS 2019, no MOD gates); Xiao adds
     MOD_p gates. The decoder line's remaining value is the method on a formula hard for Frege; none known.
+  - sp367: Prop 3.2 needs only a 2^(-89(p+1)) good fraction (dim V <= 2^k dim U) at no cost, 2^(-k) at cost
+    (k-1)a; Lean (prop32_rho, prop32_rho_free). Lowers what a candidate formula must supply; none named.
   - Pich-Santhanam: hypotheses are S^1_2-provability statements and EF lower bounds for truth-table
     formulas; nothing computable.
   - The merged hub already has Braun Thm 1.1 (L-pcx-036), a CNF form of Thm 9.1 (L-pcx-041) and Pang's
