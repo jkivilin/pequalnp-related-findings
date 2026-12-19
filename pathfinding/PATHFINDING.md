@@ -198,6 +198,15 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
   check found (Weis reports a Lean check of his own; a secondary report credits Zamir and Williams with the
   Boolean consequence); not a premise. Project 357 followed every step from the imported bound (49) to the
   circuit bound; the claim holds only on condition of (49). Project 359: the conditional Lean theorem.
+  Project 372 (source read, user's permission): (49) is Theorem 2.2 of OpenAI's "The matrix multiplication
+  exponent is nine fourths" (24 Nov 2026, unrefereed) at k = F_2, t = 1 (networks agree after absorbing
+  loops/parallel wires). Its proof: a reduction to tagged-permutation tensors (checked by hand and
+  exhaustively for h = 1, 2) and two cases by whether the characteristic "has ports" (undecided for F_2; the
+  texts say no classification is needed). Five top-level imports from two companion manuscripts (price
+  calculus, a product theorem, an entropy bound, a descent proposition, an exact batch bound vol > k
+  n^(1+delta)); statements read, proofs not checked. If characteristic 2 has ports, the batch bound gives
+  circuit size > (n^(1+delta) - 2n - 4)/9 for a parity-P function. 357/359 stay conditional on unrefereed
+  manuscripts; no bearing on NP vs P/poly.
   The 4n barrier frames gate elimination, not the record, if (49) holds. 5a stays work on verified bounds;
   no record-chasing on (4+eps)n until (49) is checked by others. The claimed bound is below N^(1+eps),
   concerns AC0-type functions (the hard SAT instances are unit clauses), and is not a route to NP. Over F_2
