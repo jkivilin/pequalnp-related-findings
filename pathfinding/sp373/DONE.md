@@ -51,3 +51,5 @@ src/ and SOURCE.md are the coordinator's.
 
 ## Next
 374: the vp-vnp folder, same method, own plan.
+
+- After the review: the Q2 reason "an infinite work alphabet" was wrong (Finite Gamma is redundant: push takes sigma -> Gamma with sigma finite), and the script checks of (18) and Lemma 2(a) are not independent evidence. See NOTES section 9.

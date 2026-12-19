@@ -83,3 +83,5 @@ solver, and confirmed encodings and tables. Fixes:
    model 2 max 1 (G7_0093: La2 = 4, Lb2 = 2, B2 = 7), against 0 in the reported n = 7 rows.
 6. Withdrawn: the sentence in NOTES section 4 that at a = 2 the separator M can be built from
    the two-variable-removed thresholds. I did not verify it.
+
+- Update (later the same day): the K_{n-2} follow-up finished for n = 7 (glued 10, exact; model 2: 0) and was stopped for n = 8 without a result; see NOTES section 7.

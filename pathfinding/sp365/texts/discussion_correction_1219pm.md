@@ -2,7 +2,7 @@
 
 **Corrections to our two follow-ups above** (the G_b theorem, and the depth threshold), after our afternoon review. No theorem changes.
 
-1. **Tseitin mod 2 only.** "Tseitin on G_b cannot get closer" holds for q = 2, via the Galesi-Itsykson-Riazanov-Sofronova upper bound. For q = 3 it holds only if Tseitin mod 3 has polynomial-size Frege proofs.
+1. **Tseitin mod 2 only.** "Tseitin on G_b cannot get closer" holds for q = 2, via the Galesi-Itsykson-Riazanov-Sofronova upper bound. For q = 3 it holds if Tseitin mod 3 has polynomial-size Frege proofs.
 2. **The q = 3 case at depth 1** is not entirely our own argument. For expanders, Buss-Grigoriev-Impagliazzo-Pitassi Cor. 21 plus size-degree gives the resolution bound. Only the transfer to Xiao's encoding and to G_b is ours.
 3. **The BIKPRS sentence.** "A reader found its MOD axioms to be the standard ones of Buss-Impagliazzo-Krajicek-Pudlak-Razborov-Sgall" is our own AI reader's assessment. We have not checked it against those papers.
 4. **The tiny refutation.** The 13-line refutation is for G_2, so it shows that the theorem's Refutation type is inhabited for a small instance. The theorem itself needs b >= 10^160. The two second-reader reports and that Lean file are now in `pathfinding/sp365/readers/`. The earlier comment said they were in the folder before they were.

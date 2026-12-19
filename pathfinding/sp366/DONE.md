@@ -17,7 +17,7 @@ were met.
    d <= about 0.04 ln N / ln ln N (table in NOTES.md section 3; tools/check_depth.py ALL OK).
 4. Tseitin cannot cross [cited + by hand]: GIRS Thm 19 gives depth-d proofs of size
    2^(tw^(O(1/d))) poly for Tseitin mod 2; tw(G_b) = Theta(b); so exp(b^(Theta(1/d))) is the
-   true shape for q = 2 in our system. For q = 3 the same shape holds only if Tseitin mod 3 has
+   true shape for q = 2 in our system. For q = 3 the same shape holds if Tseitin mod 3 has
    polynomial Frege proofs [mem, not read].
 5. The method [by hand]: "local evaluation through D ==> ln S >= g(D, d)" cannot have g above
    D^(O(1)/d); a local evaluation is strictly stronger than a PC degree bound (depth 1 gives

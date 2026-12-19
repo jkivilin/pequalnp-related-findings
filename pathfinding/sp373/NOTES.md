@@ -195,7 +195,7 @@ Sanity checks [by hand].
 ## Q4. Consequences for our notes
 Directions, both stated:
   P = NP  ==>  3-SAT in polynomial time  ==>  s_3 = 0, ETH false.
-  ETH false  =/=>  P = NP.  A 2^(o(n)) algorithm, or O(2^(delta n)) for every delta, is
+  ETH false  =/=>  P = NP is not known (no implication is known; "=/=>" here means "not known to imply").  A 2^(o(n)) algorithm, or O(2^(delta n)) for every delta, is
   consistent with P != NP and with NP not in P/poly. The paper says the same (P 39-40).
   Also: ETH false ==> SETH false (SETH implies ETH); not conversely.
 Status line I propose: "ETH: claimed refuted (Anthropic, paper of 26 Oct 2026 with a Lean 4

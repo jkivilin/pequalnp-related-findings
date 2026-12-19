@@ -9,7 +9,7 @@ and landing pages read then, proofs not); [M329] = quotes obtained for side-proj
 [mem] = from memory, to be re-read before any use; [C] = unrefereed 2026 claim. Hypothesis status, per the
 standing rule: ETH and fixed-k SETH are reported refuted [S3: OpenAI and Anthropic claims of 26 Oct, plus the
 independent Mazor-Pass ECCC TR26-347]; our 311/373 reading of the Anthropic eth folder found the Lean statement
-faithful (s_3 = 0) and not vacuous, and its core steps hold; no build, kernel check not reproduced by us; VP != VNP is claimed by two labs with Lean but no human check [S3]; our 374 reading found the Anthropic statement
+faithful (s_3 = 0) and not vacuous; two AI readers re-derived Lemmas 1-2 and Prop. 3 with no error found (sparsification cited); no build, kernel check not reproduced by us; VP != VNP is claimed by two labs with Lean but no human check [S3]; our 374 reading found the Anthropic statement
 faithful and not vacuous (proof read in outline only, no build).
 Nothing below uses ETH, SETH or VP != VNP as a premise.
 
@@ -113,8 +113,7 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
   the "volume" of exact tensor networks. It is below one log factor and uses nothing about NP; Zhou's
   Problem 8.7 asks for N^(1+eps) for a language in NP [347, N1]. Moved to 5a.
 - Hub now: the algebraic route card ecc34277ca1d and its children (Baur-Strassen, permanent row expansion);
-  our 337/340 PIT bricks. A statement-fidelity audit of the VP != VNP Lean statements is useful but needs the
-  user's yes (third-party Lean).
+  our 337/340 PIT bricks. The statement-fidelity audit of the Anthropic VP != VNP Lean statement is done (sp374; reading only).
 - Value per effort for P != NP: LOW. Keep on maintenance.
 
 ## 4. Proof complexity
@@ -189,8 +188,9 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
   sp377 (moonshot, reading of CHOPRS TR19-168): non-localizable bounds exist (CHOPRS Thm 49: a language in E above
   frontier D; TC0_d parity wires; gate elimination's n-1 for parity), none for a problem at an NP-tied frontier.
   Frontier D concludes NQP not in NC1, nothing for NP. Thm 49 fails with oracles only at its final brute-force inner
-  function. A weakening suffices in principle, but an additive per-oracle charge must be about N^0.01 at frontier D;
-  gate elimination charges linearly and stops near 5N anyway. Non-localizing is necessary, not sufficient (the paper's
+  function. A weakening suffices in principle, but at frontier D an additive per-oracle
+  measure needs at least about N^0.01 per gate (for formulas the charge is multiplicative); gate elimination charges
+  linearly and gives only O(N) (GHKK) anyway. Non-localizing is necessary, not sufficient (the paper's
   own reasoning).
 - 5a. Explicit lower bounds for NP functions in general models. Best by gate elimination: 4n - O(log n) gates
   over the full binary basis for a function in P (Mishra-Santhanam, ECCC TR26-260 rev. 1, Lean in
@@ -229,7 +229,7 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
   and only if characteristic 2 admits ports) or via parse trees (superpolynomial algebraic bounds, not Boolean). Our
   inference, not the texts': the compressor is ring identities, so existential (NP) acceptance is not covered; the
   gate-by-gate form seems to tolerate oracle gates of fan-in n^o(1), and if so would not be the technique magnification
-  needs. E reaches flats by the same device (refuting the non-flat case), matching A's flat/contracting split.
+  needs. E reaches flats by the same device (refuting the non-flat case), matching A's flat/contracting split (price definitions not compared).
 - 5b. Bounded arithmetic. Atserias-Mueller, arXiv 2604.25251: S^1_2 is consistent with EXP not in P/poly;
   their open question: is S^1_2 consistent with superpolynomial lower bounds for NP? [S3]. This is evidence
   and guidance, not a route to a proof. Value per effort: LOW-MEDIUM (reading only).
