@@ -179,3 +179,7 @@ smaller size refuted, none left open):
 The glued function is Thr_2 on the n-2 clique variables; 4, 7, 10 fit 3(n-2) - 5. So in
 model 1 the excess on this family grows by 3 per variable through n = 7, and it is 0 in
 model 2, where that threshold is a free input. Suggestive only, like everything in this file.
+   n = 8 (added later): stopped by me after about 100 minutes with no glued size reported and
+   no intermediate result written (the tool writes a problem's result only when that problem
+   is finished, so I cannot say which sizes were refuted). Slices 1 and 1 as before. If the
+   pattern 3(n-2) - 5 continues the glued size is 13, above the search limit of 12.

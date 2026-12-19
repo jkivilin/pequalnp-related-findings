@@ -11,3 +11,6 @@
 - 2026-12-19 13:23:58 UTC h6 done (36 of 40 exact; model 2 max excess 0). NOTES.md, DONE.md written; K7/K8 still running.
 - 2026-12-19 13:24:47 UTC K7/K8 follow-up stopped (it ran outside fate, and its outer 25-minute timeout would have cut K7 off); restarted under fate run --mem 4G --name sp371b, K7 and K8 in parallel, cap 300 s per size, sizes up to 12.
 - 2026-12-19 13:32:48 UTC review fixes applied to NOTES.md and DONE.md (constant-slice counts 730/245/485, two-slice vs band, baseline change, stale lines, G7mx counts, out_G7_first row, one sentence withdrawn). K7/K8 still running under fate.
+- 2026-12-19 13:37:58 UTC NOTES.md section 8 added (by-hand analysis of the gluing candidate, in place of a project 373).
+- 2026-12-19 14:04:32 UTC K7 finished under fate: La = Lb = 1, B = 10 exact (1754 s); model 2 all 0. NOTES section 7 added. K8 still running.
+- 2026-12-19 15:04:49 UTC K8 stopped after about 100 min without a glued result (run exceeded the 12 x 300 s the caps should allow; the timer interrupt did not end it; not investigated). One line added to NOTES section 7. Nothing of 371 is running any more.
