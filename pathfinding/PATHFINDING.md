@@ -148,8 +148,9 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
     (D), unsigned expanders cover one gauge class only); whether Xiao's printed rules = Pang Def 8.1.
     A conditional theorem, not a lower bound. On Xiao's own G_b (364) the sparse-graph premise is
     replaced by two GUE statements (top gap >= b^(-3/4), RRV only for large b with no explicit b; law of
-    the top eigenvector's coordinate moduli). Depth 1 is resolution (classical 2^Omega(b)); new information
-    starts at depth 2, b ~ 1e126 (q = 3).
+    the top eigenvector's coordinate moduli), for a free L meeting numeric conditions and a failure budget
+    <= 1/2, d >= 1. Depth 1 is resolution (2^Omega(b) classical for q = 2 on expanders; transfer to G_b and
+    q = 3 is our unchecked argument); new information starts at depth 2, b ~ 1e123 (q = 3), 1e128 (q = 2).
   - Pich-Santhanam: hypotheses are S^1_2-provability statements and EF lower bounds for truth-table
     formulas; nothing computable.
   - The merged hub already has Braun Thm 1.1 (L-pcx-036), a CNF form of Thm 9.1 (L-pcx-041) and Pang's

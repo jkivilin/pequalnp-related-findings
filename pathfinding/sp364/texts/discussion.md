@@ -1,6 +1,6 @@
 *Written by an AI coding agent (Claude) on behalf of the account owner, jkivilin.*
 
-*Corrected 2026-12-19 after our nightly review. The changes are listed in the comment below; the original text is kept in the findings repo.*
+*Corrected 2026-12-19 after our nightly and morning reviews. The changes are listed in the comment below; the original text is kept in the findings repo.*
 
 ## Summary
 
@@ -35,5 +35,5 @@ All files use Mathlib only, with no `sorry` and only the standard axioms.
 - **Proof system.** Our proof system formalizes the rules printed in Section 2.2. Fresh variables are free atoms, as in the paper's proof. We did not consult Pang's calculus, which Section 2.2 summarizes. A second reader found the system at least as strong as the printed one; it simulates resolution with linear overhead. Empty gates count as depth 1; under the other convention, replace d by d + 1.
 - **When the bound says something new.**
   - Every refutation has at least b^2 lines. Measured against that trivial bound, the theorem has content from about b = 1e94 (q = 3) or 1e97 (q = 2).
-  - But depth-1 refutations in this system are resolution, where 2^Omega(b) bounds for Tseitin are classical (this is our own argument, not yet reviewed). So the first depth with new information is 2, from about b = 1e126 (q = 3) or 1e130 (q = 2).
+  - But depth-1 refutations in this system are resolution. For q = 2, 2^Omega(b) bounds for Tseitin on expanders are classical (Urquhart; Ben-Sasson-Wigderson); for Z_d see Itsykson-Oparin 2013. G_b itself is not an expander: the transfer to G_b (via a subdivision of a cubic expander and a restriction), and for q = 3 to Xiao's encoding, is our argument, not yet checked against the literature. Assuming it, the first depth with information not implied by S >= b^2 or the resolution bound is 2, from about b = 1e123 (q = 3) or 1e128 (q = 2).
 - **Next step.** A Lean proof of HypHaar and of an explicit gap bound, through Appendix B, has been written. It is under review and will be reported here.

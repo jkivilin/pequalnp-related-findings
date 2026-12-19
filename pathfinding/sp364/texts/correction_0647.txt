@@ -1,0 +1,4 @@
+Scope: two further corrections to notes ba232d5f and 97f3788f (Xiao's G_b in the Lean chain), after a morning review. No theorem changes.
+
+1. "2^Omega(b) resolution bounds for Tseitin are classical" was too strong for G_b. The classical bound is for q = 2 on expanders (Urquhart; Ben-Sasson-Wigderson); for Z_d see Itsykson-Oparin 2013, proved in nogood resolution rather than in Xiao's Boolean encoding. G_b itself is not an expander: the transfer to G_b (via a subdivision of a cubic expander plus a restriction) and, for q = 3, to Xiao's encoding is our argument, not yet checked against the literature.
+2. The depth-2 thresholds were coarse grid points: a finer scan gives about b = 1e123 (q = 3) and 1e128 (q = 2), not 1e126 and 1e130.

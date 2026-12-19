@@ -80,7 +80,7 @@ numeric conditions.
 
 Verdict: not vacuous. HypHaar is true as formalized (topMod is the modulus vector of the top unit eigenvector, determined up to phase when lambda1 is simple, which fails only on a null set; the law is unitarily invariant, and both sides see only moduli). HypGap is true as formalized (kTop, kSnd are the largest two eigenvalues; gap b^{-3/4} against the b^{-2/3} edge scale, failure far below 0.2), but no explicit finite-b bound is proved. Numeric conditions hold jointly at explicit parameter sets (scripts/check.py, scripts/explicit.py), e.g. b = 1e100, q = 3, L = 1e6.
 
-Correction to finding 4 (DONE.md, NOTES.md): every refutation has size S >= b^2 (soundness plus one initial line per vertex), and q = 2 forces p >= 3, so the conclusion is automatic below L = 100(p+1)((p-1) ceil(4 ln(4b^2+4)))^d. The theorem first says something at depth 1 from about b = 1e94 (q = 3) or 1e98 (q = 2), and at depth 2 from about 1e126 (q = 3) or 1e130 (q = 2); not from 1e80 as first stated.
+Correction to finding 4 (DONE.md, NOTES.md): every refutation has size S >= b^2 (soundness plus one initial line per vertex), and q = 2 forces p >= 3, so the conclusion is automatic below L = 100(p+1)((p-1) ceil(4 ln(4b^2+4)))^d. The theorem first says something at depth 1 from about b = 1e94 (q = 3) or 1e97 (q = 2), and at depth 2 from about 1e126 (q = 3) or 1e130 (q = 2); not from 1e80 as first stated.
 
 ## Coordinator check
 

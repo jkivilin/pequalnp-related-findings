@@ -122,7 +122,7 @@ Start 2026-12-18 19:14:38 +0200, end 2026-12-18 20:37:58 +0200 (83 min wall cloc
 
 ## Correction (second reader)
 
-Finding 4 above understated the threshold. Since every refutation has at least b^2 lines, the theorem says something at depth 1 only from about b = 1e94 (q = 3) or 1e98 (q = 2), at depth 2 from about 1e126 or 1e130. See REVIEW.md.
+Finding 4 above understated the threshold. Since every refutation has at least b^2 lines, the theorem says something at depth 1 only from about b = 1e94 (q = 3) or 1e97 (q = 2), at depth 2 from about 1e126 or 1e130. See REVIEW.md.
 
 ## Posted and archived
 
@@ -131,3 +131,5 @@ Archived 2026-12-18 in pathfinding/sp364 (watermarked, recompiled, SHA256SUMS; s
 Discussion #222732 posted 2026-12-18 (texts/discussion.md): summary of sp360-sp364.
 
 Corrections 2026-12-19 (nightly review): #222732 body edited (original kept as texts/discussion.v1.md), comment 20531456; hub note 97f3788f on 1e446bfdea06 (texts/correction_1219.txt).
+
+Corrections 2026-12-19 morning review: #222732 body updated, comment 20537597; hub note (texts/correction_0647.txt).
