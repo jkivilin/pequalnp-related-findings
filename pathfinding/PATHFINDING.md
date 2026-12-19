@@ -186,6 +186,12 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
   Distance to P != NP remains very large: Res(xor) is far below Frege.
 
 ## 5. Other lines
+  sp377 (moonshot, reading of CHOPRS TR19-168): non-localizable bounds exist (CHOPRS Thm 49: a language in E above
+  frontier D; TC0_d parity wires; gate elimination's n-1 for parity), none for a problem at an NP-tied frontier.
+  Frontier D concludes NQP not in NC1, nothing for NP. Thm 49 fails with oracles only at its final brute-force inner
+  function. A weakening suffices in principle, but an additive per-oracle charge must be about N^0.01 at frontier D;
+  gate elimination charges linearly and stops near 5N anyway. Non-localizing is necessary, not sufficient (the paper's
+  own reasoning).
 - 5a. Explicit lower bounds for NP functions in general models. Best by gate elimination: 4n - O(log n) gates
   over the full binary basis for a function in P (Mishra-Santhanam, ECCC TR26-260 rev. 1, Lean in
   cslib-frontier); for an NP-complete language itself, (17/7)n - o(n) for a binary encoding of 3-SAT
