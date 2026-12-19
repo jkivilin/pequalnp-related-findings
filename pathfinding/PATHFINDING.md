@@ -9,7 +9,8 @@ and landing pages read then, proofs not); [M329] = quotes obtained for side-proj
 [mem] = from memory, to be re-read before any use; [C] = unrefereed 2026 claim. Hypothesis status, per the
 standing rule: ETH and fixed-k SETH are reported refuted [S3: OpenAI and Anthropic claims of 26 Oct, plus the
 independent Mazor-Pass ECCC TR26-347]; our 311/373 reading of the Anthropic eth folder found the Lean statement
-faithful (s_3 = 0) and not vacuous, and its core steps hold; no build, kernel check not reproduced by us; VP != VNP is claimed by two labs with Lean but no human check [S3].
+faithful (s_3 = 0) and not vacuous, and its core steps hold; no build, kernel check not reproduced by us; VP != VNP is claimed by two labs with Lean but no human check [S3]; our 374 reading found the Anthropic statement
+faithful and not vacuous (proof read in outline only, no build).
 Nothing below uses ETH, SETH or VP != VNP as a premise.
 
 ## 0. Frame
