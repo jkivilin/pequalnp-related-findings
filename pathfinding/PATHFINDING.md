@@ -235,6 +235,9 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
   Rossman 2015 (depth O(log n), (1/2 - eps) log n NOT gates) is a different method, also far from it. The gap
   is the monotone cost of a band of D weight layers, between 2^(D^(1/2-o(1))) and n^(D+O(1)) s (thin
   interpolation; open at D = 2 whether a band costs more than a slice by a factor growing with n; 348, 358).
+  sp371 (suggestive, exact SAT at n <= 7): with thresholds of x minus up to two variables as free inputs, gluing
+  two adjacent slices costs at most 1 gate beyond the slices on 485 non-trivial instances; which thresholds are free
+  matters (about n^D of them at width D).
   Value per effort: LOW until thin interpolation moves.
 - 5f. KRW / formula depth. Chukhin-Kulikov-Mihajlin-Smal, arXiv 2611.36230 [P]: CC(F) <= CC(choose^k_F) +
   O(log k + log n), proving two Dinur-Meir conjectures and refuting a third in its uniform form. KRW gives

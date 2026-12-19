@@ -1,0 +1,4 @@
+5 2 K5 7 7f
+6 2 K6 3f ffff
+7 2 K7 3ff 3fffffff
+8 2 K8 7fff 3ffffffffffff

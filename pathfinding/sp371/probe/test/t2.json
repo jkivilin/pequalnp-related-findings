@@ -1,0 +1,1 @@
+{"n": 4, "a": 1, "tag": "t2", "A": "1", "B": "3f", "nA": 1, "nB": 6, "cap": 30.0, "max": 14, "La": {"size": 0, "refuted": [], "open": [], "circuit": null, "inputs": 8, "seconds": 0.0}, "Lb": {"size": 0, "refuted": [], "open": [], "circuit": null, "inputs": 8, "seconds": 0.0}, "glue": {"size": 1, "refuted": [], "open": [], "circuit": [[0, 8, "or"]], "inputs": 13, "seconds": 0.0}}

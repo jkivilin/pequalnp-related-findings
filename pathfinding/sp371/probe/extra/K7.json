@@ -1,0 +1,1 @@
+{"n": 7, "a": 2, "tag": "K7", "A": "3ff", "B": "3fffffff", "nA": 10, "nB": 30, "cap": 300.0, "max": 12, "La": {"size": 1, "refuted": [], "open": [], "circuit": [[12, 13, "and"]], "inputs": 14, "enc": "lean", "seconds": 0.0}, "Lb": {"size": 1, "refuted": [], "open": [], "circuit": [[12, 13, "or"]], "inputs": 14, "enc": "lean", "seconds": 0.0}}
