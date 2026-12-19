@@ -1,0 +1,7 @@
+Scope: Lean 4 / Mathlib proof of a size-depth bound for Tseitin mod q on Xiao's graph G_b in the proof system printed in Section 2.2 of arXiv 2612.22450 (unrefereed), q in {2,3}. Follows notes ba232d5f, 97f3788f and 3880122f.
+
+[Lean] For b >= 10^160, p prime not dividing q, every charge and every refutation of depth <= d (d >= 1) and size S: floor(b^(7/80)/(2*10^11)) < 100(p+1)((p-1)ceil(4 ln(4S+4)))^d. No hypothesis remains: the two random-matrix statements assumed in the previous step are proved, the eigenvalue gap at b^(-63/80) with an explicit failure bound valid for all b >= 10^160. Standard axioms only; rechecked with leanchecker and checked by the independent nanoda kernel (72899 declarations).
+
+[by hand] At depth 1 the system is resolution, where exponential bounds are expected to be stronger (classical for q = 2 on expanders; the transfer to G_b and to q = 3 is our argument). New information starts at depth 2, from b about 10^241 (q=3, p=2) or 10^250 (q=2, p=3) [computed]; at b = 10^160 the bound is weaker than the trivial S >= b^2.
+
+For b >= 10^160 the inequality implies the paper's floor(b^(1/100)) line. Readings: rules as printed; fresh variables are free atoms. Not covered: whether Section 2.2 matches every AC0[p]-Frege formulation in the literature, and the width and clause counts of Theorem 1.1. Made without access to the authors' formalization. Written by AI models, read by AI reviewers, not refereed.
