@@ -1,0 +1,4 @@
+Scope: small corrections to notes cd95c94d and 6995182b (Tseitin mod q on Xiao's G_b), after an afternoon review. No theorem changes.
+1. Thresholds: cd95c94d gives depth-2 thresholds near b = 10^241 (q=3, p=2) and 10^250 (q=2, p=3), later than the 10^123 / 10^128 of note 3880122f. The earlier figures are for the conditional theorem with the degree parameter L free; the unconditional theorem fixes L = b^(7/80)/(2*10^11), a crude explicit choice that loses about b^(1/80) log b.
+2. Depth 1, q = 3: on expanders the resolution bound is Buss-Grigoriev-Impagliazzo-Pitassi Cor. 21 with size-degree; only the transfer to Xiao's encoding and to G_b is ours.
+3. 6995182b: "no method crosses the threshold with this family" is shown for Tseitin mod 2 (via Galesi-Itsykson-Riazanov-Sofronova); for q = 3 it holds if Tseitin mod 3 has polynomial-size Frege proofs.

@@ -42,8 +42,8 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
   is said to give a uniform version that "seems to" avoid it. Read in full (370): Thm 27 (implies Thm 11): for all
   eps, delta > 0 there is gamma = gamma(eps, delta) such that, for sigma(l) <= 2^(gamma l) computable in poly(2^l),
   no P-uniform circuits of size n^(1+eps+delta) for n^(-eps)-MCSP[sigma] => P != NP^(parity P) (one-way; weaker
-  than P != NP). Parity P is needed by this proof [by hand]. The hypothesis is implied by "not in P" and implies
-  a multitape n^(1+eps) time bound [by hand, mem]; known for the problem: linear. Santhanam-Williams (P not in
+  than P != NP). Parity P is needed by this proof [by hand]. The hypothesis is implied by "not in P" and rules out
+  multitape time n^(1+eps) [by hand, mem]; known for the problem: linear. Santhanam-Williams (P not in
   P-uniform-SIZE[n^k]) exhibits no language; no way seen to aim it at MCSP. Locality is restated inside the
   proof, not removed. Reopens with: an explicit hard language in P by a method that reaches sparse problems, or
   removal of parity P.
@@ -129,7 +129,7 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
   routes) [S3]; feasible interpolation fails for strong systems under cryptographic assumptions [mem];
   natural-proofs-type limits do not apply directly, which is one reason this line is attractive [mem].
 - Smallest real progress: a separated space of useful density for one formula other than bit-PHP (Braun's
-  Remark 9.3 says none is known) [S3]; or an AC0[2]-Frege lower bound for a CNF.
+  Remark 9.3 says none is known) [S3]; or an AC0[2]-Frege lower bound for a CNF (Xiao claims one, unrefereed; sp365 formalizes its q = 3, p = 2 case in the printed system).
 - Hub now: the merged library already has Defs/ProofComplexity{,Bit,Lin,LinK,PC,PC3,ResK,Moment,Lift,
   Restrict,Chain,General} (seen in pequalnp-proofs/lean/PEqualNP/Defs today; e.g. BPHP and linRank in
   ProofComplexityBit). So Lean cards can be stated against existing definitions.
@@ -142,7 +142,7 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
   - Davis-Robere TR26-055 is a positive result, not a barrier.
   - AC0[p]-Frege for CNFs: claimed 14 Dec (Xiao 2612.22450, single author, unrefereed); not a premise.
     No gap found in our independent line-by-line read of 17-18 Dec (project 349; paper only; Section 5.2
-    random-matrix inputs checked against Ramirez-Rider-Virag; Appendix B and the Lean part not verified).
+    random-matrix inputs checked against Ramirez-Rider-Virag; Appendix B and the Lean part not verified; sp365 proved an Appendix-B-style gap b^(-63/80) in Lean).
     Status: unrefuted, not certified.
   - Spectral decoders for Tseitin mod q (351-363, findings repo sp351-sp363): formal in Lean end to end,
     conditional only on the per-labeling spectral hypotheses ((S1)-(S3) with (A) for q = 2; (C1)-(C3), (D)
@@ -156,21 +156,23 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
     A conditional theorem, not a lower bound. On Xiao's own G_b (364) the sparse-graph premise is
     replaced by two GUE statements (top gap >= b^(-3/4), RRV only for large b with no explicit b; law of
     the top eigenvector's coordinate moduli), for a free L meeting numeric conditions and a failure budget
-    <= 1/2, d >= 1. Depth 1 is resolution (2^Omega(b) classical for q = 2 on expanders; transfer to G_b and
-    q = 3 is our unchecked argument); new information starts at depth 2, b ~ 1e123 (q = 3), 1e128 (q = 2).
+    <= 1/2, d >= 1. Depth 1 is resolution (2^Omega(b) classical for q = 2 on expanders; transfer to G_b is ours;
+    q = 3 on expanders: BGIP Cor. 21 + size-degree (sp366)); new information starts at depth 2, b ~ 1e123 (q = 3), 1e128 (q = 2).
   - sp365 (2026-12-19): both GUE statements proved; unconditional for b >= 1e160 (leanchecker + nanoda).
-    New information from depth 2 at b ~ 1e241 (q = 3) / 1e250 (q = 2).
+    New information from depth 2 at b ~ 1e241 (q = 3) / 1e250 (q = 2); later than 364's 1e123/1e128 because
+    365 fixes L = b^(7/80)/2e11, a crude explicit choice (loss about b^(1/80) log b, sp365 NOTES), where 364 left L free.
   - Depth threshold (sp366): by Filmus-Pitassi-Santhanam Thm 3.1, a depth-d bound exp(n^(omega(1/d))) for a
     CNF gives superpolynomial Frege bounds (one-way). 365's exponent is (7/160)/d, the 1/d shape, and by
     Galesi-Itsykson-Riazanov-Sofronova (Thm 1 upper half, large d) Tseitin mod 2 on G_b has depth-d proofs of
-    size exp(b^(O(1/d))): no method crosses the threshold with Tseitin, and local evaluation as a black box
+    size exp(b^(O(1/d))): no method crosses the threshold with Tseitin mod 2 on G_b, and local evaluation as a black box
     cannot beat D^(O(1)/d). For q = 2 the lower-bound shape was known (GIRS 2019, no MOD gates); Xiao adds
     MOD_p gates. The decoder line's remaining value is the method on a formula hard for Frege; none known.
   - sp367: Prop 3.2 needs only a 2^(-89(p+1)) good fraction (dim V <= 2^k dim U) at no cost, 2^(-k) at cost
     (k-1)a; Lean (prop32_rho, prop32_rho_free). Lowers what a candidate formula must supply; none named.
   - sp368: the shift construction gives no local evaluation for random unsatisfiable 3-CNF (W-subsystem
     inconsistent; computed, not proved for all n). Verdict: decoder line PARKED as a route toward NP; other
-    constructions and formulas (PHP, clique) untouched; 360-367 stand as AC0[p]-Frege results.
+    constructions and formulas (PHP, clique) untouched; 360-367 stand as Lean results in the printed Section 2.2
+    system (360-364 conditional; 365 unconditional on G_b for b >= 1e160; not certified as the literature's AC0[p]-Frege).
   - Pich-Santhanam: hypotheses are S^1_2-provability statements and EF lower bounds for truth-table
     formulas; nothing computable.
   - The merged hub already has Braun Thm 1.1 (L-pcx-036), a CNF form of Thm 9.1 (L-pcx-041) and Pang's
