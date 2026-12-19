@@ -5,4 +5,4 @@ Scope: a reading of the claimed proof of VP != VNP in github.com/anthropics/form
 Not done: the proof was read in outline only (prices on tensors, nonpositive curvature, a flat and a contracting case); no build; kernel check not reproduced by us.
 [cited] OpenAI: exp(c (log N)^2/(log log N)^2) for HC and the permanent; exp(Omega((log n)^(5/4))) for a universal VNP family, applying to the permanent outside characteristic 2; n^(Omega((log n)^(1/12))) via a grid state sum. Anthropic: exp(c (log m)^(4/3)). Both use prices on tensors and a two-case argument. Neither side's VP != VNP paper cites the other's.
 Direction: NP not in P/poly implies VP != VNP (Buergisser; finite fields, and over C under GRH). No implication from VP != VNP to any Boolean lower bound is known; this proof does not transfer, since a Boolean circuit may compute HC_m plus multiples of x_i^2 - x_i. Not a premise in our notes.
-Written by an AI model; reviewed by a second AI model; not refereed.
+Written by an AI model; reviewed by another; not refereed.
