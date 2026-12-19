@@ -39,7 +39,14 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
 - Barrier: locality [M329, CHOPRS Sec. 1.3]: the magnification theorems give circuits with small fan-in
   oracle gates for the problem, and the known weak-model lower-bound proofs "quite easily handle ... the
   presence of oracles of small fan-in". Atserias-Mueller, arXiv 2503.24061, "Simple general magnification",
-  is said to give a uniform version that "seems to" avoid it [S3; not read].
+  is said to give a uniform version that "seems to" avoid it. Read in full (370): Thm 27 (implies Thm 11): for all
+  eps, delta > 0 there is gamma = gamma(eps, delta) such that, for sigma(l) <= 2^(gamma l) computable in poly(2^l),
+  no P-uniform circuits of size n^(1+eps+delta) for n^(-eps)-MCSP[sigma] => P != NP^(parity P) (one-way; weaker
+  than P != NP). Parity P is needed by this proof [by hand]. The hypothesis is implied by "not in P" and implies
+  a multitape n^(1+eps) time bound [by hand, mem]; known for the problem: linear. Santhanam-Williams (P not in
+  P-uniform-SIZE[n^k]) exhibits no language; no way seen to aim it at MCSP. Locality is restated inside the
+  proof, not removed. Reopens with: an explicit hard language in P by a method that reaches sparse problems, or
+  removal of parity P.
 - Smallest real progress: one weak lower bound, in any magnification frontier, whose proof provably fails with
   small fan-in oracle gates; or the exact statement and status of the Atserias-Mueller version.
 - Hub now: Defs/MetaComplexity has MCSP, HasCircuitSize, natural properties and a gate-elimination library.
