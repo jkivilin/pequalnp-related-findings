@@ -124,3 +124,46 @@ Model 2 against the larger slice: B2 - max(La2, Lb2) is 0 in most instances and 
 Model 1: max excess 1 (h6_38s: La = 4, Lb = 2, B = 7). Model 2: max excess 0;
 B2 - max(La2, Lb2) at most 2. Same picture as at weight 2. (At a = 3 model 2 still has only
 the thresholds with one or two variables removed.)
+
+## 8. Addendum: the gluing candidate, analysed [by hand; not checked by anyone else]
+Written instead of a project 373 (the coordinator and I agreed that the candidate does not
+bear on the open question, see the last item).
+Candidate C(c). a = 2, A = the edge set of a graph on [n], B = a set of triples containing
+every triple that contains an edge of A, model 2 (free: x_i and the thresholds of x, of x
+without one variable, of x without two variables). La2, Lb2 = least sizes on slice 2 and on
+slice 3 alone, B2 = least size on both (two-slice sizes). C(c): B2 <= La2 + Lb2 + c for all
+n, A, B.
+- Gluing is a statement about cheap separators. Let C_a, C_b be circuits for the two slices
+  and T = Thr_3(x) (0 on slice 2, 1 on slice 3). Then G = (C_b AND T) OR (C_a AND M) is
+  correct on both slices exactly when M is 1 on A and, on slice 3, C_a AND M <= f. Call such
+  a monotone M a separator and sep its least size over the free inputs. Then
+      B2 <= La2 + Lb2 + sep + 3     and     sep <= B2
+  (a glued circuit is itself a separator). So C(c) for some constant c is implied by
+  "sep = O(1) for suitable optimal C_a", and more loosely it asks whether the separator can
+  share almost all of its gates with the slice circuits.
+- Wire substitution cannot supply M. A monotone function that equals NOT x_i on slice 2 is 1
+  on every point of slice 3: a triple y with y_i = 1 lies above the pair y - e_i, where the
+  function is 1; a triple with y_i = 0 lies above a pair with x_i = 0. The same holds for the
+  two-literal wires. So evaluating C_a on slice 3 over-approximates, and no monotone function
+  is 1 on all of slice 2 and 0 on all of slice 3. This is the 348/358 obstruction in this
+  model.
+- Trivial bound at a = 2. A slice of weight 2 has n(n-1)/2 points and one of weight 3 has
+  n(n-1)(n-2)/6, so every two-slice function has a monotone circuit of size O(n^3) (the DNF
+  of pairs in A, and T AND the DNF of the triples of B), whatever its slices cost. (In my
+  message to the coordinator I wrote O(n^2); that counted slice 2 only. O(n^3) is the right
+  trivial bound.) So C(c) is a fine-grained statement at the bottom of the cube, where
+  everything is polynomial.
+- Data [computed, 371]: c >= 1 is needed (G6_0069: La2 = 4, Lb2 = 1, B2 = 6; G7_0093: 4, 2,
+  7); c = 1 suffices on all 485 exact instances with both slices non-constant (n <= 7, slice
+  sizes at most 8, mostly 3 to 5), and on the 143 extra n = 7 graphs.
+- Implication direction. If C(c) held at every weight a with the same free inputs, a
+  two-layer band would have monotone size O(s) plus the cost of the O(n^2) thresholds, in
+  place of the O(n s) of Kardes's Lemma 5.1. For width D the free inputs would be the
+  thresholds with up to D variables removed, about n^D of them, so the bound would still
+  contain n^(D+O(1)); only the factor s would leave the product. The thin-interpolation
+  question is n^D against 2^(O(D)). So:
+      C(c) for all a  ==>  a better two-layer band bound;
+      C(c) for all a  =/=> bands of cost 2^(O(D)) poly;   C(c) at a = 2  =/=> anything at other a.
+  It does not settle thin interpolation and would not move the curve of 369.
+- Not attempted: a proof or a refutation. Exact sizes stop at about 10 gates, so a family with
+  growing excess, if there is one, may lie beyond what the search can certify.
