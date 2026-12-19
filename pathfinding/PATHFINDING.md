@@ -151,6 +151,14 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
     the top eigenvector's coordinate moduli), for a free L meeting numeric conditions and a failure budget
     <= 1/2, d >= 1. Depth 1 is resolution (2^Omega(b) classical for q = 2 on expanders; transfer to G_b and
     q = 3 is our unchecked argument); new information starts at depth 2, b ~ 1e123 (q = 3), 1e128 (q = 2).
+  - sp365 (2026-12-19): both GUE statements proved; unconditional for b >= 1e160 (leanchecker + nanoda).
+    New information from depth 2 at b ~ 1e241 (q = 3) / 1e250 (q = 2).
+  - Depth threshold (sp366): by Filmus-Pitassi-Santhanam Thm 3.1, a depth-d bound exp(n^(omega(1/d))) for a
+    CNF gives superpolynomial Frege bounds (one-way). 365's exponent is (7/160)/d, the 1/d shape, and by
+    Galesi-Itsykson-Riazanov-Sofronova (Thm 1 upper half, large d) Tseitin mod 2 on G_b has depth-d proofs of
+    size exp(b^(O(1/d))): no method crosses the threshold with Tseitin, and local evaluation as a black box
+    cannot beat D^(O(1)/d). For q = 2 the lower-bound shape was known (GIRS 2019, no MOD gates); Xiao adds
+    MOD_p gates. The decoder line's remaining value is the method on a formula hard for Frege; none known.
   - Pich-Santhanam: hypotheses are S^1_2-provability statements and EF lower bounds for truth-table
     formulas; nothing computable.
   - The merged hub already has Braun Thm 1.1 (L-pcx-036), a CNF form of Thm 9.1 (L-pcx-041) and Pang's
