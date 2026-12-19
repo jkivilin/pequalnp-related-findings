@@ -206,11 +206,18 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
   wires against SYM∘THR and THR∘THR, with correlation 1/2 + n^(-c). Not NP [347, Q16].
 - 5e. Negation-limited circuits. Fischer: P/poly needs at most Fisch(n) = ceil(log2(n+1)) NOT gates.
   Kardes, arXiv 2612.00464 [P]: NP not in P/poly iff some single-output NP family has size with Fisch(n) - 1
-  NOT gates that is finite at every input length and superpolynomial (Thm 1.4(ii), Cor. 6.4); for monotone NP families any fixed additive distance below
-  ceil(log n) suffices (Thm 1.3); known: superpolynomial size for a monotone NP-complete family up to
-  log n - (2+o(1)) log log n NOT gates (Thm 1.2). Direction: bound at the last O(log log n) negations =>
-  NP not in P/poly. A magnification-type gap; no specific barrier found. Hub cards: Markov's and Fischer's
-  theorems, inversion complexity, exact small-n data. Value per effort: MEDIUM [347, N2].
+  NOT gates that is finite at every length and superpolynomial (Cor. 6.4); for monotone NP families the same at
+  any CONSTANT distance c below ceil(log n) (Thm 1.3). At a growing distance the implication needs a size
+  threshold (369, by hand from her Lemma 5.1 and Thm 5.2): with block width D, if a monotone NP family has, for
+  every constant c, size above n^(D+c) with ceil(log2(ceil(n/D))) NOT gates for infinitely many n, then NP is
+  not in P/poly; the converse is not implied for growing D. At log n - log log n + O(1) NOT gates the threshold
+  is quasi-polynomial. Known: superpolynomial size up to log n - (2+o(1)) log log n NOT gates (Thm 1.2), of the
+  form 2^(Omega(sqrt D / log D)) at width D [by hand], never above n^D. Barrier for the known method (348
+  Prop. B, 369 S2): subcube-fibre arguments prove at most (D+1) 2^(D+1), below the threshold at every width;
+  Rossman 2015 (depth O(log n), (1/2 - eps) log n NOT gates) is a different method, also far from it. The gap
+  is the monotone cost of a band of D weight layers, between 2^(D^(1/2-o(1))) and n^(D+O(1)) s (thin
+  interpolation; open at D = 2 whether a band costs more than a slice by a factor growing with n; 348, 358).
+  Value per effort: LOW until thin interpolation moves.
 - 5f. KRW / formula depth. Chukhin-Kulikov-Mihajlin-Smal, arXiv 2611.36230 [P]: CC(F) <= CC(choose^k_F) +
   O(log k + log n), proving two Dinur-Meir conjectures and refuting a third in its uniform form. KRW gives
   P not in NC1, hence only route (c). Value per effort: LOW-MEDIUM (reading) [347, N3].
