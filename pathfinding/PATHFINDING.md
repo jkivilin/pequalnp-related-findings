@@ -161,6 +161,9 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
     MOD_p gates. The decoder line's remaining value is the method on a formula hard for Frege; none known.
   - sp367: Prop 3.2 needs only a 2^(-89(p+1)) good fraction (dim V <= 2^k dim U) at no cost, 2^(-k) at cost
     (k-1)a; Lean (prop32_rho, prop32_rho_free). Lowers what a candidate formula must supply; none named.
+  - sp368: the shift construction gives no local evaluation for random unsatisfiable 3-CNF (W-subsystem
+    inconsistent; computed, not proved for all n). Verdict: decoder line PARKED as a route toward NP; other
+    constructions and formulas (PHP, clique) untouched; 360-367 stand as AC0[p]-Frege results.
   - Pich-Santhanam: hypotheses are S^1_2-provability statements and EF lower bounds for truth-table
     formulas; nothing computable.
   - The merged hub already has Braun Thm 1.1 (L-pcx-036), a CNF form of Thm 9.1 (L-pcx-041) and Pang's
