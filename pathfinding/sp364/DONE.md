@@ -129,3 +129,5 @@ Finding 4 above understated the threshold. Since every refutation has at least b
 Archived 2026-12-18 in pathfinding/sp364 (watermarked, recompiled, SHA256SUMS; second reader's scripts in scripts/). Hub note ba232d5f on 1e446bfdea06 (texts/note.txt).
 
 Discussion #222732 posted 2026-12-18 (texts/discussion.md): summary of sp360-sp364.
+
+Corrections 2026-12-19 (nightly review): #222732 body edited (original kept as texts/discussion.v1.md), comment 20531456; hub note 97f3788f on 1e446bfdea06 (texts/correction_1219.txt).

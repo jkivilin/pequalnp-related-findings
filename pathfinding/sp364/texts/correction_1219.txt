@@ -1,0 +1,6 @@
+Scope: corrections to note ba232d5f (Xiao's G_b in the Lean chain), after a nightly review. No theorem changes.
+
+1. HypGap: "both hypotheses true as formalized" was too strong for the gap. Ramirez-Rider-Virag is a limit theorem: for each fixed deltaG it gives the gap b^(-3/4) only for sufficiently large b, with no explicit b, so at any explicit b the theorem stays conditional. Xiao's Appendix B proves the weaker gap b^(-0.77), not b^(-3/4). HypHaar (the law of the coordinate moduli of the top eigenvector) is true as formalized; it is classical but not formalized here.
+2. Thresholds: "content from about b = 1e94" compared only with the trivial S >= b^2. Depth-1 refutations in this proof system are resolution, where 2^Omega(b) lower bounds for Tseitin are classical, so new information starts at depth 2, from about b = 1e126 (q = 3) or 1e130 (q = 2). For q = 2 the depth-1 figure is about 1e97.
+3. The theorem's L is a free parameter, not Xiao's floor(b^(1/100)); the numeric conditions include a total failure budget of at most 1/2 containing deltaG; d >= 1. G_b is defined in Section 2.1 of the paper.
+4. The note said "the gap is assumed"; both HypGap and HypHaar are assumed in that theorem.
