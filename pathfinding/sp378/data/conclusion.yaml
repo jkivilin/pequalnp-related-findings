@@ -1,0 +1,31 @@
+# Chain "conclusion": the separations that lower bounds could imply, and the trivial edges between them.
+# Written by Fable 2026-12-19. T n = line n of side-project346_workdir/papers/tr19-168/t.txt (CHOPRS).
+# pos in this chain is a display order only, NOT a strength order (see the edges for strength).
+# Natural-proofs conditions [mem per review]: P/poly needs one-way functions of 2^(n^eps) security (GGM); NC1 and TC0
+# need PRFs in TC0 (Naor-Reingold under subexponential DDH or factoring; BPR12 under LWE); ACC0 has no candidate.
+nodes:
+  - {id: nqp-not-nc1, statement: "NQP not in NC1 (nondeterministic quasi-polynomial time has no polynomial-size formulas)", kind: separation, status: open, evidence: cited, source: "open; conclusion of CHOPRS frontiers B1, D1, T 184, 228", barriers: [], note: "natural proofs blocks only P-constructive proofs of NQP/NEXP-type bounds (Williams STOC 2013 [mem per review]: NEXP not in C iff NP-constructive useful properties); locality blocks the magnification routes B1, D1, not this separation", axis: {chain: conclusion, pos: 3}}
+  - {id: exp-not-nc1, statement: "EXP not in NC1", kind: separation, status: open, evidence: cited, source: "open; conclusion of CHOPRS frontier A1, T 163", barriers: [], note: "natural proofs blocks only P-constructive proofs here (see nqp-not-nc1); locality blocks the route A1, not this separation", axis: {chain: conclusion, pos: 4}}
+  - {id: nexp-not-nc1, statement: "NEXP not in NC1", kind: separation, status: open, evidence: mem, source: "open [mem]", barriers: [], note: "natural proofs blocks only P-constructive proofs here (see nqp-not-nc1)", axis: {chain: conclusion, pos: 5}}
+  - {id: nexp-not-ppoly, statement: "NEXP not in P/poly", kind: separation, status: open, evidence: mem, source: "open [mem]", barriers: [relativization, algebrization], barrier_source: "[mem per review] Wilson 1985 (an oracle with NEXP in P/poly); AW09 [mem]", note: "natural proofs blocks only P-constructive proofs here (Williams STOC 2013 [mem per review])", axis: {chain: conclusion, pos: 2}}
+  - {id: np-not-acc0, statement: "NP not in ACC0", kind: separation, status: open, evidence: mem, source: "open [mem]", barriers: [], axis: {chain: conclusion, pos: 6}}
+  - {id: nqp-not-acc0, statement: "NQP not in ACC0", kind: separation, status: proven, evidence: mem, source: "[mem] Murray-Williams, STOC 2018; not re-read", barriers: [], note: "proved by the algorithmic method", axis: {chain: conclusion, pos: 7}}
+  - {id: nexp-not-acc0, statement: "NEXP not in ACC0", kind: separation, status: proven, evidence: mem, source: "[mem] Williams, Non-uniform ACC circuit lower bounds, CCC 2011 / JACM 2014; not re-read", barriers: [], note: "the proven end of the Williams line", axis: {chain: conclusion, pos: 8}}
+  - {id: np-not-circuit-nk, statement: "For every k, NP is not in Circuit[n^k] (fixed-polynomial circuit bounds for NP)", kind: separation, status: open, evidence: cited, source: "open; conclusion of Chen-Jin-Williams TR19-118 Thm 1.1 as quoted in 346 D1 Q4.1", barriers: [], note: "weaker than NP not in P/poly. No edge to p-ne-np: proving that edge would itself prove P != NP, since if P = NP then Sigma2 = P and by Kannan Sigma2 is not in SIZE(n^k), so NP is not in SIZE(n^k) [by hand, per review]", axis: {chain: conclusion, pos: 1}}
+  - {id: np-not-formula-nk, statement: "For every c, NP is not in Formula[n^c] (fixed-polynomial formula bounds for NP)", kind: separation, status: open, evidence: cited, source: "open; conclusion of Atserias-Mueller arXiv 2503.24061 Thm 9 as quoted in 346 D1 Q4.4", barriers: [], note: "weaker than NP not in NC1. No edge to p-ne-np, for the same Kannan reason as np-not-circuit-nk"}
+  - {id: p-ne-np-parityp, statement: "P != NP^(parity P)", kind: separation, status: open, evidence: cited, source: "open; conclusion of Atserias-Mueller Thm 11/27 (370 NOTES Q1)", barriers: [], note: "implied by P != NP; does not imply it"}
+edges:
+  - {from: np-not-nc1, to: nqp-not-nc1, kind: trivial, status: proven, evidence: by-hand, source: "NP subset NQP", note: "one-way; NQP not in NC1 does not give NP not in NC1"}
+  - {from: nqp-not-nc1, to: nexp-not-nc1, kind: trivial, status: proven, evidence: by-hand, source: "NQP subset NEXP"}
+  - {from: exp-not-nc1, to: nexp-not-nc1, kind: trivial, status: proven, evidence: by-hand, source: "EXP subset NEXP"}
+  - {from: np-not-ppoly, to: nexp-not-ppoly, kind: trivial, status: proven, evidence: by-hand, source: "NP subset NEXP"}
+  - {from: nexp-not-ppoly, to: nexp-not-nc1, kind: trivial, status: proven, evidence: by-hand, source: "NC1 subset P/poly"}
+  - {from: nexp-not-nc1, to: nexp-not-acc0, kind: trivial, status: proven, evidence: by-hand, source: "ACC0 subset NC1 [mem]"}
+  - {from: np-not-nc1, to: np-not-acc0, kind: trivial, status: proven, evidence: by-hand, source: "ACC0 subset NC1 [mem]"}
+  - {from: np-not-acc0, to: nqp-not-acc0, kind: trivial, status: proven, evidence: by-hand, source: "NP subset NQP"}
+  - {from: nqp-not-nc1, to: nqp-not-acc0, kind: trivial, status: proven, evidence: by-hand, source: "ACC0 subset NC1 [mem]"}
+  - {from: nqp-not-acc0, to: nexp-not-acc0, kind: trivial, status: proven, evidence: by-hand, source: "NQP subset NEXP"}
+  - {from: np-not-ppoly, to: np-not-circuit-nk, kind: trivial, status: proven, evidence: by-hand, source: "Circuit[n^k] subset P/poly"}
+  - {from: np-not-nc1, to: np-not-formula-nk, kind: trivial, status: proven, evidence: by-hand, source: "Formula[n^c] subset NC1"}
+  - {from: np-not-circuit-nk, to: np-not-formula-nk, kind: trivial, status: proven, evidence: by-hand, source: "a formula of size n^c is a circuit of size n^c"}
+  - {from: p-ne-np, to: p-ne-np-parityp, kind: trivial, status: proven, evidence: by-hand, source: "NP subset NP^(parity P)", note: "one-way"}

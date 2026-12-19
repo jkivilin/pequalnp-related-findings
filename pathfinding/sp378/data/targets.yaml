@@ -1,0 +1,8 @@
+nodes:
+  - {id: p-ne-np, statement: "P != NP", kind: separation, status: open, evidence: cited, source: "-", barriers: [relativization, natural-proofs, algebrization], barrier_source: "BGS75; RR97; AW09"}
+  - {id: np-not-ppoly, statement: "NP not in P/poly", kind: separation, status: open, evidence: cited, source: "-", barriers: [relativization, natural-proofs, algebrization], barrier_source: "BGS75 (oracle relative to which NP is in P/poly); RR97 (natural proofs, if OWFs with 2^(n^eps) security exist, via GGM); AW09"}
+  - {id: np-not-nc1, statement: "NP not in NC1", kind: separation, status: open, evidence: cited, source: "-", barriers: [natural-proofs], barrier_source: "RR97: natural proofs, if PRFs in TC0 with 2^(n^eps) security exist (Naor-Reingold, BPR12); locality blocks the magnification routes into it (CHOPRS), not the node itself"}
+edges:
+  - {from: np-not-ppoly, to: p-ne-np, kind: trivial, status: proven, evidence: cited, source: "P subset P/poly"}
+  - {from: np-not-ppoly, to: np-not-nc1, kind: trivial, status: proven, evidence: cited, source: "NC1 subset P/poly"}
+

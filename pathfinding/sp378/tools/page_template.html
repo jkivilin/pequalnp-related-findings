@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lower-bound frontier map</title>
+<meta name="claude:search" content="An interactive map of statements between proven circuit lower bounds and the P versus NP separations. Each chain is a row of statement chips coloured by status, with a red mark where known barriers begin; tapping a chip shows its exact statement, source, and the implications in and out. Also lists the shortest open routes into each target separation, like a route planner or subway map for complexity theory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#d9d9d9,#333);--red:#e4002b;--chip:light-dark(#fff,#161616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}
+header{border-top:8px solid var(--ink)}
+h1{font:800 clamp(32px,6vw,52px)/1.05 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 10px}
+h2{font:800 24px/1.1 Archivo,system-ui,sans-serif;font-stretch:112%;margin:0 0 14px}
+p{max-width:68ch;margin:0 0 10px}
+.lede{color:var(--grey)}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-top:14px}
+.key span{display:flex;align-items:center;gap:6px}
+.sw{width:16px;height:16px;border:2px solid var(--ink);display:inline-block}
+.sw.p{background:var(--ink)}.sw.c{background:repeating-linear-gradient(45deg,var(--grey) 0 3px,transparent 3px 6px)}.sw.b{border-color:var(--red)}
+.chain{border-top:2px solid var(--ink);padding:12px 0 18px}
+.chain h3{font:600 15px/1.2 Archivo,system-ui,sans-serif;margin:0 0 10px}
+.row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:6px;flex:none;width:168px}
+.col.wall{border-left:4px solid var(--red);padding-left:8px}
+.pos{font:800 13px Archivo,system-ui,sans-serif;color:var(--grey)}
+button.chip{all:unset;cursor:pointer;display:block;border:2px solid var(--ink);background:var(--chip);padding:7px 9px;font-size:13px;line-height:1.3;min-height:44px}
+button.chip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.chip.proven{background:var(--ink);color:var(--bg)}
+.chip.claimed{background:repeating-linear-gradient(45deg,transparent 0 6px,light-dark(#eee,#262626) 6px 12px);color:var(--ink)}
+.chip.blocked{border-color:var(--red)}
+.chip.sel{outline:3px solid var(--red);outline-offset:2px}
+#detail{border-top:8px solid var(--red);position:sticky;bottom:0;background:var(--bg);max-height:60vh;overflow:auto;box-shadow:0 -6px 20px rgba(0,0,0,.12)}
+#detail[hidden]{display:none}
+.dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 12px;font-size:14px;margin:10px 0}
+.dl dt{color:var(--grey)}.dl dd{margin:0;overflow-wrap:anywhere}
+.st{font:800 18px/1.3 Archivo,system-ui,sans-serif}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.links button{all:unset;cursor:pointer;border:1px solid var(--ink);padding:6px 8px;font-size:13px;min-height:32px}
+.links button:focus-visible{outline:3px solid var(--red)}
+.close{float:right;all:unset;cursor:pointer;font:800 15px Archivo,sans-serif;padding:10px;border:2px solid var(--ink);margin-left:10px}
+.route{border-top:1px solid var(--line);padding:10px 0}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px}
+.steps .arr{color:var(--red);font-weight:800}
+.cost{font:800 28px/1 Archivo,system-ui,sans-serif;font-stretch:112%;margin-right:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tabs button{all:unset;cursor:pointer;border:2px solid var(--ink);padding:8px 12px;font-weight:600;min-height:28px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+small{color:var(--grey);font-size:13px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band">
+<h1>Where proven bounds stop, and the barriers start</h1>
+<p class="lede">Statements between today's circuit lower bounds and the P vs NP separations. Every arrow means "implies", one way. The red rule in a chain marks the first statement that a known barrier blocks. Tap any chip.</p>
+<div class="key"><span><i class="sw p"></i>proven</span><span><i class="sw"></i>open</span><span><i class="sw c"></i>claimed (unrefereed)</span><span><i class="sw b"></i>barrier-blocked</span></div>
+</header>
+<section class="band" id="map" aria-label="Chains"></section>
+<section class="band">
+<h2>Next steps beyond what is known</h2>
+<p><small>Open statements that directly strengthen a proven one. Red border: a known barrier blocks it.</small></p>
+<div id="front"></div>
+</section>
+<section class="band">
+<h2>Shortest open routes into each target</h2>
+<p><small>Cost counts statements and implications that are not proven. "Strengthens" names the proven statement the first step improves on.</small></p>
+<div class="tabs" id="tabs"></div>
+<div id="routes"></div>
+</section>
+<footer class="band"><small id="foot"></small></footer>
+<aside id="detail" class="band" hidden aria-live="polite"></aside>
+<script>
+{
+const D=/*DATA*/null;
+const N=D.nodes,E=D.edges;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cls=i=>{const n=N[i];if(!n)return'';const b=(n.barriers||[]).length&&!n.proven;return[n.proven?'proven':n.status,b?'blocked':''].join(' ')};
+const chip=i=>`<button class="chip ${cls(i)}" data-id="${esc(i)}">${esc(short(i))}</button>`;
+const short=i=>{const n=N[i];return n?(n.statement.length>90?n.statement.slice(0,88)+'…':n.statement):i};
+const map=document.getElementById('map');
+map.innerHTML=D.chains.map(([c,name])=>{
+  const ids=Object.keys(N).filter(i=>N[i].axis&&N[i].axis.chain===c);
+  if(!ids.length)return'';
+  const pos=[...new Set(ids.map(i=>N[i].axis.pos))].sort((a,b)=>a-b);
+  let wall=null;
+  if(D.ordered.includes(c))for(const p of pos){if(ids.some(i=>N[i].axis.pos===p&&(N[i].barriers||[]).length&&!N[i].proven)){wall=p;break}}
+  return `<div class="chain"><h3>${esc(name)}${D.ordered.includes(c)?'':' <small>(grouping order, not strength)</small>'}</h3><div class="row">${pos.map(p=>`<div class="col${p===wall?' wall':''}"><div class="pos">${p===wall?'barrier from here':'step '+esc(p)}</div>${ids.filter(i=>N[i].axis.pos===p).map(chip).join('')}</div>`).join('')}</div></div>`;
+}).join('')+(()=>{const loose=Object.keys(N).filter(i=>!N[i].axis);return loose.length?`<div class="chain"><h3>Targets and other statements</h3><div class="row"><div class="col" style="width:auto;flex-direction:row;flex-wrap:wrap">${loose.map(chip).join('')}</div></div></div>`:''})();
+const det=document.getElementById('detail');
+let sel=null;
+function show(i){
+  const n=N[i];if(!n)return;
+  sel=i;
+  document.querySelectorAll('.chip.sel').forEach(b=>b.classList.remove('sel'));
+  document.querySelectorAll(`.chip[data-id="${CSS.escape(i)}"]`).forEach(b=>b.classList.add('sel'));
+  const out=E.filter(e=>e.from===i),inn=E.filter(e=>e.to===i);
+  const ln=(list,k)=>list.length?`<div class="links">${list.map(e=>`<button data-id="${esc(e[k])}" title="${esc(e.source)}">${k==='to'?'⇒ ':'⇐ '}${esc(e[k])} <small>(${esc(e.kind)}, ${esc(e.status)})</small></button>`).join('')}</div>`:'<small>none</small>';
+  det.innerHTML=`<button class="close" id="x" aria-label="Close">Close</button><div class="st">${esc(n.statement)}</div>
+  <dl class="dl"><dt>Status</dt><dd>${esc(n.proven&&n.status!=='proven'?'proven (follows by proven implications)':n.status)}${n.status==='claimed'?' — never counted as proven':''}</dd>
+  <dt>How we know</dt><dd>${esc(n.evidence)}</dd><dt>Source</dt><dd>${esc(n.source)}</dd>
+  ${(n.barriers||[]).length?`<dt>Barriers</dt><dd>${esc(n.barriers.join(', '))}<br><small>${esc(n.barrier_source)}</small></dd>`:''}
+  ${n.model?`<dt>Model</dt><dd>${esc(n.model)}</dd>`:''}${n.note?`<dt>Note</dt><dd>${esc(n.note)}</dd>`:''}<dt>Id</dt><dd><code>${esc(i)}</code></dd></dl>
+  <div><b>Implies</b>${ln(out,'to')}</div><div><b>Implied by</b>${ln(inn,'from')}</div>`;
+  det.hidden=false;
+  if(location.hash!=='#'+i)history.replaceState(null,'','#'+i);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){show(b.dataset.id);return}if(e.target.id==='x'){det.hidden=true;sel=null;document.querySelectorAll('.chip.sel').forEach(b=>b.classList.remove('sel'));history.replaceState(null,'','#')}});
+document.getElementById('front').innerHTML=D.frontier.map(([i,ps])=>`<div class="route"><div class="steps">${ps.map(chip).join('')}<span class="arr">→ next</span>${chip(i)}</div></div>`).join('')||'<p>None in the map yet.</p>';
+const tabs=document.getElementById('tabs'),routes=document.getElementById('routes');
+const tname={'p-ne-np':'P ≠ NP','np-not-ppoly':'NP ⊄ P/poly','np-not-nc1':'NP ⊄ NC1','nqp-not-nc1':'NQP ⊄ NC1'};
+function rt(t){
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+  const rs=D.routes[t]||[];
+  routes.innerHTML=rs.length?rs.map(r=>`<div class="route"><div class="steps"><span class="cost">${esc(r.cost)}</span>${chip(r.start)}${r.chain.map(([f,to,k,s])=>`<span class="arr" title="${esc(k)}, ${esc(s)}">⇒</span>${chip(to)}`).join('')}</div>${r.anchors.length?`<small>Strengthens proven: ${r.anchors.map(a=>esc(short(a))).join('; ')}</small>`:''}</div>`).join(''):'<p>No chain into this target in the map yet.</p>';
+}
+tabs.innerHTML=D.targets.filter(t=>N[t]).map(t=>`<button data-t="${esc(t)}" aria-pressed="false">${esc(tname[t]||t)}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b){e.stopPropagation();rt(b.dataset.t)}},true);
+rt(D.targets[0]);
+const nN=Object.keys(N).length,np=Object.values(N).filter(n=>n.proven).length;
+document.getElementById('foot').textContent=`${nN} statements (${np} proven), ${E.length} implications. Version 2 (2026-12-19): every implication checked for direction by a second AI reader; items marked [mem] are from memory. Claimed 2026 results are unrefereed and never counted as proven.`;
+const h=decodeURIComponent(location.hash.slice(1));if(h&&N[h])show(h);
+addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(h&&N[h]&&h!==sel)show(h)});
+addEventListener('claude:export',e=>e.detail.setRows('#map',Object.entries(N).map(([i,n])=>({Id:i,Statement:n.statement,Status:n.proven&&n.status!=='proven'?'proven (derived)':n.status,Evidence:n.evidence,Source:n.source,Barriers:(n.barriers||[]).join(', ')}))));
+}
+</script>
+</body>
+</html>
