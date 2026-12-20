@@ -226,7 +226,7 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
   375 (reading of [C] Sec 12-15, OpenAI's Euclidean paper E, and the Anthropic vp-vnp contracting case; AI-written,
   unrefereed): the 2026 "compress, then diagonalize" arguments bound a universal GapP-type function. Run compression
   is common; the device is evaluated gate by gate ([C] Thm 12.1: n^(1+delta), Boolean only for parity-P-type functions
-  and only if characteristic 2 admits ports) or via parse trees (superpolynomial algebraic bounds, not Boolean). Our
+  and, as derived by us, only for characteristic 2, if it admits ports) or via parse trees (superpolynomial algebraic bounds, not Boolean). Our
   inference, not the texts': the compressor is ring identities, so existential (NP) acceptance is not covered; the
   gate-by-gate form seems to tolerate oracle gates of fan-in n^o(1), and if so would not be the technique magnification
   needs. E reaches flats by the same device (refuting the non-flat case), matching A's flat/contracting split (price definitions not compared).

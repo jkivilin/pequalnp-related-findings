@@ -121,3 +121,6 @@ delocBound ≤ 0.011, δF ≤ 0.011), far from tight (gapDelta is really ≈ 4/y
   (unfolding of `y ^ 63` during unification); `tseitin_Gb_lower` is compiled with
   `set_option maxRecDepth 10000 in`, and the linter `constructorNameAsVariable` (which overflows on
   the same terms) is switched off in parts N2/N3. Neither affects what is proved.
+
+## Erratum (nightly review 2026-12-20)
+The remark that Xiao p. 15 (B11) misprints "2b E lambda_1" for (b/2) E lambda_1 is withdrawn. The PDF prints (b/2) E lambda_1 as a small stacked fraction; "2b" came from text extraction (pdftotext). Nothing else changes.

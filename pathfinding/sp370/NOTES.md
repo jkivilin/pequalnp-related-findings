@@ -73,7 +73,7 @@ could yield general uniform magnification as asked for in the introduction."
 Direction: lower bound for approximate MCSP against P-uniform circuits ==> P != NP^(parity P).
 Contrapositive, which is what the proof shows: P = NP^(parity P) ==> for all delta, eps,
 n^(-eps)-MCSP[sigma] has P-uniform circuits of size n^(1+eps+delta) for sigma <= 2^(gamma l).
-Not conversely. P != NP implies P != NP^(parity P); P != NP^(parity P) does not imply P != NP.
+The converse is not known. P != NP implies P != NP^(parity P); P != NP^(parity P) is not known to imply P != NP.
 
 ## Q3. What the hypothesis H needs [by hand]
 H(eps, delta, sigma): n^(-eps)-MCSP[sigma] is not in P-uniform-SIZE[n^(1+eps+delta)].

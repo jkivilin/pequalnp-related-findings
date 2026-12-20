@@ -1,0 +1,3 @@
+Scope: two wording fixes to note 0453a33b (Atserias-Mueller Thm 27, approximate MCSP) after a nightly review. No change to the statements.
+1. "P != NP implies the conclusion, not conversely" should read "P != NP implies the conclusion; the converse is not known". P != NP^(parity P) is not known to imply P != NP.
+2. The size in the proof shape is the paper's final bound O(n (n^(2 gamma) log n)^c n^eps log n), which lies below n^(1+eps+delta). The figure n^(1+eps+2 gamma) log n in the note is only the XOR part with the kernel language as oracle gates.

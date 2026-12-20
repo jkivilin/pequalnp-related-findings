@@ -138,3 +138,6 @@ access to the authors' formalization. Written by AI models, read by AI reviewers
 Not acceptable without the caveats of E: "AC0[p]-Frege lower bound verified", "Theorem 1.1
 verified" without the depth and size-of-b qualifications, or any statement about the authors'
 Lean development.
+
+## Erratum (nightly review 2026-12-20)
+The remark that Xiao p. 15 (B11) misprints "2b E lambda_1" for (b/2) E lambda_1 is withdrawn. The PDF prints (b/2) E lambda_1 as a small stacked fraction; "2b" came from text extraction (pdftotext). Nothing else changes.

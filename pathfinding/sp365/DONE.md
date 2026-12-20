@@ -89,3 +89,8 @@ q ∈ {2, 3} (the cases 364's chain covers).
 - Appendix B, p. 15, B11: "≤ 2b Eλ1" should read (b/2) Eλ1; the proof's next step uses the latter.
   Marked for a second reader; no conclusion about the paper drawn from it.
 - Every other step of Appendix B went through (with the changes of route listed in NOTES.md).
+
+## Erratum (nightly review 2026-12-20)
+The remark that Xiao p. 15 (B11) misprints "2b E lambda_1" for (b/2) E lambda_1 is withdrawn. The PDF prints (b/2) E lambda_1 as a small stacked fraction; "2b" came from text extraction (pdftotext). Nothing else changes.
+
+File names: the archived Lean is lean/TseitinGb.lean (watermarked from Final.lean) with SHA256SUMS; the per-part files and *.sha256 named above are in the workdir only.
