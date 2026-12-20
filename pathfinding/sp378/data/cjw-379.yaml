@@ -1,0 +1,120 @@
+# 379 stage 4 (reviewed 2026-12-20): Chen-Jin-Williams STOC 2020 sharp thresholds; R n = line n of side-project379_workdir/papers/tr20-065/dl/t_raw.txt
+nodes:
+- id: cjw20-mcsp-lower
+  statement: There are d, K > 0 such that for all s(n) with (log n)^d < s(n) <= n/(200 log n), MCSP[s(n)] on length-n truth tables has no probabilistic formulas of
+    size n^(2 - K/log log n)/s(n)
+  kind: lower-bound
+  model: formula
+  problem: MCSP[s]
+  size: n^(2 - K/log log n)/s(n)
+  status: proven
+  evidence: cited
+  source: 'Chen-Jin-Williams STOC 2020 (papers/tr20-065/dl; R n = line n of t_raw.txt, C n = line n of t.txt): Thm 1.5(2), R 194-207; statement read, proof not read'
+  barriers: []
+  axis:
+    chain: mcsp-param
+    pos: 5
+- id: cjw20-mcsp-polylog-threshold
+  statement: 'For some d > 0 and some unbounded f: MCSP[(log n)^d] has no probabilistic formulas of size n^2 (log n)^f(n)'
+  kind: lower-bound
+  model: formula
+  problem: MCSP[(log n)^d]
+  size: n^2 (log n)^f(n)
+  status: open
+  evidence: cited
+  source: 'Chen-Jin-Williams STOC 2020 (papers/tr20-065/dl; R n = line n of t_raw.txt, C n = line n of t.txt): hypothesis of Thm 1.4(1), R 169-172'
+  barriers:
+  - locality
+  barrier_source: Chen-Jin-Williams STOC 2020, R 328-349 (their own remark, citing CHOPRS frontier D)
+  axis:
+    chain: mcsp-param
+    pos: 5
+- id: cjw20-mcsp-nalpha-threshold
+  statement: 'For some eps > 0 and all sufficiently small alpha > 0: MCSP[n^alpha] has no probabilistic formulas of size n^(2+eps)'
+  kind: lower-bound
+  model: formula
+  problem: MCSP[n^alpha]
+  size: n^(2+eps)
+  status: open
+  evidence: cited
+  source: 'Chen-Jin-Williams STOC 2020 (papers/tr20-065/dl; R n = line n of t_raw.txt, C n = line n of t.txt): hypothesis of Thm 1.3(1), R 250-252'
+  barriers:
+  - locality
+  barrier_source: Chen-Jin-Williams STOC 2020, R 328-349
+  axis:
+    chain: mcsp-param
+    pos: 4
+- id: cjw20-sparse-np-pfml-threshold
+  statement: For some eps > 0 there is a family of 2^(n^beta)-sparse NP languages L_beta, beta in (0,1), none of which has n^(2+eps)-size probabilistic formulas
+  kind: lower-bound
+  model: formula
+  problem: sparse NP languages
+  size: n^(2+eps)
+  status: open
+  evidence: cited
+  source: 'Chen-Jin-Williams STOC 2020 (papers/tr20-065/dl; R n = line n of t_raw.txt, C n = line n of t.txt): hypothesis of Thm 1.3(3), R 146-147 and 162-165'
+  barriers:
+  - locality
+  barrier_source: Chen-Jin-Williams STOC 2020, R 328-349
+  axis:
+    chain: mcsp-param
+    pos: 6
+- id: cjw20-mcsp-polylog-2eps-threshold
+  statement: 'For some eps > 0 and d > 0: MCSP[(log n)^d] has no probabilistic formulas of size n^(2+eps)'
+  kind: lower-bound
+  model: formula
+  problem: MCSP[(log n)^d]
+  size: n^(2+eps)
+  status: open
+  evidence: cited
+  source: 'Chen-Jin-Williams STOC 2020: Thm 1.3(3) with the constant family L_beta = MCSP[(log n)^d] (sparsity as an upper bound, R 647-648; R 236-237)'
+  barriers:
+  - locality
+  barrier_source: Chen-Jin-Williams STOC 2020, R 328-349
+  axis:
+    chain: mcsp-param
+    pos: 5
+edges:
+- from: cjw20-mcsp-polylog-threshold
+  to: parityp-not-nc1
+  kind: magnification
+  status: proven
+  evidence: cited
+  source: 'Chen-Jin-Williams STOC 2020 (papers/tr20-065/dl; R n = line n of t_raw.txt, C n = line n of t.txt): Thm 1.4(1), R 169-172; proof sketch R 1463-1467'
+  note: one-way
+- from: cjw20-mcsp-nalpha-threshold
+  to: parityp-not-nc1
+  kind: magnification
+  status: proven
+  evidence: cited
+  source: 'Chen-Jin-Williams STOC 2020 (papers/tr20-065/dl; R n = line n of t_raw.txt, C n = line n of t.txt): Thm 1.3(1), R 250-252'
+  note: one-way
+- from: cjw20-sparse-np-pfml-threshold
+  to: np-not-formula-nk
+  kind: magnification
+  status: proven
+  evidence: cited
+  source: 'Chen-Jin-Williams STOC 2020 (papers/tr20-065/dl; R n = line n of t_raw.txt, C n = line n of t.txt): Thm 1.3(3), R 146-147, 162-165; proof R 1385-1391 (beta
+    <= eps/2k)'
+  note: one-way; MCSP[(log n)^c] and MCSP[n^o(1)] are instances of such families (R 236-237)
+- from: cjw20-mcsp-nalpha-threshold
+  to: np-not-formula-nk
+  kind: magnification
+  status: proven
+  evidence: cited
+  source: 'Chen-Jin-Williams STOC 2020: Thm 1.3(3) with L_beta = MCSP[n^(beta/2)]; the paper''s remark at R 236-237'
+  note: one-way; fixed-polynomial formula bounds for NP, not NP not in NC1
+- from: cjw20-mcsp-polylog-2eps-threshold
+  to: np-not-formula-nk
+  kind: magnification
+  status: proven
+  evidence: cited
+  source: 'Chen-Jin-Williams STOC 2020: Thm 1.3(3) with L_beta = MCSP[(log n)^d] for every beta'
+  note: one-way
+- from: cjw20-mcsp-polylog-2eps-threshold
+  to: cjw20-mcsp-polylog-threshold
+  kind: trivial
+  status: proven
+  evidence: by-hand
+  source: n^(2+eps) exceeds n^2 (log n)^f(n) for f(n) = log log n, say
+  note: 'one-way: the n^(2+eps) hypothesis is the stronger one'

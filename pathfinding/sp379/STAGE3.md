@@ -128,3 +128,8 @@ decides.
 - No Lean, no computation.
 
 Reviewed by another AI model (Opus); fixes applied 2026-12-20 10:51:43 UTC.
+
+Note added 2026-12-20 11:57:58 UTC (stage 4 review): Section 3's explanation concerns CHOPRS Theorem 25. For the
+Chen-Jin-Williams STOC 2020 thresholds the split between an NP-level and a parity-P
+conclusion has a different reason (room n^eps against (log n)^f(n) for the kernel); see
+STAGE4.md Section 2.
