@@ -113,3 +113,21 @@ Effect on Sections 4-5 and on STAGE2: none of the conclusions change. The expone
 small correlation bounds are for the explicit function h and for parity, with uniformly
 random inputs; nothing here concerns MCSP. The Komargodski-Raz-Tal sharpening (to about
 n^(3-o(1))) remains [mem].
+
+## 9. Komargodski-Raz-Tal read (2026-12-20 15:25:35 UTC): the last [mem] row of Section 4 is now cited
+Source: Komargodski, Raz, Tal, "Improved Average-Case Lower Bounds for DeMorgan Formula
+Size", ECCC TR13-058 Revision 1 (FOCS 2013), PDF supplied by the user from the Wayback
+Machine (papers/user-supplied/krt13-eccc-tr13-058r1.pdf; J n = line n of krt13.txt).
+Read: abstract, Theorem 1.1, Remark 1.2 and the statement of Theorem 4.1. Proofs not read.
+(My earlier "TR13-057" came from a search-result link and was wrong; it is TR13-058.)
+| what | statement | where | status |
+|---|---|---|---|
+| average-case bound matching the worst case | "There is an explicit (computable in polynomial time) Boolean function h : {0,1}^6n -> {0,1} and a constant c >= 8 such that for any parameter r such that c log(n) <= r <= n^(1/3), any formula of size n^(3-o(1))/r^2 computes h correctly on a fraction of at most 1/2 + 2^(-Omega(r)) of the inputs." | Theorem 1.1, J 97-99 | [cited] |
+| shrinkage with very high probability | shrinkage holds "with very high probability (where the restrictions are chosen from a certain distribution that takes into account the structure of the formula)", probability at least 1 - 2^(-n^Omega(1)); Theorem 4.1 for formulas of size at most n^c | abstract (J ~12-16), J 230-233, Theorem 4.1 at J 476-480 | [cited] |
+| what kind of restrictions | "without additional requirements on the distribution, achieving this goal is pretty easy since it follows directly from [Has98]"; the framework needs a distribution defined by a process choosing variables step by step | Remark 1.2, J 233-240 | [cited] |
+Effect on 380: none on the conclusions. It confirms the picture of STAGE2 Section 3: the
+exponentially small correlation bounds are for a purpose-built explicit function under
+uniform inputs, with restrictions adapted to the formula; they are not statements about
+MCSP, and the cap of STAGE2 Section 5 applies to any such bound for MCSP in any case. The
+size-against-advantage trade-off (n^(3-o(1))/r^2 against 2^(-Omega(r))) is the exact form
+of what I had from memory.
