@@ -197,6 +197,8 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
   frontier (PFML n^(2 eps -/+ delta)) whose conclusion is parity P not in NC1 (equivalently NP^(parity P)), not NP.
   Chen-Jin-Williams STOC 2020 (379 stage 4): MCSP[(log n)^c] proven n^(2-K/log log n)/s against probabilistic formulas;
   n^(2+eps) would give NP not in Formula[n^k] for all k (MCSP is sparse; Thm 1.3(3)), n^2 superpolylog only parity P not in NC1.
+  sp380 (frontier C, almost-formulas, conclusion NP not in NC1): fix-shared-gates + correlation is capped at
+  gamma = O(2^sqrt(n)/sqrt(n)) shared gates by a one-line formula (advantage 1/(2|YES|)); Thm 29 needs ~n^1.5 2^sqrt(n). Known: gamma ~ 0.98 log2 N.
 - 5a. Explicit lower bounds for NP functions in general models. Best by gate elimination: 4n - O(log n) gates
   over the full binary basis for a function in P (Mishra-Santhanam, ECCC TR26-260 rev. 1, Lean in
   cslib-frontier); for an NP-complete language itself, (17/7)n - o(n) for a binary encoding of 3-SAT
