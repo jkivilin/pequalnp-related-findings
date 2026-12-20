@@ -19,3 +19,5 @@ agrees on its 551 classes up to size 12), with no proof logging. The addendum re
 classes at S-1 with a gate-list encoding.
 
 Coordinator rerun (2026-12-20, before archiving; current run files): merge_check ALL OK, 3,967 exact classes, 15 open.
+
+Coordinator rerun of the completed library (2026-12-20, before archiving the final addendum): tools/merge_check.py on the three final run files, under fate: exit 0, ALL OK, output identical to tools/merge_check.out apart from timings; the library it writes equals out/lib4.json (canonical JSON compare). 3,982 exact classes, 0 open. The DONE.md addendum's text is not separately reviewed; plan check 5 (gate-list reruns at S-1) is still running.

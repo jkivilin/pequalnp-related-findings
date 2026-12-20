@@ -68,3 +68,26 @@ out/lib4.json; probe/ (encoder probes, solver comparisons).
   State of out/lib4.json and tools/merge_check.out now: 3,967 exact classes (12: 102,
   13: 7), 15 open (87 tables), ALL OK. The lists in the sections above are the interim
   state.
+
+## Addendum: the library is complete (2026-12-20 19:02:04 UTC)
+Fable (AI model); this addendum is not yet reviewed. Runs A and B were stopped by me after
+every class had a size (watcher fired 21:01 local).
+- All 3,982 non-constant classes (65,534 tables) now have an EXACT AND/OR/NOT size with NOT
+  counted; no open classes, no ranges. [computed] tools/merge_check.py rerun on the three run
+  files: ALL OK (exit 0; tools/merge_check.out; the interim output is kept as
+  merge_check_interim.out, the interim library as out/lib4_interim.json).
+- Maximum size 13, attained by 20 classes (150 tables): 5737, 5739, 5761, 6310, 10646, 10647,
+  10654, 26774, 26782, 27031, 27038, 27581, 33128, 34409, 34411, 34537, 38507, 38633, 39655,
+  48598. Size 12: 104 classes (1,538 tables), parity among them (12 gates).
+- Classes per size 0..13: 1, 3, 8, 24, 57, 92, 257, 376, 669, 929, 860, 582, 104, 20.
+- Checks, as before: every circuit re-evaluated with its 24 input renamings; old library 13,563
+  tables agree, 0 differ; laws |C(f) - C(not f)| <= 1 and input negation: 0 violations;
+  3,096 duplicate records of exact classes agree.
+- Cost [measured by the script]: 375.7 core-hours for the kept exact records; slowest class
+  34537 at 71,888 s. Size 13 classes average 45,995 s.
+- Scope unchanged from the review: the sizes 11-13 rest on ONE encoding and ONE solver
+  (CaDiCaL 1.9.5); run C (another solver) covers only classes of size <= 12 it finished.
+  Plan check 5 (the reviewer's independent gate-list encoding, tools/gl_review.py, at S - 1
+  gates for parity and the 20 size-13 classes, 6 h cap each, 21 processes under fate) was
+  started at 2026-12-20 19:02:04 UTC; results in out/check5/. It may not finish within the cap; the outcome will
+  be appended here either way.
