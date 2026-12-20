@@ -1,4 +1,4 @@
-# 379: bridging the magnification gap (stages 1-3, 2026-12-20, Fable; Opus reviewer per stage)
+# 379: bridging the magnification gap (stages 1-5, 2026-12-20, Fable; Opus reviewer per stage)
 
 - **Stage 1 (lane B, STAGE1.md): exact small MCSP sizes. Negative.** Exact SAT synthesis of MCSP_3[s] on 8-bit tables gives lower bounds only a little above the input-count bounds. B2 >= 8 for all four thresholds and for the random control, by a read-once test. Upper bounds from decision diagrams are wide. No separation from non-parity functions is visible, and small n says nothing asymptotic.
 - **Stage 2 (lane C, lean/FrontierD.lean, compiles, standard axioms): statements only.** Frontier D (CHOPRS TR19-168) is stated in the hub's definitions style: the N^1.99 lower bound, the N^2.01 threshold (which implies NQP not in NC1, one-way), and the oracle upper bound D1_O. The review found that the first version was trivial at n = 0: the lower bound was provable outright, and the threshold was equivalent to the separation itself. Membership is now asymptotic (exists n0). lean/review_sanity.lean is the reviewer's trivialisation, which no longer compiles against the fixed file.
@@ -7,4 +7,5 @@
   - an n^(2+eps) bound gives "NP has no n^k-size formulas for all k" (MCSP is sparse enough for Thm 1.3(3); R 236-237) and parity P not in NC1;
   - n^2 (log n)^f(n) gives only parity P not in NC1 (Thm 1.4).
   The locality wall is at n^2 polylog. PROPOSAL-stage5.md: a fine-grained tightening of the n^(K/log log n) loss to polylog for MCSP[polylog] via a polylog seed. This stays below the wall; it is not magnification.
+- **Stage 5 (STAGE5.md): negative.** Tightening the CJW20 loss n^(K/log log n) to polylog by enlarging the generator's stages fails. The loss is a per-stage constant multiplied over the stages, so larger stages only improve K. See CLOSING.md for the lessons.
 - The new nodes and edges are merged into the sp378 graph (data/am-379.yaml, data/cjw-379.yaml).
