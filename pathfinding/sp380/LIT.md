@@ -98,3 +98,18 @@ HS17 and OPS19. Section 5 and the "advantage" lemma are my reading of a proof sk
 | MCSP vs formulas over XOR leaves | MCSP not in FORMULA[n^1.99] composed with XOR | Kabanets-Koroth-Lu-Myrisiotis-Oliveira, arXiv 2002.08533 | [per review], relevant to locality |
 | high-probability shrinkage | Komargodski-Raz-Tal: for truly random restrictions only | | [mem] |
 | threshold circuits with bounded internal fan-out | a different model | arXiv 2612.00239 | [per review], unread |
+
+## 8. Komargodski-Raz read (2026-12-20 15:11:23 UTC): replaces [mem] rows of Section 4
+Source: Komargodski, Raz, "Average-Case Lower Bounds for Formula Size", STOC 2013, PDF
+supplied by the user (papers/user-supplied/; K n = line n of kr13.txt there). Read: the
+abstract, the introduction's related-work paragraphs and Theorems 1-2. Proofs not read.
+| what | statement | where | status |
+|---|---|---|---|
+| average-case bound, De Morgan | "There exists an explicit function h ... such that for every deMorgan formula F of size at most O(n^2.499), it holds that Pr[F(x,y) = h(x,y)] <= 1/2 + 1/2^(n^Omega(1))" | Theorem 1, K 452-460 | [cited] |
+| average-case bound, complete basis | the same for formulas of size O(n^1.999) over the complete basis | Theorem 2, K 467-470 | [cited] |
+| approximate degree and parity (the step CHOPRS Theorem 30 uses) | every f can be approximated by a polynomial of degree O(t sqrt(L(f))) up to point-wise error 2^(-t); hence a formula has correlation at most 1/2 + 2^(-t+O(1)) with parity below a size of order (n/t)^2 | K 262-282 (the related-work paragraph; attributed there to quantum query results, references [1], [15]-[17]) | [cited] for the statement as reported by KR; originals not read |
+| high-probability shrinkage elsewhere | Impagliazzo-Meka-Zuckerman: "shrinkage occurs with high probability ... Their proof, however, only shows that shrinkage occurs with probability polynomially close to 1"; pseudorandom generators "with seed of length O(s) for deMorgan formulas of size s^(3-o(1))" | K 210-218 | [cited] as reported by KR |
+Effect on Sections 4-5 and on STAGE2: none of the conclusions change. The exponentially
+small correlation bounds are for the explicit function h and for parity, with uniformly
+random inputs; nothing here concerns MCSP. The Komargodski-Raz-Tal sharpening (to about
+n^(3-o(1))) remains [mem].
