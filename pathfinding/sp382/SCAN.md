@@ -158,7 +158,7 @@ Evasion plausibility: not applicable by itself. First step: immediate.
   ACTIVE route with a real separation-flavoured consequence, not only a warning about
   composition intuitions as my first version had it. Not read by me.
 - Range avoidance and the algorithmic method [per review]: Chen-Hirahara-Ren (arXiv
-  2309.12912) and Li (arXiv 2310.17762): S2E is not in SIZE[2^n/n]. Explicit-construction
+  2309.12912: S2E/1 not in SIZE[2^n/n]) and Li (arXiv 2310.17762: S2E not in i.o.-SIZE[2^n/n]). Explicit-construction
   lower bounds of maximal strength for a class just above NP-type classes. Not read by me.
 
 ## Ranking after the review: (plausibility of evading the barriers) x (a concrete first step)

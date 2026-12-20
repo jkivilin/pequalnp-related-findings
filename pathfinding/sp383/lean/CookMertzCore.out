@@ -1,0 +1,7 @@
+'SP383.sum_pow_mul_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP383.lemma_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP383.lemma_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP383.cleanlyComputes_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP383.clean_then_inverse' depends on axioms: [propext, Quot.sound]
+'SP383.inverse_then_clean' depends on axioms: [propext, Quot.sound]
+'SP383.sum_shift' depends on axioms: [propext, Classical.choice, Quot.sound]

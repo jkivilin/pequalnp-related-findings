@@ -121,7 +121,7 @@ nondeterministic time.
   O(log n sqrt(log log n) log log log n)-type and smaller catalytic space; Corollary 1.3
   (H 165-167): multitape time T in O(sqrt(T)) free space, 2^(O(T^eps)) catalytic space and
   2^(O(sqrt(T))) time. Within their matching-vector framework "O(log n log log n) is the
-  best" for no catalytic tape (H 291, 341).
+  best" for no catalytic tape, with a constant modulus (H 291, 341).
 - Shalunov (ECCC, "Improved bounds on the space complexity of circuit evaluation"; cited at
   H 1878, 2199): a direct reduction from circuit evaluation to tree evaluation; the bound
   O(sqrt(s) log s) is [per review], not read by me.
@@ -179,8 +179,8 @@ paper (W 574-581).
     "been unable to" do (W 610-611).
 
 ## Limits
-Two of the three primary sources were not obtained; proofs in W not read; the follow-up
-search was shallow. Sections marked [by hand] are my reading.
+Proofs in W, C and B not read; H Section 5.2 not read; the follow-up search was shallow.
+(The papers C and B were fetched after the first draft; see papers/SOURCES.md.) Sections marked [by hand] are my reading.
 
 ## 7. Step (b) done: Lean module (2026-12-20 15:31:20 UTC)
 lean/CookMertzCore.lean (226 lines, sha256 2b238a58380a0951... after the review fixes), compiled from

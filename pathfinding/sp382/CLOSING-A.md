@@ -26,3 +26,4 @@ Boolean functions", arXiv 2205.14424v2 ONLY; the journal version (Pure Appl. Mat
 Not shown: R1 or R2 for n >= 5; anything for circuits with sharing.
 Files: SCAN.md, PLAN-A.md, RESULT-A.md, CLOSING-A.md, tools/ (bgm.py, pvexact.py,
 fsize.py, occ.py), out/, papers/bgm/.
+Addendum: the journal dates (received revised 2022-11-14, accepted 2023-01-03, published 2024-05-15) suggest arXiv v2 (2022-11-13) is the accepted revision; see RESULT-A.md. Printed text not compared.

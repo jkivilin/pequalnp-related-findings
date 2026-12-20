@@ -5,7 +5,7 @@
 independently; its points are applied (2026-12-20 15:18:01 UTC). Paper checked: arXiv 2205.14424v2 only (13 Nov 2022;
 the arXiv record lists no later version). The journal version (Pure Appl. Math. Q. 20
 (2024) 1029-1063) was NOT checked; one web search found no erratum or follow-up on the
-conjecture. Labels: [cited] at the line of papers/bgm/bgm.txt (G n); [by hand];
+conjecture. Labels: [cited] at the line of a text extraction of arXiv 2205.14424v2 (G n; not redistributed); [by hand];
 [computed] with tools/bgm.py and tools/fsize.py, outputs in out/.
 
 ## 1. The printed conjecture fails for trivial functions
@@ -92,7 +92,7 @@ bounds (parity n^2/5, majority, threshold) loses a factor 2. For parity at n = 4
 PLAN-A.md, RESULT-A.md, SCAN.md, tools/bgm.py, tools/fsize.py, tools/pvexact.py, tools/occ.py (a side computation: every
 variable needs at most 2 occurrences, so that bound is useless), out/bgm_n1..4.json,
 out/bgm_n3_l12.json, out/pv_cap40.npy,
-out/fsize3.npy, out/fsize4.npy, logs in out/, papers/bgm/.
+out/fsize3.npy, out/fsize4.npy, logs in out/, arXiv 2205.14424v2 (not redistributed; local copy papers/bgm/ in the workdir).
 
 ## Addendum (2026-12-20 15:37:18 UTC): the journal version's dates (supplied by the user)
 The user copied the journal's page for the published article (Pure Appl. Math. Q., special
