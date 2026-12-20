@@ -93,3 +93,11 @@ PLAN-A.md, RESULT-A.md, SCAN.md, tools/bgm.py, tools/fsize.py, tools/pvexact.py,
 variable needs at most 2 occurrences, so that bound is useless), out/bgm_n1..4.json,
 out/bgm_n3_l12.json, out/pv_cap40.npy,
 out/fsize3.npy, out/fsize4.npy, logs in out/, papers/bgm/.
+
+## Addendum (2026-12-20 15:37:18 UTC): the journal version's dates (supplied by the user)
+The user copied the journal's page for the published article (Pure Appl. Math. Q., special
+issue in honor of Claudio Procesi): "Received 2 June 2022; Received revised 14 November
+2022; Accepted 3 January 2023; Published 15 May 2024". arXiv v2, the version checked here,
+is dated 13 November 2022, one day before the revised submission. So v2 very probably is
+the revised text that was accepted. That is an inference from dates: the printed article
+itself was still not compared, and changes at proof stage cannot be excluded.
