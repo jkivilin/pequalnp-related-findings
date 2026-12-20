@@ -22,7 +22,7 @@ is a step toward P != NP; the project mapped the boundary and tested where it gi
 What was learned for the bridge:
 1. The same-model frontiers (CHOPRS D, Atserias-Mueller MCSP, CJW20 MCSP) have the proven
    bound and the threshold within n^(o(1)) of each other at about n^2 for (probabilistic or
-   GapAND) formulas, with the oracle upper bound between them: the wall is at n^2 polylog.
+   GapAND) formulas (n^(2 eps) for the Atserias-Mueller family), with the oracle upper bound between them: the wall is at n^2 polylog.
    The other frontiers in the table compare different models (A, C, E) or have a wider gap (B).
 2. Below the wall the remaining loss is a derandomization artefact with a named cause;
    above it only an argument that charges a small-fan-in oracle gate superpolynomially

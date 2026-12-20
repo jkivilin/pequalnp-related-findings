@@ -31,8 +31,23 @@ nodes:
   size: n^(2 eps - delta)
   status: proven
   evidence: cited
-  source: Atserias-Mueller Thm 10, AM 234 (statement read; proof not read)
+  source: Atserias-Mueller Thm 10, AM 155-157, 230-234 (arXiv 2503.24061v2, unrefereed; eps = 1 also follows from Chen-Jin-Williams STOC 2020 Thm 1.5(2), refereed)
   barriers: []
+  axis:
+    chain: mcsp-param
+    pos: 3
+- id: am-mcsp-sqrt-pfml-threshold
+  statement: 'For some eps > 0: n^(-eps)-MCSP[2^sqrt(l)] not in PFML[n^(2 eps + o(1))]'
+  kind: lower-bound
+  model: formula
+  problem: approximate MCSP[2^sqrt(l)]
+  size: n^(2 eps + o(1))
+  status: open
+  evidence: cited
+  source: hypothesis of Atserias-Mueller Thm 9(b), AM 216-221 (Thm 24, AM 694-698); sharp by Thm 10 (AM 230-234)
+  barriers:
+  - locality
+  barrier_source: Atserias-Mueller Cor. 23 as quoted in D1 Q4.5
   axis:
     chain: mcsp-param
     pos: 3
@@ -51,11 +66,27 @@ edges:
   evidence: by-hand
   source: Atserias-Mueller Thm 25 at eps = 1 with sigma = 2^sqrt(l); PFML against GapAND_O(N)-Formula up to constants per the 379 review (sampling as at CHOPRS T
     1091-1096)
-  note: one-way; the identification of the two models was stated by the reviewer and not written out by me
+  note: one-way; the identification of the two models was stated by the reviewer and not written out by me; PFML error 1/4 amplified to below 1/10 by AND of two copies;
+    MCSP is over B2 in CHOPRS (T 609) and over AND/OR/NOT in AM (constant factor)
 - from: np-not-nc1
   to: parityp-not-nc1
-  kind: trivial
+  kind: reduction
+  status: proven
+  evidence: cited
+  source: 'Atserias-Mueller proof of Thm 25, AM 763-766: NP^(parity P) in RP^(parity P) (Valiant-Vazirani) in P^(parity P)/poly (Adleman) in (parity P)/poly (Papadimitriou-Zachos);
+    contrapositive'
+  note: one-way
+- from: am-mcsp-sqrt-pfml-threshold
+  to: np-not-formula-nk
+  kind: magnification
+  status: proven
+  evidence: cited
+  source: 'Atserias-Mueller Thm 9(b), AM 216-221; MCSP[2^sqrt(l)] is 2^(n^o(1))-sparse (by hand: at most 2^O~(2^sqrt(l)) YES instances)'
+  note: one-way
+- from: mcsp-d-gapand-2.01
+  to: np-not-formula-nk
+  kind: magnification
   status: proven
   evidence: by-hand
-  source: if parity P in NC1 then NP in NP^(parity P) in NC1 by the chain in the proof of Atserias-Mueller Thm 25
-  note: 'one-way; contrapositive: parity P in NC1 implies NP in NC1 (Valiant-Vazirani, Adleman, Papadimitriou-Zachos)'
+  source: Atserias-Mueller Thm 9(b) at eps = 1 (1/n-Q equals Q, AM 222), with PFML in GapAND_O(N)-Formula up to constants (as for the edge to parityp-not-nc1)
+  note: one-way; found by the 6-hourly review 2026-12-20

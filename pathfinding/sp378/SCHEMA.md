@@ -11,7 +11,7 @@ nodes:
     problem: MCSP[s] | parity | NP-complete | ...
     param: "s = 2^sqrt(n)"            # optional
     size: "N^1.01"                    # optional
-    status: proven | open | refuted | claimed      # claimed = unrefereed/AI manuscript; never treated as proven
+    status: proven | open | refuted | claimed      # claimed = AI-produced or unvetted manuscript (e.g. Xiao, Mishra-Santhanam, OpenAI preprints); never treated as proven. Unrefereed arXiv papers by established complexity authors whose statements we read (e.g. Atserias-Mueller 2503.24061) are recorded as proven with "unrefereed" in the source.
     evidence: cited | by-hand | lean | mem          # how WE know the status
     source: "CHOPRS TR19-168 Thm 25, T 1067"        # paper, theorem, line/page
     barriers: [locality, natural-proofs, relativization, algebrization]   # known to block proving this node; [] if none known

@@ -18,4 +18,4 @@ Limits: every size-12/13 value and range lower bound rests on one encoding and o
 agrees on its 551 classes up to size 12), with no proof logging. The addendum reruns parity-4 and the size-13
 classes at S-1 with a gate-list encoding.
 
-Coordinator rerun (2026-12-20 ~10:15Z, current run files): merge_check ALL OK, 3,967 exact classes, 15 open.
+Coordinator rerun (2026-12-20, before archiving; current run files): merge_check ALL OK, 3,967 exact classes, 15 open.

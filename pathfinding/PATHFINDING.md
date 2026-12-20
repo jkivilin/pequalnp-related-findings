@@ -187,14 +187,14 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
 ## 5. Other lines
   sp377 (moonshot, reading of CHOPRS TR19-168): non-localizable bounds exist (CHOPRS Thm 49: a language in E above
   frontier D; TC0_d parity wires; gate elimination's n-1 for parity), none for a problem at an NP-tied frontier.
-  Frontier D concludes NQP not in NC1, nothing for NP. Thm 49 fails with oracles only at its final brute-force inner
+  Frontier D concludes NQP not in NC1 (and parity P not in NC1, NP not in Formula[n^k] via Atserias-Mueller), nothing for NP not in NC1. Thm 49 fails with oracles only at its final brute-force inner
   function. A weakening suffices in principle, but at frontier D an additive per-oracle
   measure needs at least about N^0.01 per gate (for formulas the charge is multiplicative); gate elimination charges
   linearly and gives only O(N) (GHKK) anyway. Non-localizing is necessary, not sufficient (the paper's
   own reasoning).
   sp379 (bridge, stages 1-3): exact MCSP_3 sizes at N = 8 stay near input-count bounds (no signal); frontier D stated
   in Lean (statements only); threshold table: besides D, Atserias-Mueller Thm 10 vs Thm 25 is a same-model sharp
-  frontier (PFML n^(2 eps -/+ delta)) whose conclusion is parity P not in NC1 (equivalently NP^(parity P)), not NP.
+  frontier (PFML n^(2 eps -/+ delta)) whose conclusions are parity P not in NC1 (equivalently NP^(parity P)) and, by AM Thm 9(b), NP not in Formula[n^k] for all k; not NP not in NC1.
   Chen-Jin-Williams STOC 2020 (379 stage 4): MCSP[(log n)^c] proven n^(2-K/log log n)/s against probabilistic formulas;
   n^(2+eps) would give NP not in Formula[n^k] for all k (MCSP is sparse; Thm 1.3(3)), n^2 superpolylog only parity P not in NC1.
   sp380 (frontier C, almost-formulas, conclusion NP not in NC1): fix-shared-gates + correlation is capped at
