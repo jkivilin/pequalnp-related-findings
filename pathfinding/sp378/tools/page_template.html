@@ -123,7 +123,7 @@ tabs.innerHTML=D.targets.filter(t=>N[t]).map(t=>`<button data-t="${esc(t)}" aria
 tabs.addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b){e.stopPropagation();rt(b.dataset.t)}},true);
 rt(D.targets[0]);
 const nN=Object.keys(N).length,np=Object.values(N).filter(n=>n.proven).length;
-document.getElementById('foot').textContent=`${nN} statements (${np} proven), ${E.length} implications. Version 3 (2026-12-20): every implication checked for direction by a second AI reader, then the nightly review; items marked [mem] are from memory. Claimed 2026 results are unrefereed and never counted as proven.`;
+document.getElementById('foot').textContent=`${nN} statements (${np} proven), ${E.length} implications. Version 4 (2026-12-20): every implication checked for direction by a second AI reader, then the nightly review; adds the Atserias-Mueller parity-P frontier (379); items marked [mem] are from memory. Claimed 2026 results are unrefereed and never counted as proven.`;
 const h=decodeURIComponent(location.hash.slice(1));if(h&&N[h])show(h);
 addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(h&&N[h]&&h!==sel)show(h)});
 addEventListener('claude:export',e=>e.detail.setRows('#map',Object.entries(N).map(([i,n])=>({Id:i,Statement:n.statement,Status:n.proven&&n.status!=='proven'?'proven (derived)':n.status,Evidence:n.evidence,Source:n.source,Barriers:(n.barriers||[]).join(', ')}))));

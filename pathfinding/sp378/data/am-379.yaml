@@ -1,0 +1,61 @@
+# 379 stage 3 (reviewed 2026-12-20): Atserias-Mueller non-uniform frontier (Thm 10 vs Thm 25)
+nodes:
+- id: parityp-not-nc1
+  statement: parity P not in NC1 (non-uniform); equivalent to NP^(parity P) not in NC1 by NP^(parity P) in RP^(parity P) in P^(parity P)/poly in (parity P)/poly
+  kind: separation
+  status: open
+  evidence: cited
+  source: conclusion of Atserias-Mueller arXiv 2503.24061v2 Thm 25, AM 739-766
+  barriers: []
+  note: 'implied by NP not in NC1 only through the chain being an equivalence for non-uniform NC1: NP in NP^(parity P)'
+- id: am-mcsp-pfml-threshold
+  statement: 'For some eps, delta > 0 and sigma(l) <= 2^(gamma(eps, delta) l): n^(-eps)-MCSP[sigma] not in PFML[n^(2 eps + delta)]'
+  kind: lower-bound
+  model: formula
+  problem: approximate MCSP[sigma]
+  size: n^(2 eps + delta)
+  status: open
+  evidence: cited
+  source: hypothesis of Atserias-Mueller Thm 25, AM 739-740
+  barriers:
+  - locality
+  barrier_source: Atserias-Mueller Cor. 23 as quoted in D1 Q4.5
+  axis:
+    chain: mcsp-param
+    pos: 3
+- id: am-mcsp-pfml-lower
+  statement: n^(-eps)-MCSP[2^sqrt(l)] not in PFML[n^(2 eps - delta)] for all 0 < eps, delta <= 1
+  kind: lower-bound
+  model: formula
+  problem: approximate MCSP[2^sqrt(l)]
+  size: n^(2 eps - delta)
+  status: proven
+  evidence: cited
+  source: Atserias-Mueller Thm 10, AM 234 (statement read; proof not read)
+  barriers: []
+  axis:
+    chain: mcsp-param
+    pos: 3
+edges:
+- from: am-mcsp-pfml-threshold
+  to: parityp-not-nc1
+  kind: magnification
+  status: proven
+  evidence: cited
+  source: Atserias-Mueller Thm 25, AM 739-766
+  note: one-way
+- from: mcsp-d-gapand-2.01
+  to: parityp-not-nc1
+  kind: magnification
+  status: proven
+  evidence: by-hand
+  source: Atserias-Mueller Thm 25 at eps = 1 with sigma = 2^sqrt(l); PFML against GapAND_O(N)-Formula up to constants per the 379 review (sampling as at CHOPRS T
+    1091-1096)
+  note: one-way; the identification of the two models was stated by the reviewer and not written out by me
+- from: np-not-nc1
+  to: parityp-not-nc1
+  kind: trivial
+  status: proven
+  evidence: by-hand
+  source: if parity P in NC1 then NP in NP^(parity P) in NC1 by the chain in the proof of Atserias-Mueller Thm 25
+  note: 'one-way; contrapositive: parity P in NC1 implies NP in NC1 (Valiant-Vazirani, Adleman, Papadimitriou-Zachos)'

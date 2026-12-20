@@ -192,6 +192,9 @@ Nothing below uses ETH, SETH or VP != VNP as a premise.
   measure needs at least about N^0.01 per gate (for formulas the charge is multiplicative); gate elimination charges
   linearly and gives only O(N) (GHKK) anyway. Non-localizing is necessary, not sufficient (the paper's
   own reasoning).
+  sp379 (bridge, stages 1-3): exact MCSP_3 sizes at N = 8 stay near input-count bounds (no signal); frontier D stated
+  in Lean (statements only); threshold table: besides D, Atserias-Mueller Thm 10 vs Thm 25 is a same-model sharp
+  frontier (PFML n^(2 eps -/+ delta)) whose conclusion is parity P not in NC1 (equivalently NP^(parity P)), not NP.
 - 5a. Explicit lower bounds for NP functions in general models. Best by gate elimination: 4n - O(log n) gates
   over the full binary basis for a function in P (Mishra-Santhanam, ECCC TR26-260 rev. 1, Lean in
   cslib-frontier); for an NP-complete language itself, (17/7)n - o(n) for a binary encoding of 3-SAT

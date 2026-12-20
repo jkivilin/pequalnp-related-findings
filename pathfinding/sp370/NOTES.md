@@ -190,3 +190,6 @@ surprising was found.
   as far as we can see. A uniform locality statement holds inside the proof. Reopens with: an
   explicit language in P outside P-uniform-SIZE[n^k] by a method that also applies to sparse
   problems (the authors' first open question).
+
+## Addendum (379 stage 3, 2026-12-20)
+The Claim used in Q2 (iv) (AM 746-765) is the Claim of Atserias-Mueller Theorem 25, the non-uniform theorem. Its own statement: if n^-eps-MCSP[sigma] is not in PFML[n^(2 eps + delta)], then parity P is not in NC1 (AM 739-740). It was not recorded here; see sp379/STAGE3.md.

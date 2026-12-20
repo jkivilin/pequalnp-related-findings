@@ -1,0 +1,158 @@
+{
+ "MCSP3[0]": {
+  "fanin3_upper": 21,
+  "fanin3_order": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "B2_upper": 29,
+  "B2_order": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "orders": 300,
+  "table": "0x8001000000001000000004000000000000000000000000000000000000000001"
+ },
+ "MCSP3[1]": {
+  "fanin3_upper": 37,
+  "fanin3_order": [
+   6,
+   4,
+   3,
+   1,
+   0,
+   7,
+   5,
+   2
+  ],
+  "B2_upper": 82,
+  "B2_order": [
+   4,
+   0,
+   3,
+   7,
+   6,
+   2,
+   1,
+   5
+  ],
+  "orders": 300,
+  "table": "0x9429400020009009080084210200010000800040842100109009000400029429"
+ },
+ "MCSP3[2]": {
+  "fanin3_upper": 36,
+  "fanin3_order": [
+   6,
+   1,
+   7,
+   0,
+   5,
+   2,
+   4,
+   3
+  ],
+  "B2_upper": 96,
+  "B2_order": [
+   0,
+   2,
+   1,
+   7,
+   3,
+   5,
+   4,
+   6
+  ],
+  "orders": 300,
+  "table": "0xfffffc03f0a5f359cc99cf6596699595a9a99669a6f399339acfa50fc03fffff"
+ },
+ "MCSP3[3]": {
+  "fanin3_upper": 24,
+  "fanin3_order": [
+   5,
+   2,
+   3,
+   6,
+   1,
+   4,
+   0,
+   7
+  ],
+  "B2_upper": 51,
+  "B2_order": [
+   4,
+   5,
+   1,
+   2,
+   3,
+   6,
+   0,
+   7
+  ],
+  "orders": 300,
+  "table": "0xfffffcffffafffffffbbffffbf6bbfbffdfdd6fdffffddfffffff5ffff3fffff"
+ },
+ "parity8": {
+  "fanin3_upper": 7,
+  "fanin3_order": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "B2_upper": 21,
+  "B2_order": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "orders": 300,
+  "table": "0x6996966996696996966969966996966996696996699696696996966996696996"
+ },
+ "random8(weight of MCSP3[2])": {
+  "fanin3_upper": 56,
+  "fanin3_order": [
+   3,
+   7,
+   5,
+   0,
+   4,
+   1,
+   2,
+   6
+  ],
+  "B2_upper": 148,
+  "B2_order": [
+   3,
+   7,
+   5,
+   0,
+   4,
+   1,
+   2,
+   6
+  ],
+  "orders": 300,
+  "table": "0xfca3d5153db66dff996ddfd38fee8ea51cf318b1dffda6ab58de07bbb1c38e4c"
+ }
+}

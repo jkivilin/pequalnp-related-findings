@@ -1,0 +1,32 @@
+{
+ "MCSP3[0]": {
+  "B2": false,
+  "one3": false,
+  "one4": false
+ },
+ "MCSP3[1]": {
+  "B2": false,
+  "one3": false,
+  "one4": false
+ },
+ "MCSP3[2]": {
+  "B2": false,
+  "one3": false,
+  "one4": false
+ },
+ "MCSP3[3]": {
+  "B2": false,
+  "one3": false,
+  "one4": false
+ },
+ "parity8": {
+  "B2": true,
+  "one3": true,
+  "one4": true
+ },
+ "random8(weight of MCSP3[2])": {
+  "B2": false,
+  "one3": false,
+  "one4": false
+ }
+}
