@@ -1,0 +1,1 @@
+{"n": 1, "lmax": 8, "records": [{"f": 1, "class": 1, "gamma": 0, "gamma_A": [0, 0], "beta": 1, "pv_lmax": 1, "pv_vec": [1], "leaves_lmax": 1}, {"f": 2, "class": 2, "gamma": 2, "gamma_A": [2, 2], "beta": 1, "pv_lmax": 1, "pv_vec": [1], "leaves_lmax": 1}]}
