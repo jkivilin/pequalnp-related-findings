@@ -62,7 +62,7 @@ frontiers:
   problem: search-MCSP^A[s], A in PH
   model: circuit
   proven: null
-  proven_text: no superlinear circuit bound known for it [mem]
+  proven_text: 'formulas: MCSP[2^sqrt(n)] has no formulas of size N^1.99 (Hirahara-Santhanam, quoted at MMW 70-73); circuits: "proving even lower bounds for O(N)-size O(log N)-depth circuits remains an open challenge" (MMW 264-267)'
   threshold: search-mcsp-circuit-npolys
   threshold_text: no circuits of size N poly(s) and depth poly(s) (D1 Q4.3)
   conclusion: np-not-ppoly
@@ -78,7 +78,7 @@ frontiers:
   threshold: sparse-np-circuit-superlinear
   threshold_text: not in Circuit[n^(1+eps)] (D1 Q4.1)
   conclusion: np-not-circuit-nk
-  gap: 1 / (1+eps) for explicit functions in general; no bound known for the sparse languages themselves [mem]
+  gap: 1 / (1+eps) for explicit functions in general (best explicit B2 bound 3.1n - o(n), Li-Yang as cited in Mishra-Santhanam ECCC TR26-260r1; the theorem asks for an eps improvement in the exponent)
   barrier: CJW Thm 3.4 oracle circuits (D1 Q4.2)
   evidence: cited
 - id: AM
@@ -96,7 +96,7 @@ frontiers:
   problem: n^(-eps)-MCSP[sigma]
   model: P-uniform circuit
   proven: null
-  proven_text: linear (370)
+  proven_text: linear (AM 370)
   threshold: gap-mcsp-uniform-superlinear
   threshold_text: not in P-uniform-SIZE[n^(1+eps+delta)] (Atserias-Mueller Thm 27, AM 794; Thm 11 states n^(1+eps+o(1)))
   conclusion: p-ne-np-parityp
