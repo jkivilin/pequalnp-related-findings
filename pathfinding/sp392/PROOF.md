@@ -145,9 +145,10 @@ Steps 1-6: for n >= n_0 the program takes the same value on X_v (C <= n^c) and X
    Omega(N log log N), where size counts LEAVES (reads of inputs). It does NOT apply when
    bottom parity gates of unbounded fan-in are counted as single gates, which is the
    AC0-XOR measure in Pich's remark. So this is NOT the AC0-XOR circuit bound that would
-   be nonlocalizable; it is the formula statement he said he believed.
+   be nonlocalizable; it gives, for c > 2 and assuming the cited formula-to-program translation, the formula
+   statement he said he believed.
 3. Scope and novelty [per review; not re-read by me]. No prior proof was found. Pich,
-   "Localizability of the approximation method" (Comput. Complex. 33(2), art. 12, 2024;
+   "Localizability of the approximation method" (Comput. Complex. 33(2), art. 12, 2024, doi:10.1007/s00037-024-00257-0;
    arXiv 2212.09285) states this route as a belief. No work citing Barrington-Straubing
    was found applying it to MCSP. The known MCSP lower bounds sit at LARGE size
    parameters: Cheraghchi-Kabanets-Lu-Myrisiotis (ICALP 2019); Cheraghchi, Hirahara,
@@ -156,7 +157,9 @@ Steps 1-6: for n >= n_0 the program takes the same value on X_v (C <= n^c) and X
    N^(1.5-o(1)) for nondeterministic, co-nondeterministic and parity branching programs,
    who state that they "fail to apply Neciporuk's method to MCSP"; Golovnev, Ilango,
    Impagliazzo, Kabanets, Kolokolova, Tal (ICALP 2019). At those parameters the theorem
-   is subsumed. Assessment: "appears new at s = n^c; incremental (the Barrington-Straubing
+   is subsumed. Missed in the first assessment (found by a later review): Chen-Hirahara-Oliveira-Pich-Rajgopal-Santhanam (ECCC TR19-168) Thm 52 already gives Omega(N log N) gates for MCSP[n^c, n^(2c)] against constant-depth AND/OR circuits (even with small-fan-in oracles) for one fixed constant c (T 1971-1973, proof 2104-2110);
+   so for AND/OR constant-depth formulas the corollary is not new for such c. Assessment:
+   "appears new for bounded-width programs and for formulas with MOD gates at s = n^c; incremental (the Barrington-Straubing
    threshold technique plus counting, as Pich suggested)". (My first version misnamed the
    STACS 2021 authors.)
 4. What it is not. Not a circuit lower bound (NOTES Section 4); not above any

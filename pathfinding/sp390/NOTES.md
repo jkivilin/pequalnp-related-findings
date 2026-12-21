@@ -66,7 +66,7 @@ O((log n)^(4C)) of E1_O.
   k = polylog n, and routing the kernel onto O(k^4) wires, in size m^(1+eps).
 - The use of NP in NC1 to solve the kernel instance by small constant-depth circuits; the
   translation to (n - k)-Clique; all sizes and depths.
-- The second half of the barrier (T 1892-1893, E3_O: the known AC0 lower bound technique
+- The second half of the barrier (T 1895-1896, E3_O: the known AC0 lower bound technique
   extends to circuits with such oracle gates). technique_does_not_apply is only the
   logical shape of the conclusion. Its hypothesis `upper` has the shape of E1_O, read for
   k-Vertex-Cover (E1_O is stated for (n - k)-Clique; the two are equivalent for AC0 by

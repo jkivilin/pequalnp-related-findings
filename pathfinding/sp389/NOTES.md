@@ -8,7 +8,7 @@ Every implication below is one-way: the LOWER BOUND in the hypothesis implies th
 - data/profile.json: the 387 data plus 3 on-plane items and 5 table rows; 11 more table rows
   are read at build time from sp379's thresholds.yaml (not copied). Format: SCHEMA.md (v2).
 - tools/chart.py, tools/chart_template.html (copies of the 387 tools as they are now,
-  including the coordinator's link back to the frontier map, extended): out/profile.html,
+  including the coordinator's link back to the frontier map, extended): page/profile.html,
   "17 landmarks, 16 table rows, 0 check problems". Build:
   python3 -I tools/chart.py data/profile.json out/profile.html
   ../side-project379_workdir/data/thresholds.yaml  (system Python: it has the YAML reader;

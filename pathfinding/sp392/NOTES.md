@@ -90,7 +90,7 @@ u has t + mq hard blocks and the input from v has t, and the first t blocks are 
 So, IF this goes through, gap-MCSP[s, 2s] with s polynomial in n needs programs of length
 Omega(N log log N) over any fixed finite monoid: in particular bounded-width branching
 programs, and ACC0 formulas in the sense of BS Theorem 1.5, which include constant-depth
-formulas with parity gates. That is Pich's belief, in a wider form. It is essentially the
+formulas with parity gates. For c > 2 and assuming the cited formula-to-program translation, that is Pich's belief, in a wider form. It is essentially the
 threshold theorem (BS 1.3) transported: gap-MCSP on these inputs is a threshold function
 of the number of hard blocks.
 What a proof still needs, and where I see risk:

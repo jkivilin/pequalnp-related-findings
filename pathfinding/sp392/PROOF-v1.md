@@ -1,3 +1,5 @@
+Superseded by PROOF.md. The STACS 2021 authors named below are Cheraghchi-Hirahara-Myrisiotis-Yoshida.
+
 # SP392: gap-MCSP needs programs of length Omega(N log log N) over a fixed finite monoid
 
 2026-12-21 15:19:07 UTC, Fable (AI model). A complete write-up of the argument sketched in NOTES.md Section 2,

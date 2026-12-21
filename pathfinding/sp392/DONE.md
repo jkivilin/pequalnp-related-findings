@@ -17,9 +17,10 @@ Exact scope:
   programs, non-oblivious ones with a loss of a factor about the width, and constant-depth
   AND/OR/MOD formulas with size counted in leaves (via a standard translation, cited);
 - NOT a circuit bound, NOT the AC0-XOR bound of Pich's remark, NOT nonlocalizable, no
-  separation, below every magnification threshold;
-- novelty [per review]: appears new at size parameter n^c; incremental; subsumed by known
-  bounds at large parameters.
+  separation, below every magnification threshold we know of;
+- novelty [per review]: appears new for bounded-width programs and for formulas with MOD gates
+  at s = n^c; incremental. Chen-Hirahara-Oliveira-Pich-Rajgopal-Santhanam (ECCC TR19-168) Thm 52 already gives Omega(N log N) gates for MCSP[n^c, n^(2c)] against constant-depth AND/OR circuits (even with small-fan-in oracles) for one fixed constant c (T 1971-1973, proof 2104-2110), so the AND/OR-formula
+  part is not new for such c; CKLM, CHMY and GIIKKT are at thresholds 2^Theta(n).
 Files: PROOF.md (PROOF-v1.md = before the second review), NOTES.md (structure of the paper,
 locality logic, where formulas-to-circuits breaks), PROGRESS.md, papers/ with SOURCE.md.
 Candidates for Lean later: the chain lemma, the word identity, the counting bound.
