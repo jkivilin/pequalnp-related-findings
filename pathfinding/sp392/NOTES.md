@@ -1,6 +1,8 @@
 # SP392: Pich's candidate for a nonlocalizable lower bound
 
-2026-12-21 15:08:17 UTC, Fable (AI model); not reviewed. Outcome in one line: the structure of the
+2026-12-21 15:08:17 UTC, Fable (AI model). These are the working notes from BEFORE the proof; the result and
+its review status are in PROOF.md and DONE.md (reviewed, found correct). Outcome of the
+notes in one line: the structure of the
 Barrington-Straubing argument is written down from the paper; I give a SKETCH, not a proof,
 that it applies to gap-MCSP for formulas and bounded-width programs; the step from
 formulas to circuits fails at a place I can name; nothing is proved. The interim version
@@ -74,7 +76,8 @@ choice of the maps alpha_i, is: on inputs built from r padded blocks on the set 
 program computes a homomorphic image of the word of block letters. So it suffices to have
 (P) two words u, v over {0,1} of equal length r with Phi(u) = Phi(v) for every
     homomorphism Phi into monoids of the given kind, and block maps alpha_i, such that
-    the input built from u is a YES instance and the input built from v is a NO instance.
+    the input built from v is a YES instance and the input built from u is a NO instance
+    (u carries more hard blocks).
 Candidate for (P), following the threshold case: every finite monoid satisfies
 x^(t+q) = x^t for some t, q; so u = 1^(t+mq) 0^t and v = 1^t 0^(t+mq) have Phi(u) = Phi(v)
 for every m >= 1 (x^(t+mq) y^t = x^t y^t = x^t y^(t+mq)). Take alpha_i(0) = 0^i and
@@ -161,5 +164,5 @@ it found, at s = n^c; and my lower bound for the complex instance was unjustifie
 fixed block contents. With contents depending on the pair of positions and a union bound
 over chains the argument can be completed; the full write-up is PROOF.md. Gaps c and d of
 Section 2 are moot there (the orientation is fixed: the instance with MORE hard blocks is
-the NO instance; Lemma 3.3 is not used). Status of PROOF.md: written, by hand, one step
-cited on trust, NOT yet reviewed.
+the NO instance; Lemma 3.3 is not used). Status of PROOF.md: by hand; since reviewed twice and
+found correct (see its header).

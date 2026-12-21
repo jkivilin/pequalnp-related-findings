@@ -95,13 +95,16 @@ papers/pudlak-tr05-122.pdf page 1 (image). T = the locality paper. Line numbers 
 5.0 Theorem 52, recorded both ways [per review]
 Printed statement (T p. 37; t.txt 1971-1973): "There is a constant c such that for all
 eps > 0, constants d, and O_1..O_d such that prod O_i <= N/(log N)^omega(1), MCSP[n^c, n^2c]
-is not in AC0_d[O_1..O_d][poly(N)]". The proof's quantitative form (t.txt 2106): size
-S = Omega(N log N), for one constant c. Remark 53 (t.txt 1975-1979): no such bound is known
+is not in AC0_d[O_1..O_d][poly(N)]". The proof's quantitative form (page image p. 39,
+read by me): S = Omega(N^(log N)) gates, i.e. N^(Omega(log N)), superpolynomial, for one
+fixed constant c. (An earlier version said "Omega(N log N)": a misreading of the text
+layer.) Remark 53 (t.txt 1975-1979): no such bound is known
 "for AC0 oracle circuits extended with parity gates". Consequences: for plain AC0 the
-question is settled beyond N log log N, so 392's novelty is only for bounded-width
+question is settled far beyond N log log N (and for AND/OR formulas also by Theorem 59,
+N^(2-eps), see sp392 PROOF.md), so 392's novelty is only for bounded-width
 programs and formulas with MOD gates; and since an XOR gate is an oracle gate, XOR gates
-of fan-in up to about N/(log N)^omega(1) (product over levels) are ALREADY covered by
-Theorem 52. Only WIDE XOR gates are open.
+are ALREADY covered by Theorem 52 when the product over levels of the maximum XOR
+fan-in is at most N/(log N)^omega(1). Only WIDE XOR gates are open.
 
 5.1 What the method is [cited]
 - Pud, Theorem 1: "For every eps > 0 and every integer d >= 1, there exists delta > 0 such

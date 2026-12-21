@@ -18,9 +18,20 @@ Exact scope:
   AND/OR/MOD formulas with size counted in leaves (via a standard translation, cited);
 - NOT a circuit bound, NOT the AC0-XOR bound of Pich's remark, NOT nonlocalizable, no
   separation, below every magnification threshold we know of;
-- novelty [per review]: appears new for bounded-width programs and for formulas with MOD gates
-  at s = n^c; incremental. Chen-Hirahara-Oliveira-Pich-Rajgopal-Santhanam (ECCC TR19-168) Thm 52 already gives Omega(N log N) gates for MCSP[n^c, n^(2c)] against constant-depth AND/OR circuits (even with small-fan-in oracles) for one fixed constant c (T 1971-1973, proof 2104-2110), so the AND/OR-formula
-  part is not new for such c; CKLM, CHMY and GIIKKT are at thresholds 2^Theta(n).
+- novelty [per review; corrected 2026-12-21 21:29:00 UTC]: new, as far as found, for bounded-width
+  (oblivious) programs and for constant-depth formulas with MOD gates of fan-in above about
+  N^(1/(2d)) (d = number of MOD levels), at s = n^c; incremental. Already known at s = n^c, for their own
+  fixed constant c (CHOPRS, ECCC TR19-168): Thm 59 gives N^(2-eps) for AND/OR formulas
+  (oracle formulas with SIZE_3 <= N^(2-eps) and adaptivity o(log N/log log N), for
+  MCSP[n^c, 2^((eps/alpha) n)]), and Thm 52 gives N^(Omega(log N)) gates, superpolynomial,
+  for constant-depth AND/OR circuits with small-fan-in oracles (MCSP[n^c, n^(2c)]). An
+  earlier version said "Omega(N log N)" for Thm 52: a misreading. CKLM, CHMY and GIIKKT
+  are at thresholds 2^Theta(n).
+- In one sentence: the Barrington-Straubing threshold lower bound transported to
+  gap-MCSP. PROOF.md's closing Remark gives a shorter proof through a random-subset
+  embedding, valid for every c > 1 (and MCSP[n^c, n^(c')] for constants c' >= c > 1, with W scaled
+  to n^(c')); by hand, that remark is not
+  yet independently reviewed.
 Files: PROOF.md (PROOF-v1.md = before the second review), NOTES.md (structure of the paper,
 locality logic, where formulas-to-circuits breaks), PROGRESS.md, papers/ with SOURCE.md.
 Candidates for Lean later: the chain lemma, the word identity, the counting bound.

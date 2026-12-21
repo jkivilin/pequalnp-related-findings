@@ -15,8 +15,9 @@ route to NP, as expected in advance.
 Checks: tools/join.py ALL OK (three laws, 0 violations). Reviewed by another AI model (Opus),
 which confirmed A independently: exhaustive enumeration up to 7 gates, a second SAT encoding
 for all classes with A >= 7, a second solver on the four A = 10 classes (review/). My own
-SLACK=12 rerun checked nothing (same formulas) and is withdrawn. New relative to the
-literature found: A = 10 for the NPN classes 0x1669 and 0x166b, open in arXiv 2603.09379.
+SLACK=12 rerun checked nothing (same formulas) and is withdrawn. New relative to
+Krinkin's preprint (arXiv 2603.09379; exact AIG tables for the 222 NPN-4 classes may
+exist in EDA tooling, not searched): A = 10 for the NPN classes 0x1669 and 0x166b, open in arXiv 2603.09379.
 Files: NOTES.md, DONE.md, PROGRESS.md, tools/aigfree.py, tools/join.py, out/, papers/.
 
 ## Certification of A = 10 for NPN classes 0x1669 and 0x166b (coordinator, 2026-12-21)

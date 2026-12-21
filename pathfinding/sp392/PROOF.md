@@ -2,7 +2,9 @@
 
 2026-12-21 15:19:07 UTC, Fable (AI model). A complete write-up of the argument sketched in NOTES.md Section 2,
 after the first review. Second review (another AI model, Opus, adversarial, 2026-12-21):
-found CORRECT, no mathematical error; Step 2 checked against Cai-Lipton's own proof; its
+found CORRECT, no mathematical error (and again by an independent nightly review, Fable,
+2026-12-21/22, which corrected the prior-work statements in "Corollaries and scope" 3
+and proposed the shorter proof in the Remark near the end); Step 2 checked against Cai-Lipton's own proof; the Opus review's
 fixes are applied here (first version: PROOF-v1.md). Still a by-hand proof by an AI
 model checked by an AI model: not formalized, not refereed. Labels: [proved here] = argued in full below, by
 hand; [cited] = a step of Barrington-Straubing used as stated (BS p. n = page n of
@@ -52,7 +54,9 @@ position of J is read exactly K = ceil(2k) times.
 ## Step 2: sweeps [cited: Cai-Lipton, SIAM J. Comput. 23(3) 563-572, pp. 569-571; BS p. 11, Lemma 4.1]
 There is I inside J with |I| > |J|^(1/3^K) such that, with all positions of J outside I
 fixed to 0, the sequence of reads of I splits into j <= K segments, each monotone
-(increasing or decreasing) in the position read. [per review, checked against Cai-Lipton's
+(increasing or decreasing) in one fixed linear order on I. That order is the order of
+first reads, NOT numerical position: Cai-Lipton get it "by renaming the variables"
+(cailipton.txt 361, 381, 411, 431). [per review, checked against Cai-Lipton's
 proof; papers/cailipton.pdf; I read the passage at lines 425-434 of cailipton.txt] Their
 order is built from blocks in which each variable's reads are consecutive, and "any block
 can be collapsed to just one sequence"; their proof even gives |I| > |J|^(1/3^(K-1)).
@@ -60,8 +64,9 @@ can be collapsed to just one sequence"; their proof even gives |I| > |J|^(1/3^(K
 the same position, (i, f), (i, f'), are one instruction (i, x -> f(x) f'(x)). After
 collapsing, each segment reads each position of I at most once, in monotone order; a
 position not read in a segment may be given an identity instruction there. What Step 3
-uses is only this: within one segment, the instructions reading a set of consecutive
-positions of I are consecutive. Write I = {p_1 < ... < p_L}, L = |I| > (N/2)^(1/3^K).
+uses is only this: within one segment, the instructions reading a set of positions of I
+that are consecutive in that order are consecutive. Write I = {p_1, ..., p_L} in that
+order, L = |I| > (N/2)^(1/3^K).
 
 ## Step 3: blocks with contents that depend on the pair [proved here; modifies BS Lemma 3.2]
 Let L' = floor(L/l). For 1 <= a < b <= L' the segment Seg(a, b) is the set of positions
@@ -153,21 +158,44 @@ Steps 1-6: for n >= n_0 the program takes the same value on X_v (C <= n^c) and X
    be nonlocalizable; it gives, for c > 2 and with the translation as checked above (MOD_q case resting on
    Barrington-Therien's sketch), the formula
    statement he said he believed.
-3. Scope and novelty [per review; not re-read by me]. No prior proof was found. Pich,
-   "Localizability of the approximation method" (Comput. Complex. 33(2), art. 12, 2024, doi:10.1007/s00037-024-00257-0;
-   arXiv 2212.09285) states this route as a belief. No work citing Barrington-Straubing
-   was found applying it to MCSP. The known MCSP lower bounds sit at LARGE size
-   parameters: Cheraghchi-Kabanets-Lu-Myrisiotis (ICALP 2019); Cheraghchi, Hirahara,
-   Myrisiotis, Yoshida, "One-Tape Turing Machine and Branching Program Lower Bounds for
-   MCSP" (STACS 2021, LIPIcs 187, 23:1-23:19; Theory Comput. Syst. 68(4), 2024), with
-   N^(1.5-o(1)) for nondeterministic, co-nondeterministic and parity branching programs,
-   who state that they "fail to apply Neciporuk's method to MCSP"; Golovnev, Ilango,
-   Impagliazzo, Kabanets, Kolokolova, Tal (ICALP 2019). At those parameters the theorem
-   is subsumed. Missed in the first assessment (found by a later review): Chen-Hirahara-Oliveira-Pich-Rajgopal-Santhanam (ECCC TR19-168) Thm 52 already gives Omega(N log N) gates for MCSP[n^c, n^(2c)] against constant-depth AND/OR circuits (even with small-fan-in oracles) for one fixed constant c (T 1971-1973, proof 2104-2110);
-   so for AND/OR constant-depth formulas the corollary is not new for such c. Assessment:
-   "appears new for bounded-width programs and for formulas with MOD gates at s = n^c; incremental (the Barrington-Straubing
-   threshold technique plus counting, as Pich suggested)". (My first version misnamed the
-   STACS 2021 authors.)
+3. Scope and novelty (rewritten 2026-12-21 21:29:00 UTC after the nightly review; [per review] unless
+   marked). No prior proof of the statement for programs over monoids was found. Pich,
+   "Localizability of the approximation method" (Comput. Complex. 33(2), art. 12, 2024,
+   doi:10.1007/s00037-024-00257-0; arXiv 2212.09285) states this route as a belief. No
+   work citing Barrington-Straubing was found applying it to MCSP.
+   Prior lower bounds at the SAME small size parameter s = n^c, both in
+   Chen-Hirahara-Oliveira-Pich-Rajgopal-Santhanam (CHOPRS, ECCC TR19-168), both for one fixed constant c of theirs:
+   - Thm 52 [statement and proof page read by me as an image, p. 39]: MCSP[n^c, n^(2c)]
+     is not in AC0_d[O_1..O_d][poly(N)] when prod O_i <= N/(log N)^omega(1); the proof shows
+     S = Omega(N^(log N)) gates, i.e. N^(Omega(log N)), superpolynomial. (An earlier version
+     of this file said "Omega(N log N)": a misreading of the text layer.)
+   - Thm 59 [statement read by me, T 2219-2222; SIZE_t at T 2192-2200]: for a universal
+     constant c and all eps > 0, alpha > 2, MCSP[n^c, 2^((eps/alpha) n)] has no oracle
+     formulas F with SIZE_3(F) <= N^(2-eps) and adaptivity o(log N / log log N) (at most
+     that many oracles on any root-to-leaf path). SIZE_3 charges an oracle gate of fan-in
+     beta a factor beta^2 on the size below it. [by hand] A formula for MCSP[n^c, 2n^c]
+     also solves that wider gap, and an AND/OR formula has no oracles, so AND/OR formulas
+     need N^(2-eps) leaves for that c. A constant-depth formula with MOD gates is covered
+     as long as its size with every MOD gate of fan-in beta charged beta^2 stays below
+     N^(2-eps) (adaptivity is at most the depth); for depth d and fan-in at most beta
+     that is about leaves * beta^(2d) <= N^(2-eps).
+   Other MCSP bounds: most sit at LARGE size parameters (2^Theta(n)):
+   Cheraghchi-Kabanets-Lu-Myrisiotis (ICALP 2019); Cheraghchi, Hirahara, Myrisiotis,
+   Yoshida, "One-Tape Turing Machine and Branching Program Lower Bounds for MCSP" (STACS
+   2021, LIPIcs 187, 23:1-23:19; Theory Comput. Syst. 68(4), 2024), with N^(1.5-o(1)) for
+   nondeterministic, co-nondeterministic and parity branching programs, who state that
+   they "fail to apply Neciporuk's method to MCSP"; Golovnev, Ilango, Impagliazzo,
+   Kabanets, Kolokolova, Tal (ICALP 2019). At those parameters the theorem is subsumed.
+   Exceptions: CHOPRS Thms 52 and 59 above (s = n^c), and Glinskih-Riazanov (LATIN 2022),
+   N^(Omega(log log N)) for read-once nondeterministic branching programs at a linear
+   size parameter (an incomparable model; abstract only, not read).
+   Assessment: new, as far as found, for bounded-width (oblivious) programs, and for
+   constant-depth formulas with MOD gates of fan-in above about N^(1/(2d)) (d = number of
+   MOD levels), at s = n^c.
+   AND/OR formulas are covered at N^(2-eps) by CHOPRS Thm 59, and constant-depth AND/OR
+   circuits at N^(Omega(log N)) by Thm 52, both for their fixed c. Incremental: it is the
+   Barrington-Straubing threshold lower bound transported to gap-MCSP (see the Remark
+   below), as Pich suggested. (My first version misnamed the STACS 2021 authors.)
 4. What it is not. Not a circuit lower bound (NOTES Section 4); not above any
    magnification threshold; no separation follows; not a nonlocalizable bound. The bound
    is n log log n in the input length, the same as BS's for thresholds; the method
@@ -179,6 +207,42 @@ Steps 1-6: for n >= n_0 the program takes the same value on X_v (C <= n^c) and X
    Lower Bounds for Gap-MCSP" (papers/matsuo-audit-2026.pdf): I skimmed its first page and
    searched its text: no mention of Barrington-Straubing or bounded width; one sentence
    pointing to existing formula and branching-program bounds.
+
+## Remark: a shorter proof, valid for every c > 1 (added 2026-12-21 21:29:00 UTC)
+The idea is the nightly reviewer's; the details below are [proved here] by me and have
+NOT been independently reviewed. It shows the theorem is the Barrington-Straubing
+threshold bound transported through a random-subset embedding, and it removes the
+random block contents, the union bound over chains, and the condition c > 2.
+THEOREM'. Let S, kappa be as in the theorem and c > 1 real. For all large n, every
+program over S of length at most kappa N log2 n takes the same value on some X_v with
+C(X_v) <= n^c and some X_u with C(X_u) >= 2 n^c.
+Proof. Step 1 as above gives J, |J| = ceil(N/2). Put G = 2 n^c and
+W = ceil(5 n^c (c log2 n + 3)).
+(R) There is R inside J with |R| >= |J|/4 such that every truth table X whose ones all
+    lie in R and which has at least W ones satisfies C(X) >= G.
+    Proof of (R): put each position of J into R independently with probability 1/2. A
+    function f with C(f) < G and at least W ones has all its ones inside R with
+    probability at most 2^(-W) (0 if it has a one outside J). The union bound is over
+    FUNCTIONS f of complexity below G, not over tables supported in R: there are at
+    most (G+1) (3 (G+n)^2)^G <= 2^(4 n^c (c log2 n + 3) + log2(G+1)) of them (Step 5(c)
+    arithmetic), and W exceeds that exponent by more than 2 for large n. So with
+    probability above 3/4 no such f has its ones inside R; then any X supported in R
+    with at least W ones is not the table of a function of complexity below G. And
+    |R| >= |J|/4 fails with probability about e^(-N/32) (Chernoff), far below 1/4. The
+    union bound above is below 1/4, so the total failure probability is below 1/2. R
+    may depend on the program; only its existence is used. The margin in W also covers
+    the NO side read as C > 2 n^c (G = 2 n^c + 1).
+Fix the positions of J outside R to 0 and apply Step 2 to R in place of J: I inside R,
+L = |I| > |R|^(1/3^K) >= (N/8)^(1/3^K). Apply Step 3 with l = 1 and the constant content
+h = 1: the block of letter 1 on a segment is a single one on its first position, the
+block of letter 0 is all zeros (Step 3 holds for any fixed contents). Take m = ceil(W/q),
+r = 2t + mq; Step 4 is unchanged. Then X_v has exactly t ones, so
+C(X_v) <= t n + n <= n^c for large n (this is where c > 1 is used); X_u has t + mq >= W
+ones, all in I inside R, so C(X_u) >= 2 n^c by (R). Step 6: L' = L, log2 r = O(log n)
+still, and N/2 becomes N/8; the same inequality holds for large n. QED.
+The same argument gives MCSP[n^c, n^(c')] for any constants c' >= c > 1: take
+G = n^(c') + 1 and W = ceil(5 n^(c') (c' log2 n + 3)); log2 r stays O(log n). For c' = c
+this is exact MCSP at threshold n^c. [by hand]
 
 ## Checklist for the reviewer
 - Step 2: checked by the second review against Cai-Lipton's proof (block collapse).
