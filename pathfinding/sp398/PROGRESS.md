@@ -1,0 +1,4 @@
+- 2026-12-21 21:58:29 UTC started 398 (sp368 obstruction test on PHP variants and clique-colouring).
+- 2026-12-21 22:05:34 UTC computation done (38 instances), Proposition 1 proved by hand, NOTES.md and DONE.md written.
+- 2026-12-21 22:06:47 UTC read abstracts and introductions of arXiv 2610.40397 and 2609.35927; NOTES section added. Waiting for the review.
+- 2026-12-21 22:09:50 UTC review fixes applied; tool rerun under fate with the assert: output identical.

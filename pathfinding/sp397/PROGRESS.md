@@ -1,0 +1,3 @@
+- 2026-12-21 21:47:38 UTC started 397 (ranked plan of routes); reading pathfinding README, sp379 thresholds, sp391 table.
+- 2026-12-21 21:52:43 UTC PLAN.md written: 6 routes (streaming/uniform; TC0 wires; negation-limited D = 2; proof-complexity shift test on PHP; sparse-language design, killed by hand; depth reduction in reserve).
+- 2026-12-21 21:58:29 UTC PLAN.md revised after review (order 4, 1, 2, 3; route 6 unranked; first version PLAN-v1.md). Route 4 starts as 398.
