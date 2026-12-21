@@ -1,0 +1,23 @@
+# PROGRESS 384
+- 2026-12-20 15:36:45 UTC start: reading project on range avoidance and the algorithmic method; fetching arXiv sources.
+- 2026-12-20 15:38:45 UTC first pass: Chen-Hirahara-Ren and Li read at statement level; two 2026 abstracts; NOTES.md written. Stopped for budget; to complete after the reset (Korten, RSW, follow-ups, the oracle results).
+- 2026-12-20 15:39:52 UTC item 3 check: Aaronson cs/0504048 fetched and read (abstract, introduction): oracle with PEXP in P/poly; Wilson's worlds for NP and P^NP; NOTES Section 3 rewritten, [mem] claim replaced by cited statements plus a by-hand chain. Stopping for budget.
+- 2026-12-20 15:40:45 UTC correction after the coordinator's flag: 'P^NP in PP' is not known; the relativization limit is stated for NEXP and MA_EXP only, E^NP marked unsettled. To do after the reset: settle E^NP, finish the reading, the Lean step.
+- 2026-12-20 15:57:01 UTC user supplied Wilson 1985, Buhrman-Fortnow-Thierauf, Williams ACC (journal) and a link to Ren-Santhanam-Wang; filed in papers/user-supplied. Wilson Theorems 3.2-3.3 read: E^NP linear-size and EXP^NP polynomial-size circuits relative to an oracle; NOTES Section 3 settled.
+- 2026-12-20 16:00:10 UTC second batch of user-supplied papers filed (Korten, Vyas-Williams, 2611.07972, 2607.09963, Oliveira-Santhanam, Chen-Lu-Oliveira-Ren-Santhanam); identified only, reading after the reset.
+- 2026-12-20 16:02:59 UTC Murray-Williams (SIAM version) supplied by the user and filed; identified only.
+- 2026-12-20 16:09:04 UTC journal version (J. ACM 2026) supplied by the user and filed; its own statement of the E^NP relativisation barrier (citing Wilson and Heller) and its follow-up list added to NOTES Section 3.
+- 2026-12-20 16:10:07 UTC user pasted a list of 19 neighbouring papers; recorded in CANDIDATES.md with verification status; nothing read.
+- 2026-12-20 16:13:41 UTC third batch filed (Korten-Pitassi TR24-076, Ilango-Li-Williams, Korten's survey); Korten-Pitassi abstract read.
+- 2026-12-20 16:13:49 UTC NOTES Section 3: Korten-Pitassi statements added (Missing-String question settled by Li; black-box barrier for strong range avoidance).
+- 2026-12-20 16:16:25 UTC fourth batch filed (Heller 1986, Jerabek 2003/2004, Chen-Li ePrint); identified only.
+- 2026-12-20 18:55:32 UTC review fixes to NOTES Sections 3-4: stale 'unsettled' text removed, Aaronson quote corrected (PEXP, not PP), model check added (Wilson counts edges), 'exactly' dropped, Section 4 points to Section 3.
+- 2026-12-21 00:55:08 UTC review fix, NOTES Section 4: candidate map edges restricted to nodes of the same type (plain vs almost-everywhere).
+- 2026-12-21 02:17:55 UTC resumed at the coordinator's request (budget room): Korten Theorem 8 and proof sketch, Theorem 11; Ren-Santhanam-Wang abstract and main statements; Williams ACC abstract and barrier remarks read; NOTES section 2b added.
+- 2026-12-21 04:17:55 UTC the two 2026 preprints read at statement level (Ren-Williams Theorem 1.1; Chukhin et al. Theorem 1, authors state AI-found main theorem); NOTES section 3b added. Stopping for budget.
+- 2026-12-21 06:17:40 UTC Buhrman-Fortnow-Thierauf and Murray-Williams read at statement level; NOTES section 3a added. Stopping for budget.
+- 2026-12-21 06:55:40 UTC review fixes B.1 and B.2 applied to NOTES (Ren-Williams position and misreadings; Korten type; RSW preprocessing; Williams hedge; MW 1.5). B.3 (stale header, section 1 bullet, section 5, Limits) left for after the reset. Coordinator edited DONE.md (376), RESULT-A.md, CLOSING-A.md (382), STAGE4.md, thresholds.yaml (379) in my workdirs to match the archive: kept.
+- 2026-12-21 09:01:18 UTC budget reset; resumed: step 1 reading (hardness, algebrization, survey).
+- 2026-12-21 09:02:19 UTC step 1 done: Ilango-Li-Williams, Chen-Li, Ren-Wang-Zhong, Chen-Hu-Ren (fetched 2511.14038, 2511.14061), Korten's survey Section 8 read at statement level; NOTES section 3c added; stale header, section 1 bullet, section 3 [mem], section 5 and Limits rewritten (review item B.3).
+- 2026-12-21 09:06:45 UTC step 2 done: lean/KortenCore.lean (350 lines) compiles exit 0, standard axioms, toy checks by decide; NOTES section 6. Step 3: CLOSING.md written.
+- 2026-12-21 09:10:50 UTC final review: ten fixes applied to NOTES and CLOSING (CLOSING points 1-4, 6; NOTES 3c ILW inverter-query result, RWZ assumption, section 5 stale note, section 6 review status and counting remark).
