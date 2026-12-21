@@ -1,0 +1,10 @@
+pathfinding/sp384/lean/KortenCore.lean:266:16: warning: The declaration 'wm__gh_jkivilin_1dd8cac2_1' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+'SP384.exists_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP384.pull_inl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP384.pull_inr' depends on axioms: [propext]
+'SP384.pull_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP384.calls_lt' depends on axioms: [propext, Quot.sound]
+'SP384.range_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP384.korten_core' depends on axioms: [propext, Classical.choice, Quot.sound]

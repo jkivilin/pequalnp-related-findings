@@ -1,0 +1,133 @@
+functions: 65534 non-constant; 65526 of them not a literal
+laws: andor <= leaves - 1 violated 0 times; andor <= circuit violated 0; circuit <= 2 andor + 4 violated 0
+histogram circuit size (NOT counted): [(0, 4), (1, 16), (2, 68), (3, 228), (4, 568), (5, 1488), (6, 3736), (7, 6218), (8, 11108), (9, 16226), (10, 14766), (11, 9420), (12, 1538), (13, 150)]
+histogram AND/OR gates (NOT free):   [(0, 8), (1, 48), (2, 256), (3, 940), (4, 2336), (5, 6464), (6, 10616), (7, 18984), (8, 17680), (9, 7882), (10, 320)]
+histogram formula leaves:            [(1, 8), (2, 48), (3, 256), (4, 940), (5, 2048), (6, 5248), (7, 8672), (8, 11768), (9, 10592), (10, 11536), (11, 5472), (12, 6304), (13, 960), (14, 1472), (15, 96), (16, 114)]
+NOT gates in the optimal count, circuit - andor: [(0, 166), (1, 12974), (2, 44288), (3, 8106)]
+
+joint distribution: rows = circuit size (NOT counted), columns = formula leaves 1..16
+          1     2     3     4     5     6     7     8     9    10    11    12    13    14    15    16
+   0:     4     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0   leaves 1..1
+   1:     4    12     0     0     0     0     0     0     0     0     0     0     0     0     0     0   leaves 1..2
+   2:     0    36    32     0     0     0     0     0     0     0     0     0     0     0     0     0   leaves 2..3
+   3:     0     0   176    52     0     0     0     0     0     0     0     0     0     0     0     0   leaves 3..4
+   4:     0     0    48   504    16     0     0     0     0     0     0     0     0     0     0     0   leaves 3..5
+   5:     0     0     0   384   940   164     0     0     0     0     0     0     0     0     0     0   leaves 4..6
+   6:     0     0     0     0  1044  2120   484    88     0     0     0     0     0     0     0     0   leaves 5..8
+   7:     0     0     0     0    48  2820  2516   834     0     0     0     0     0     0     0     0   leaves 5..8
+   8:     0     0     0     0     0   144  5432  3488  1248   764     0    32     0     0     0     0   leaves 6..12
+   9:     0     0     0     0     0     0   240  6566  5336  3260   344   480     0     0     0     0   leaves 7..12
+  10:     0     0     0     0     0     0     0   792  3888  5832  2592  1556     0   104     0     2   leaves 8..16
+  11:     0     0     0     0     0     0     0     0   120  1680  2488  3564   528   968     0    72   leaves 9..16
+  12:     0     0     0     0     0     0     0     0     0     0    48   672   384   400    24    10   leaves 11..16
+  13:     0     0     0     0     0     0     0     0     0     0     0     0    48     0    72    30   leaves 13..16
+rows with more than one formula size: 13 of 14
+
+joint distribution: rows = AND/OR gates (NOT free), columns = formula leaves 1..16
+          1     2     3     4     5     6     7     8     9    10    11    12    13    14    15    16
+   0:     8     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0   leaves 1..1
+   1:     0    48     0     0     0     0     0     0     0     0     0     0     0     0     0     0   leaves 2..2
+   2:     0     0   256     0     0     0     0     0     0     0     0     0     0     0     0     0   leaves 3..3
+   3:     0     0     0   940     0     0     0     0     0     0     0     0     0     0     0     0   leaves 4..4
+   4:     0     0     0     0  2048   288     0     0     0     0     0     0     0     0     0     0   leaves 5..6
+   5:     0     0     0     0     0  4960  1152   352     0     0     0     0     0     0     0     0   leaves 6..8
+   6:     0     0     0     0     0     0  7520  2944     0   152     0     0     0     0     0     0   leaves 7..10
+   7:     0     0     0     0     0     0     0  8472  6656  3072   224   560     0     0     0     0   leaves 8..12
+   8:     0     0     0     0     0     0     0     0  3936  8288  3456  1968     0    32     0     0   leaves 9..14
+   9:     0     0     0     0     0     0     0     0     0    24  1792  3776   768  1440     0    82   leaves 10..16
+  10:     0     0     0     0     0     0     0     0     0     0     0     0   192     0    96    32   leaves 13..16
+rows with more than one formula size: 7 of 11
+
+formula gates - circuit gates (both NOT free): max 6, mean 0.936; equal for 28204 functions
+  histogram: [(0, 28204), (1, 21120), (2, 10848), (3, 3112), (4, 2096), (5, 64), (6, 82)]
+  largest difference: 82 functions in 16 permutation classes, 3 NPN classes
+    5736 = 0x1668: circuit 10, andor 9, leaves 16  exactly 2 of 4
+    5865 = 0x16e9: circuit 11, andor 9, leaves 16  
+   10644 = 0x2994: circuit 11, andor 9, leaves 16  NPN class of exactly 2 of 4
+   10710 = 0x29d6: circuit 11, andor 9, leaves 16  
+   26775 = 0x6897: circuit 11, andor 9, leaves 16  
+   27030 = 0x6996: circuit 12, andor 9, leaves 16  parity (XOR of 4)
+   27034 = 0x699a: circuit 11, andor 9, leaves 16  
+   27606 = 0x6bd6: circuit 12, andor 9, leaves 16  NPN class of exactly 2 of 4
+   34401 = 0x8661: circuit 12, andor 9, leaves 16  NPN class of exactly 2 of 4
+   34425 = 0x8679: circuit 11, andor 9, leaves 16  
+   38505 = 0x9669: circuit 12, andor 9, leaves 16  even parity (XNOR of 4)
+   38506 = 0x966a: circuit 11, andor 9, leaves 16  
+largest ratio formula gates / circuit gates (NOT free): 1.6667
+  largest ratio: 82 functions in 16 permutation classes, 3 NPN classes
+    5736 = 0x1668: circuit 10, andor 9, leaves 16  exactly 2 of 4
+    5865 = 0x16e9: circuit 11, andor 9, leaves 16  
+   10644 = 0x2994: circuit 11, andor 9, leaves 16  NPN class of exactly 2 of 4
+   10710 = 0x29d6: circuit 11, andor 9, leaves 16  
+   26775 = 0x6897: circuit 11, andor 9, leaves 16  
+   27030 = 0x6996: circuit 12, andor 9, leaves 16  parity (XOR of 4)
+   27034 = 0x699a: circuit 11, andor 9, leaves 16  
+   27606 = 0x6bd6: circuit 12, andor 9, leaves 16  NPN class of exactly 2 of 4
+   34401 = 0x8661: circuit 12, andor 9, leaves 16  NPN class of exactly 2 of 4
+   34425 = 0x8679: circuit 11, andor 9, leaves 16  
+   38505 = 0x9669: circuit 12, andor 9, leaves 16  even parity (XNOR of 4)
+   38506 = 0x966a: circuit 11, andor 9, leaves 16  
+
+leaves / circuit size (NOT counted; mixed conventions): max 2.0000, min 0.7143
+  largest ratio: 12 functions in 2 permutation classes, 1 NPN classes
+   34952 = 0x8888: circuit 1, andor 1, leaves 2  
+   61166 = 0xeeee: circuit 1, andor 1, leaves 2  
+  smallest ratio: 48 functions in 2 permutation classes, 1 NPN classes
+     719 = 0x02cf: circuit 7, andor 4, leaves 5  
+    2783 = 0x0adf: circuit 7, andor 4, leaves 5  
+leaves - circuit size (NOT counted): max 6, min -2
+  largest difference: 2 functions in 2 permutation classes, 1 NPN classes
+    5736 = 0x1668: circuit 10, andor 9, leaves 16  exactly 2 of 4
+   59799 = 0xe997: circuit 10, andor 9, leaves 16  NPN class of exactly 2 of 4
+  most negative difference: 1344 functions in 67 permutation classes, 21 NPN classes
+     579 = 0x0243: circuit 9, andor 6, leaves 7  
+     583 = 0x0247: circuit 8, andor 5, leaves 6  
+     591 = 0x024f: circuit 8, andor 5, leaves 6  
+     655 = 0x028f: circuit 8, andor 5, leaves 6  
+     709 = 0x02c5: circuit 10, andor 7, leaves 8  
+     711 = 0x02c7: circuit 9, andor 6, leaves 7  
+     719 = 0x02cf: circuit 7, andor 4, leaves 5  
+     727 = 0x02d7: circuit 9, andor 6, leaves 7  
+     965 = 0x03c5: circuit 9, andor 6, leaves 7  
+     985 = 0x03d9: circuit 10, andor 7, leaves 8  
+     987 = 0x03db: circuit 9, andor 6, leaves 7  
+    1651 = 0x0673: circuit 10, andor 7, leaves 8  
+
+named functions:
+   (XOR of 3) AND d                   0x9600: circuit  9, andor  7, leaves 11
+   (a XOR b) AND (c XOR d)            0x0660: circuit  8, andor  7, leaves  8
+   (a XOR b) OR (c XOR d)             0x6ff6: circuit  9, andor  7, leaves  8
+   1 or 2 of 4                        0x177e: circuit 10, andor  9, leaves 12
+   2-bit less-than                    0x7310: circuit  7, andor  5, leaves  6
+   2:1 multiplexer (3 inputs)         0xe4e4: circuit  4, andor  3, leaves  4
+   NOR of 4 (exactly 0)               0x0001: circuit  4, andor  3, leaves  4
+   XOR of 2                           0x6666: circuit  4, andor  3, leaves  4
+   XOR of 3                           0x9696: circuit  8, andor  6, leaves 10
+   ab XOR cd (inner product)          0x7888: circuit  6, andor  5, leaves  8
+   all equal                          0x8001: circuit  8, andor  7, leaves  8
+   bit 1 of 2-bit x 2-bit product     0x6ac0: circuit  6, andor  5, leaves  8
+   bit 2 of 2-bit x 2-bit product     0x4c00: circuit  4, andor  3, leaves  4
+   carry of 2-bit + 2-bit             0xec80: circuit  5, andor  5, leaves  6
+   equality of two 2-bit numbers      0x8421: circuit  9, andor  7, leaves  8
+   even parity (XNOR of 4)            0x9669: circuit 12, andor  9, leaves 16
+   exactly 1 of 4                     0x0116: circuit 10, andor  9, leaves 12
+   exactly 2 of 4                     0x1668: circuit 10, andor  9, leaves 16
+   exactly 3 of 4                     0x6880: circuit 10, andor  9, leaves 12
+   exactly 4 of 4                     0x8000: circuit  3, andor  3, leaves  4
+   majority of 3                      0xe8e8: circuit  4, andor  4, leaves  5
+   parity (XOR of 4)                  0x6996: circuit 12, andor  9, leaves 16
+   threshold >= 1 of 4 (OR)           0xfffe: circuit  3, andor  3, leaves  4
+   threshold >= 2 of 4                0xfee8: circuit  7, andor  7, leaves  8
+   threshold >= 3 of 4                0xe880: circuit  7, andor  7, leaves  8
+
+correlation over 65534 functions: circuit~leaves 0.883 (rank 0.883); andor~leaves 0.913 (rank 0.918); circuit~andor 0.948
+topological invariants: 64594 functions depending on all 4 inputs
+   gamma ~ formula leaves: 0.640 (rank 0.616);  beta ~ formula leaves: 0.745 (rank 0.755)
+   gamma ~ circuit size (NOT counted): 0.529 (rank 0.542);  beta ~ circuit size (NOT counted): 0.664 (rank 0.726)
+   gamma ~ AND/OR gates (NOT free): 0.536 (rank 0.553);  beta ~ AND/OR gates (NOT free): 0.636 (rank 0.699)
+PV known exactly (<= 40) for 51040 of them; on those:
+   PV ~ formula leaves: 0.926 (rank 0.982);  log2 PV ~ formula leaves: 0.976
+   PV ~ circuit size (NOT counted): 0.763 (rank 0.826);  log2 PV ~ circuit size (NOT counted): 0.866
+   PV ~ AND/OR gates (NOT free): 0.807 (rank 0.883);  log2 PV ~ AND/OR gates (NOT free): 0.919
+
+ALL OK

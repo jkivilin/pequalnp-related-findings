@@ -84,7 +84,7 @@
    "kind": "hline",
    "phi": 0.18,
    "label": "one fixed delta at every constant depth suffices for E^NP not in NC1",
-   "statement": "If E^NP has no depth-d circuits of size 2^(n^delta) for one fixed delta > 0 and every constant depth d, then E^NP is not in NC1, because \"for every delta > 0, there is some depth d >= 1 such that NC1 is contained in AC0_d[2^(n^delta)]\". This is a sufficient condition, not an equivalence, and it concerns constant depths only. A horizontal line at any height does it: it eventually rises above every curve c/D. In profile terms: phi(D) D unbounded. The height drawn is arbitrary.",
+   "statement": "If E^NP has no depth-d circuits of size 2^(n^delta) for one fixed delta > 0 and every constant depth d, then E^NP is not in NC1, because \"for every delta > 0, there is some depth d >= 1 such that NC1 is contained in AC0_d[2^(n^delta)]\". This is a sufficient condition, not an equivalence, and it concerns constant depths only. A horizontal line at any height does it: it eventually rises above every curve c/D. In profile terms: phi(D) D unbounded. The height drawn is arbitrary. Status note: the implication is proven; its hypothesis is open. Evidence: the implication is cited; the reading on this plane is by hand.",
    "status": "open",
    "evidence": "cited",
    "source": "RSWf 2559-2568 (Corollary 5.4 and its proof); profile reading: LEMMA (ours, by hand, reviewed)"
@@ -93,7 +93,7 @@
    "id": "tree-route",
    "kind": "condition",
    "label": "condition for the range-avoidance tree: tau_D D unbounded",
-   "statement": "For a constant-depth class C containing AC0: E^NP requires 2^Omega(n)-size C circuits iff C-Avoid at stretch n^(1+eps) is in FP^NP for every eps. In this construction's accounting the certificate exists only for exponential hardness 2^(tau_D m), and for all polynomial sizes iff tau_D D is unbounded (tau_D taken non-increasing in D); no sub-exponential profile (phi < 1) is usable at constant tree height. This line is a condition on a profile, not a proven bound for any function, and the height drawn is arbitrary.",
+   "statement": "For a constant-depth class C containing AC0: E^NP requires 2^Omega(n)-size C circuits iff C-Avoid at stretch n^(1+eps) is in FP^NP for every eps. In this construction's accounting the certificate exists only for exponential hardness 2^(tau_D m), and for all polynomial sizes iff tau_D D is unbounded (tau_D taken non-increasing in D); no sub-exponential profile (phi < 1) is usable at constant tree height. This line is a condition on a profile, not a proven bound for any function, and the height drawn is arbitrary. Status note: the implication is proven; its hypothesis is open. Evidence: the implication is cited; the reading on this plane is by hand.",
    "status": "proven",
    "evidence": "cited",
    "source": "HLZ 289-291 (Theorem 1.6); profile reading: LEMMA (a)-(c) (ours, by hand, reviewed)"
@@ -103,7 +103,7 @@
    "kind": "bandline2",
    "tau": 0.5,
    "label": "random functions, and a language in S_2 E: tau = 1/2 at every depth D >= 3 (gate count)",
-   "statement": "Gate count, depths D >= 3. A depth-D unbounded fan-in circuit with s gates has at most s(s + 2n) wires, so it becomes a fan-in-2 circuit of size at most s(s + 2n). Hence a function of fan-in-2 complexity 2^n/n needs about 2^(n/2)/sqrt(n) gates at every depth: tau >= 1/2 - o(1). For random functions Theta(2^(n/2)) gates suffice at depth 3, hence at every larger depth. A language in S_2 E has that complexity: \"a language in S_2 E ... that requires circuit complexity at least 2^n/n on every input length\". At depth 2 tau can reach 1 (a CNF for parity needs 2^(n-1) clauses). With wire count instead of gate count, both sit at tau = 1.",
+   "statement": "Gate count, depths D >= 3. A depth-D unbounded fan-in circuit with s gates has at most s(s + 2n) wires, so it becomes a fan-in-2 circuit of size at most s(s + 2n). Hence a function of fan-in-2 complexity 2^n/n needs about 2^(n/2)/sqrt(n) gates at every depth: tau >= 1/2 - o(1). For random functions Theta(2^(n/2)) gates suffice at depth 3, hence at every larger depth. A language in S_2 E has that complexity: \"a language in S_2 E ... that requires circuit complexity at least 2^n/n on every input length\". At depth 2 tau can reach 1 (a CNF for parity needs 2^(n-1) clauses). With wire count instead of gate count, both sit at tau = 1. Every function also has such a circuit with 2^(n/2+1)+1 gates at depth 3 (by hand: split the inputs into halves u, v; take the OR over a of [u = a AND the AND over all b with f(a,b) = 0 of (v != b)]), so tau cannot exceed 1/2 from depth 3 for any function.",
    "status": "proven",
    "evidence": "by-hand",
    "source": "J 9-10 for the S_2 E language; GKW 108-109 for random functions at depth 3 (citing Dancik and Sergeev) and 104-106 for parity's CNF; the conversion is by hand"

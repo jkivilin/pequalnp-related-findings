@@ -134,8 +134,8 @@ lemmas in core). Sanity checks first: small valid proofs VERIFIED, a corrupted p
 formula NOT VERIFIED. drat-trim is not itself formally verified.
 What this certifies: these 11 CNFs are unsatisfiable. That this means "no AND/OR/NOT circuit of
 total size exactly 11 computes parity of 4 inputs" rests on the encoding argument (NOTES section 1);
-that no circuit of total size 1-10 exists needs the corresponding CNFs too (not checked here; the
-solver found none). The proofs themselves are deleted after this check; their hashes stay in
+since each split bounds NOTs by at most 11 - N (NOTES section 2), these 11 CNFs already exclude
+all totals up to 11 (the 1-10 check below is redundant). The proofs themselves are deleted after this check; their hashes stay in
 out/proof_parity11.jsonl.
 
 ### Parity totals 1-10 checked (2026-12-21, coordinator)

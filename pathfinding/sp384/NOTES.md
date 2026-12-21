@@ -383,7 +383,7 @@ problem) is dropped: the asymptotic question is settled (Section 3), so small ca
 be numerology only.
 
 ## 6. The Lean step, done (2026-12-21 09:06:45 UTC)
-lean/KortenCore.lean (350 lines, sha256 3c6984e151a35b42...), `import Mathlib` only, compiled
+lean/KortenCore.lean (362 lines with watermark, sha256 8b1a1518026a360d... (lean/SHA256SUMS)), `import Mathlib` only, compiled
 from pequalnp-proofs/lean with lake env lean under fate: exit 0; no sorry, no native_decide;
 the seven `#print axioms` lines are within [propext, Classical.choice, Quot.sound]
 (lean/KortenCore.out). Reviewed by another AI model (Opus) [per review]: the model is

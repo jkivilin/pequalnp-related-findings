@@ -4,15 +4,15 @@
 the algorithmic method; statements and proof sketches only, no proof in any paper checked.
 Nothing here is a step toward P != NP.
 
-1. What is proved [cited]: S_2 E needs circuits of size 2^n/n at all sufficiently large input lengths (Chen-
-   Hirahara-Ren; Li; merged J. ACM 2026), by a single-valued algorithm for range avoidance
+1. What is proved [cited]: S_2 E needs circuits of size 2^n/n at all sufficiently large input lengths (Li; Chen-
+   Hirahara-Ren have S_2 E/1, infinitely often; merged J. ACM 2026), by a single-valued algorithm for range avoidance
    built on the Jerabek-Korten reduction. The proofs relativize.
 2. Why it stops [cited]: Wilson (1985) has oracles under which E^NP has linear-size and
    EXP^NP polynomial-size circuits; Buhrman-Fortnow-Thierauf and Aaronson have oracles
    for MA_EXP and NEXP. So no relativizing argument goes below S_2 E; the authors say
    the same. Korten (Theorem 11): 2^Omega(n) (almost-everywhere) lower bounds for E^NP
    are equivalent to an FP^NP algorithm for range avoidance.
-3. Below S_2 E, near-exponential bounds are known only for restricted classes (Williams,
+3. Below S_2 E, sub-exponential bounds are known only for restricted classes (Williams,
    NEXP vs ACC; Murray-Williams, with an easy-witness lemma that reaches NP: a faster
    gap-unsatisfiability algorithm for a class would give n^k bounds for NP against it;
    Ren-Santhanam-Wang: this is range avoidance for restricted classes). The general-
@@ -24,7 +24,7 @@ Nothing here is a step toward P != NP.
 5. 2026 preprints, unrefereed: Ren-Williams, a near-maximum bound for E^prMA/1 by a
    non-relativizing proof; Chukhin et al., "NE needs 2^n/(2n) circuits or VP^0_Z !=
    VNP^0_Z", with AI-found theorems by the authors' own statement: CLAIMED only.
-6. Checked artefact: lean/KortenCore.lean (350 lines, sha256 3c6984e151a35b42...; exit 0,
+6. Checked artefact: lean/KortenCore.lean (362 lines with watermark, sha256 8b1a1518026a360d... (lean/SHA256SUMS); exit 0,
    standard axioms): range avoidance, the tree extension, the walk back with an inverter,
    a circuit-size bound n + k(|C| + 4n) for labellings in the range, and the combined
    statement. The combinatorial core of Korten's Theorem 8 sketch made exact; not new

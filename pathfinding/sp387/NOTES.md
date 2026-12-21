@@ -9,7 +9,7 @@ expected in advance.
   (a small new schema for curves and regions, in the spirit of the 378 one: status proven
   / open / claimed, evidence cited / by-hand / lean / computed; no "mem" allowed).
 - tools/chart.py + tools/chart_template.html: builds one self-contained page,
-  out/profile.html (about 17 kB; the only outside request is the same font link as the 378
+  page/profile.html (about 17 kB; the only outside request is the same font link as the 378
   page, with a system fallback). chart.py checks the data (kinds, status, evidence, sources
   present, ranges, ASCII) and refuses to write on a violation: "12 landmarks, 0 check
   problems".
