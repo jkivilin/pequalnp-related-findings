@@ -209,7 +209,7 @@ Steps 1-6: for n >= n_0 the program takes the same value on X_v (C <= n^c) and X
 
 ## Remark: a shorter proof, valid for every c > 1 (added 2026-12-21 21:29:00 UTC)
 The idea is the nightly reviewer's; the details below are [proved here] by me and have
-NOT been independently reviewed. It shows the theorem is the Barrington-Straubing
+been checked by one Opus review (2026-12-21; its fixes applied). It shows the theorem is the Barrington-Straubing
 threshold bound transported through a random-subset embedding, and it removes the
 random block contents, the union bound over chains, and the condition c > 2.
 THEOREM'. Let S, kappa be as in the theorem and c > 1 real. For all large n, every

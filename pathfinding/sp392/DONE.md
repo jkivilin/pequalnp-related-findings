@@ -29,8 +29,7 @@ Exact scope:
 - In one sentence: the Barrington-Straubing threshold lower bound transported to
   gap-MCSP. PROOF.md's closing Remark gives a shorter proof through a random-subset
   embedding, valid for every c > 1 (and MCSP[n^c, n^(c')] for constants c' >= c > 1, with W scaled
-  to n^(c')); by hand, that remark is not
-  yet independently reviewed.
+  to n^(c')); by hand, that remark has been checked by one Opus review (2026-12-21; its fixes applied).
 Files: PROOF.md (PROOF-v1.md = before the second review), NOTES.md (structure of the paper,
 locality logic, where formulas-to-circuits breaks), PROGRESS.md, papers/ with SOURCE.md.
 Candidates for Lean later: the chain lemma, the word identity, the counting bound.
