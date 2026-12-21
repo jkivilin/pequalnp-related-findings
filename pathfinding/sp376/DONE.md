@@ -1,7 +1,7 @@
 # SP376 done (interim delivery): the 4-input AND/OR/NOT library
 
 Start 2026-12-19 16:57:13 UTC, this delivery 2026-12-20 07:27:59 UTC (times from date). Planner and executor: Fable.
-Status (interim): 3,965 of the 3,982 non-constant classes exact (plus the two constants); 17 classes open with proven
+Status: 3,965 of 3,984 classes exact (plus the two constants); 17 classes open with proven
 ranges; the tail keeps running and the file will be upgraded in an addendum.
 
 ## What was done
@@ -91,3 +91,15 @@ every class had a size (watcher fired 21:01 local).
   gates for parity and the 20 size-13 classes, 6 h cap each, 21 processes under fate) was
   started at 2026-12-20 19:02:04 UTC; results in out/check5/. It may not finish within the cap; the outcome will
   be appended here either way.
+
+### Outcome of plan check 5 (2026-12-21 01:02:07 UTC): NO RESULT within the cap
+All 21 jobs (parity at 11 gates; the 20 size-13 classes at 12 gates; the reviewer's gate-list
+encoding, tools/gl_review.py, CaDiCaL 1.9.5, one process each) ran the full 6 hours and were
+stopped by the cap (exit 124 in every out/check5/*.out); none returned SAT or UNSAT. That is
+21 x 6 h = 126 core-hours with no information either way. So the statement stands as before:
+sizes 12 (parity) and 13 are confirmed by ONE encoding only (mine), and the independent
+encoding confirms sizes 2-8 fully and a sample of 9-10 (the reviewer's earlier runs). Each
+output file also carries a harmless Python warning about sys.prefix (the interpreter was
+called through a relative path); the jobs did run, as the six-hour run time shows.
+A different second check would be needed for the top sizes (another solver on my encoding
+with a long cap, or a proof log checked independently); not started.
