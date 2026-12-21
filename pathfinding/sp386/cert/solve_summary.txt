@@ -1,0 +1,2 @@
+1669 solve rc=20 secs=3779 s UNSATISFIABLE proof=4336060202
+166b solve rc=20 secs=4435 s UNSATISFIABLE proof=4875175719

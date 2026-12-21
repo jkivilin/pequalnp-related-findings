@@ -18,3 +18,14 @@ for all classes with A >= 7, a second solver on the four A = 10 classes (review/
 SLACK=12 rerun checked nothing (same formulas) and is withdrawn. New relative to the
 literature found: A = 10 for the NPN classes 0x1669 and 0x166b, open in arXiv 2603.09379.
 Files: NOTES.md, DONE.md, PROGRESS.md, tools/aigfree.py, tools/join.py, out/, papers/.
+
+## Certification of A = 10 for NPN classes 0x1669 and 0x166b (coordinator, 2026-12-21)
+
+The two values new relative to Krinkin (arXiv 2603.09379) are now proof-checked. The reviewer's second encoding (review/kky.py, normal odd-weight gates, KKY style) at 9 gates was dumped to DIMACS (cert/kky_dump.py), solved by CaDiCaL 3.1.0 with DRAT output, and the proofs checked by drat-trim (commit 2e3b2dc0):
+
+| class | CNF (vars/clauses) | solve | proof size | drat-trim |
+|---|---|---|---|---|
+| 0x1669 | 444 / 23,981 | UNSAT, 3,779 s | 4.34 GB | VERIFIED, 4,589 s (19.1M of 42.3M lemmas in core) |
+| 0x166b | 444 / 23,981 | UNSAT, 4,435 s | 4.88 GB | VERIFIED, 5,488 s (23.4M of 47.5M lemmas in core) |
+
+The same encoding at 10 gates is SAT for 0x1669 (sanity check of the dump). What this certifies: these two CNFs are unsatisfiable. That this means "no AND-inverter circuit with 9 AND gates and free complements computes the class" rests on the correctness of the KKY encoding, which differs from the one that first found A = 10 (aigfree.py). The proofs are deleted; their sha256 are in cert/hashes_cnf_drat.txt, and the CNFs are in cert/ (gzip).
