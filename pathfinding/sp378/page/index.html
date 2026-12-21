@@ -58,7 +58,7 @@ small{color:var(--grey);font-size:13px}
 <body>
 <header class="band">
 <h1>Where proven bounds stop, and the barriers start</h1>
-<p class="lede">Statements between today's circuit lower bounds and the P vs NP separations. Every arrow means "implies", one way. The red rule in a chain marks the first statement that a known barrier blocks. Tap any chip.</p>
+<p class="lede">Statements between today's circuit lower bounds and the P vs NP separations. Every arrow means "implies", one way. The red rule in a chain marks the first statement that a known barrier blocks. Tap any chip. For bounds against depth, see the <a href="profile.html">hardness-profile chart</a>.</p>
 <div class="key"><span><i class="sw p"></i>proven</span><span><i class="sw"></i>open</span><span><i class="sw c"></i>claimed (unrefereed)</span><span><i class="sw b"></i>barrier-blocked</span></div>
 </header>
 <section class="band" id="map" aria-label="Chains"></section>
@@ -123,7 +123,7 @@ tabs.innerHTML=D.targets.filter(t=>N[t]).map(t=>`<button data-t="${esc(t)}" aria
 tabs.addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b){e.stopPropagation();rt(b.dataset.t)}},true);
 rt(D.targets[0]);
 const nN=Object.keys(N).length,np=Object.values(N).filter(n=>n.proven).length;
-document.getElementById('foot').textContent=`${nN} statements (${np} proven), ${E.length} implications. Version 4.3 (2026-12-21): every implication checked for direction by a second AI reader, then the nightly review; adds the Atserias-Mueller and Chen-Jin-Williams 2020 frontiers (379); items marked [mem] are from memory. Claimed 2026 results are unrefereed and never counted as proven.`;
+document.getElementById('foot').textContent=`${nN} statements (${np} proven), ${E.length} implications. Version 4.4 (2026-12-21): every implication checked for direction by a second AI reader, then the nightly review; adds the Atserias-Mueller and Chen-Jin-Williams 2020 frontiers (379); items marked [mem] are from memory. Claimed 2026 results are unrefereed and never counted as proven.`;
 const h=decodeURIComponent(location.hash.slice(1));if(h&&N[h])show(h);
 addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(h&&N[h]&&h!==sel)show(h)});
 addEventListener('claude:export',e=>e.detail.setRows('#map',Object.entries(N).map(([i,n])=>({Id:i,Statement:n.statement,Status:n.proven&&n.status!=='proven'?'proven (derived)':n.status,Evidence:n.evidence,Source:n.source,Barriers:(n.barriers||[]).join(', ')}))));
