@@ -1,0 +1,47 @@
+lean/GapMCSPFull.lean:443:16: warning: The declaration 'wm__gh_jkivilin_13ca31c7_1' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+lean/GapMCSPFull.lean:517:16: warning: The declaration 'wm__gh_jkivilin_13ca31c7_2' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+lean/GapMCSPFull.lean:884:16: warning: The declaration 'wm__gh_jkivilin_13ca31c7_3' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+lean/GapMCSPFull.lean:1200:16: warning: The declaration 'wm__gh_jkivilin_13ca31c7_4' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+lean/GapMCSPFull.lean:1309:16: warning: The declaration 'wm__gh_jkivilin_13ca31c7_5' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+lean/GapMCSPFull.lean:1556:16: warning: The declaration 'wm__gh_jkivilin_13ca31c7_6' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+lean/GapMCSPFull.lean:1790:16: warning: The declaration 'wm__gh_jkivilin_13ca31c7_7' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+lean/GapMCSPFull.lean:2109:16: warning: The declaration 'wm__gh_jkivilin_13ca31c7_8' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+lean/GapMCSPFull.lean:3437:16: warning: The declaration 'wm__gh_jkivilin_13ca31c7_13' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+'SP395.few_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP395.sweep_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP395.exists_chain_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP395.complexity_le_of_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP395.lt_complexity_of_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP395.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP395.gapMCSP_program_same_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP395.gapMCSP_program_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP395.no_program_decides_gapMCSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP395.gapMCSP_program_lower_bound_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP395.exists_hard_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP395.core_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP395.gapMCSP_program_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP395.gapMCSP_program_lower_bound_of_one_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP395.no_program_decides_MCSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP395.gapMCSP_branching_program_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP395.no_branching_program_decides_gapMCSP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP395.gapMCSP_branching_program_lower_bound_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP395.gapMCSP_nonoblivious_bp_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
