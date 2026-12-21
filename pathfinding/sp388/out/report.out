@@ -1,0 +1,41 @@
+NPN classes 221; depths [2, 3, 4, 5, 6]; missing (class, depth): []
+depth 2: SAT value of the class against the shortest-path value of each function: 0 differences over 65534
+enumeration of all circuits with <= 3 gates: 1105 (class, depth) pairs compared, 0 disagree
+size non-increasing in the depth limit: 0 violations
+depth <= 2: functions per size [(0, 8), (1, 144), (2, 512), (3, 3388), (4, 20064), (5, 29688), (6, 9904), (7, 1664), (8, 160), (9, 2)]; classes per size [(0, 1), (1, 3), (2, 3), (3, 19), (4, 56), (5, 88), (6, 37), (7, 10), (8, 3), (9, 1)]
+depth <= 3: functions per size [(0, 8), (1, 144), (2, 512), (3, 3388), (4, 20480), (5, 30376), (6, 9232), (7, 1296), (8, 96), (9, 2)]; classes per size [(0, 1), (1, 3), (2, 3), (3, 19), (4, 60), (5, 89), (6, 35), (7, 8), (8, 2), (9, 1)]
+depth <= 4: functions per size [(0, 8), (1, 144), (2, 512), (3, 3388), (4, 20480), (5, 30376), (6, 9232), (7, 1296), (8, 96), (9, 2)]; classes per size [(0, 1), (1, 3), (2, 3), (3, 19), (4, 60), (5, 89), (6, 35), (7, 8), (8, 2), (9, 1)]
+depth <= 5: functions per size [(0, 8), (1, 144), (2, 512), (3, 3388), (4, 20480), (5, 30376), (6, 9232), (7, 1296), (8, 96), (9, 2)]; classes per size [(0, 1), (1, 3), (2, 3), (3, 19), (4, 60), (5, 89), (6, 35), (7, 8), (8, 2), (9, 1)]
+depth <= 6: functions per size [(0, 8), (1, 144), (2, 512), (3, 3388), (4, 20480), (5, 30376), (6, 9232), (7, 1296), (8, 96), (9, 2)]; classes per size [(0, 1), (1, 3), (2, 3), (3, 19), (4, 60), (5, 89), (6, 35), (7, 8), (8, 2), (9, 1)]
+classes whose size changes from depth 2 to 3: 13: 0x017f 5->4, 0x01bf 5->4, 0x01fe 5->4, 0x0356 5->4, 0x03d6 6->5, 0x066b 7->6, 0x066f 6->5, 0x0778 6->5, 0x166b 8->7, 0x166e 7->6, 0x16bc 6->5, 0x19e1 6->5, 0x1ee1 7->6
+classes whose size changes from depth 3 to 4: 0
+classes whose size changes from depth 4 to 5: 0
+classes whose size changes from depth 5 to 6: 0
+depth <= 2 against A (fan-in 2, NOT free): smaller 62984, equal 2550, larger 0; difference from -4 to 0; larger than the formula gate count L - 1: 0
+depth <= 3 against A (fan-in 2, NOT free): smaller 63192, equal 2342, larger 0; difference from -4 to 0; larger than the formula gate count L - 1: 0
+depth <= 4 against A (fan-in 2, NOT free): smaller 63192, equal 2342, larger 0; difference from -4 to 0; larger than the formula gate count L - 1: 0
+depth <= 5 against A (fan-in 2, NOT free): smaller 63192, equal 2342, larger 0; difference from -4 to 0; larger than the formula gate count L - 1: 0
+depth <= 6 against A (fan-in 2, NOT free): smaller 63192, equal 2342, larger 0; difference from -4 to 0; larger than the formula gate count L - 1: 0
+named functions: size at each depth limit; A; C; leaves
+   parity                           0x6996: [9, 9, 9, 9, 9]  A 9  C 12  L 16
+   A=10 class 0x1669                0x1669: [8, 8, 8, 8, 8]  A 10  C 13  L 16
+   A=10 class 0x166b                0x166b: [8, 7, 7, 7, 7]  A 10  C 13  L 15
+   A=10 class 0x1681                0x1681: [6, 6, 6, 6, 6]  A 10  C 13  L 15
+   A=10 class 0x1683                0x1683: [6, 6, 6, 6, 6]  A 10  C 12  L 13
+   majority of 3                    0xe8e8: [4, 4, 4, 4, 4]  A 4  C 4  L 5
+   threshold >= 2 of 4              0xfee8: [5, 5, 5, 5, 5]  A 7  C 7  L 8
+   threshold >= 3 of 4              0xe880: [5, 5, 5, 5, 5]  A 7  C 7  L 8
+   exactly 2 of 4                   0x1668: [7, 7, 7, 7, 7]  A 9  C 10  L 16
+   exactly 1 of 4                   0x0116: [5, 5, 5, 5, 5]  A 9  C 10  L 12
+   XOR of 3                         0x9696: [5, 5, 5, 5, 5]  A 6  C 8  L 10
+   XOR of 2                         0x6666: [3, 3, 3, 3, 3]  A 3  C 4  L 4
+   2:1 multiplexer                  0xe4e4: [3, 3, 3, 3, 3]  A 3  C 4  L 4
+   equality of two 2-bit numbers    0x8421: [5, 5, 5, 5, 5]  A 7  C 9  L 8
+   ab XOR cd                        0x7888: [5, 4, 4, 4, 4]  A 5  C 6  L 8
+hardest classes at depth <= 2 (size 9): 0x6996
+hardest classes at depth <= 3 (size 9): 0x6996
+hardest classes at depth <= 4 (size 9): 0x6996
+hardest classes at depth <= 5 (size 9): 0x6996
+hardest classes at depth <= 6 (size 9): 0x6996
+
+ALL OK
