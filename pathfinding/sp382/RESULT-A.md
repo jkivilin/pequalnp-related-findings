@@ -45,11 +45,14 @@ functions (beta is at most 8). The new table agrees with the first one (sum at m
 wherever both are exact (0 disagreements on the 7,680 functions with PV <= 5) and never
 exceeds an earlier upper bound. Values of PV that occur up to 40 at n = 4: 1, 2, 4, 6, 8,
 9, 12, 16, 18, 24, 32, 36. PV of parity exceeds 40 (not computed exactly).
-Consequence for the paper's Proposition 8.1 [by hand]: under R1 the bound from (2.1)
-becomes CC(f) + 1 >= n (gamma(f)/2^n)^(1/n) = (n/2) gamma(f)^(1/n): the quantity n gamma^(1/n) in
-(2.1) halves. For parity the stated bound n^2/5 still follows from gamma = B_n + 1 (B_n grows
-like n! (4/pi)^n, so (n/2) gamma^(1/n) is about (2/(pi e)) n^2, near 0.234 n^2) [by hand, nightly
-review]; the paper's n^2/4 refinement does not. Majority and threshold constants not rechecked. For parity at n = 4 it gives
+Consequence for the paper's Proposition 8.1 [by hand]: under R1 the bound from (2.1) and (2.2)
+becomes CC(f) + 1 >= n (gamma(f)/2^n)^(1/n) = (n/2) gamma(f)^(1/n): the bound n gamma^(1/n) halves.
+For parity, the stated bound n^2/5 still follows for every n >= 2 IF gamma = B_n + 1 (the
+paper's Remark in 8.2, details omitted; our gamma matches it for n <= 4): (n/2)(B_n+1)^(1/n) - 1
+>= n^2/5 was checked for n = 2..60, the ratio falling towards 2/(pi e) ~ 0.234 [computed, review].
+From the paper's proved bound gamma >= E_n (8.1) alone, R1 gives only about n^2/(pi e) ~ 0.117 n^2,
+and n^2/5 fails at every even n from 2 to 60. The n^2/4 refinement fails from n = 39 even with
+gamma = B_n + 1. Majority and threshold constants not rechecked. For parity at n = 4 it gives
 5.5 against the true formula size 16.
 
 ## 3. Checks of the implementation [computed]

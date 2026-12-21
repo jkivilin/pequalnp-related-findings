@@ -1,8 +1,9 @@
 # SP376 done (interim delivery): the 4-input AND/OR/NOT library
 
 Start 2026-12-19 16:57:13 UTC, this delivery 2026-12-20 07:27:59 UTC (times from date). Planner and executor: Fable.
-Status: 3,965 of 3,984 classes exact (plus the two constants); 17 classes open with proven
-ranges; the tail keeps running and the file will be upgraded in an addendum.
+Status (interim header, 2026-12-20 07:27 UTC): 3,965 of the 3,982 non-constant classes exact
+(plus the two constants), 17 open with proven ranges; superseded by the addendum below: all
+3,982 exact.
 
 ## What was done
 A new exact method: SAT over AND-inverter graphs with a per-node AND/OR choice and a count
@@ -96,10 +97,30 @@ every class had a size (watcher fired 21:01 local).
 All 21 jobs (parity at 11 gates; the 20 size-13 classes at 12 gates; the reviewer's gate-list
 encoding, tools/gl_review.py, CaDiCaL 1.9.5, one process each) ran the full 6 hours and were
 stopped by the cap (exit 124 in every out/check5/*.out); none returned SAT or UNSAT. That is
-21 x 6 h = 126 core-hours with no information either way. So the statement stands as before:
-sizes 12 (parity) and 13 are confirmed by ONE encoding only (mine), and the independent
-encoding confirms sizes 2-8 fully and a sample of 9-10 (the reviewer's earlier runs). Each
+21 x 6 h = 126 process-hours with no information either way. So the scope stands as stated
+above ("After the review"): every size-13 value, most size-12 values and the size-11 values
+outside the old library rest on one encoding and one solver. Independent encodings: the old
+library (gate-list, sizes up to 11, 800 classes) and the reviewer's runs (sizes 2-8 fully, 56
+sampled classes of sizes 9-10). Each
 output file also carries a harmless Python warning about sys.prefix (the interpreter was
 called through a relative path); the jobs did run, as the six-hour run time shows.
 A different second check would be needed for the top sizes (another solver on my encoding
 with a long cap, or a proof log checked independently); not started.
+
+### Second check by proof logs: parity measured (2026-12-21 01:10:50 UTC); checking NOT done
+tools/proof_run.py writes each split's CNF and the DRUP proof CaDiCaL 1.9.5 returns through
+PySAT. Parity (table 27030) at total 11, all 11 splits UNSAT [computed, out/proof_parity11.jsonl,
+with sha256 of every CNF and proof]: 377.5 s in total, proofs 1.94 GB in total (text DRUP);
+the split (9 AND/OR nodes, 2 NOTs) alone took 325.6 s and 1.50 GB, 15.9 million lines.
+The proofs are in my scratch directory, unchecked: no checker is installed, and building one
+(drat-trim, cake_lpr) is third-party code that waits for the user's yes.
+What a checked proof would and would not show: it certifies only that these CNFs are
+unsatisfiable. That an unsatisfiable CNF means "no circuit of that size" rests on the encoding
+argument (NOTES section 1) and the cross-checks, as before.
+Only total 11 was measured; a full certificate for parity also needs totals 1-10.
+Scaling [extrapolation, not measured]: the proof grows at about 4.6 MB per solver second on the
+largest split (5.1 MB/s overall).
+The size-13 classes took 46,000 s on average for all their calls, so about 200 GB of text
+proof per class at that rate, and PySAT hands the proof over as an in-memory Python list,
+which will not fit. For those classes a standalone solver writing a binary proof to disk
+would be needed (again outside code), or a different certificate.

@@ -15,8 +15,9 @@ Boolean functions", arXiv 2205.14424v2 ONLY; the journal version (Pure Appl. Mat
    every function of at most 4 inputs that depends on all its variables:
    R1: gamma(f) <= 2^n PV(f)   (equality only for the read-once AND type);
    R2: PV(f) >= beta(f)        (equality in 1,696 cases at n = 4).
-   Under R1 the quantity n gamma^(1/n) in (2.1) halves; the stated parity bound n^2/5 still
-   follows from gamma = B_n + 1, the n^2/4 refinement does not; majority and threshold not rechecked.
+   Under R1 the bound n gamma^(1/n) from (2.1)+(2.2) halves; the stated parity bound n^2/5 still
+   follows for n >= 2 if gamma = B_n + 1 (the paper's Remark, proof omitted), not from the proved
+   gamma >= E_n; n^2/4 fails from n = 39; majority and threshold not rechecked.
 3. The authors' remark that parity maximises both invariants is confirmed for n <= 4
    (gamma = 58, beta = 40 at n = 4, only for the parities); our gamma values reproduce
    the paper's table for parity.
