@@ -1,7 +1,7 @@
 # SP392 done
 
 2026-12-21 15:34:59 UTC, Fable (AI model). Proof by hand; found correct by an adversarial review by another
-AI model (Opus); not formalized, not refereed.
+AI model (Opus); formalized in Lean afterwards (sp395, 2026-12-22, standard axioms only); not refereed.
 
 THEOREM (PROOF.md). For every finite monoid S and every real c > 2 there is n_0 such that
 for all n >= n_0, with N = 2^n and kappa = 1/(4 log2(3|S|)): every program over S on N

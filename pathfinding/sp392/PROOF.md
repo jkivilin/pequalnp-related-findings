@@ -6,7 +6,7 @@ found CORRECT, no mathematical error (and again by an independent nightly review
 2026-12-21/22, which corrected the prior-work statements in "Corollaries and scope" 3
 and proposed the shorter proof in the Remark near the end); Step 2 checked against Cai-Lipton's own proof; the Opus review's
 fixes are applied here (first version: PROOF-v1.md). Still a by-hand proof by an AI
-model checked by an AI model: not formalized, not refereed. Labels: [proved here] = argued in full below, by
+model checked by an AI model: formalized in Lean afterwards (sp395); not refereed. Labels: [proved here] = argued in full below, by
 hand; [cited] = a step of Barrington-Straubing used as stated (BS p. n = page n of
 papers/superlinearbp.pdf, read as page images).
 
