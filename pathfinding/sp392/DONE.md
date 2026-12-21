@@ -19,12 +19,11 @@ Exact scope:
 - NOT a circuit bound, NOT the AC0-XOR bound of Pich's remark, NOT nonlocalizable, no
   separation, below every magnification threshold we know of;
 - novelty [per review; corrected 2026-12-21 21:29:00 UTC]: new, as far as found, for bounded-width
-  (oblivious) programs and for constant-depth formulas with MOD gates of fan-in above about
-  N^(1/(2d)) (d = number of MOD levels), at s = n^c; incremental. Already known at s = n^c, for their own
+  (oblivious) programs and for constant-depth formulas with MOD gates so wide that the product over levels of the maximum MOD fan-in exceeds about N/(log N)^omega(1) (roughly: fan-in above N^(1/d) for d MOD levels; narrower MOD gates are oracle gates within Thm 52's budget), at s = n^c; incremental. Already known at s = n^c, for their own
   fixed constant c (CHOPRS, ECCC TR19-168): Thm 59 gives N^(2-eps) for AND/OR formulas
   (oracle formulas with SIZE_3 <= N^(2-eps) and adaptivity o(log N/log log N), for
   MCSP[n^c, 2^((eps/alpha) n)]), and Thm 52 gives N^(Omega(log N)) gates, superpolynomial,
-  for constant-depth AND/OR circuits with small-fan-in oracles (MCSP[n^c, n^(2c)]). An
+  for constant-depth AND/OR circuits with oracle gates (MOD gates included) whose fan-ins multiply over the levels to at most N/(log N)^omega(1) (MCSP[n^c, n^(2c)]). An
   earlier version said "Omega(N log N)" for Thm 52: a misreading. CKLM, CHMY and GIIKKT
   are at thresholds 2^Theta(n).
 - In one sentence: the Barrington-Straubing threshold lower bound transported to

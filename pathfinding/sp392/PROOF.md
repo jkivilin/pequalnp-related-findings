@@ -190,10 +190,9 @@ Steps 1-6: for n >= n_0 the program takes the same value on X_v (C <= n^c) and X
    N^(Omega(log log N)) for read-once nondeterministic branching programs at a linear
    size parameter (an incomparable model; abstract only, not read).
    Assessment: new, as far as found, for bounded-width (oblivious) programs, and for
-   constant-depth formulas with MOD gates of fan-in above about N^(1/(2d)) (d = number of
-   MOD levels), at s = n^c.
+   constant-depth formulas with MOD gates so wide that the product over levels of the maximum MOD fan-in exceeds about N/(log N)^omega(1) (roughly: fan-in above N^(1/d) for d MOD levels; narrower MOD gates are oracle gates within Thm 52's budget), at s = n^c.
    AND/OR formulas are covered at N^(2-eps) by CHOPRS Thm 59, and constant-depth AND/OR
-   circuits at N^(Omega(log N)) by Thm 52, both for their fixed c. Incremental: it is the
+   circuits at N^(Omega(log N)) by Thm 52 (including oracle gates, so MOD gates, whose fan-ins multiply over the levels to at most N/(log N)^omega(1)), both for their fixed c. Incremental: it is the
    Barrington-Straubing threshold lower bound transported to gap-MCSP (see the Remark
    below), as Pich suggested. (My first version misnamed the STACS 2021 authors.)
 4. What it is not. Not a circuit lower bound (NOTES Section 4); not above any
