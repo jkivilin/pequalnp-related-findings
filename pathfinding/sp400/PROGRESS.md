@@ -1,0 +1,3 @@
+- 2026-12-21 22:12:36 UTC started 400 (397 route 2: threshold-circuit wires). Fetched Chen-Tell (Wayback) and IPS97 (Paturi's page).
+- 2026-12-21 22:14:14 UTC NOTES.md and DONE.md written: kill criterion met (IPS method reaches W_S5 only through parity; parity has circuits below every useful threshold). Route 2 parked.
+- 2026-12-21 22:18:39 UTC review corrections applied.

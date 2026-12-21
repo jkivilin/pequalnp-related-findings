@@ -1,0 +1,3 @@
+- 2026-12-21 22:10:18 UTC started 399 (397 route 1, narrowed: is search-MCSP^A hard under streaming reductions?). Read MMW 373-420 and 766-905 (Sections 4-5).
+- 2026-12-21 22:12:02 UTC NOTES.md and DONE.md written: no handle; kill criterion (i) met; route 1 parked.
+- 2026-12-21 22:18:39 UTC review corrections applied.
