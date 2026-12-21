@@ -124,3 +124,16 @@ The size-13 classes took 46,000 s on average for all their calls, so about 200 G
 proof per class at that rate, and PySAT hands the proof over as an in-memory Python list,
 which will not fit. For those classes a standalone solver writing a binary proof to disk
 would be needed (again outside code), or a different certificate.
+
+### Parity proofs checked (2026-12-21, coordinator)
+drat-trim (github.com/marijnheule/drat-trim at 2e3b2dc0, built in ~/sources/pequalnp/ext/drat-trim;
+see pnp-tools APPROACH.md) checked all 11 DRUP proofs of parity (table 27030) at total 11 against
+their CNFs, after confirming every CNF and proof sha256 against out/proof_parity11.jsonl: all 11
+splits "s VERIFIED" (backward checking; the largest, n9_m2, in 513 s with 4,745,701 of 7,947,460
+lemmas in core). Sanity checks first: small valid proofs VERIFIED, a corrupted proof and a SAT
+formula NOT VERIFIED. drat-trim is not itself formally verified.
+What this certifies: these 11 CNFs are unsatisfiable. That this means "no AND/OR/NOT circuit of
+total size exactly 11 computes parity of 4 inputs" rests on the encoding argument (NOTES section 1);
+that no circuit of total size 1-10 exists needs the corresponding CNFs too (not checked here; the
+solver found none). The proofs themselves are deleted after this check; their hashes stay in
+out/proof_parity11.jsonl.
