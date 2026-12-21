@@ -1,0 +1,3 @@
+- 2026-12-21 21:35:43 UTC started 396 (windowed DR / inseparability question from sp394 5.3(E)); reading KPT's DR definition and Pudlak's proof.
+- 2026-12-21 21:39:06 UTC NOTES.md written: top-anchored window superlinear (Pud Thm 2, cited); depth-1 any window Omega(n log(b/a)) (proved); depth >= 2 low window: linear-size counterexample graphs (proved; constant computed 0.152). Part (b) not pursued (moot).
+- 2026-12-21 21:44:36 UTC review fixes applied: L2 mean bound made explicit (0.24 computed, eps_0 = 0.06) and its scope stated; L3 with eps = 1, delta = 1/2 (proved); Lemma 4 reading rephrased; L1 remark on a >= 2/eps; padding to depth 2d.
