@@ -85,9 +85,9 @@ frontiers:
   problem: n^(-eps)-Q for a sparse Q in NP
   model: formula
   proven: am-mcsp-pfml-lower
-  proven_text: not read; about n^2 for related problems by the authors' remark (D1 Q4.1 quotes CJW on this)
+  proven_text: Thm 10 for Q = MCSP[2^sqrt(l)], form (b) (AM 216-234)
   threshold: am-mcsp-sqrt-pfml-threshold
-  threshold_text: not in Formula[n^(1+2eps+o(1))] (D1 Q4.4)
+  threshold_text: (a) not in FML[n^(1+2eps+o(1))] or (b) not in PFML[n^(2eps+o(1))] (AM 216-221)
   conclusion: np-not-formula-nk
   gap: (2 eps - delta) / (2 eps + o(1)) for n^-eps-MCSP[2^sqrt(l)] (Thm 10 vs Thm 9(b), AM 216-234); sharp per AM 230-234
   barrier: Atserias-Mueller Cor. 23 (D1 Q4.5)

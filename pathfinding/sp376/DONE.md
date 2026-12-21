@@ -1,7 +1,7 @@
 # SP376 done (interim delivery): the 4-input AND/OR/NOT library
 
 Start 2026-12-19 16:57:13 UTC, this delivery 2026-12-20 07:27:59 UTC (times from date). Planner and executor: Fable.
-Status: 3,965 of 3,984 classes exact (plus the two constants); 17 classes open with proven
+Status (interim): 3,965 of the 3,982 non-constant classes exact (plus the two constants); 17 classes open with proven
 ranges; the tail keeps running and the file will be upgraded in an addendum.
 
 ## What was done

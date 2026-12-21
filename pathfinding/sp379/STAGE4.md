@@ -59,7 +59,8 @@ magnification threshold and known lower bounds for probabilistic formulas".
 - An NP-level conclusion for MCSP itself: YES (corrected after review; my first version
   misread this). "L is f(n)-sparse if |L_n| <= f(n)" (R 647-648) is an upper bound, and
   MCSP[(log n)^c] is in NP with 2^(O~((log n)^c)) YES instances, hence 2^(n^beta)-sparse
-  for every beta. So Theorem 1.3(3) applies with L_beta = MCSP[(log n)^c] (or
+  for every beta (Thm 5.1 is applied with the upper bound S_sparse := 2^(n^beta), as in the
+  paper's proof, query length O(n^beta), R 1375-1376). So Theorem 1.3(3) applies with L_beta = MCSP[(log n)^c] (or
   MCSP[n^(beta/2)]): an n^(2+eps) probabilistic-formula lower bound for MCSP gives "NP does
   not have n^k-size formulas, for all k", as well as parity-P not in NC1. The paper says so
   (R 236-237): "MCSP[n^o(1)] (or any sparse-enough NP problem, by Item (3) of Theorem

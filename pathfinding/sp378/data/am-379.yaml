@@ -31,7 +31,7 @@ nodes:
   size: n^(2 eps - delta)
   status: proven
   evidence: cited
-  source: Atserias-Mueller Thm 10, AM 155-157, 230-234 (arXiv 2503.24061v2, unrefereed; eps = 1 also follows from Chen-Jin-Williams STOC 2020 Thm 1.5(2), refereed)
+  source: Atserias-Mueller Thm 10, AM 155-157, 230-234 (arXiv 2503.24061v2, unrefereed; a comparable bound at eps = 1 for MCSP over a different basis follows from Chen-Jin-Williams STOC 2020 Thm 1.5(2), refereed; transfer between bases by hand)
   barriers: []
   axis:
     chain: mcsp-param
@@ -67,7 +67,7 @@ edges:
   source: Atserias-Mueller Thm 25 at eps = 1 with sigma = 2^sqrt(l); PFML against GapAND_O(N)-Formula up to constants per the 379 review (sampling as at CHOPRS T
     1091-1096)
   note: one-way; the identification of the two models was stated by the reviewer and not written out by me; PFML error 1/4 amplified to below 1/10 by AND of two copies;
-    MCSP is over B2 in CHOPRS (T 609) and over AND/OR/NOT in AM (constant factor)
+    MCSP is over B2 in CHOPRS (T 609) and over AND/OR/NOT in AM; these are different languages, and the edge rests on AM Thm 25's proof (guess a circuit, evaluate it) being basis-independent (by hand)
 - from: np-not-nc1
   to: parityp-not-nc1
   kind: reduction
