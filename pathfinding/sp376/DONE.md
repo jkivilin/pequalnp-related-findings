@@ -137,3 +137,12 @@ total size exactly 11 computes parity of 4 inputs" rests on the encoding argumen
 that no circuit of total size 1-10 exists needs the corresponding CNFs too (not checked here; the
 solver found none). The proofs themselves are deleted after this check; their hashes stay in
 out/proof_parity11.jsonl.
+
+### Parity totals 1-10 checked (2026-12-21, coordinator)
+tools/proof_run.py 27030 T for T = 1..10 (55 splits in all, about 53 s of generation) gave UNSAT on
+every split, and drat-trim (same build as above) printed "s VERIFIED" for all 55 DRUP proofs
+(out/proof_parity1to10.jsonl with CNF and proof sha256; out/proof_parity1to10_check.txt).
+Together with the 11 splits at total 11, every total from 1 to 11 is now covered by checked
+UNSAT proofs, so parity of 4 inputs has no AND/OR/NOT circuit of total size at most 11, given
+the encoding argument (NOTES section 1); with the size-12 circuit found, its size is 12.
+The checker is not formally verified; the proofs are deleted, hashes kept.
