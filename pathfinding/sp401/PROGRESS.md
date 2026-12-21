@@ -1,0 +1,2 @@
+- 2026-12-21 22:17:55 UTC 401 (397 route 3) worked by hand: lemmas L1-L3, family K_n minus S, no decision. NOTES.md, DONE.md.
+- 2026-12-21 22:48:14 UTC review corrections applied (NOTES-v1.md kept); reviewer's k = 4, 5 computation recorded. The g(5) search is NOT started (coordinator is proposing it to the user).
