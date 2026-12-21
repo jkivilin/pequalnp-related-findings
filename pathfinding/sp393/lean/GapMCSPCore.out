@@ -1,0 +1,23 @@
+GapMCSPCore_wm.lean:412:16: warning: The declaration 'wm__gh_jkivilin_609e822c_1' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+'SP393.pow_add_mul_eq' depends on axioms: [propext]
+'SP393.prod_map_wordU_eq' depends on axioms: [propext]
+'SP393.prod_map_reverse_wordU_eq' depends on axioms: [propext]
+'SP393.value_wordU_eq' depends on axioms: [propext, Quot.sound]
+'SP393.card_le_of_no_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP393.exists_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP393.PChain.exists_fun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP393.exists_chain_fun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP393.segment_product' depends on axioms: [propext, Quot.sound]
+'SP393.segment_product_reverse' depends on axioms: [propext, Quot.sound]
+'SP393.exists_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP393.fibre_le_of_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP393.card_image_circuits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP393.segment_product_list' depends on axioms: [propext, Quot.sound]
+'SP393.segments_wordU_eq' depends on axioms: [propext, Quot.sound]
+'SP393.exists_mono_segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP393.exists_mono_segments_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP393.card_tablesAtMost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP393.mem_tablesAtMost_of_complexity_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP393.exists_avoiding_circuits' depends on axioms: [propext, Classical.choice, Quot.sound]

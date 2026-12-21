@@ -86,8 +86,8 @@ where s_0..s_j are fixed elements of S (products over the parts before a_0 and a
 which hold zeros for every w), and Phi_s(w) = phi_s(w_1) ... phi_s(w_r) if sweep s runs
 upward and phi_s(w_r) ... phi_s(w_1) if it runs downward. Reason: in sweep s the program
 reads the chain's segments one after another (in order or in reverse), and on the e-th
-segment it emits the product recorded by the colour, which is phi_s(w_e) because all pairs
-of the chain have colour gamma. So Phi = (Phi_1..Phi_j) is a homomorphism from {0,1}* into
+segment it emits the product recorded by the colour, which is phi_s(w_e) because all CONSECUTIVE
+pairs of the chain have colour gamma (the chain lemma gives exactly this). So Phi = (Phi_1..Phi_j) is a homomorphism from {0,1}* into
 a product of copies of S and S^R, and the program's value on X(w) is determined by Phi(w).
 
 ## Step 4: two words with the same image [proved here]
