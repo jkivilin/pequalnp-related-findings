@@ -141,11 +141,17 @@ Steps 1-6: for n >= n_0 the program takes the same value on X_v (C <= n^c) and X
 2. Constant-depth formulas with AND, OR, MOD gates. The theorem holds for EVERY finite
    monoid, so all that is needed is a program of length at most the formula's size over a
    monoid depending only on the depth and the moduli (the standard construction; BS p. 14
-   cite it; not checked by me). Then such formulas for MCSP[n^c, 2n^c] have size
+   cite it). [checked later, sp394/TRANSLATION.md] Barrington-Therien (COINS TR 87-94, the
+   report version of J. ACM 1988), proof of Thm 4, pp. 6-8: a depth-k levelled tree circuit
+   becomes a string over a monoid M_k depending only on k, one letter per leaf plus two
+   constant letters per gate, so length O(L) for L leaves (count by hand; the paper says
+   "roughly preserving"). The MOD_q case (proof of Thm 5, p. 8) is a sketch with details
+   omitted. Then such formulas for MCSP[n^c, 2n^c] have size
    Omega(N log log N), where size counts LEAVES (reads of inputs). It does NOT apply when
    bottom parity gates of unbounded fan-in are counted as single gates, which is the
    AC0-XOR measure in Pich's remark. So this is NOT the AC0-XOR circuit bound that would
-   be nonlocalizable; it gives, for c > 2 and assuming the cited formula-to-program translation, the formula
+   be nonlocalizable; it gives, for c > 2 and with the translation as checked above (MOD_q case resting on
+   Barrington-Therien's sketch), the formula
    statement he said he believed.
 3. Scope and novelty [per review; not re-read by me]. No prior proof was found. Pich,
    "Localizability of the approximation method" (Comput. Complex. 33(2), art. 12, 2024, doi:10.1007/s00037-024-00257-0;
