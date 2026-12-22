@@ -17,3 +17,6 @@ Fable (AI model) checked these by hand, and an Opus 5.5 review checked the Zhou-
   - Checked: Theorem 2.1 (the new CNF decomposition) and Lemmas 3.1, 3.2 and 6.1. A slip ("≤ e^{−1}") was found; it does not affect the conclusion.
   - The margin over the prior best (Chukhin) is (log log n)^{1/(d−1)} in the exponent.
   - Unread: the character-sum lemmas and the imported results.
+
+## Addendum (2026-12-22): Nag transfer and short PCP
+See NAG.md. The transfer appendix (Fact C.1's use, Lemma C.6, the weak machine C.10, the schedule) and Theorem D.7 were read and checked by hand against v3: no gap found in the paper's own text, theorem not confirmed. D.7 modifies Ben-Sasson-Chiesa-Genkin-Tromer's verifier, which we have not read. Opus 5.5 review: accurate, corrections applied.
