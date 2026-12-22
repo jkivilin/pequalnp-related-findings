@@ -1,0 +1,2 @@
+- 2026-12-22 04:58:36 UTC started 411 (coverage completion of the 410 lookout: cs.LO, math.CO, cs.AI, cs.LG, cs.DM listings; ECCC recheck).
+- 2026-12-22 05:04:02 UTC listings fetched (06:58-07:02 local), filtered; LOOKOUT.md and DONE.md written. ECCC still down.
