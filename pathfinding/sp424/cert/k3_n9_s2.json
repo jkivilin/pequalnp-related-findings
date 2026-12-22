@@ -1,0 +1,24 @@
+{
+ "k": 3,
+ "n": 9,
+ "s": 2,
+ "inputs": 90,
+ "rows": 84,
+ "seed": 402,
+ "rounds": 1,
+ "result": "SAT",
+ "circuit": [
+  [
+   "R0_2",
+   "R1_2",
+   "and"
+  ],
+  [
+   "R0_1",
+   "g0",
+   "and"
+  ]
+ ],
+ "active": 24,
+ "sec": 0.0
+}
