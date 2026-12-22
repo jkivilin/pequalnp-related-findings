@@ -1,0 +1,12 @@
+p=13 kk=2 R=6 b=2 s=1/10 J=2 t=6: monomials=2586 deg=11 (bound 12) | x checked=4096, explicit != recursion-eval: 0, wrong on good event: 0
+p=13 kk=2 R=6 b=2 s=1/10 J=2 t=1: monomials=377 deg=3 (bound 12) | x checked=4096, explicit != recursion-eval: 0, wrong on good event: 0
+p=13 kk=2 R=6 b=2 s=1/10 J=2 t=5: monomials=3004 deg=10 (bound 12) | x checked=4096, explicit != recursion-eval: 0, wrong on good event: 0
+p=13 kk=2 R=6 b=2 s=1/10 J=2 t=3: monomials=286 deg=3 (bound 12) | x checked=4096, explicit != recursion-eval: 0, wrong on good event: 0
+p=11 kk=2 R=5 b=2 s=1/10 J=2 t=3: monomials=882 deg=6 (bound 10) | x checked=1024, explicit != recursion-eval: 0, wrong on good event: 0
+p=11 kk=2 R=5 b=2 s=1/10 J=2 t=1: monomials=1072 deg=7 (bound 10) | x checked=1024, explicit != recursion-eval: 0, wrong on good event: 0
+p=11 kk=2 R=5 b=2 s=1/10 J=2 t=3: monomials=882 deg=6 (bound 10) | x checked=1024, explicit != recursion-eval: 0, wrong on good event: 0
+p=11 kk=2 R=5 b=2 s=1/10 J=2 t=0: monomials=1 deg=0 (bound 10) | x checked=1024, explicit != recursion-eval: 0, wrong on good event: 0
+p=13 kk=2 R=7 b=3 s=1/10 J=2 t=0: monomials=1 deg=0 (bound 12) | x checked=5812, explicit != recursion-eval: 0, wrong on good event: 0
+p=13 kk=2 R=7 b=3 s=1/10 J=2 t=6: monomials=3072 deg=9 (bound 12) | x checked=5812, explicit != recursion-eval: 0, wrong on good event: 0
+p=13 kk=2 R=7 b=3 s=1/10 J=2 t=0: monomials=1 deg=0 (bound 12) | x checked=5812, explicit != recursion-eval: 0, wrong on good event: 0
+p=13 kk=2 R=7 b=3 s=1/10 J=2 t=4: monomials=2605 deg=9 (bound 12) | x checked=5812, explicit != recursion-eval: 0, wrong on good event: 0

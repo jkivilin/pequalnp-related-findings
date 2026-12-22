@@ -1,0 +1,20 @@
+Part A: exhaustive over x (|x| <= R), sampled rho; 'fail' = wrong output on the good event (must be 0)
+p kk R b s | J deg  | rhos  pairs(rho,x)  good  fail  badfrac  boundJ2^-(kk+1)
+17 2 6 16 1 | 1 12(min with R: 6) | 40 871120 871120 0 0.0000 0.1250
+17 4 8 16 1 | 1 16(min with R: 8) | 40 2621440 2621440 0 0.0000 0.0312
+31 2 8 16 1 | 1 16(min with R: 8) | 40 458437960 458437960 0 0.0000 0.1250
+31 4 10 16 1 | 1 20(min with R: 10) | 40 3038927560 3038927560 0 0.0000 0.0312
+61 2 12 16 1 | 1 23(min with R: 12) | 40 90844607586920 90844607586920 0 0.0000 0.1250
+61 4 12 16 1 | 1 24(min with R: 12) | 40 90844607586920 90844607586920 0 0.0000 0.0312
+17 2 8 2 1/10 | 3 17(min with R: 8) | 40 2621440 2037885 0 0.2226 (s<1: n/a)
+31 2 10 2 1/10 | 3 20(min with R: 10) | 40 3038927560 1905940015 0 0.3728 (s<1: n/a)
+61 2 12 2 1/10 | 3 22(min with R: 12) | 40 90844607586920 46818551670280 0 0.4846 (s<1: n/a)
+61 4 12 2 1/20 | 2 17(min with R: 12) | 40 90844607586920 43661676663141 0 0.5194 (s<1: n/a)
+31 4 10 2 1/20 | 2 13(min with R: 10) | 40 3038927560 1339340925 0 0.5593 (s<1: n/a)
+61 2 14 4 1/10 | 2 19(min with R: 14) | 40 1254003981585920 839888432126360 0 0.3302 (s<1: n/a)
+
+Part B: Pr over ALL rho of the bad event, for fixed x (lemma's deltas, b = 16)
+p=17 kk=2 R=6 J=1: max over 3 x of Pr_rho[bad] = 0.00000, bound J*2^-(kk+1) = 0.12500
+p=61 kk=2 R=12 J=1: max over 3 x of Pr_rho[bad] = 0.00107, bound J*2^-(kk+1) = 0.12500
+p=61 kk=2 R=30 J=1: max over 3 x of Pr_rho[bad] = 0.00107, bound J*2^-(kk+1) = 0.12500
+p=17 kk=4 R=8 J=1: max over 3 x of Pr_rho[bad] = 0.00000, bound J*2^-(kk+1) = 0.03125
