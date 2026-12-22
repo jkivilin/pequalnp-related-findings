@@ -1,0 +1,21 @@
+SelfReduction.lean:291:16: warning: The declaration 'wm__gh_jkivilin_6390366d_1' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+SelfReduction.lean:528:16: warning: The declaration 'wm__gh_jkivilin_6390366d_2' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+'SelfReduction.Plan.eval_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReduction.Plan.eval_prod_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReduction.alpha_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReduction.alpha_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReduction.alpha_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReduction.alpha_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReduction.firstIdx_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReduction.two_le_firstIdx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReduction.one_le_alpha_firstIdx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReduction.alpha_lt_one_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReduction.firstIdx_sub_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReduction.blockPlan_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReduction.selfReduction_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReduction.selfReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfReduction.depthBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
