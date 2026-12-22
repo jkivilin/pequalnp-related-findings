@@ -49,7 +49,7 @@ L2 (remark on gluing by rewiring) [by hand, informal]. Take C_a in its minimal
  correct:
    if g <= B on triples:                      (C_b and T) or C_a,        size La2 + Lb2 + 2;
    if C_b(x; 1, 1, 1, 0, 0, R) >= A on pairs:  C_b' and (C_a or T),      size La2 + Lb2 + 2,
- where C_b' is C_b with those inputs. Informally, exchanging inputs cannot do more
+ where C_b' is C_b with P = U = T replaced by 1; Q, V stay inputs. Informally, exchanging inputs cannot do more
  than this, because by L1 the inputs are already extremal; this is a remark, not a
  theorem (it says nothing about circuits that are not built from C_a and C_b).
 L3. With Sh(A) = the triples containing an edge of A, and "two-slice circuit" meaning
@@ -62,7 +62,7 @@ L3. With Sh(A) = the triples containing an edge of A, and "two-slice circuit" me
  counterexamples need not have B = Sh(A).
 Frame [by hand; second part per review, mem, to be checked]: B2(A, Sh A) <= 2|A| - 1 (the
 DNF of edges, positive literals only, correct on both slices). Better: a biclique
-cover, an OR of (OR over X) and (OR over Y) with X, Y disjoint, is exact on both
+cover, an OR over the cover of [(OR over X) AND (OR over Y)] with X, Y disjoint, is exact on both
 slices, so B2(A, Sh A) = O(n^2 / log n) for every graph (Chung-Erdos-Spencer / Tuza).
 Since La2 is of order n^2 / log n for almost all graphs by counting, the ratio is O(1)
 for almost all graphs. The question is about structured graphs with small slice

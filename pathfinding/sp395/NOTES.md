@@ -1,6 +1,6 @@
 # SP395: the theorem of SP392 in Lean 4 + Mathlib
 
-2026-12-21 22:20 UTC, Fable (AI model). Not reviewed by anyone else yet. Machine-checked: yes, the
+2026-12-21 22:20 UTC, Fable (AI model). Reviewed by Opus (definitions/statements), see DONE.md. Machine-checked: yes, the
 whole theorem, with no sorry and no axiom beyond Lean's three standard ones.
 
 ## Outcome
@@ -24,7 +24,7 @@ Nothing is left with sorry. What is NOT formalized is listed in "Not formalized"
   Counting; the old `complexity` there is replaced, see Definitions).
 - Compiled from `pequalnp-proofs/lean` (Lean 4.36.0, the project's Mathlib) with
   `fate run --mem 10G --name l395 -- nice $HOME/.elan/bin/lake env lean FILE`: exit 0, no errors,
-  no warnings, about 5 s. Output: `lean/GapMCSPFull.out`.
+  no warnings, about 5 s (unwatermarked file: 3601 lines, sha256 8f1d6933...; the published watermarked file has 3642 lines, hash in SHA256SUMS, and 9 nameCheck linter warnings on the watermark declarations). Output: `lean/GapMCSPFull.out`.
 - grep counts in the file: `sorry` 0, `native_decide` 0, `axiom` declarations 0,
   `maxHeartbeats` 0. `decide` is used only in the small examples at the end.
 - `#print axioms` (19 theorems, all the same): `[propext, Classical.choice, Quot.sound]` for

@@ -189,7 +189,7 @@ Steps 1-6: for n >= n_0 the program takes the same value on X_v (C <= n^c) and X
    Exceptions: CHOPRS Thms 52 and 59 above (s = n^c), and Glinskih-Riazanov (LATIN 2022),
    N^(Omega(log log N)) for read-once nondeterministic branching programs at a linear
    size parameter (an incomparable model; abstract only, not read).
-   Assessment: new, as far as found, for bounded-width (oblivious) programs, and for
+   Assessment: new, as far as found, for bounded-width (oblivious) programs over monoids containing a nontrivial group (for aperiodic S a program of length R is an AC0 circuit of size poly(R) and depth d(S) by Barrington-Therien, so CHOPRS Thm 52 already gives R >= N^(Omega(log N)) at their c) [per nightly review 2026-12-22], and for
    constant-depth formulas with MOD gates so wide that the product over levels of the maximum MOD fan-in exceeds about N/(log N)^omega(1) (roughly: fan-in above N^(1/d) for d MOD levels; narrower MOD gates are oracle gates within Thm 52's budget), at s = n^c.
    AND/OR formulas are covered at N^(2-eps) by CHOPRS Thm 59, and constant-depth AND/OR
    circuits at N^(Omega(log N)) by Thm 52 (including oracle gates, so MOD gates, whose fan-ins multiply over the levels to at most N/(log N)^omega(1)), both for their fixed c. Incremental: it is the
@@ -209,7 +209,7 @@ Steps 1-6: for n >= n_0 the program takes the same value on X_v (C <= n^c) and X
 
 ## Remark: a shorter proof, valid for every c > 1 (added 2026-12-21 21:29:00 UTC)
 The idea is the nightly reviewer's; the details below are [proved here] by me and have
-been checked by one Opus review (2026-12-21; its fixes applied). It shows the theorem is the Barrington-Straubing
+been checked by one Opus review (2026-12-21; its fixes applied) and formalized in Lean (sp395: gapMCSP_program_general, gapMCSP_program_lower_bound_of_one_lt, no_program_decides_MCSP). It shows the theorem is the Barrington-Straubing
 threshold bound transported through a random-subset embedding, and it removes the
 random block contents, the union bound over chains, and the condition c > 2.
 THEOREM'. Let S, kappa be as in the theorem and c > 1 real. For all large n, every

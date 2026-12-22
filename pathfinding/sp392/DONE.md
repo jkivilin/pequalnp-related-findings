@@ -18,8 +18,7 @@ Exact scope:
   AND/OR/MOD formulas with size counted in leaves (via a standard translation, cited);
 - NOT a circuit bound, NOT the AC0-XOR bound of Pich's remark, NOT nonlocalizable, no
   separation, below every magnification threshold we know of;
-- novelty [per review; corrected 2026-12-21 21:29:00 UTC]: new, as far as found, for bounded-width
-  (oblivious) programs and for constant-depth formulas with MOD gates so wide that the product over levels of the maximum MOD fan-in exceeds about N/(log N)^omega(1) (roughly: fan-in above N^(1/d) for d MOD levels; narrower MOD gates are oracle gates within Thm 52's budget), at s = n^c; incremental. Already known at s = n^c, for their own
+- novelty [per review; corrected 2026-12-21 21:29:00 UTC]: new, as far as found, for bounded-width (oblivious) programs over monoids containing a nontrivial group (for aperiodic S a program of length R is an AC0 circuit of size poly(R) and depth d(S) by Barrington-Therien, so CHOPRS Thm 52 already gives R >= N^(Omega(log N)) at their c) [per nightly review 2026-12-22] and for constant-depth formulas with MOD gates so wide that the product over levels of the maximum MOD fan-in exceeds about N/(log N)^omega(1) (roughly: fan-in above N^(1/d) for d MOD levels; narrower MOD gates are oracle gates within Thm 52's budget), at s = n^c; incremental. Already known at s = n^c, for their own
   fixed constant c (CHOPRS, ECCC TR19-168): Thm 59 gives N^(2-eps) for AND/OR formulas
   (oracle formulas with SIZE_3 <= N^(2-eps) and adaptivity o(log N/log log N), for
   MCSP[n^c, 2^((eps/alpha) n)]), and Thm 52 gives N^(Omega(log N)) gates, superpolynomial,
