@@ -1,0 +1,12 @@
+par     n=3 D=4 parsed_depth=4 correct_on_all_inputs=True
+par     n=4 D=4 parsed_depth=4 correct_on_all_inputs=True
+maj     n=3 D=3 parsed_depth=3 correct_on_all_inputs=True
+thr:2   n=5 D=4 parsed_depth=4 correct_on_all_inputs=True
+maj     n=5 D=5 parsed_depth=5 correct_on_all_inputs=True
+mod3:0  n=5 D=5 parsed_depth=5 correct_on_all_inputs=True
+mod3:2  n=5 D=5 parsed_depth=5 correct_on_all_inputs=True
+thr:3   n=6 D=5 parsed_depth=5 correct_on_all_inputs=True
+thr:2   n=7 D=5 parsed_depth=5 correct_on_all_inputs=True
+mod3:1  n=6 D=6 parsed_depth=6 correct_on_all_inputs=True
+mod3:0  n=6 D=6 parsed_depth=6 correct_on_all_inputs=True
+ALL OK
