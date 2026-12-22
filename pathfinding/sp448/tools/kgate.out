@@ -1,0 +1,38 @@
+k3_n9_s2       k= 3 g=  2 I=  3 R=  0 g==I+R-1:True I>=k:True K1=0.7500<=1:True K1lit=3.0000 K2:True ineq3lit:True sum_c=6 2I+kR=6 ineq3:True g>=I(1-2/k)+log2k-1=1.585:True bound k+log2k-3=1.585 walk:True
+k4_n12_s3      k= 4 g=  3 I=  4 R=  0 g==I+R-1:True I>=k:True K1=1.0000<=1:True K1lit=2.0000 K2:True ineq3lit:True sum_c=8 2I+kR=8 ineq3:True g>=I(1-2/k)+log2k-1=3.000:True bound k+log2k-3=3.000 walk:True
+k5_n15_s5      k= 5 g=  5 I=  6 R=  0 g==I+R-1:True I>=k:True K1=1.0000<=1:True K1lit=1.0000 K2:True ineq3lit:True sum_c=12 2I+kR=12 ineq3:True g>=I(1-2/k)+log2k-1=4.922:True bound k+log2k-3=4.322 walk:True
+k5_n15_s6      k= 5 g=  6 I=  6 R=  1 g==I+R-1:True I>=k:True K1=1.0000<=1:True K1lit=1.0000 K2:True ineq3lit:True sum_c=12 2I+kR=17 ineq3:True g>=I(1-2/k)+log2k-1=4.922:True bound k+log2k-3=4.322 walk:True
+k6_n18_s7      k= 6 g=  7 I=  8 R=  0 g==I+R-1:True I>=k:True K1=1.0000<=1:True K1lit=2.0000 K2:True ineq3lit:True sum_c=16 2I+kR=16 ineq3:True g>=I(1-2/k)+log2k-1=6.918:True bound k+log2k-3=5.585 walk:True
+k7_n21_s10     k= 7 g= 10 I= 10 R=  1 g==I+R-1:True I>=k:True K1=0.9375<=1:True K1lit=1.7500 K2:True ineq3lit:True sum_c=22 2I+kR=27 ineq3:True g>=I(1-2/k)+log2k-1=8.950:True bound k+log2k-3=6.807 walk:True
+grid           k= 4 g=  3 I=  4 R=  0 g==I+R-1:True I>=k:True K1=1.0000<=1:True K1lit=1.0000 K2:True ineq3lit:True sum_c=8 2I+kR=8 ineq3:True g>=I(1-2/k)+log2k-1=3.000:True bound k+log2k-3=3.000 walk:True
+grid           k= 5 g=  7 I=  8 R=  0 g==I+R-1:True I>=k:True K1=0.7500<=1:True K1lit=0.7500 K2:True ineq3lit:True sum_c=14 2I+kR=16 ineq3:True g>=I(1-2/k)+log2k-1=6.122:True bound k+log2k-3=4.322 walk:True
+grid           k= 6 g=  8 I=  9 R=  0 g==I+R-1:True I>=k:True K1=1.0000<=1:True K1lit=1.0000 K2:True ineq3lit:True sum_c=16 2I+kR=18 ineq3:True g>=I(1-2/k)+log2k-1=7.585:True bound k+log2k-3=5.585 walk:True
+grid           k= 7 g= 11 I= 11 R=  1 g==I+R-1:True I>=k:True K1=0.7500<=1:True K1lit=0.7500 K2:True ineq3lit:True sum_c=24 2I+kR=29 ineq3:True g>=I(1-2/k)+log2k-1=9.664:True bound k+log2k-3=6.807 walk:True
+grid           k= 8 g= 11 I= 11 R=  1 g==I+R-1:True I>=k:True K1=1.0000<=1:True K1lit=1.0000 K2:True ineq3lit:True sum_c=26 2I+kR=30 ineq3:True g>=I(1-2/k)+log2k-1=10.250:True bound k+log2k-3=8.000 walk:True
+grid           k= 9 g= 15 I= 14 R=  2 g==I+R-1:True I>=k:True K1=0.7500<=1:True K1lit=0.7500 K2:True ineq3lit:True sum_c=36 2I+kR=46 ineq3:True g>=I(1-2/k)+log2k-1=13.059:True bound k+log2k-3=9.170 walk:True
+grid           k=10 g= 16 I= 15 R=  2 g==I+R-1:True I>=k:True K1=1.0000<=1:True K1lit=1.0000 K2:True ineq3lit:True sum_c=38 2I+kR=50 ineq3:True g>=I(1-2/k)+log2k-1=14.322:True bound k+log2k-3=10.322 walk:True
+grid           k=11 g= 18 I= 13 R=  6 g==I+R-1:True I>=k:True K1=0.8750<=1:True K1lit=0.8750 K2:True ineq3lit:True sum_c=44 2I+kR=92 ineq3:True g>=I(1-2/k)+log2k-1=13.096:True bound k+log2k-3=11.459 walk:True
+grid           k=12 g= 19 I= 17 R=  3 g==I+R-1:True I>=k:True K1=1.0000<=1:True K1lit=1.0000 K2:True ineq3lit:True sum_c=52 2I+kR=70 ineq3:True g>=I(1-2/k)+log2k-1=16.752:True bound k+log2k-3=12.585 walk:True
+grid           k=13 g= 22 I= 15 R=  8 g==I+R-1:True I>=k:True K1=0.7500<=1:True K1lit=0.7500 K2:True ineq3lit:True sum_c=61 2I+kR=134 ineq3:True g>=I(1-2/k)+log2k-1=15.393:True bound k+log2k-3=13.700 walk:True
+grid           k=14 g= 22 I= 15 R=  8 g==I+R-1:True I>=k:True K1=0.8125<=1:True K1lit=0.8125 K2:True ineq3lit:True sum_c=65 2I+kR=142 ineq3:True g>=I(1-2/k)+log2k-1=15.664:True bound k+log2k-3=14.807 walk:True
+grid           k=15 g= 23 I= 16 R=  8 g==I+R-1:True I>=k:True K1=0.9375<=1:True K1lit=0.9375 K2:True ineq3lit:True sum_c=68 2I+kR=152 ineq3:True g>=I(1-2/k)+log2k-1=16.774:True bound k+log2k-3=15.907 walk:True
+grid           k=16 g= 23 I= 16 R=  8 g==I+R-1:True I>=k:True K1=1.0000<=1:True K1lit=1.0000 K2:True ineq3lit:True sum_c=72 2I+kR=160 ineq3:True g>=I(1-2/k)+log2k-1=17.000:True bound k+log2k-3=17.000 walk:True
+grid           k=17 g= 27 I= 18 R= 10 g==I+R-1:True I>=k:True K1=0.7500<=1:True K1lit=0.7500 K2:True ineq3lit:True sum_c=90 2I+kR=206 ineq3:True g>=I(1-2/k)+log2k-1=18.970:True bound k+log2k-3=18.087 walk:True
+grid           k=18 g= 28 I= 19 R= 10 g==I+R-1:True I>=k:True K1=0.8125<=1:True K1lit=0.8125 K2:True ineq3lit:True sum_c=94 2I+kR=218 ineq3:True g>=I(1-2/k)+log2k-1=20.059:True bound k+log2k-3=19.170 walk:True
+grid           k=19 g= 30 I= 21 R= 10 g==I+R-1:True I>=k:True K1=0.9375<=1:True K1lit=0.9375 K2:True ineq3lit:True sum_c=97 2I+kR=232 ineq3:True g>=I(1-2/k)+log2k-1=22.037:True bound k+log2k-3=20.248 walk:True
+grid           k=20 g= 31 I= 22 R= 10 g==I+R-1:True I>=k:True K1=1.0000<=1:True K1lit=1.0000 K2:True ineq3lit:True sum_c=101 2I+kR=244 ineq3:True g>=I(1-2/k)+log2k-1=23.122:True bound k+log2k-3=21.322 walk:True
+grid           k=21 g= 34 I= 23 R= 12 g==I+R-1:True I>=k:True K1=0.7500<=1:True K1lit=0.7500 K2:True ineq3lit:True sum_c=123 2I+kR=298 ineq3:True g>=I(1-2/k)+log2k-1=24.202:True bound k+log2k-3=22.392 walk:True
+grid           k=22 g= 34 I= 23 R= 12 g==I+R-1:True I>=k:True K1=0.8125<=1:True K1lit=0.8125 K2:True ineq3lit:True sum_c=127 2I+kR=310 ineq3:True g>=I(1-2/k)+log2k-1=24.369:True bound k+log2k-3=23.459 walk:True
+grid           k=23 g= 35 I= 24 R= 12 g==I+R-1:True I>=k:True K1=0.9375<=1:True K1lit=0.9375 K2:True ineq3lit:True sum_c=130 2I+kR=324 ineq3:True g>=I(1-2/k)+log2k-1=25.437:True bound k+log2k-3=24.524 walk:True
+grid           k=24 g= 35 I= 24 R= 12 g==I+R-1:True I>=k:True K1=1.0000<=1:True K1lit=1.0000 K2:True ineq3lit:True sum_c=134 2I+kR=336 ineq3:True g>=I(1-2/k)+log2k-1=25.585:True bound k+log2k-3=25.585 walk:True
+grid           k=25 g= 39 I= 26 R= 14 g==I+R-1:True I>=k:True K1=0.7500<=1:True K1lit=0.7500 K2:True ineq3lit:True sum_c=160 2I+kR=402 ineq3:True g>=I(1-2/k)+log2k-1=27.564:True bound k+log2k-3=26.644 walk:True
+grid           k=26 g= 40 I= 27 R= 14 g==I+R-1:True I>=k:True K1=0.8125<=1:True K1lit=0.8125 K2:True ineq3lit:True sum_c=164 2I+kR=418 ineq3:True g>=I(1-2/k)+log2k-1=28.624:True bound k+log2k-3=27.700 walk:True
+SUMMARY K1: holds in 29/29 circuits
+SUMMARY K2: holds in 29/29 circuits
+SUMMARY ineq3: holds in 29/29 circuits
+SUMMARY ineq3lit: holds in 29/29 circuits
+SUMMARY K1lit: holds in 25/29 circuits
+SUMMARY slot: holds in 29/29 circuits
+SUMMARY Ik: holds in 29/29 circuits
+SUMMARY lb: holds in 29/29 circuits
+SUMMARY walk: holds in 29/29 circuits
