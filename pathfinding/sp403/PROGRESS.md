@@ -1,0 +1,3 @@
+- 2026-12-22 00:09:01 UTC started 403 from the queue (Chen-Tell Section 6), while 402's size-8 searches run.
+- 2026-12-22 00:10:35 UTC NOTES.md and DONE.md written.
+- 2026-12-22 00:14:15 UTC review corrections applied (NOTES-v1.md kept): first step killed.
