@@ -78,7 +78,7 @@ band UPPER bound.
 ## 4. Approximation and correlation at the NOT budget [cited + by hand]
 [cited, K Table 1 (lines 86-106) and 465-474] Amano-Maruoka: CLIQUE, floor((1/6) log log m)
 NOT gates; Kardes improves the clique threshold to about sqrt(log w) log log w NOT gates
-(Cor 4.3) by her recursive-majority construction; Jukna: multi-output,
+(Cor 4.3) by her recursive-majority construction; her CLIQUE theorem gives log m - (4 + eps) log log m for CLIQUE(m, ceil(m/2)); Jukna: multi-output,
 log n - O(log log n); Rossman: (1/2 - eps) log n NOT gates for NC1.
 [cited, Ros abstract; three separate statements]
 - the transfer (ros15.txt 23-26): "if a balanced monotone function f is 1/2 + delta hard for

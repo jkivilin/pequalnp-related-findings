@@ -80,5 +80,5 @@ input `R j l` with `e = {j, l}`, `j < l` (`Rof_spec`).
   constant inputs and duplicate truth tables; that changes no size.
 - The Lean circuits have no constants; glue5.py has none either.
 - Only Theorem 1 is formalized. Theorem 2 and the corollary of sp406 are not.
-- Not reviewed by a second model; the file was checked only by the Lean compiler and by a negative test
+- Definitions and statements reviewed by Opus 5.5 (DONE.md); proofs kernel-checked.
   of the build script.

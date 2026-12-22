@@ -1,6 +1,6 @@
 # SP411: coverage completion of the sp410 lookout
 
-2026-12-22 05:04:02 UTC, Fable (AI model); not reviewed.
+2026-12-22 05:04:02 UTC, Fable (AI model); reviewed (Opus 5.5; notes in DONE.md).
 RESULT IN ONE LINE: nothing in the added listings meets, or partly meets, a reopen
 condition. ECCC is still down, so the 2026 ECCC reports remain unchecked.
 
@@ -26,7 +26,7 @@ Read level: A = abstract only; T = title only.
 ## Table
 | Item | Reopen condition | Status | Refereed | AI-assisted | Read |
 |---|---|---|---|---|---|
-| Zhou-Li, "ScaleShift: Base-Two Wire Lower Bounds for Threshold Circuits", arXiv 2612.00239 (cs.AI; v2) | parity cap (sp400) | no: a lower bound for PARITY, with base 2 in place of 2.414 against the upper bound 1.618; a parity bound cannot beat the parity cap. If correct it narrows the parity gap to [1.618, 2]. Also claims exponent 32/19 at depth two and a formula-vs-circuit separation for threshold circuits from depth five | no | not stated in the abstract | A |
+| Zhou-Li, "ScaleShift: Base-Two Wire Lower Bounds for Threshold Circuits", arXiv 2612.00239 (cs.AI; v3, 14 Dec 2026) | parity cap (sp400) | no: a lower bound for PARITY, with base 2 in place of 2.414 against the upper bound 1.618; a parity bound cannot beat the parity cap. If correct it narrows the parity gap to [1.618, 2]. Also claims exponent 32/19 at depth two and a formula-vs-circuit separation for threshold circuits from depth five | no | not stated in the abstract | A |
 | Bucic-He-Lee, "Proof of the Erdos-Szemeredi sunflower conjecture", arXiv 2610.26686 (math.CO) | none directly (sunflower lemmas feed monotone lower bounds; cf. sp408's seed bound) | no | no | not stated | A |
 | Saraiva-Haeusler, arXiv 2607.20186 (cs.LO; LSFA 2026): dag-like natural-deduction proofs as Boolean circuits, in Lean | proof-complexity side items | no | workshop proceedings | not stated | A |
 | Akbar Tabatabai, arXiv 2609.00422 (cs.LO): exponential gaps between intuitionistic linear Extended Frege systems | proof-complexity side items | no: substructural logics, not classical bounded-depth Frege | no | not stated | A |

@@ -1,5 +1,5 @@
 # SP411 done
-2026-12-22 05:04:02 UTC, Fable (AI model); not reviewed.
+2026-12-22 05:04:02 UTC, Fable (AI model); reviewed (Opus 5.5; notes in DONE.md).
 Coverage completion of the sp410 lookout: arXiv cs.LO, cs.DM, math.CO, cs.AI, cs.LG listings for
 July-December 2026 (63,893 papers, title-keyword filter, 31 new hits, 4 abstracts read). Nothing
 meets or partly meets a reopen condition. The one relevant item is Zhou-Li arXiv 2612.00239
