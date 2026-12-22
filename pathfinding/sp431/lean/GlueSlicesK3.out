@@ -1,0 +1,102 @@
+GlueSlicesK3.lean:261:16: warning: The declaration 'wm__gh_jkivilin_db3028b8_1' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+GlueSlicesK3.lean:576:16: warning: The declaration 'wm__gh_jkivilin_db3028b8_2' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+GlueSlicesK3.lean:835:16: warning: The declaration 'wm__gh_jkivilin_db3028b8_3' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+GlueSlicesK3.lean:1027:16: warning: The declaration 'wm__gh_jkivilin_db3028b8_4' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+GlueSlicesK3.lean:1380:16: warning: The declaration 'wm__gh_jkivilin_db3028b8_5' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+GlueSlicesK3.lean:1549:16: warning: The declaration 'wm__gh_jkivilin_db3028b8_6' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+GlueSlicesK3.lean:1785:16: warning: The declaration 'wm__gh_jkivilin_db3028b8_7' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+GlueSlicesK3.lean:2032:16: warning: The declaration 'wm__gh_jkivilin_db3028b8_8' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+GlueSlicesK3.lean:2303:16: warning: The declaration 'wm__gh_jkivilin_db3028b8_9' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+GlueSlicesK3.lean:2625:16: warning: The declaration 'wm__gh_jkivilin_db3028b8_10' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+GlueSlicesK3.lean:3371:16: warning: The declaration 'wm__gh_jkivilin_db3028b8_13' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+'GlueSlices.correctFn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.pair_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.pair_lower_bound'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.pair_lower_bound_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.pair_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.pair_upper_bound_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.pair_size_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.pair_size_exact_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_lower_bound'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_lower_bound_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_upper_bound_three_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.glue_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.glue_excess_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.glue_size_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.glue_size_exact_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.Circ.toDag_size' depends on axioms: [propext, Quot.sound]
+'GlueSlices.Circ.toDag_eval' depends on axioms: [propext, Quot.sound]
+'GlueSlices.triple_upper_bound_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_bounds_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.glue_excess_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.glue_excess_arith' depends on axioms: [propext, Quot.sound]
+'GlueSlices.triple_upper_bound_pairstep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_upper_bound_pairstep_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_upper_bound_pairstep_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_upper_bound_pairstep_exact_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_lower_bound_dag'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_bounds'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_bounds_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_bounds_dag'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_exact_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_exact_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_exact_three_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_exact_four_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.kraft_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.kraft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.Form.lemma_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.exists_fresh_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.cover_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.Dag.card_side_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_structure_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_structure_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_lower_bound_k_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_lower_bound_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_bounds_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_bounds_k_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_upper_bound_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_exact_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_exact_five_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+GlueSlicesK3.lean:3633:16: warning: The declaration 'wm__gh_jkivilin_db3028b8_14' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+GlueSlicesK3.lean:3867:16: warning: The declaration 'wm__gh_jkivilin_db3028b8_15' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+'GlueSlices.Dag.card_sideL_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.Dag.exists_dead_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.Dag.sum_fanout_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.kraft_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.cx_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.exists_fresh_pair_k1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_lower_bound_k1_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_lower_bound_k1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_bounds_k1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_bounds_k1_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_exact_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_exact_six_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
