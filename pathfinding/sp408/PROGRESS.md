@@ -1,0 +1,3 @@
+- 2026-12-22 04:21:04 UTC started 408 (407 route 4: can band lower bounds be easier than general ones? Berkowitz-type check; approximation at the NOT budget). Reading sp369, sp358, sp348.
+- 2026-12-22 04:24:06 UTC NOTES.md, DONE.md written; Rossman CCC 2015 fetched (abstract and introduction read). Route 4 parked.
+- 2026-12-22 04:27:37 UTC review corrections applied.

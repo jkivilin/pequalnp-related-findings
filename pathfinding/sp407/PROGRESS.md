@@ -1,0 +1,4 @@
+- 2026-12-22 04:16:12 UTC started 407 (second planning note).
+- 2026-12-22 04:17:22 UTC PLAN.md written: 5 routes (Krajicek's PHP search trees; PC degree near n/2; Hirahara MCLP reading; real-model bands with the sp406 extension evaluated by hand; depth-2 non-solvable base case, killed by hand).
+- 2026-12-22 04:21:00 UTC PLAN.md revised after review (PLAN-v1.md kept): routes 1-2 marked off-focus with corrected first steps; route 3 parked; route 4 fixed and promoted; statement that no better NP-reaching route is known.
+- 2026-12-22 04:27:37 UTC PLAN.md: stale sections updated after 408.
