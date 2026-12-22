@@ -1,0 +1,21 @@
+4.A digit decomposition: 63538 (LTF, x) pairs checked
+4.B small-bias l=3 N=2: max E(-1)^<c,s> = 0.1250 <= 0.1250
+4.B small-bias l=3 N=5: max E(-1)^<c,s> = 0.5000 <= 0.5000
+4.B small-bias l=3 N=9: max E(-1)^<c,s> = 1.0000 <= 1.0000
+4.B small-bias l=4 N=2: max E(-1)^<c,s> = 0.0625 <= 0.0625
+4.B small-bias l=4 N=5: max E(-1)^<c,s> = 0.2500 <= 0.2500
+4.B small-bias l=4 N=9: max E(-1)^<c,s> = 0.5000 <= 0.5000
+4.B OR lemma tau=1 R=4: max Pr = 0.5938 <= 0.6875
+4.B OR lemma tau=2 R=3: max Pr = 0.3750 <= 0.5625
+4.B OR lemma tau=3 R=2: max Pr = 0.2188 <= 0.4375
+4.C comparison t=1 R'=4 tau=2: exact formula ok, degrees ok, max error 0.6250 <= 2.7500
+4.C comparison t=2 R'=3 tau=2: exact formula ok, degrees ok, max error 0.3438 <= 1.6875
+4.C comparison t=2 R'=4 tau=1: exact formula ok, degrees ok, max error 0.5625 <= 2.7500
+4.C comparison t=3 R'=3 tau=1: exact formula ok, degrees ok, max error 0.5312 <= 1.8750
+4.C full seed space l=7 t=1 R'=3 tau=3: max error 0.2090 <= bound 0.5625
+4.C full seed space l=7 t=2 R'=3 tau=3: max error 0.1348 <= bound 0.5625
+4.C full seed space l=7 t=3 R'=2 tau=3: max error 0.0000 <= bound 0.3281
+toy THR o THR o THR (n=6, M=F=3) inst 0: Pr[C=1] = 1.0000, mean over seeds Pr[Q=1] = 0.9975, max per-x seed error 0.0100 (union bound 0.8778, Monte Carlo 600 seeds)
+toy THR o THR o THR (n=6, M=F=3) inst 1: Pr[C=1] = 0.7812, mean over seeds Pr[Q=1] = 0.7797, max per-x seed error 0.0083 (union bound 0.8895, Monte Carlo 600 seeds)
+toy THR o THR o THR (n=6, M=F=3) inst 2: Pr[C=1] = 0.4688, mean over seeds Pr[Q=1] = 0.4718, max per-x seed error 0.0217 (union bound 0.8544, Monte Carlo 600 seeds)
+FAILURES: 0
