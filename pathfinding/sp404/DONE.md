@@ -19,3 +19,5 @@ residual), and Gowers-Viola's theorem (proved for SL(2,q)) says no two values of
 can be told apart cheaply there; a solvable group always leaks an abelian quotient. Not a
 lower-bound tool as it stands. The bearing is on Chen-Tell's Theorem 2 / Corollary 3, not on
 their Open Problem 49.
+
+Addendum (2026-12-22): the depth-2 threshold record has moved. Chen-Tal-Wang (ECCC TR26-039) show that a function in E^NP needs THR∘THR circuits of size n^(2.5−ε) [abstract read; checked by the main agent]. That supersedes Kane-Williams's n^(3/2) gates as the depth-2 record. It does not touch this folder's conclusion: the result is for E^NP, is obtained by the algorithmic method, and says nothing about solvable versus non-solvable.

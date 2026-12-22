@@ -10,7 +10,7 @@ Sources read today (files in other workdirs, not copied):
  abstracts only: Hirahara ECCC TR22-119; Ilango ECCC TR23-165; Goldberg-Juvekar-Kabanets
    ECCC TR26-091 (same folder).
 NOT read: Hirahara-Watanabe 2016, Ilango 2020, Carmosino-Dang-Jackman STACS 2026,
- Allender-Holden (known here only through MW 71-74), the time-space papers
+ Allender-Holden-Kabanets (known here only through MW 71-74), the time-space papers
  (Fortnow-Lipton-van Melkebeek-Viglas, Williams), Buhrman-Hitchcock. Labels as usual;
  [mem] = from memory, to be read before any use.
 
@@ -94,7 +94,7 @@ A reduction of the kind in Section 2 together with a known time-space bound for 
 would therefore be a proof of P != NP whose whole weight sits in the reduction. The
 reduction is not a smaller problem than the target: Section 3 shows that each known
 theorem about hardness of MCSP (Murray-Williams; their theorems are oracle-free) and of
-MCSP^A with A in PH for P under AC0 reductions (Allender-Holden) is an implication INTO
+MCSP^A with A in PH for P under AC0 reductions (Allender-Holden-Kabanets) is an implication INTO
 a major separation. The freedom to choose A in PH does not help
 that we can see: the positive results use QBF (outside PH, and only with randomized
 reductions) or a random oracle.
