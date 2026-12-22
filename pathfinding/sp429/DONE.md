@@ -7,9 +7,15 @@ Class C[M,F]: a symmetric top gate of fan-in M, symmetric middle gates of fan-in
 - T2: via Bathie–Williams (ITCS 2024, §3.2–3.3), whenever √(M(m)F(m)) ≤ m/log⁶m for all large m, one of two fixed E^NP languages has no C[M,F] circuits for infinitely many m (worst case). M and F need not be computable.
 
 Context, stated plainly:
-- The case M = 1 has the form of Tamaki's depth-2 bound n²/polylog (Tamaki TR16-100 unread here; ECCC was down).
 - Kane–Williams (Thm 1.3) give a stronger bound, for a function in P, for MAJ-type gates when the bottom-gate count MF is below about n^1.5/log³n. The new range is MF between about n^1.5 and n²/polylog, with symmetric gates above.
 - The class overlaps Alman–Chan–Williams' randomized SAT algorithm (FOCS 2016, Thm 1.9), e.g. MAJ∘MAJ∘LTF with M, F ≤ n/log⁵n. T1 does NOT derandomize Theorem 1.9.
 - No prior statement for the remaining range was found in the literature searched. The proof composes known tools: F₂ probabilistic polynomials with k-wise independent sampling (AW15/ACW16; Lemma 4.2 here is a self-contained construction), modulus amplification, and batch evaluation by rectangular matrix multiplication (Williams 2014). Experts may regard it as folklore.
 - Not NP, not almost everywhere, not average case, not a threshold top gate.
+Where the statement can add something (literature check 2026-12-22, partly second-hand; ECCC was down):
+- Depth two (M = 1 or F = 1) is SYM∘THR with at most n²/polylog gates. Tamaki (ECCC TR16-100, per its abstract) already proves E^NP bounds there for any symmetric gate. When the remaining gate is majority-like, inner product mod 2 needs 2^Ω(n) (Hajnal et al.; Nisan, as quoted by Kane–Williams).
+- At three layers it adds something only outside known results:
+  - for AC0[m] tops, ACW16 Cor. 1.1 covers up to n^{2−δ} bottom gates;
+  - for majority tops, Kane–Williams Thm 1.3 covers MF below about n^1.5;
+  - Håstad–Goldmann (Thm 5) give 2^Ω(n/F) for inner product with small middle fan-in F. That is for unweighted bottom gates; extending it to threshold bottoms looks plausible but is unchecked.
+- Superpolynomial bounds for explicit functions remain open even for MAJ∘MAJ∘MAJ (and THR∘THR); Chen–Tal–Wang (STOC 2026, not read here) reportedly reach n^{2.5−ε} gates for THR∘THR.
 Assumed or unchecked: Bertrand's postulate; the unary nondeterministic time hierarchy (exact form); Coppersmith's threshold; the proofs (not the statements) of BW24 and CW19 imports; the original weight-bound papers.
