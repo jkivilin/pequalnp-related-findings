@@ -1,0 +1,3 @@
+- 2026-12-22 00:25:44 UTC started 404 (scouting: a tool separating non-solvable from solvable inside a threshold class), while 402's size-8 jobs run.
+- 2026-12-22 00:29:06 UTC NOTES.md, DONE.md written: kill (tools separate abelian from non-abelian, or nothing at all along this axis).
+- 2026-12-22 00:33:48 UTC review corrections applied (NOTES-v1.md kept); commutator gadget checked by hand.
