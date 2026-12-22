@@ -1,6 +1,6 @@
 # SP411: coverage completion of the sp410 lookout
 
-2026-12-22 05:04:02 UTC, Fable (AI model); reviewed (Opus 5.5; notes in DONE.md).
+2026-12-22 05:04:02 UTC, Fable (AI model); not reviewed.
 RESULT IN ONE LINE: nothing in the added listings meets, or partly meets, a reopen
 condition. ECCC is still down, so the 2026 ECCC reports remain unchecked.
 
@@ -26,7 +26,7 @@ Read level: A = abstract only; T = title only.
 ## Table
 | Item | Reopen condition | Status | Refereed | AI-assisted | Read |
 |---|---|---|---|---|---|
-| Zhou-Li, "ScaleShift: Base-Two Wire Lower Bounds for Threshold Circuits", arXiv 2612.00239 (cs.AI; v3, 14 Dec 2026) | parity cap (sp400) | no: a lower bound for PARITY, with base 2 in place of 2.414 against the upper bound 1.618; a parity bound cannot beat the parity cap. If correct it narrows the parity gap to [1.618, 2]. Also claims exponent 32/19 at depth two and a formula-vs-circuit separation for threshold circuits from depth five | no | not stated in the abstract | A |
+| Zhou-Li, "ScaleShift: Base-Two Wire Lower Bounds for Threshold Circuits", arXiv 2612.00239 (cs.AI; v2) | parity cap (sp400) | no: a lower bound for PARITY, with base 2 in place of 2.414 against the upper bound 1.618; a parity bound cannot beat the parity cap. If correct it narrows the parity gap to [1.618, 2]. Also claims exponent 32/19 at depth two and a formula-vs-circuit separation for threshold circuits from depth five | no | not stated in the abstract | A |
 | Bucic-He-Lee, "Proof of the Erdos-Szemeredi sunflower conjecture", arXiv 2610.26686 (math.CO) | none directly (sunflower lemmas feed monotone lower bounds; cf. sp408's seed bound) | no | no | not stated | A |
 | Saraiva-Haeusler, arXiv 2607.20186 (cs.LO; LSFA 2026): dag-like natural-deduction proofs as Boolean circuits, in Lean | proof-complexity side items | no | workshop proceedings | not stated | A |
 | Akbar Tabatabai, arXiv 2609.00422 (cs.LO): exponential gaps between intuitionistic linear Extended Frege systems | proof-complexity side items | no: substructural logics, not classical bounded-depth Frege | no | not stated | A |
@@ -45,3 +45,23 @@ Checked: arXiv cs.CC (sp410) and cs.LO, cs.DM, math.CO, cs.AI, cs.LG (here), Jul
 quant-ph; conference lists.
 Open watches (from sp410): the promised write-up of Andrades's (2 - o(1)) log n claim;
 ECCC when it returns.
+
+## Addendum (2026-12-22 09:54:28 UTC): one paper my title filter missed
+Pointed out by the user (through an AI search summary, itself unverified): Goeller-Manuel,
+"A Circuit Complexity Trichotomy For Regular Languages", arXiv 2611.03615 (cs.CC, cs.FL).
+It WAS in sp410's cs.CC title list, but the keyword filter there had no plain "circuit
+complexity", so it was not flagged. Abstract read today (A):
+| Item | Reopen condition | Status | Refereed | AI-assisted | Read |
+|---|---|---|---|---|---|
+| Goeller-Manuel, arXiv 2611.03615: the non-uniform unbounded-fan-in circuit size of every regular language is O(1), or between log n and log n log log n, or linear | solvable vs non-solvable word problems; threshold-circuit wires | no: it classifies GATE COUNT at unrestricted depth, where every regular language has O(n); the Chen-Tell frontier is about wires at constant depth for word problems, all of which fall in the linear class | no | not stated | A |
+Consequence for coverage: the sp410 keyword list was too narrow. Titles containing
+"circuit complexity" without another keyword in the sp410 cs.CC list were not looked at.
+Koucky's "Circuit complexity of regular languages" (Theory Comput. Syst. 45, 2009): the
+user found no free copy; it remains known to us through abstracts and summaries only.
+Other sp410 cs.CC titles containing "circuit", "formula", "proof complexity" or "regular
+language" that the sp410 filter skipped (34 in all; listed by the check of this addendum):
+by title, four might bear on our notes and were NOT assessed: arXiv 2609.34029 "Optimal
+Shallow Circuits for Majority", 2610.27127 "Short Point Lists for CNFs and Stronger
+Constant-Depth Circuit Hardness", 2609.18484 "Rational Reductions and Regular Languages of
+Constant Circuit Complexity", 2609.23228 "Many Proof Complexity Generators Inside One
+Demi-Bits Generator". The rest are quantum, algebraic or unrelated by title.
