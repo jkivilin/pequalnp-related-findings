@@ -65,3 +65,22 @@ Shallow Circuits for Majority", 2610.27127 "Short Point Lists for CNFs and Stron
 Constant-Depth Circuit Hardness", 2609.18484 "Rational Reductions and Regular Languages of
 Constant Circuit Complexity", 2609.23228 "Many Proof Complexity Generators Inside One
 Demi-Bits Generator". The rest are quantum, algebraic or unrelated by title.
+
+## Addendum 2 (2026-12-22 09:56:14 UTC): the cs.CC titles the sp410 filter skipped
+All 34 skipped titles re-read; six abstracts fetched 2026-12-22 11:55:37-11:55:48 local
+(file times) and read (A). Nothing meets or partly meets a reopen condition.
+| Item | Reopen condition | Status | Refereed | AI-assisted | Read |
+|---|---|---|---|---|---|
+| Li-Zhong, "Short Point Lists for CNFs and Stronger Constant-Depth Circuit Hardness", arXiv 2610.27127: depth-d AND/OR lower bound 2^(Omega((n log n)^(1/(d-1)))) for three explicit polynomial-time functions; a correlation bound improving the parity one | none of the reopen conditions. Bears on our hardness-profile chart (sp387, item "explicit-frontier": no explicit function above the parity curve): if correct it is the first bound above the parity curve, by a log factor inside the exponent; the exponent 1/(d-1) itself is unchanged, so the conditions of sp385 (tau_D D unbounded; one fixed delta at every depth) are not affected | no (chart note) | no | one of the three functions is "OpenAI's polynomial evaluator"; AI use by the authors not stated | A |
+| Lecomte-Ramakrishnan, "Optimal Shallow Circuits for Majority", arXiv 2609.34029: depth-d circuits of size 2^(O(n^(1/(d-1)))) for every symmetric function | none. An UPPER bound: Majority is not harder than parity for AC0 up to constants in the exponent; removes Majority as a candidate for exceeding the parity curve (sp387) | no (chart note) | no | yes: "a simple construction, found by GPT-6 Astra" | A |
+| Goeller-Manuel, "Rational Reductions and Regular Languages of Constant Circuit Complexity", arXiv 2609.18484 | solvable vs non-solvable; wires | no: constant versus logarithmic gate count of regular languages; companion of arXiv 2611.03615 (Addendum 1) | no | not stated | A |
+| Li-Ren-Zhong, "Many Proof Complexity Generators Inside One Demi-Bits Generator", arXiv 2609.23228 | proof-complexity side items; range avoidance (sp384) | no: turns demi-bits generators into proof complexity generators (Pajor's lemma) and gives hardness of Avoid in restricted settings; a conditional / structural result, not a lower-bound technique for our routes | no | not stated | A |
+| Krajicek, "A proof complexity perspective on effectively zero-knowledge proofs", arXiv 2607.13540 | Krajicek's hypothesis | no: a different topic (zero-knowledge, proof complexity generators) | no (preliminary version) | not stated | A |
+| Dawar-Dwivedi-Pago-Seppelt, arXiv 2611.23541: depth hierarchies for symmetric algebraic circuits | none (algebraic) | no | no (submitted) | not stated | A |
+| the other 28 skipped titles (quantum circuits and proof systems, CNOT synthesis, tropical and noncommutative algebraic circuits, PCPs, formula minimization, and unrelated) | none | no, by title | - | - | T |
+With this, every title in sp410's cs.CC list that contains "circuit", "formula", "proof
+complexity" or "regular language" has been looked at. The limits stated above remain: a
+title-level scan; ECCC unchecked.
+For the coordinator: the two chart notes may deserve a line in the profile data of
+sp387/sp389 (Li-Zhong as a claimed first bound above the parity curve; Lecomte-Ramakrishnan
+as an upper bound for Majority), both unrefereed and abstract-only here.
