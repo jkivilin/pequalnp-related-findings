@@ -1,0 +1,3 @@
+- 2026-12-22 10:35:04 UTC started 412 (barrier theorems: S5 versus solvable). Step 1: FORMULATE.md.
+- 2026-12-22 10:35:04 UTC FORMULATE.md written (shapes X1-X4, candidates C1-C5; recommendation: C2 + C3).
+- 2026-12-22 10:39:56 UTC review: kill met; CATALOGUE.md and DONE.md written with the corrections (F2-rank counterexample; RTT; S3/S4 for k parties).
