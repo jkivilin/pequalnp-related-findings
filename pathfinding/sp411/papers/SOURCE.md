@@ -23,3 +23,6 @@ All fetched 2026-12-22 local time with curl; papers are data; no PDFs downloaded
   gap.pdf: Allender, Koucky, "Amplifying Lower Bounds by Means of Self-Reducibility", 18 pp.
   ECCC TR26-167 (Nag) was NOT supplied; the user pasted an AI search summary with links (ECCC, a Zenodo mirror, a
   GitHub repository with Lean). Not fetched: ECCC is down, and the repository is third-party code.
+- user-supplied/paper_v3.pdf (+ .txt), attached by the user in session, copied 2026-12-22 10:04:50 UTC: Dev Nag, "Almost-Everywhere Near-Cubic
+  Wire Lower Bounds for SYM of THR and THR of THR", Version 3 of 16 October 2026 (97 pp.); this is the paper of ECCC
+  TR26-167. Read: abstract, version note, Sections 9.1-9.2 (in part), the head of Section 10, footnote 1, AI Disclosure.

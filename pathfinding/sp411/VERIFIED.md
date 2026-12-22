@@ -28,3 +28,25 @@ sp403); it does not reach NP.
 ## Still not on file
 Amano-Maruoka 2005; Koucky 2009 (slides only); Pudlak 1994 (statement via Gal et al. only);
 ECCC TR26-167 (Nag). None is blocking.
+
+## Addendum (2026-12-22 10:04:50 UTC): Nag's paper (ECCC TR26-167), version 3, supplied by the user
+[cited, paper_v3.txt abstract] "For every fixed c > 0, there is one language F_c [in E^NP] ... such
+that, at every sufficiently large input length n, no SYM of THR circuit with at most
+b n^3 / log^10 n wires and no THR of THR circuit with at most b' n^3 / log^12 n wires has agreement at
+least 1/2 + n^(-c) with (F_c)_n"; gates with arbitrary real weights; by the restriction-and-analysis
+framework of Chen-Tal-Wang with wires charged instead of gates, an acceptance-probability
+algorithm, and a transfer to lower bounds (algorithmic method). Version note: version 3 "corrects
+one step of the lower-bound transfer; no result changes" (a short PCP statement used in versions 1-2
+"promises more than its proof gives").
+Status of the text: single author; unrefereed as far as the file shows; AI Disclosure: models of
+three providers "were used substantively for exploratory proof search, source navigation,
+drafting and revision, and adversarial proof review"; a Lean 4 formalization of its Theorem 2.5
+is described, assuming nine published statements (footnote 1). Not a premise for us.
+| Item | Reopen condition | Status | Refereed | AI-assisted | Read |
+|---|---|---|---|---|---|
+| Nag, ECCC TR26-167 v3 | depth-2 base case / parity cap (sp400, sp404, sp407 route 5) | no: a language in E^NP by the algorithmic method, depth 2 only; nothing about word problems or about NP. Already listed in PATHFINDING 5d ("Not NP"); this reading agrees | no | yes, substantively, by its own disclosure | abstract and parts |
+One detail worth keeping for sp400/sp404 [cited, Section 9.1]: the paper's per-gate survival estimate
+is "the Kane-Williams bound applied to each gate's own support"; the gain over Chen-Tal-Wang comes
+from charging wires, i.e. only the bottom gates that touch the Theta(log n) live variables. This
+is a restriction argument of the kind sp391 classifies as localizing; not checked against oracle
+gates.
