@@ -1,0 +1,3 @@
+- 2026-12-22 00:36:37 UTC started 405 (wire upper bounds for solvable word problems; 404's Section 5 heuristic).
+- 2026-12-22 00:38:08 UTC read CT 952-1076; NOTES.md and DONE.md written: target holds via Chen-Tell Theorem 19 for any monoid; base phi^(1/l) not proved.
+- 2026-12-22 00:40:49 UTC review corrections applied (NOTES-v1.md kept).
