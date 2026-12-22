@@ -65,7 +65,7 @@ side-project429_workdir/PROOF.md: statements; every imported result quoted verba
 paper, theorem number and place, labelled [cited]; own steps [proved here]; a list of what was
 not checked at source. No Lean. Check the M = 1 and F = 1 cases against the literature before
 writing the general proof. Report measured time. Texts already downloaded by the sp427
-reviewer are under /var/tmp/claude-1000/s/013314777500/scratchpad/rev427/dl_*/ (Alman-Chan-
+reviewer are in a local scratch directory (Alman-Chan-
 Williams, Chen-Tal-Wang, Chen-Williams 2019, Kabanets-Lu, Kane-Williams, Tell); anything else is
 fetched as a paper (text only), never code.
 
