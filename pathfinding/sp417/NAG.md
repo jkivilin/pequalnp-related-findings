@@ -120,3 +120,11 @@ statements; it is not a check of the supplier.
 "Nag, ECCC TR26-167 v3 (unrefereed): architecture and its two new ideas read and checked by
 hand, no gap found; theorem not confirmed; Appendix B, parts of A, C, D and all imports
 unread."
+
+## Addendum (2026-12-22): Theorem D.7's imports checked at source
+
+The citations in Theorem D.7 were checked against the cited versions of Ben-Sasson–Chiesa–Genkin–Tromer (ECCC TR12-045 revision 3; IACR ePrint 2012/071, August 2012). Each one exists and supports its use, including the switch to single sub-verifier runs and the base soundness 1/(8 c_N (2 + K_f)).
+
+One point is open. The RAM reduction of ePrint 2012/071 is proved for "well-behaved" machines (its Definitions 7.7, 7.16, 7.17; Claims 7.14, 7.18, 7.19). It reaches general machines through an unspecified code change ("tantamount to small changes to the code", inside the proof of Claim 7.22). Theorem D.7 needs an exact step count, and the machine of Lemmas D.3/D.6 is not in well-behaved form as described. A well-behaved variant looks constructible and we see no obstacle, but we have not carried it out.
+
+The sources' own proofs were not checked. This is not a confirmation of Theorem D.7. Checked by AI models: Fable read the sources, and an independent Opus 5.5 review found the open point.
