@@ -1,0 +1,23 @@
+k= 4 grid rows=2 gates=  3 correct_on_all_triples(n=12)=True  2k-5+k%2=3  
+k= 5 grid rows=2 gates=  7 correct_on_all_triples(n=15)=True  2k-5+k%2=6  
+k= 6 grid rows=2 gates=  8 correct_on_all_triples(n=18)=True  2k-5+k%2=7  
+k= 7 grid rows=2 gates= 11 correct_on_all_triples(n=21)=True  2k-5+k%2=10  
+k= 8 grid rows=2 gates= 11 correct_on_all_triples(n=24)=True  2k-5+k%2=11  
+k= 9 grid rows=2 gates= 15 correct_on_all_triples(n=27)=True  2k-5+k%2=14  
+k=10 grid rows=2 gates= 16 correct_on_all_triples(n=30)=True  2k-5+k%2=15  
+k=11 grid rows=3 gates= 18 correct_on_all_triples(n=33)=True  2k-5+k%2=18  
+k=12 grid rows=2 gates= 19 correct_on_all_triples(n=36)=True  2k-5+k%2=19  
+k=13 grid rows=4 gates= 22 correct_on_all_triples(n=39)=True  2k-5+k%2=22  
+k=14 grid rows=4 gates= 22 correct_on_all_triples(n=42)=True  2k-5+k%2=23  BELOW
+k=15 grid rows=4 gates= 23 correct_on_all_triples(n=45)=True  2k-5+k%2=26  BELOW
+k=16 grid rows=4 gates= 23 correct_on_all_triples(n=48)=True  2k-5+k%2=27  BELOW
+k=17 grid rows=4 gates= 27 correct_on_all_triples(n=51)=True  2k-5+k%2=30  BELOW
+k=18 grid rows=4 gates= 28 correct_on_all_triples(n=54)=True  2k-5+k%2=31  BELOW
+k=19 grid rows=4 gates= 30 correct_on_all_triples(n=57)=True  2k-5+k%2=34  BELOW
+k=20 grid rows=4 gates= 31 correct_on_all_triples(n=60)=True  2k-5+k%2=35  BELOW
+k=21 grid rows=4 gates= 34 correct_on_all_triples(n=63)=True  2k-5+k%2=38  BELOW
+k=22 grid rows=4 gates= 34 correct_on_all_triples(n=66)=True  2k-5+k%2=39  BELOW
+k=23 grid rows=4 gates= 35 correct_on_all_triples(n=69)=True  2k-5+k%2=42  BELOW
+k=24 grid rows=4 gates= 35 correct_on_all_triples(n=72)=True  2k-5+k%2=43  BELOW
+k=25 grid rows=4 gates= 39 correct_on_all_triples(n=75)=True  2k-5+k%2=46  BELOW
+k=26 grid rows=4 gates= 40 correct_on_all_triples(n=78)=True  2k-5+k%2=47  BELOW
