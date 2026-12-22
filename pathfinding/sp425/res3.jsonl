@@ -1,0 +1,9 @@
+{"func": "thr:3", "n": 5, "D": 3, "root": "free", "vars": 583, "clauses": 4984, "sec": 0.0, "result": "UNSAT", "proof_lines": 10251}
+{"func": "thr:2", "n": 7, "D": 3, "root": "free", "vars": 2055, "clauses": 22856, "sec": 0.0, "result": "UNSAT", "proof_lines": 8880}
+{"func": "thr:2", "n": 6, "D": 3, "root": "free", "vars": 1079, "clauses": 10656, "sec": 0.1, "result": "UNSAT", "proof_lines": 20310}
+{"func": "exact:1", "n": 5, "D": 4, "root": "free", "vars": 1199, "clauses": 10128, "sec": 0.4, "result": "UNSAT", "proof_lines": 84450}
+{"func": "mod3:2", "n": 5, "D": 4, "root": "free", "vars": 1199, "clauses": 10128, "sec": 0.6, "result": "UNSAT", "proof_lines": 110060}
+{"func": "exact:2", "n": 5, "D": 4, "root": "free", "vars": 1199, "clauses": 10128, "sec": 0.8, "result": "UNSAT", "proof_lines": 124384}
+{"func": "thr:3", "n": 5, "D": 4, "root": "free", "vars": 1199, "clauses": 10128, "sec": 2.0, "result": "UNSAT", "proof_lines": 235293}
+{"func": "thr:3", "n": 6, "D": 4, "root": "free", "vars": 2223, "clauses": 21632, "sec": 5.7, "result": "UNSAT", "proof_lines": 506900}
+{"func": "thr:2", "n": 7, "D": 4, "root": "free", "vars": 4239, "clauses": 46352, "sec": 15.2, "result": "UNSAT", "proof_lines": 1390616}

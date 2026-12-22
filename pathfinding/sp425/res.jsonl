@@ -1,0 +1,37 @@
+{"func": "par", "n": 3, "D": 3, "root": "free", "vars": 191, "clauses": 1088, "sec": 0.0, "result": "UNSAT"}
+{"func": "par", "n": 3, "D": 4, "root": "free", "vars": 391, "clauses": 2216, "sec": 0.0, "result": "SAT", "formula": "((((x2 | ~x1) & (~x1 | x3)) & ((~x3 & x2) | (x1 & x1))) | (((x3 | x1) & (~x2 | 0)) & ((~x2 & ~x1) | (~x3 & ~x2))))", "nonconst_leaves": 15}
+{"func": "par", "n": 4, "D": 3, "root": "free", "vars": 327, "clauses": 2336, "sec": 0.0, "result": "UNSAT"}
+{"func": "par", "n": 4, "D": 4, "root": "free", "vars": 671, "clauses": 4752, "sec": 0.1, "result": "SAT", "formula": "((((~x1 & ~x4) | (x2 & x3)) | ((~x3 & ~x2) | (x4 & x1))) & (((~x1 | ~x4) & (x4 | x1)) | ((~x3 | ~x2) & (x2 | x3))))", "nonconst_leaves": 16}
+{"func": "maj", "n": 3, "D": 1, "root": "free", "vars": 41, "clauses": 242, "sec": 0.0, "result": "UNSAT"}
+{"func": "maj", "n": 3, "D": 2, "root": "free", "vars": 91, "clauses": 524, "sec": 0.0, "result": "UNSAT"}
+{"func": "maj", "n": 3, "D": 3, "root": "free", "vars": 191, "clauses": 1088, "sec": 0.0, "result": "SAT", "formula": "(((x3 | x2) & (x3 | x1)) & ((x2 | x1) & (1 & 1)))", "nonconst_leaves": 6}
+{"func": "thr:2", "n": 4, "D": 2, "root": "free", "vars": 155, "clauses": 1128, "sec": 0.0, "result": "UNSAT"}
+{"func": "thr:2", "n": 4, "D": 3, "root": "free", "vars": 327, "clauses": 2336, "sec": 0.0, "result": "SAT", "formula": "(((x4 | x2) | (x1 & x3)) & ((x2 & x4) | (x3 | x1)))", "nonconst_leaves": 8}
+{"func": "thr:2", "n": 4, "D": 4, "root": "free", "vars": 671, "clauses": 4752, "sec": 0.0, "result": "SAT", "formula": "((((x1 & x3) | (x4 | x2)) & ((x3 | x1) & (1 & ~x2))) | (((~x3 & 1) & (x2 & x1)) | ((x2 & 1) & (x4 | x3))))", "nonconst_leaves": 13}
+{"func": "mod3:0", "n": 4, "D": 2, "root": "free", "vars": 155, "clauses": 1128, "sec": 0.0, "result": "UNSAT"}
+{"func": "mod3:0", "n": 4, "D": 3, "root": "free", "vars": 327, "clauses": 2336, "sec": 0.0, "result": "UNSAT"}
+{"func": "mod3:0", "n": 4, "D": 4, "root": "free", "vars": 671, "clauses": 4752, "sec": 0.2, "result": "SAT", "formula": "((((~x3 | ~x2) | (~x4 | ~x1)) & ((x1 | x4) | (~x3 & ~x2))) & (((x3 & x2) | (~x1 & ~x4)) | ((x3 | x2) & (x4 & x1))))", "nonconst_leaves": 16}
+{"func": "mod3:1", "n": 4, "D": 2, "root": "free", "vars": 155, "clauses": 1128, "sec": 0.0, "result": "UNSAT"}
+{"func": "mod3:1", "n": 4, "D": 3, "root": "free", "vars": 327, "clauses": 2336, "sec": 0.0, "result": "UNSAT"}
+{"func": "mod3:1", "n": 4, "D": 4, "root": "free", "vars": 671, "clauses": 4752, "sec": 0.1, "result": "SAT", "formula": "((((~x1 | ~x4) | (x3 & x2)) & ((x4 | x3) | (x1 | x2))) & (((~x2 | ~x3) & (~x4 & ~x1)) | ((~x3 & ~x2) | (x1 & x4))))", "nonconst_leaves": 16}
+{"func": "mod3:2", "n": 4, "D": 2, "root": "free", "vars": 155, "clauses": 1128, "sec": 0.0, "result": "UNSAT"}
+{"func": "mod3:2", "n": 4, "D": 3, "root": "free", "vars": 327, "clauses": 2336, "sec": 0.0, "result": "UNSAT"}
+{"func": "mod3:2", "n": 4, "D": 4, "root": "free", "vars": 671, "clauses": 4752, "sec": 0.0, "result": "SAT", "formula": "((((x3 | x2) | (x4 & x1)) & ((~x4 | ~x1) | (~x2 & ~x3))) & (((~x2 | ~x3) | (~x1 & ~x4)) & ((x2 & x3) | (x4 | x1))))", "nonconst_leaves": 16}
+{"func": "exact:1", "n": 4, "D": 2, "root": "free", "vars": 155, "clauses": 1128, "sec": 0.0, "result": "UNSAT"}
+{"func": "exact:1", "n": 4, "D": 3, "root": "free", "vars": 327, "clauses": 2336, "sec": 0.0, "result": "UNSAT"}
+{"func": "exact:1", "n": 4, "D": 4, "root": "free", "vars": 671, "clauses": 4752, "sec": 0.0, "result": "SAT", "formula": "((((~x3 & x4) | (x3 & ~x4)) & ((~x1 & ~x1) & (~x1 & ~x2))) | (((x1 & ~x3) | (x4 | x2)) & ((~x1 | ~x2) & (~x4 & ~x3))))", "nonconst_leaves": 16}
+{"func": "exact:2", "n": 4, "D": 2, "root": "free", "vars": 155, "clauses": 1128, "sec": 0.0, "result": "UNSAT"}
+{"func": "exact:2", "n": 4, "D": 3, "root": "free", "vars": 327, "clauses": 2336, "sec": 0.0, "result": "UNSAT"}
+{"func": "exact:2", "n": 4, "D": 4, "root": "free", "vars": 671, "clauses": 4752, "sec": 0.0, "result": "SAT", "formula": "((((x3 | x2) | (x4 & x1)) & ((~x4 | ~x1) | (~x2 & ~x3))) & (((~x2 | ~x3) | (~x1 & ~x4)) & ((x2 & x3) | (x4 | x1))))", "nonconst_leaves": 16}
+{"func": "mod3:1", "n": 5, "D": 3, "root": "free", "vars": 583, "clauses": 4984, "sec": 0.0, "result": "UNSAT"}
+{"func": "thr:2", "n": 5, "D": 5, "root": "free", "vars": 2431, "clauses": 20416, "sec": 0.0, "result": "SAT", "formula": "(((((~x1 & x3) | (~x5 & x3)) | ((~x1 | 0) & (~x1 & ~x2))) & (((~x2 & x3) & (x4 | x5)) | ((~x1 | x3) & (x2 | x1)))) | ((((x4 & x5) | (x2 | x1)) & ((x4 | x5) & (~x1 | ~x2))) | (((0 | x2) & (x3 | x1)) | ((0 | 0) | (~x2 & x2)))))", "nonconst_leaves": 28}
+{"func": "thr:2", "n": 5, "D": 4, "root": "free", "vars": 1199, "clauses": 10128, "sec": 0.0, "result": "SAT", "formula": "((((x2 | 0) | (x3 & x4)) & ((1 & x5) | (x1 | x4))) | (((x5 | x1) & (x3 | x4)) | ((x2 | x5) & (x1 | x3))))", "nonconst_leaves": 14}
+{"func": "mod3:0", "n": 5, "D": 3, "root": "free", "vars": 583, "clauses": 4984, "sec": 0.0, "result": "UNSAT"}
+{"func": "thr:2", "n": 5, "D": 3, "root": "free", "vars": 583, "clauses": 4984, "sec": 0.0, "result": "UNSAT"}
+{"func": "maj", "n": 5, "D": 3, "root": "free", "vars": 583, "clauses": 4984, "sec": 0.0, "result": "UNSAT"}
+{"func": "maj", "n": 5, "D": 5, "root": "free", "vars": 2431, "clauses": 20416, "sec": 0.1, "result": "SAT", "formula": "(((((x2 & x3) | (1 & x5)) | ((x2 | x3) & (x4 & x1))) & (((x5 | x4) & (x3 | x1)) | ((x2 | x1) | (x4 & ~x2)))) & ((((x4 | x1) & (0 | x3)) | ((x3 | x4) & (x2 & x5))) | (((~x5 | x1) & (x4 | ~x3)) & ((x4 | ~x5) | (x2 & ~x4)))))", "nonconst_leaves": 30}
+{"func": "mod3:1", "n": 5, "D": 4, "root": "free", "vars": 1199, "clauses": 10128, "sec": 0.6, "result": "UNSAT"}
+{"func": "mod3:0", "n": 5, "D": 4, "root": "free", "vars": 1199, "clauses": 10128, "sec": 0.9, "result": "UNSAT"}
+{"func": "maj", "n": 5, "D": 4, "root": "free", "vars": 1199, "clauses": 10128, "sec": 2.0, "result": "UNSAT"}
+{"func": "mod3:1", "n": 5, "D": 5, "root": "free", "vars": 2431, "clauses": 20416, "sec": 15.1, "result": "SAT", "formula": "(((((~x5 | ~x2) | (x1 & ~x3)) & ((x1 | ~x3) & (x5 | x2))) & (((x2 & x4) | (~x1 | x4)) & ((x3 | ~x4) | (x5 & x2)))) | ((((~x2 | x3) & (x2 | ~x5)) & ((x4 | x1) | (~x5 & x3))) & (((~x1 | ~x4) & (x5 | ~x2)) & ((~x1 & ~x4) | (x2 | ~x3)))))", "nonconst_leaves": 32}
+{"func": "mod3:0", "n": 5, "D": 5, "root": "free", "vars": 2431, "clauses": 20416, "sec": 28.7, "result": "SAT", "formula": "(((((x2 & ~x4) | (~x3 & ~x5)) & ((x1 | ~x2) | (x5 & x3))) | (((x1 & ~x2) & (x4 | x3)) | ((x4 & ~x1) & (x3 | x2)))) & ((((~x1 & ~x4) | (x5 & ~x3)) | ((~x2 & x5) & (~x4 | ~x1))) | (((~x5 & x3) | (x2 & ~x3)) & ((x3 & x2) | (x1 & x4)))))", "nonconst_leaves": 32}
