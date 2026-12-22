@@ -1,0 +1,18 @@
+lean/GlueLowerBound.lean:259:16: warning: The declaration 'wm__gh_jkivilin_0942362d_1' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+lean/GlueLowerBound.lean:549:16: warning: The declaration 'wm__gh_jkivilin_0942362d_2' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+lean/GlueLowerBound.lean:808:16: warning: The declaration 'wm__gh_jkivilin_0942362d_3' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+'GlueLowerBound.glue_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueLowerBound.glueCircuit_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueLowerBound.glueCircuit_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueLowerBound.glue_size_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueLowerBound.glue_lower_bound_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueLowerBound.glueDag_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueLowerBound.glueDag_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueLowerBound.glue_size_exact_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
