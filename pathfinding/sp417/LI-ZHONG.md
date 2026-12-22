@@ -1,6 +1,6 @@
 # SP417: Li-Zhong, "Short Point Lists for CNFs and Stronger Constant-Depth Circuit Hardness"
 
-2026-12-22 11:34:03 UTC, Fable (AI model); not reviewed. Text: papers/2610.27127.txt (arXiv v1, 19 Oct 2026, cs.CC;
+2026-12-22 11:34:03 UTC, Fable (AI model); reviewed (Opus 5.5). Text: papers/2610.27127.txt (arXiv v1, 19 Oct 2026, cs.CC;
 unrefereed). Reading material, not a premise.
 Second version after an Opus review. "Checked" below means:
 checked by hand (Fable, unreviewed at the time of writing); no gap found; not confirmed.

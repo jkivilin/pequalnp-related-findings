@@ -8,7 +8,7 @@ k6_n18_s6 (498 s), checksums matching [per coordinator].
 As in sp406 / sp422: n vertices, S a set of k of them; on a triple t the target is 1 iff t has
 at most one element of S. Monotone circuits (AND, OR, fan-in 2) over the free thresholds
 x_j, P_j, Q_j, T, U_jl, R_jl, V_jl. Lb2(k) = least number of gates of a circuit correct on all
-triples. Proved in Lean (sp422): k - 1 <= Lb2 <= 2k - 4 - [k even] for k >= 3, n >= 3k (the upper
+triples. Proved in Lean (sp422, published in sp422/lean): k - 1 <= Lb2 <= 2k - 4 - [k even] for k >= 3, n >= 3k (the upper
 bound by the pair-step chain).
 
 ## 2. Results [computed, under fate; tools/slice3.py with GLUE_ROWS=3; n = 3k]
@@ -26,7 +26,7 @@ four cross pairs between p and q; the three clauses cover all ten pairs of S [by
 circuit was also re-checked on all triples by the coordinator]. In general m such clauses
 covering all C(k,2) pairs cost 2m - 1 gates: best at k = 5, quadratic for large k.
 Circuits found: out/k*_s*.json. Proof files: out/k5_n15_s4, out/k6_n18_s5, out/k6_n18_s6 (.cnf, .drup;
-checksums in PROGRESS.md and my reports).
+checksums in cert/SHA256SUMS).
 
 ## 3. Why refuting one size refutes all smaller sizes [per review; checked by me]
 The tool asks for a circuit with EXACTLY s gates, every gate but the last used. A correct
@@ -60,3 +60,6 @@ Lb2(7) >= Lb2(6) = 7 (n - 1 = 20 >= 18), and 7 <= Lb2(7) <= 10. out/k7_n21_s6.cn
 unfinished run, not a result.
 ## 7. Open
 Lb2(7) exactly. Whether Lb2 grows like 2k or faster is not decided by four values.
+
+## Files in this folder
+Paths such as out/... above refer to the working directory where the runs were made; this folder holds the notes, the tools and cert/ (CNFs, SHA256SUMS including the proofs, drat-trim logs) where present. Large proof files and logs are not included.

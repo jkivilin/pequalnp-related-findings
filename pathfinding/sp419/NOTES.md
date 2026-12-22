@@ -1,6 +1,6 @@
 # SP419 (queue item 3-depth): exact De Morgan formula depth of small parities
 
-2026-12-22 12:12:31 UTC, Fable (AI model); not reviewed. The UNSAT proof below has NOT been checked by a proof
+2026-12-22 12:12:31 UTC, Fable (AI model); reviewed (Opus 5.5). The UNSAT proof below was later checked by drat-trim (VERIFIED); text kept as written:
 checker yet (the coordinator runs drat-trim).
 
 ## Result
@@ -58,3 +58,6 @@ not "new".
 tools/xdepth.py, tools/run1.sh (the planned script; the runs were made through
 side-project418_workdir/tools/run_all.sh and run_mix.sh), out/res.jsonl, out/controls.out,
 out/xor5.out, out/xor5_d5.cnf, out/xor5_d5.drup.
+
+## Files in this folder
+Paths such as out/... above refer to the working directory where the runs were made; this folder holds the notes, the tools and cert/ (CNFs, SHA256SUMS including the proofs, drat-trim logs) where present. Large proof files and logs are not included.

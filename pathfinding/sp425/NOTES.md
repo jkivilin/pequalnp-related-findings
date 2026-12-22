@@ -1,6 +1,6 @@
 # SP425 (queue item F): exact De Morgan formula depth of small symmetric functions
 
-2026-12-22 18:17:28 UTC, Fable (AI model); not reviewed; all 20 UNSAT proofs drat-trim VERIFIED [per coordinator]. Whether these values are in the literature is NOT checked: label "computed
+2026-12-22 18:17:28 UTC, Fable (AI model); reviewed (Opus 5.5); all 20 UNSAT proofs drat-trim VERIFIED [per coordinator]. Whether these values are in the literature is NOT checked: label "computed
 here".
 D(f) = least depth of a formula over binary AND/OR with negations on variables only.
 Tool: tools/fdepth.py, sp419's complete-tree encoding (reviewed there) generalized to other
@@ -35,3 +35,6 @@ n = 3 and 5 and at most 6 for n = 7.
 ## Not done
 MOD_3 on 6 inputs; MAJ_7 at depth 5; THR^2_7 at depth 5; anything on 8 inputs; the literature
 (small exact depths may be known; Valiant-type results are asymptotic).
+
+## Files in this folder
+Paths such as out/... above refer to the working directory where the runs were made; this folder holds the notes, the tools and cert/ (CNFs, SHA256SUMS including the proofs, drat-trim logs) where present. Large proof files and logs are not included.

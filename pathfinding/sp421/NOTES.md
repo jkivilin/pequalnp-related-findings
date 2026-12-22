@@ -1,7 +1,7 @@
 # SP421 (queue item E'): MOD_3 on 6 inputs, r != 0: is 13 optimal?  Also THR^4_6 at 12.
 # OUTCOME: pipeline sound and calibrated through n = 5; n = 6 NOT reached (measured below).
 
-2026-12-22 12:26 UTC, Fable (AI model); IN PROGRESS; not reviewed.
+2026-12-22 12:26 UTC, Fable (AI model); reviewed (Opus 5.5).
 Model: two-input gates over the full binary basis, size = number of gates.
 Question [cited, Kulikov-Pechenev-Slezkin lines 122-141]: Knuth found size(MOD_3^(n,r)) for
 3 <= n <= 5 and all r, and for n = 6, r = 0 (12 gates); the conjecture is 3n - 5 - [(n + r) = 0 mod 3];
@@ -100,9 +100,8 @@ tried: a full adaptive split, lookahead-based cube and conquer, other solvers, m
    with a DRUP proof.
 3. A proof per case that drat-trim accepts (run by the coordinator). b2sat.py --cnf writes each
    instance before solving and records its sha256. For hard cases the in-memory proof of
-   PySAT may not fit; the reviewer suggests the native cadical binary, which I have NOT used:
-   running third-party code needs the user's yes in my session. The CNF files let the
-   coordinator produce and check proofs under its own permission.
+   PySAT may not fit; the reviewer suggests the native cadical binary, which was not used here;
+   the CNF files allow proofs to be produced and checked separately.
 run_cubes.sh refuses non-symmetric targets.
 
 ## Strengthened encoding (--strong), added at the coordinator's request; NOT yet reviewed
@@ -151,6 +150,8 @@ had 16 hard cases (57%); if the 9625 cases behave like the sample, about 5500 ar
 the measured 33,455 s per 6 hard cases (closed plus limit time) that is at least
 5500 x 5576 s = 3.1e7 solver-seconds, about 355 CPU-days, before the open sub-cases. On the
 14 threads available this is several weeks, for one of the two MOD_3 residues, with no
-measured end. This is the multi-day scale for which the coordinator's rule requires asking
-first. My recommendation: keep parked; it becomes worth planning only with a much stronger
+measured end. My recommendation: keep parked; it becomes worth planning only with a much stronger
 method (lookahead cube and conquer, or a different encoding) or more hardware.
+
+## Files in this folder
+Paths such as out/... above refer to the working directory where the runs were made; this folder holds the notes, the tools and cert/ (CNFs, SHA256SUMS including the proofs, drat-trim logs) where present. Large proof files and logs are not included.

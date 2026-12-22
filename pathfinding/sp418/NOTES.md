@@ -56,3 +56,6 @@ THR^4_6 at 12 gates: none in 900 s (8.8e12 candidates).
   functions of 4 and 5 variables; whether it lists 6-variable symmetric functions I could
   not determine (one web search).
 - Kojevnikov-Kulikov-Yaroslavtsev (SAT 2009): NOT read.
+
+## Files in this folder
+Paths such as out/... above refer to the working directory where the runs were made; this folder holds the notes, the tools and cert/ (CNFs, SHA256SUMS including the proofs, drat-trim logs) where present. Large proof files and logs are not included.

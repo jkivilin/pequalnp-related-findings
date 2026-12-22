@@ -8,7 +8,7 @@ Fable (AI model) checked these by hand, and an Opus 5.5 review checked the Zhou-
   - the arithmetic of Lemma 9.3;
   - the logic of the corrected outer step.
 
-  The appendices with the transfer proofs are unread.
+  The transfer appendices were unread at first; see the addendum.
 - **Zhou-Li, arXiv 2612.00239 v3** (PARITY wires in threshold circuits, base 2): see ZHOU-LI.md.
   - Checked: Lemmas C.1, C.2, B.2 and B.3 and the recurrence.
   - Base 2 does not depend on the unrefereed Sauermann-Xu bound; only the constants do.

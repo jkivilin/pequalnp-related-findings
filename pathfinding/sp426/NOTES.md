@@ -1,6 +1,6 @@
 # SP426: the gluing gap of sp406 for thresholds with r removed variables
 
-2026-12-22 18:19 UTC, Fable (AI model); second version after an Opus review (first: NOTES-v1.md):
+2026-12-22 18:19 UTC, Fable (AI model); second version after an Opus review :
 the theorem was found CORRECT, with computer controls [per review]; NOT in Lean. A generalization of
 sp406 Theorem 1 (Lean: sp409) from 2 to r removed variables. Label: [proved here, by hand].
 
@@ -57,8 +57,7 @@ contradiction. So s >= C(k,2,r) - 1. QED
    holds in every model r with r = o(sqrt k). With r fixed and k the largest value allowed by
    the hypothesis n >= k + r (C(k,2,r) - 1) + 2 (for r = 2: k = floor(sqrt n); in general k of order
    sqrt(r n)): Theta(n/r) gates for the glue against O(sqrt(r n)) for the slices.
-4. The gap closes exactly when the model is allowed to remove about k variables at once:
-   at r >= k one input is the target (C = 1, B = 0).
+4. At r ≥ k the gap closes (C = 1, B = 0); for √k ≲ r < k it is open.
 
 ## Small cases checked by hand
 r = 2: C(k,2,2) = C(k,2), the known theorem. k = 3, r = 3: C = 1, B = 0, the single input Thr_2(x - S).
@@ -69,7 +68,7 @@ Computer controls [per review; not run by me]: sp402's tool adapted to all Thr_j
 k = 4, n = 12, r = 3: size 1 UNSAT, size 2 SAT (B = 2); k = 5, n = 16, r = 3: sizes 1, 2 UNSAT, size 3 SAT
 (B = 3 = C(5,2,3) - 1); the k = 5, size 2 proof is drat-trim VERIFIED; both circuits found were
 re-checked from the input definitions. The reviewer's tools (gluer.py, check.py) are in its
-own scratch directory, not copied here.
+own scratch directory; copied to review-tools/.
 
 ## What this does and does not say
 It extends a statement about one family of free inputs; it is not a lower bound in any
@@ -81,3 +80,6 @@ constant number of removed variables does not remove the gluing obstruction.
 A new but elementary observation (a monotone separating input plus a covering number); a
 brief literature search by the reviewer found no prior statement of the link. "New" here
 means "not found", in a model of our own definition.
+
+## Files in this folder
+Paths such as out/... above refer to the working directory where the runs were made; this folder holds the notes, the tools and cert/ (CNFs, SHA256SUMS including the proofs, drat-trim logs) where present. Large proof files and logs are not included.

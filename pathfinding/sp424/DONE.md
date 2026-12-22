@@ -15,5 +15,5 @@ Against the Lean bounds of sp422 (k - 1 <= Lb2 <= 2k - 4 - [k even]): the lower 
 from k = 5 on (4 < 5, 5 < 7); the pair-step chain is optimal at k = 3, 4, 6 and beaten at k = 5 by
 (V03 OR V14) AND (V04 OR V23) AND (V13 OR V24).
 Also [by hand]: Lb2 is non-decreasing in k (restrict to the triples avoiding one vertex of S).
-Files: NOTES.md, tools/slice3.py (sp402's tool plus a rows filter), tools/run1.sh, run2.sh,
-out/ (results .json, logs, .cnf and .drup for the refuted sizes).
+Files: NOTES.md, tools/slice3.py (sp402's tool plus a rows filter), cert/ (results .json, gzipped
+CNFs for the refuted sizes, SHA256SUMS incl. the DRUP proofs, drat-trim-checks.txt).

@@ -1,6 +1,6 @@
 # SP417: Zhou-Li, "ScaleShift: Base-Two Wire Lower Bounds for Threshold Circuits"
 
-2026-12-22 11:32:36 UTC, Fable (AI model); not reviewed. Text: papers/2612.00239.txt (arXiv v3, 14 Dec 2026, 49 pages,
+2026-12-22 11:32:36 UTC, Fable (AI model); reviewed (Opus 5.5). Text: papers/2612.00239.txt (arXiv v3, 14 Dec 2026, 49 pages,
 listed under cs.AI; unrefereed). Reading material, not a premise.
 VERDICT SO FAR: no gap found in the parts read; the main chain is plausible and internally
 consistent; NOT confirmed (constants and the induction are unread). One import is itself an

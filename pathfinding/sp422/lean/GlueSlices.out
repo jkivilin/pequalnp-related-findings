@@ -1,0 +1,54 @@
+GlueSlices.lean:263:16: warning: The declaration 'wm__gh_jkivilin_125c5ba4_1' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+GlueSlices.lean:564:16: warning: The declaration 'wm__gh_jkivilin_125c5ba4_2' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+GlueSlices.lean:823:16: warning: The declaration 'wm__gh_jkivilin_125c5ba4_3' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+GlueSlices.lean:1366:16: warning: The declaration 'wm__gh_jkivilin_125c5ba4_5' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+GlueSlices.lean:1535:16: warning: The declaration 'wm__gh_jkivilin_125c5ba4_6' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+GlueSlices.lean:1779:16: warning: The declaration 'wm__gh_jkivilin_125c5ba4_7' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+'GlueSlices.correctFn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.pair_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.pair_lower_bound'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.pair_lower_bound_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.pair_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.pair_upper_bound_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.pair_size_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.pair_size_exact_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_lower_bound'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_lower_bound_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_upper_bound_three_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.glue_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.glue_excess_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.glue_size_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.glue_size_exact_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.Circ.toDag_size' depends on axioms: [propext, Quot.sound]
+'GlueSlices.Circ.toDag_eval' depends on axioms: [propext, Quot.sound]
+'GlueSlices.triple_upper_bound_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_bounds_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.glue_excess_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.glue_excess_arith' depends on axioms: [propext, Quot.sound]
+'GlueSlices.triple_upper_bound_pairstep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_upper_bound_pairstep_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_upper_bound_pairstep_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_upper_bound_pairstep_exact_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_lower_bound_dag'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_bounds'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_bounds_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_bounds_dag'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_exact_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_exact_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_exact_three_dag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlueSlices.triple_size_exact_four_dag' depends on axioms: [propext, Classical.choice, Quot.sound]

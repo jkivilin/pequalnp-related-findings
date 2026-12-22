@@ -1,0 +1,2243 @@
+import Mathlib
+
+/-
+  pathfinding/sp422/lean/GlueSlices.lean
+  From github.com/jkivilin/pequalnp-related-findings (account owner: jkivilin). Proofs written by AI agents (Claude).
+  Licence: Apache-2.0. Reuse is welcome; keep this notice and credit the source.
+  Watermark wm__gh_jkivilin_125c5ba4.
+-/
+
+/-!
+# The two slices of the glue example: La2 and Lb2 (sp406, Theorem 2)
+
+Setting (sp371 model 2 at weight 2; sp401, sp402, sp406): `n` vertices, `S` a set of `k` of
+them. A point is a set `p` of vertices. The free inputs are
+`x_j`, `P_j = Thr_2(x - x_j)`, `Q_j = Thr_3(x - x_j)`, `T = Thr_3(x)` and
+`U_jl, R_jl, V_jl = Thr_1, Thr_2, Thr_3` of `x` minus `x_j, x_l` (`j < l`).
+The target is `1` on a pair iff the pair avoids `S`, and `1` on a triple iff the triple has
+at most one element of `S`. Circuits are monotone: AND/OR gates of fan-in 2 over the inputs,
+gates shared freely, size = number of gates; two models, `Circ` (straight-line program) and
+`Dag` (gate list).
+
+The first part of the file is sp409's `GlueLowerBound.lean` (Theorem 1 of sp406), copied
+unchanged except for the namespace, so that this file imports nothing but Mathlib. (Its remark
+that the table lemmas are not used refers to Theorem 1; Theorem 2 below uses `P_pair`, `R_pair`
+and `Q_triple`.)
+
+New here (sp422), with `S.card = k`:
+* `PairCorrectFn`, `TripleCorrectFn`: agreement with the target on pairs only, on triples
+  only; `correctFn_iff`: `CorrectFn` is their conjunction.
+* A1 `pair_lower_bound`, `pair_lower_bound_dag`: if `2 * k + 2 ≤ n`, a circuit correct on
+  pairs has at least `(k + 1) / 2 - 1` gates (`'`-version: `2 * k + 1 ≤ n` suffices).
+* A2 `pair_upper_bound` (`pairCircuit`, `pairDag`): for `1 ≤ k` the AND of `R` over a
+  matching of `S` (with one `P` if `k` is odd) is correct on pairs with `(k + 1) / 2 - 1`
+  gates. `pair_size_exact`(`_dag`): La2 = `(k + 1) / 2 - 1` for `1 ≤ k`, `2 * k + 2 ≤ n`.
+* B1 `triple_lower_bound`, `triple_lower_bound_dag`: if `3 ≤ k` and `10 * k ≤ n`, a circuit
+  correct on triples has at least `k - 1` gates (`'`-version: `3 * k ≤ n` suffices).
+* B2 `triple_upper_bound`: for `3 ≤ k` some circuit correct on triples has at most
+  `4 * k - 7` gates; the circuit built (`tripleCircuit`) has `3 * k - 5`.
+* `triple_size_bounds`(`_dag`): Lb2 lies in `[k - 1, 4k - 7]` for `3 ≤ k`, `10 * k ≤ n`.
+* Pair-step chain (planner's review): `triple_upper_bound_pairstep`(`_dag`): for `3 ≤ k` a
+  circuit correct on triples with at most `2k - 4` gates; `..._exact`(`_dag`): exactly
+  `2k - 5 + k % 2` gates for `2 ≤ k`. `triple_size_bounds'`(`_dag'`): Lb2 in `[k - 1, 2k - 4]`
+  for `3 ≤ k`, `3 * k ≤ n`; `triple_size_bounds_parity`: Lb2 ≤ `2k - 5 + k % 2`.
+  `triple_size_exact_three`(`_dag`), `triple_size_exact_four`(`_dag`): Lb2 = 2 at `k = 3`
+  (`n ≥ 9`) and Lb2 = 3 at `k = 4` (`n ≥ 12`).
+* C `glue_excess`, `glue_excess_exists`, `glue_excess_dag`: for `3 ≤ k` and `k ^ 2 ≤ n`, with
+  `g`, `a`, `b` the least sizes for both slices, pairs only, triples only:
+  `k.choose 2 - 5 * k ≤ g - a - b` (truncated subtraction on `ℕ`); `glue_excess_arith` is the
+  arithmetic step alone.
+* `Circ.toDag`, `Circ.toDag_size`, `Circ.toDag_eval`: a straight-line program as a gate list
+  with the same size and function (transfers B2 and C to the gate-list model).
+-/
+
+namespace GlueSlices
+
+open Finset
+
+/-! ## Monotone circuits as straight-line programs -/
+
+/-- A monotone circuit over the wires `ι`, as a straight-line program: either stop and
+output a wire, or add one gate (AND if `isAnd`, else OR) on two existing wires `l`, `r` and
+continue with one more wire available (`none` is the new gate, `some a` an old wire).
+Gates may be reused any number of times, so this is the DAG model; its size is the number
+of gates. -/
+inductive Circ : Type → Type 1
+  | out {ι : Type} (a : ι) : Circ ι
+  | gate {ι : Type} (isAnd : Bool) (l r : ι) (rest : Circ (Option ι)) : Circ ι
+
+namespace Circ
+
+/-- The value of an AND gate (`isAnd = true`) or an OR gate. -/
+def gateVal (isAnd u v : Bool) : Bool := if isAnd then u && v else u || v
+
+/-- Extend an assignment of the wires by the value of the new gate. -/
+def extend {ι : Type} (inp : ι → Bool) (b : Bool) : Option ι → Bool
+  | none => b
+  | some a => inp a
+
+/-- The output of the circuit under an assignment of its input wires. -/
+def eval : {ι : Type} → Circ ι → (ι → Bool) → Bool
+  | _, .out a, inp => inp a
+  | _, .gate isAnd l r rest, inp => rest.eval (extend inp (gateVal isAnd (inp l) (inp r)))
+
+/-- The number of gates. -/
+def size : {ι : Type} → Circ ι → ℕ
+  | _, .out _ => 0
+  | _, .gate _ _ _ rest => rest.size + 1
+
+theorem gateVal_mono {isAnd u v u' v' : Bool} (hu : u = true → u' = true)
+    (hv : v = true → v' = true) (h : gateVal isAnd u v = true) :
+    gateVal isAnd u' v' = true := by
+  cases isAnd <;> cases u <;> cases v <;> simp_all [gateVal]
+
+/-- A circuit with `s` gates reads at most `s + 1` distinct inputs, and its output is a
+monotone function of the inputs it reads. `D` is a set of inputs containing the read ones. -/
+theorem exists_read_set {ι : Type} (c : Circ ι) :
+    ∃ D : Finset ι, D.card ≤ c.size + 1 ∧
+      ∀ inp inp' : ι → Bool, (∀ a ∈ D, inp a = true → inp' a = true) →
+        c.eval inp = true → c.eval inp' = true := by
+  classical
+  induction c with
+  | out a =>
+    exact ⟨{a}, by simp [size], fun inp inp' h => by simpa [eval] using h a (by simp)⟩
+  | gate isAnd l r rest ih =>
+    obtain ⟨D', hcard, hmono⟩ := ih
+    by_cases hn : none ∈ D'
+    · refine ⟨insert l (insert r (eraseNone D')), ?_, ?_⟩
+      · have h1 := card_eraseNone_of_mem hn
+        have h2 := card_insert_le l (insert r (eraseNone D'))
+        have h3 := card_insert_le r (eraseNone D')
+        have h4 : 0 < D'.card := card_pos.mpr ⟨_, hn⟩
+        simp only [size]
+        omega
+      · intro inp inp' h
+        simp only [eval]
+        apply hmono
+        intro o ho
+        cases o with
+        | none =>
+          simp only [extend]
+          exact gateVal_mono (h l (by simp)) (h r (by simp))
+        | some a =>
+          simp only [extend]
+          exact h a (by simp [mem_eraseNone, ho])
+    · refine ⟨eraseNone D', ?_, ?_⟩
+      · have h1 := card_eraseNone_le D'
+        simp only [size]
+        omega
+      · intro inp inp' h
+        simp only [eval]
+        apply hmono
+        intro o ho
+        cases o with
+        | none => exact absurd ho hn
+        | some a =>
+          simp only [extend]
+          exact h a (mem_eraseNone.mpr ho)
+
+/-- The AND of `acc` and of `f b` for all `b` in the list, as a chain of AND gates. -/
+def andChain {ι : Type} : {κ : Type} → (ι → κ) → κ → List ι → Circ κ
+  | _, _, acc, [] => .out acc
+  | _, f, acc, b :: bs => .gate true acc (f b) (andChain (fun x => some (f x)) none bs)
+
+theorem andChain_size {ι : Type} (bs : List ι) :
+    ∀ {κ : Type} (f : ι → κ) (acc : κ), (andChain f acc bs).size = bs.length := by
+  induction bs with
+  | nil => intro κ f acc; simp [andChain, size]
+  | cons b bs ih => intro κ f acc; simp [andChain, size, ih]
+
+theorem andChain_eval {ι : Type} (bs : List ι) :
+    ∀ {κ : Type} (f : ι → κ) (acc : κ) (inp : κ → Bool),
+      (andChain f acc bs).eval inp = true ↔ (inp acc = true ∧ ∀ b ∈ bs, inp (f b) = true) := by
+  induction bs with
+  | nil => intro κ f acc inp; simp [andChain, eval]
+  | cons b bs ih =>
+    intro κ f acc inp
+    simp only [andChain, eval]
+    rw [ih]
+    simp [extend, gateVal, and_assoc]
+
+/-- The AND of all wires of a list (`dflt` if the list is empty). -/
+def andAll {ι : Type} (dflt : ι) : List ι → Circ ι
+  | [] => .out dflt
+  | a :: as => andChain id a as
+
+theorem andAll_size {ι : Type} (dflt : ι) (L : List ι) :
+    (andAll dflt L).size = L.length - 1 := by
+  cases L with
+  | nil => simp [andAll, size]
+  | cons a as => simp [andAll, andChain_size]
+
+theorem andAll_eval {ι : Type} (dflt : ι) {L : List ι} (hL : L ≠ []) (inp : ι → Bool) :
+    (andAll dflt L).eval inp = true ↔ ∀ a ∈ L, inp a = true := by
+  cases L with
+  | nil => exact absurd rfl hL
+  | cons a as => simp [andAll, andChain_eval]
+
+end Circ
+
+/-! ## The inputs of sp371's model 2 at weight 2 -/
+
+variable {n : ℕ}
+
+/-- The free inputs: `x_j`, `P_j = Thr_2(x - x_j)`, `Q_j = Thr_3(x - x_j)`, `T = Thr_3(x)`,
+and `U_jl, R_jl, V_jl = Thr_1, Thr_2, Thr_3` of `x` minus `x_j, x_l`, for `j < l`. -/
+inductive Inp (n : ℕ)
+  | x (j : Fin n)
+  | P (j : Fin n)
+  | Q (j : Fin n)
+  | T
+  | U (j l : Fin n) (h : j < l)
+  | R (j l : Fin n) (h : j < l)
+  | V (j l : Fin n) (h : j < l)
+
+/-- The threshold function `Thr_t` on a point given as the set of its ones. -/
+def thr (t : ℕ) (p : Finset (Fin n)) : Bool := decide (t ≤ p.card)
+
+/-- The value of an input on the point `p` (the set of variables equal to one). -/
+def Inp.val : Inp n → Finset (Fin n) → Bool
+  | .x j, p => decide (j ∈ p)
+  | .P j, p => thr 2 (p \ {j})
+  | .Q j, p => thr 3 (p \ {j})
+  | .T, p => thr 3 p
+  | .U j l _, p => thr 1 (p \ {j, l})
+  | .R j l _, p => thr 2 (p \ {j, l})
+  | .V j l _, p => thr 3 (p \ {j, l})
+
+/-- The vertices an input mentions. -/
+def Inp.verts : Inp n → Finset (Fin n)
+  | .x j => {j}
+  | .P j => {j}
+  | .Q j => {j}
+  | .T => ∅
+  | .U j l _ => {j, l}
+  | .R j l _ => {j, l}
+  | .V j l _ => {j, l}
+
+theorem Inp.card_verts_le (a : Inp n) : a.verts.card ≤ 2 := by
+  cases a <;> simp [Inp.verts, card_le_two]
+
+/-- A Boolean function of the inputs agrees with the target on the two slices: on a pair it
+is `1` iff the pair avoids `S`; on a triple it is `1` iff the triple has at most one element
+of `S`. -/
+def CorrectFn (S : Finset (Fin n)) (F : (Inp n → Bool) → Bool) : Prop :=
+  (∀ p : Finset (Fin n), p.card = 2 →
+    (F (fun a => a.val p) = true ↔ Disjoint p S)) ∧
+  (∀ p : Finset (Fin n), p.card = 3 →
+    (F (fun a => a.val p) = true ↔ (p ∩ S).card ≤ 1))
+
+/-- The circuit agrees with the target on all pairs and all triples. -/
+def Correct (S : Finset (Fin n)) (c : Circ (Inp n)) : Prop := CorrectFn S c.eval
+
+/-! ## The table of sp401: the values of the inputs on pairs and on triples
+
+Not used below; these lemmas check the definitions against the table of sp401, Section 1. -/
+
+section Table
+
+variable {q t : Finset (Fin n)}
+
+theorem x_val (j : Fin n) (p : Finset (Fin n)) : (Inp.x j).val p = true ↔ j ∈ p := by
+  simp [Inp.val]
+
+theorem card_sdiff_singleton_of_mem {p : Finset (Fin n)} {j : Fin n} (h : j ∈ p) :
+    (p \ {j}).card = p.card - 1 := by
+  rw [sdiff_singleton_eq_erase, card_erase_of_mem h]
+
+theorem card_sdiff_singleton_of_notMem {p : Finset (Fin n)} {j : Fin n} (h : j ∉ p) :
+    (p \ {j}).card = p.card := by
+  rw [sdiff_singleton_eq_erase, erase_eq_of_notMem h]
+
+theorem P_pair (j : Fin n) (hq : q.card = 2) : (Inp.P j).val q = true ↔ j ∉ q := by
+  simp only [Inp.val, thr, decide_eq_true_eq]
+  by_cases h : j ∈ q
+  · rw [card_sdiff_singleton_of_mem h]
+    simp only [h, not_true_eq_false, iff_false]
+    omega
+-- github.com/jkivilin/pequalnp-related-findings · pathfinding/sp422/lean/GlueSlices.lean · wm__gh_jkivilin_125c5ba4_1
+  · rw [card_sdiff_singleton_of_notMem h]
+    simp only [h, not_false_eq_true, iff_true]
+    omega
+
+private theorem wm__gh_jkivilin_125c5ba4_1 : True := trivial
+
+theorem P_triple (j : Fin n) (ht : t.card = 3) : (Inp.P j).val t = true := by
+  have h1 := le_card_sdiff {j} t
+  simp only [card_singleton] at h1
+  simp only [Inp.val, thr, decide_eq_true_eq]
+  omega
+
+theorem Q_pair (j : Fin n) (hq : q.card = 2) : (Inp.Q j).val q = false := by
+  have h1 := card_le_card (sdiff_subset : q \ {j} ⊆ q)
+  simp only [Inp.val, thr, decide_eq_false_iff_not]
+  omega
+
+theorem Q_triple (j : Fin n) (ht : t.card = 3) : (Inp.Q j).val t = true ↔ j ∉ t := by
+  simp only [Inp.val, thr, decide_eq_true_eq]
+  by_cases h : j ∈ t
+  · rw [card_sdiff_singleton_of_mem h]
+    simp only [h, not_true_eq_false, iff_false]
+    omega
+  · rw [card_sdiff_singleton_of_notMem h]
+    simp only [h, not_false_eq_true, iff_true]
+    omega
+
+theorem T_pair (hq : q.card = 2) : (Inp.T : Inp n).val q = false := by
+  simp only [Inp.val, thr, decide_eq_false_iff_not]
+  omega
+
+theorem T_triple (ht : t.card = 3) : (Inp.T : Inp n).val t = true := by
+  simp only [Inp.val, thr, decide_eq_true_eq]
+  omega
+
+theorem U_pair {j l : Fin n} (h : j < l) (hq : q.card = 2) :
+    (Inp.U j l h).val q = true ↔ q ≠ {j, l} := by
+  simp only [Inp.val, thr, decide_eq_true_eq]
+  constructor
+  · rintro h1 rfl
+    simp at h1
+  · intro hne
+    by_contra hcon
+    have h0 : q \ {j, l} = ∅ := card_eq_zero.mp (by omega)
+    have hsub : q ⊆ {j, l} := sdiff_eq_empty_iff_subset.mp h0
+    exact hne (eq_of_subset_of_card_le hsub (by rw [card_pair h.ne, hq]))
+
+theorem U_triple {j l : Fin n} (h : j < l) (ht : t.card = 3) :
+    (Inp.U j l h).val t = true := by
+  have h1 := le_card_sdiff {j, l} t
+  rw [card_pair h.ne] at h1
+  simp only [Inp.val, thr, decide_eq_true_eq]
+  omega
+
+theorem R_pair {j l : Fin n} (h : j < l) (hq : q.card = 2) :
+    (Inp.R j l h).val q = true ↔ Disjoint q {j, l} := by
+  have h1 := card_sdiff_add_card_inter q {j, l}
+  simp only [Inp.val, thr, decide_eq_true_eq]
+  rw [disjoint_iff_inter_eq_empty, ← card_eq_zero]
+  omega
+
+theorem R_triple {j l : Fin n} (h : j < l) (ht : t.card = 3) :
+    (Inp.R j l h).val t = true ↔ ¬({j, l} ⊆ t) := by
+  have h1 := card_sdiff_add_card_inter t {j, l}
+  simp only [Inp.val, thr, decide_eq_true_eq]
+  constructor
+  · intro h2 hsub
+    rw [inter_eq_right.mpr hsub, card_pair h.ne] at h1
+    omega
+  · intro hsub
+    by_contra hcon
+    apply hsub
+    have h3 : t ∩ {j, l} = {j, l} :=
+      eq_of_subset_of_card_le inter_subset_right (by rw [card_pair h.ne]; omega)
+    exact inter_eq_right.mp h3
+
+theorem V_pair {j l : Fin n} (h : j < l) (hq : q.card = 2) :
+    (Inp.V j l h).val q = false := by
+  have h1 := card_le_card (sdiff_subset : q \ {j, l} ⊆ q)
+  simp only [Inp.val, thr, decide_eq_false_iff_not]
+  omega
+
+theorem V_triple {j l : Fin n} (h : j < l) (ht : t.card = 3) :
+    (Inp.V j l h).val t = true ↔ Disjoint t {j, l} := by
+  have h1 := card_sdiff_add_card_inter t {j, l}
+  simp only [Inp.val, thr, decide_eq_true_eq]
+  rw [disjoint_iff_inter_eq_empty, ← card_eq_zero]
+  omega
+
+end Table
+
+/-! ## The lower bound -/
+
+theorem two_le_card_sdiff_pair {b : Finset (Fin n)} (hb : b.card = 3) {j l : Fin n}
+    (h : ¬(j ∈ b ∧ l ∈ b)) : 2 ≤ (b \ {j, l}).card := by
+  have h1 := card_sdiff_add_card_inter b {j, l}
+  have h2 : (b ∩ {j, l}).card ≤ 1 := by
+    by_cases hj : j ∈ b
+    · have hl : l ∉ b := fun hl => h ⟨hj, hl⟩
+      have hsub : b ∩ {j, l} ⊆ {j} := by
+        intro z hz
+        simp only [mem_inter, mem_insert, mem_singleton] at hz ⊢
+        rcases hz with ⟨hzb, rfl | rfl⟩
+        · rfl
+        · exact absurd hzb hl
+      simpa using card_le_card hsub
+    · have hsub : b ∩ {j, l} ⊆ {l} := by
+        intro z hz
+        simp only [mem_inter, mem_insert, mem_singleton] at hz ⊢
+        rcases hz with ⟨hzb, rfl | rfl⟩
+        · exact absurd hzb hj
+        · rfl
+      simpa using card_le_card hsub
+  omega
+
+/-- The separation step of sp406: among the inputs that mention neither `w` nor `w'`, only
+`R_il` is `1` on the good pair `{w, w'}` and `0` on the bad triple `{i, l, w}`. -/
+theorem Inp.sep {i l w w' : Fin n} (hil : i < l) (hiw : i ≠ w) (hlw : l ≠ w)
+    (a : Inp n) (hwa : w ∉ a.verts) (hwa' : w' ∉ a.verts) (hne : a ≠ .R i l hil)
+    (hq : a.val {w, w'} = true) : a.val {i, l, w} = true := by
+  have hb : ({i, l, w} : Finset (Fin n)).card = 3 :=
+    card_eq_three.mpr ⟨i, l, w, hil.ne, hiw, hlw, rfl⟩
+  have hq2 : ({w, w'} : Finset (Fin n)).card ≤ 2 := card_le_two
+  cases a with
+  | x j =>
+    simp only [Inp.verts, mem_singleton] at hwa hwa'
+    simp only [Inp.val, mem_insert, mem_singleton, decide_eq_true_eq] at hq
+    rcases hq with rfl | rfl
+    · exact absurd rfl hwa
+    · exact absurd rfl hwa'
+  | P j =>
+    have h1 := le_card_sdiff {j} ({i, l, w} : Finset (Fin n))
+    simp only [card_singleton] at h1
+    simp only [Inp.val, thr, decide_eq_true_eq]
+    omega
+  | Q j =>
+    have h1 := card_le_card (sdiff_subset : ({w, w'} : Finset (Fin n)) \ {j} ⊆ {w, w'})
+    simp only [Inp.val, thr, decide_eq_true_eq] at hq
+    omega
+  | T =>
+    simp only [Inp.val, thr, decide_eq_true_eq] at hq
+    omega
+  | U j l' h =>
+    have h1 := le_card_sdiff {j, l'} ({i, l, w} : Finset (Fin n))
+    have h2 : ({j, l'} : Finset (Fin n)).card ≤ 2 := card_le_two
+    simp only [Inp.val, thr, decide_eq_true_eq]
+    omega
+  | V j l' h =>
+    have h1 := card_le_card (sdiff_subset : ({w, w'} : Finset (Fin n)) \ {j, l'} ⊆ {w, w'})
+    simp only [Inp.val, thr, decide_eq_true_eq] at hq
+    omega
+  | R j l' h =>
+    simp only [Inp.val, thr, decide_eq_true_eq]
+    by_contra hcon
+    have hmem : j ∈ ({i, l, w} : Finset (Fin n)) ∧ l' ∈ ({i, l, w} : Finset (Fin n)) := by
+      by_contra hnot
+      exact hcon (two_le_card_sdiff_pair hb hnot)
+    simp only [Inp.verts, mem_insert, mem_singleton, not_or] at hwa
+    simp only [mem_insert, mem_singleton] at hmem
+    obtain ⟨hj, hl'⟩ := hmem
+    have hjw : j ≠ w := fun e => hwa.1 e.symm
+    have hlw' : l' ≠ w := fun e => hwa.2 e.symm
+    have hj' : j = i ∨ j = l := by tauto
+    have hl'' : l' = i ∨ l' = l := by tauto
+    have hji : j = i := by
+      rcases hj' with rfl | rfl
+      · rfl
+      · rcases hl'' with rfl | rfl
+        · exact absurd h (not_lt.mpr hil.le)
+        · exact absurd h (lt_irrefl _)
+    have hll : l' = l := by
+      rcases hl'' with rfl | rfl
+      · subst hji
+        exact absurd h (lt_irrefl _)
+      · rfl
+    subst hji
+    subst hll
+    exact hne rfl
+
+/-- Among the inputs that mention neither `w` nor `w'`, the only one that is `1` on the good
+pair `{w, w'}` and `0` on the bad triple `{i, l, w}` is `R_il`. -/
+theorem Inp.eq_R_of_sep {i l w w' : Fin n} (hil : i < l) (hiw : i ≠ w) (hlw : l ≠ w)
+    (a : Inp n) (hwa : w ∉ a.verts) (hwa' : w' ∉ a.verts)
+    (hq : a.val {w, w'} = true) (hb : a.val {i, l, w} = false) : a = .R i l hil := by
+  by_contra hne
+  rw [Inp.sep hil hiw hlw a hwa hwa' hne hq] at hb
+  exact Bool.noConfusion hb
+
+/-- A function that is monotone in the inputs of `D`, is `1` under `inp` and `0` under `inp'`
+reads an input of `D` that is `1` under `inp` and `0` under `inp'`. -/
+theorem exists_separating_input {ι : Type} {F : (ι → Bool) → Bool} {D : Finset ι}
+    (hmono : ∀ inp inp' : ι → Bool, (∀ a ∈ D, inp a = true → inp' a = true) →
+      F inp = true → F inp' = true)
+    {inp inp' : ι → Bool} (h1 : F inp = true) (h0 : F inp' = false) :
+    ∃ a ∈ D, inp a = true ∧ inp' a = false := by
+  by_contra hcon
+  push Not at hcon
+  have h := hmono inp inp' (fun a ha hi => by simpa using hcon a ha hi) h1
+  rw [h0] at h
+  exact Bool.noConfusion h
+
+theorem two_mul_choose_two_add (k : ℕ) : 2 * k.choose 2 + k = k * k := by
+  induction k with
+  | zero => simp
+  | succ m ih =>
+    have h : (m + 1).choose 2 = m + m.choose 2 := by
+      rw [show 2 = 1 + 1 from rfl, Nat.choose_succ_succ, Nat.choose_one_right]
+    rw [h]
+    nlinarith
+
+/-- The counting argument of sp406: a function of the inputs that is correct on both slices
+and monotone in a set `D` of at most `s + 1` inputs forces `C(k,2) - 1 ≤ s`, if `n ≥ k ^ 2`. -/
+theorem lower_bound_of_read_set {k : ℕ} (hn : k ^ 2 ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) (F : (Inp n → Bool) → Bool) (hc : CorrectFn S F) (s : ℕ)
+    (D : Finset (Inp n)) (hD : D.card ≤ s + 1)
+    (hmono : ∀ inp inp' : Inp n → Bool, (∀ a ∈ D, inp a = true → inp' a = true) →
+      F inp = true → F inp' = true) : k.choose 2 - 1 ≤ s := by
+  classical
+  by_contra hlt
+  push Not at hlt
+  -- the vertices mentioned by the read inputs
+  have hMcard : (D.biUnion Inp.verts).card ≤ D.card * 2 :=
+    card_biUnion_le_card_mul _ _ _ (fun a _ => a.card_verts_le)
+  have hid := two_mul_choose_two_add k
+  have hkk : k * k ≤ n := by simpa [sq] using hn
+  have hSM : (S ∪ D.biUnion Inp.verts).card + 2 ≤ n := by
+    have h1 := card_union_le S (D.biUnion Inp.verts)
+    generalize k * k = kk at hid hkk
+    omega
+  -- two fresh vertices outside `S`
+  have hcompl : 1 < ((S ∪ D.biUnion Inp.verts)ᶜ).card := by
+    rw [card_compl, Fintype.card_fin]
+    omega
+  obtain ⟨w, hw, w', hw', hww⟩ := one_lt_card.mp hcompl
+  simp only [mem_compl, mem_union, not_or] at hw hw'
+  -- every pair of `S` has its input `R` read
+  have hR : ∀ (i l : Fin n) (hil : i < l), i ∈ S → l ∈ S → Inp.R i l hil ∈ D := by
+    intro i l hil hi hl
+    by_contra hnot
+    have hiw : i ≠ w := fun h => hw.1 (h ▸ hi)
+    have hlw : l ≠ w := fun h => hw.1 (h ▸ hl)
+    have hq : F (fun a => a.val {w, w'}) = true := by
+      rw [hc.1 _ (card_pair hww), disjoint_left]
+      intro z hz
+      simp only [mem_insert, mem_singleton] at hz
+      rcases hz with rfl | rfl
+      · exact hw.1
+      · exact hw'.1
+    have hb : F (fun a => a.val {i, l, w}) = false := by
+      rw [← Bool.not_eq_true]
+      rw [hc.2 _ (card_eq_three.mpr ⟨i, l, w, hil.ne, hiw, hlw, rfl⟩)]
+      have hsub : ({i, l} : Finset (Fin n)) ⊆ {i, l, w} ∩ S := by
+-- github.com/jkivilin/pequalnp-related-findings · pathfinding/sp422/lean/GlueSlices.lean · wm__gh_jkivilin_125c5ba4_2
+        intro z hz
+        simp only [mem_insert, mem_singleton] at hz
+        simp only [mem_inter, mem_insert, mem_singleton]
+        rcases hz with rfl | rfl
+        · exact ⟨Or.inl rfl, hi⟩
+        · exact ⟨Or.inr (Or.inl rfl), hl⟩
+      have h1 := card_le_card hsub
+      rw [card_pair hil.ne] at h1
+      omega
+    obtain ⟨a, ha, haq, hab⟩ := exists_separating_input hmono hq hb
+    have hwa : w ∉ a.verts := fun h => hw.2 (mem_biUnion.mpr ⟨a, ha, h⟩)
+    have hwa' : w' ∉ a.verts := fun h => hw'.2 (mem_biUnion.mpr ⟨a, ha, h⟩)
+    exact hnot (Inp.eq_R_of_sep hil hiw hlw a hwa hwa' haq hab ▸ ha)
+  -- so at least `C(k,2)` inputs are read
+  have hsub : S.powersetCard 2 ⊆ D.image Inp.verts := by
+    intro e he
+    rw [mem_powersetCard] at he
+    obtain ⟨i, l, hne, rfl⟩ := card_eq_two.mp he.2
+    have hi : i ∈ S := he.1 (by simp)
+    have hl : l ∈ S := he.1 (by simp)
+    rcases lt_or_gt_of_ne hne with h | h
+    · exact mem_image.mpr ⟨_, hR i l h hi hl, rfl⟩
+    · exact mem_image.mpr ⟨_, hR l i h hl hi, by simp [Inp.verts, pair_comm]⟩
+  have h1 := card_le_card hsub
+  rw [card_powersetCard, hS] at h1
+  have h2 := h1.trans card_image_le
+  omega
+
+/-- **Theorem 1 of sp406, lower bound.** For `n ≥ k ^ 2`, a monotone circuit over the
+inputs of model 2 that is correct on all pairs and all triples has at least `C(k,2) - 1`
+gates. -/
+theorem glue_lower_bound {k : ℕ} (hn : k ^ 2 ≤ n) (S : Finset (Fin n)) (hS : S.card = k)
+    (c : Circ (Inp n)) (hc : Correct S c) : k.choose 2 - 1 ≤ c.size := by
+  obtain ⟨D, hD, hmono⟩ := c.exists_read_set
+  exact lower_bound_of_read_set hn S hS c.eval hc c.size D hD hmono
+
+/-! ## The upper bound: the AND of all `R_il`, `i < l` in `S` -/
+
+theorem exists_lt_pair {e : Finset (Fin n)} (he : e.card = 2) :
+    ∃ j l : Fin n, j < l ∧ e = {j, l} := by
+  obtain ⟨i, l, hne, rfl⟩ := card_eq_two.mp he
+  rcases lt_or_gt_of_ne hne with h | h
+  · exact ⟨i, l, h, rfl⟩
+  · exact ⟨l, i, h, pair_comm i l⟩
+
+/-- The input `R_jl` for the two-element set `e = {j, l}` (`T` if `e` is not a pair). -/
+noncomputable def Rof (e : Finset (Fin n)) : Inp n :=
+  open Classical in
+  if h : ∃ j l : Fin n, j < l ∧ e = {j, l} then
+    .R h.choose h.choose_spec.choose h.choose_spec.choose_spec.1
+  else .T
+
+private theorem wm__gh_jkivilin_125c5ba4_2 : True := trivial
+
+theorem Rof_spec {e : Finset (Fin n)} (he : e.card = 2) :
+    ∃ (j l : Fin n) (h : j < l), e = {j, l} ∧ Rof e = .R j l h := by
+  have h := exists_lt_pair he
+  exact ⟨h.choose, h.choose_spec.choose, h.choose_spec.choose_spec.1,
+    h.choose_spec.choose_spec.2, by simp only [Rof, h, ↓reduceDIte]⟩
+
+theorem Rof_val {e : Finset (Fin n)} (he : e.card = 2) (p : Finset (Fin n)) :
+    (Rof e).val p = true ↔ 2 ≤ (p \ e).card := by
+  obtain ⟨j, l, h, rfl, hR⟩ := Rof_spec he
+  rw [hR]
+  simp [Inp.val, thr]
+
+/-- The AND of the inputs `R_il` over all pairs `i < l` of `S`. -/
+noncomputable def glueCircuit (S : Finset (Fin n)) : Circ (Inp n) :=
+  Circ.andAll .T ((S.powersetCard 2).toList.map Rof)
+
+theorem glueCircuit_size (S : Finset (Fin n)) :
+    (glueCircuit S).size = S.card.choose 2 - 1 := by
+  simp [glueCircuit, Circ.andAll_size, card_powersetCard]
+
+theorem pairInputs_ne_nil {S : Finset (Fin n)} (hk : 2 ≤ S.card) :
+    (S.powersetCard 2).toList.map Rof ≠ [] := by
+  intro h
+  have h1 := congrArg List.length h
+  simp only [List.length_map, length_toList, card_powersetCard, List.length_nil] at h1
+  exact (Nat.choose_pos hk).ne' h1
+
+theorem forall_pairInputs (S p : Finset (Fin n)) :
+    (∀ a ∈ (S.powersetCard 2).toList.map Rof, a.val p = true) ↔
+      ∀ e : Finset (Fin n), e ⊆ S → e.card = 2 → 2 ≤ (p \ e).card := by
+  constructor
+  · intro h e heS he
+    rw [← Rof_val he]
+    exact h _ (List.mem_map.mpr ⟨e, mem_toList.mpr (mem_powersetCard.mpr ⟨heS, he⟩), rfl⟩)
+  · intro h a ha
+    obtain ⟨e, he, rfl⟩ := List.mem_map.mp ha
+    rw [mem_toList, mem_powersetCard] at he
+    rw [Rof_val he.2]
+    exact h e he.1 he.2
+
+theorem glueCircuit_eval {S : Finset (Fin n)} (hk : 2 ≤ S.card) (p : Finset (Fin n)) :
+    (glueCircuit S).eval (fun a => a.val p) = true ↔
+      ∀ e : Finset (Fin n), e ⊆ S → e.card = 2 → 2 ≤ (p \ e).card := by
+  rw [glueCircuit, Circ.andAll_eval _ (pairInputs_ne_nil hk)]
+  exact forall_pairInputs S p
+
+theorem pair_condition {S : Finset (Fin n)} (hk : 2 ≤ S.card) {p : Finset (Fin n)}
+    (hp : p.card = 2) :
+    (∀ e : Finset (Fin n), e ⊆ S → e.card = 2 → 2 ≤ (p \ e).card) ↔ Disjoint p S := by
+  constructor
+  · intro h
+    rw [disjoint_left]
+    intro v hvp hvS
+    obtain ⟨u, huS, huv⟩ := exists_mem_ne (show 1 < S.card by omega) v
+    have hsub : ({v, u} : Finset (Fin n)) ⊆ S := by
+      intro z hz
+      simp only [mem_insert, mem_singleton] at hz
+      rcases hz with rfl | rfl
+      · exact hvS
+      · exact huS
+    have h1 := h {v, u} hsub (card_pair (Ne.symm huv))
+    have hsub2 : p \ {v, u} ⊆ p.erase v := by
+      intro z hz
+      simp only [mem_sdiff, mem_insert, mem_singleton, not_or] at hz
+      exact mem_erase.mpr ⟨hz.2.1, hz.1⟩
+    have h2 := card_le_card hsub2
+    rw [card_erase_of_mem hvp] at h2
+    omega
+  · intro h e heS _
+    rw [(disjoint_of_subset_right heS h).sdiff_eq_left]
+    omega
+
+theorem triple_condition {S : Finset (Fin n)} {p : Finset (Fin n)} (hp : p.card = 3) :
+    (∀ e : Finset (Fin n), e ⊆ S → e.card = 2 → 2 ≤ (p \ e).card) ↔ (p ∩ S).card ≤ 1 := by
+  constructor
+  · intro h
+    by_contra hcon
+    push Not at hcon
+    obtain ⟨u, hu, v, hv, huv⟩ := one_lt_card.mp hcon
+    rw [mem_inter] at hu hv
+    have hsubS : ({u, v} : Finset (Fin n)) ⊆ S := by
+      intro z hz
+      simp only [mem_insert, mem_singleton] at hz
+      rcases hz with rfl | rfl
+      · exact hu.2
+      · exact hv.2
+    have hsubp : ({u, v} : Finset (Fin n)) ⊆ p := by
+      intro z hz
+      simp only [mem_insert, mem_singleton] at hz
+      rcases hz with rfl | rfl
+      · exact hu.1
+      · exact hv.1
+    have h1 := h {u, v} hsubS (card_pair huv)
+    have h2 := card_sdiff_add_card_inter p {u, v}
+    rw [inter_eq_right.mpr hsubp, card_pair huv] at h2
+    omega
+  · intro h e heS _
+    have h1 := card_sdiff_add_card_inter p e
+    have h2 := card_le_card (inter_subset_inter_left heS : p ∩ e ⊆ p ∩ S)
+    omega
+
+/-- **Theorem 1 of sp406, upper bound.** For `k ≥ 2` the AND of all `R_il` is correct on
+both slices. -/
+theorem glueCircuit_correct {S : Finset (Fin n)} (hk : 2 ≤ S.card) :
+    Correct S (glueCircuit S) :=
+  ⟨fun _ hp => (glueCircuit_eval hk _).trans (pair_condition hk hp),
+   fun _ hp => (glueCircuit_eval hk _).trans (triple_condition hp)⟩
+
+/-- **Theorem 1 of sp406.** For `k ≥ 2` and `n ≥ k ^ 2`, the least number of gates of a
+monotone circuit over the inputs of model 2 that is correct on all pairs and all triples
+is exactly `C(k,2) - 1`. -/
+theorem glue_size_exact {k : ℕ} (hk : 2 ≤ k) (hn : k ^ 2 ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) :
+    IsLeast {s : ℕ | ∃ c : Circ (Inp n), Correct S c ∧ c.size = s} (k.choose 2 - 1) := by
+  constructor
+  · exact ⟨glueCircuit S, glueCircuit_correct (by omega), by rw [glueCircuit_size, hS]⟩
+  · rintro s ⟨c, hc, rfl⟩
+    exact glue_lower_bound hn S hS c hc
+
+/-! ## The same theorem in the gate-list model -/
+
+/-- A monotone circuit as a list of gates `0, …, size - 1`. Gate `g` is an AND (if
+`isAnd g`) or an OR of its two in-wires `left g` and `right g`; a wire is an input
+(`Sum.inl a`) or an earlier gate (`Sum.inr j` with `j < g`). The output `out` is any wire. -/
+structure Dag (ι : Type) where
+  size : ℕ
+  isAnd : Fin size → Bool
+  left : (g : Fin size) → ι ⊕ Fin g.val
+  right : (g : Fin size) → ι ⊕ Fin g.val
+  out : ι ⊕ Fin size
+
+namespace Dag
+
+variable {ι : Type}
+
+/-- The value of gate `g` under an assignment of the inputs (`false` if there is no gate
+`g`). -/
+def gateValue (c : Dag ι) (inp : ι → Bool) (g : ℕ) : Bool :=
+  if h : g < c.size then
+    Circ.gateVal (c.isAnd ⟨g, h⟩)
+      (match c.left ⟨g, h⟩ with
+        | .inl a => inp a
+        | .inr j => gateValue c inp j.val)
+      (match c.right ⟨g, h⟩ with
+        | .inl a => inp a
+        | .inr j => gateValue c inp j.val)
+  else false
+termination_by g
+decreasing_by
+  all_goals exact j.isLt
+
+/-- A wire among the inputs and the first `m` gates, with the gate index as a number. -/
+def lift {m : ℕ} : ι ⊕ Fin m → ι ⊕ ℕ
+  | .inl a => .inl a
+  | .inr j => .inr j.val
+
+/-- The value of a wire. -/
+def wireValue (c : Dag ι) (inp : ι → Bool) : ι ⊕ ℕ → Bool
+  | .inl a => inp a
+  | .inr j => c.gateValue inp j
+
+/-- The output of the circuit under an assignment of the inputs. -/
+def eval (c : Dag ι) (inp : ι → Bool) : Bool := c.wireValue inp (lift c.out)
+
+theorem gateValue_eq (c : Dag ι) (inp : ι → Bool) {g : ℕ} (h : g < c.size) :
+    c.gateValue inp g = Circ.gateVal (c.isAnd ⟨g, h⟩)
+      (c.wireValue inp (lift (c.left ⟨g, h⟩))) (c.wireValue inp (lift (c.right ⟨g, h⟩))) := by
+  rw [gateValue]
+  simp only [h, ↓reduceDIte]
+  congr 1
+  · cases c.left ⟨g, h⟩ <;> rfl
+  · cases c.right ⟨g, h⟩ <;> rfl
+
+theorem lt_of_inr_eq_lift {m j : ℕ} {w : ι ⊕ Fin m} (h : Sum.inr j = lift w) : j < m := by
+  cases w with
+  | inl a => simp [lift] at h
+  | inr i =>
+    simp only [lift, Sum.inr.injEq] at h
+    exact h ▸ i.isLt
+
+/-- Cutting the circuit below gate `m`: the values of any set `D` of wires among the inputs
+and the first `m` gates are monotone functions of at most `D.card + m` inputs. -/
+theorem exists_cut (c : Dag ι) : ∀ m : ℕ, m ≤ c.size → ∀ D : Finset (ι ⊕ ℕ),
+    (∀ j : ℕ, Sum.inr j ∈ D → j < m) →
+    ∃ D0 : Finset ι, D0.card ≤ D.card + m ∧
+      ∀ inp inp' : ι → Bool, (∀ a ∈ D0, inp a = true → inp' a = true) →
+        ∀ w ∈ D, c.wireValue inp w = true → c.wireValue inp' w = true := by
+  classical
+  intro m
+  induction m with
+  | zero =>
+    intro _ D hD
+    refine ⟨D.toLeft, by have := D.card_toLeft_le; omega, ?_⟩
+    intro inp inp' h w hw
+    cases w with
+    | inl a => exact h a (mem_toLeft.mpr hw)
+    | inr j => exact absurd (hD j hw) (Nat.not_lt_zero _)
+  | succ m ih =>
+-- github.com/jkivilin/pequalnp-related-findings · pathfinding/sp422/lean/GlueSlices.lean · wm__gh_jkivilin_125c5ba4_3
+    intro hm D hD
+    by_cases hmem : Sum.inr m ∈ D
+    · have hlt : m < c.size := hm
+      have hbound : ∀ j : ℕ, Sum.inr j ∈ insert (lift (c.left ⟨m, hlt⟩))
+          (insert (lift (c.right ⟨m, hlt⟩)) (D.erase (Sum.inr m))) → j < m := by
+        intro j hj
+        simp only [mem_insert, mem_erase] at hj
+        rcases hj with hj | hj | ⟨hne, hj⟩
+        · exact lt_of_inr_eq_lift hj
+        · exact lt_of_inr_eq_lift hj
+        · have h1 := hD j hj
+          have h2 : j ≠ m := fun e => hne (by rw [e])
+          omega
+      obtain ⟨D0, hcard, hmono⟩ := ih (by omega) _ hbound
+      refine ⟨D0, ?_, ?_⟩
+      · have h1 := card_insert_le (lift (c.left ⟨m, hlt⟩))
+          (insert (lift (c.right ⟨m, hlt⟩)) (D.erase (Sum.inr m)))
+        have h2 := card_insert_le (lift (c.right ⟨m, hlt⟩)) (D.erase (Sum.inr m))
+        have h3 := card_erase_of_mem hmem
+        have h4 : 0 < D.card := card_pos.mpr ⟨_, hmem⟩
+        omega
+      · intro inp inp' h w hw
+        by_cases hwm : w = Sum.inr m
+        · subst hwm
+          simp only [wireValue]
+          rw [gateValue_eq c inp hlt, gateValue_eq c inp' hlt]
+          exact Circ.gateVal_mono (hmono inp inp' h _ (by simp))
+            (hmono inp inp' h _ (by simp))
+        · exact hmono inp inp' h w (by simp [hwm, hw])
+    · have hbound : ∀ j : ℕ, Sum.inr j ∈ D → j < m := by
+        intro j hj
+        have h1 := hD j hj
+        have h2 : j ≠ m := fun e => hmem (e ▸ hj)
+        omega
+      obtain ⟨D0, hcard, hmono⟩ := ih (by omega) D hbound
+      exact ⟨D0, by omega, hmono⟩
+
+/-- A circuit with `s` gates reads at most `s + 1` distinct inputs, and its output is a
+monotone function of the inputs it reads. -/
+theorem exists_read_set (c : Dag ι) :
+    ∃ D : Finset ι, D.card ≤ c.size + 1 ∧
+      ∀ inp inp' : ι → Bool, (∀ a ∈ D, inp a = true → inp' a = true) →
+        c.eval inp = true → c.eval inp' = true := by
+  classical
+  obtain ⟨D, hcard, hmono⟩ := c.exists_cut c.size le_rfl {lift c.out}
+    (fun j hj => lt_of_inr_eq_lift (mem_singleton.mp hj))
+  refine ⟨D, ?_, fun inp inp' h => hmono inp inp' h _ (mem_singleton_self _)⟩
+  rw [card_singleton] at hcard
+  omega
+
+/-- The AND of the inputs `v 0, …, v m` as a chain of `m` AND gates. -/
+def andChain {m : ℕ} (v : Fin (m + 1) → ι) : Dag ι where
+  size := m
+  isAnd := fun _ => true
+  left := fun g => if h : g.val = 0 then .inl (v 0) else .inr ⟨g.val - 1, by omega⟩
+  right := fun g => .inl (v ⟨g.val + 1, Nat.succ_lt_succ g.isLt⟩)
+  out := if h : m = 0 then .inl (v 0) else .inr ⟨m - 1, by omega⟩
+
+private theorem wm__gh_jkivilin_125c5ba4_3 : True := trivial
+
+theorem forall_le_zero {m : ℕ} (P : Fin (m + 1) → Prop) :
+    (∀ i : Fin (m + 1), i.val ≤ 0 → P i) ↔ P 0 := by
+  constructor
+  · intro h
+    exact h 0 (by simp)
+  · intro h i hi
+    have hi0 : i = 0 := Fin.ext (by simpa using hi)
+    rw [hi0]
+    exact h
+
+theorem forall_le_succ {m : ℕ} (P : Fin (m + 1) → Prop) (j : ℕ) (hj : j + 1 < m + 1) :
+    (∀ i : Fin (m + 1), i.val ≤ j + 1 → P i) ↔
+      (∀ i : Fin (m + 1), i.val ≤ j → P i) ∧ P ⟨j + 1, hj⟩ := by
+  constructor
+  · intro h
+    exact ⟨fun i hi => h i (by omega), h ⟨j + 1, hj⟩ (le_refl _)⟩
+  · rintro ⟨h1, h2⟩ i hi
+    by_cases e : i.val = j + 1
+    · have hi' : i = ⟨j + 1, hj⟩ := Fin.ext e
+      rw [hi']
+      exact h2
+    · exact h1 i (by omega)
+
+theorem andChain_gateValue {m : ℕ} (v : Fin (m + 1) → ι) (inp : ι → Bool) :
+    ∀ g : ℕ, g < m → ((andChain v).gateValue inp g = true ↔
+      ∀ i : Fin (m + 1), i.val ≤ g + 1 → inp (v i) = true) := by
+  intro g
+  induction g with
+  | zero =>
+    intro h
+    rw [gateValue_eq _ _ (show 0 < (andChain v).size from h),
+      forall_le_succ _ 0 (by omega), forall_le_zero]
+    simp [andChain, lift, wireValue, Circ.gateVal]
+  | succ g ih =>
+    intro h
+    rw [gateValue_eq _ _ (show g + 1 < (andChain v).size from h),
+      forall_le_succ _ (g + 1) (by omega), ← ih (by omega)]
+    simp [andChain, lift, wireValue, Circ.gateVal]
+
+theorem andChain_eval {m : ℕ} (v : Fin (m + 1) → ι) (inp : ι → Bool) :
+    (andChain v).eval inp = true ↔ ∀ i : Fin (m + 1), inp (v i) = true := by
+  by_cases hm : m = 0
+  · subst hm
+    simp [eval, andChain, lift, wireValue]
+  · have hout : (andChain v).eval inp = (andChain v).gateValue inp (m - 1) := by
+      simp [eval, andChain, lift, wireValue, hm]
+    rw [hout, andChain_gateValue v inp (m - 1) (by omega)]
+    constructor
+    · intro h i
+      exact h i (by have := i.isLt; omega)
+    · intro h i _
+      exact h i
+
+theorem forall_getD {L : List ι} {m : ℕ} (hL : L.length = m + 1) (d : ι) (P : ι → Prop) :
+    (∀ i : Fin (m + 1), P (L.getD i.val d)) ↔ ∀ a ∈ L, P a := by
+  constructor
+  · intro h a ha
+    obtain ⟨i, hi, rfl⟩ := List.mem_iff_getElem.mp ha
+    have h1 := h ⟨i, by omega⟩
+    rwa [List.getD_eq_getElem (l := L) (d := d) hi] at h1
+  · intro h i
+    have hi : i.val < L.length := by have := i.isLt; omega
+    rw [List.getD_eq_getElem (l := L) (d := d) hi]
+    exact h _ (List.getElem_mem hi)
+
+end Dag
+
+/-- The gate-list circuit agrees with the target on all pairs and all triples. -/
+def DagCorrect (S : Finset (Fin n)) (c : Dag (Inp n)) : Prop := CorrectFn S c.eval
+
+/-- **Theorem 1 of sp406, lower bound, gate-list model.** -/
+theorem glue_lower_bound_dag {k : ℕ} (hn : k ^ 2 ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) (c : Dag (Inp n)) (hc : DagCorrect S c) :
+    k.choose 2 - 1 ≤ c.size := by
+  obtain ⟨D, hD, hmono⟩ := c.exists_read_set
+  exact lower_bound_of_read_set hn S hS c.eval hc c.size D hD hmono
+
+/-- The AND of the inputs `R_il` over all pairs `i < l` of `S`, as a gate list. -/
+noncomputable def glueDag (S : Finset (Fin n)) : Dag (Inp n) :=
+  Dag.andChain (m := (S.powersetCard 2).card - 1)
+    (fun i => ((S.powersetCard 2).toList.map Rof).getD i.val .T)
+
+theorem glueDag_size (S : Finset (Fin n)) : (glueDag S).size = S.card.choose 2 - 1 := by
+  simp [glueDag, Dag.andChain, card_powersetCard]
+
+theorem glueDag_eval {S : Finset (Fin n)} (hk : 2 ≤ S.card) (p : Finset (Fin n)) :
+    (glueDag S).eval (fun a => a.val p) = true ↔
+      ∀ e : Finset (Fin n), e ⊆ S → e.card = 2 → 2 ≤ (p \ e).card := by
+  have hlen : ((S.powersetCard 2).toList.map Rof).length = (S.powersetCard 2).card - 1 + 1 := by
+    have h1 := Nat.choose_pos hk
+    simp only [List.length_map, length_toList, card_powersetCard]
+    omega
+  rw [glueDag, Dag.andChain_eval,
+    Dag.forall_getD hlen Inp.T (fun a => a.val p = true)]
+  exact forall_pairInputs S p
+
+/-- **Theorem 1 of sp406, upper bound, gate-list model.** -/
+theorem glueDag_correct {S : Finset (Fin n)} (hk : 2 ≤ S.card) : DagCorrect S (glueDag S) :=
+  ⟨fun _ hp => (glueDag_eval hk _).trans (pair_condition hk hp),
+   fun _ hp => (glueDag_eval hk _).trans (triple_condition hp)⟩
+
+/-- **Theorem 1 of sp406, gate-list model.** For `k ≥ 2` and `n ≥ k ^ 2`, the least number
+of gates of a monotone circuit over the inputs of model 2 that is correct on all pairs and
+all triples is exactly `C(k,2) - 1`. -/
+theorem glue_size_exact_dag {k : ℕ} (hk : 2 ≤ k) (hn : k ^ 2 ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) :
+    IsLeast {s : ℕ | ∃ c : Dag (Inp n), DagCorrect S c ∧ c.size = s} (k.choose 2 - 1) := by
+  constructor
+  · exact ⟨glueDag S, glueDag_correct (by omega), by rw [glueDag_size, hS]⟩
+  · rintro s ⟨c, hc, rfl⟩
+    exact glue_lower_bound_dag hn S hS c hc
+
+
+/-! ## The two slices separately (sp406, Theorem 2) -/
+
+/-- The function agrees with the target on all pairs: `1` iff the pair avoids `S`. -/
+def PairCorrectFn (S : Finset (Fin n)) (F : (Inp n → Bool) → Bool) : Prop :=
+  ∀ p : Finset (Fin n), p.card = 2 → (F (fun a => a.val p) = true ↔ Disjoint p S)
+
+/-- The function agrees with the target on all triples: `1` iff the triple has at most one
+element of `S`. -/
+def TripleCorrectFn (S : Finset (Fin n)) (F : (Inp n → Bool) → Bool) : Prop :=
+  ∀ p : Finset (Fin n), p.card = 3 → (F (fun a => a.val p) = true ↔ (p ∩ S).card ≤ 1)
+
+theorem correctFn_iff (S : Finset (Fin n)) (F : (Inp n → Bool) → Bool) :
+    CorrectFn S F ↔ PairCorrectFn S F ∧ TripleCorrectFn S F := Iff.rfl
+
+/-! ### Symmetry of the inputs -/
+
+theorem card_sdiff_congr {p p' E : Finset (Fin n)} (hc : p.card = p'.card)
+    (hi : p ∩ E = p' ∩ E) : (p \ E).card = (p' \ E).card := by
+  have h1 := card_sdiff_add_card_inter p E
+  have h2 := card_sdiff_add_card_inter p' E
+  rw [hi] at h1
+  omega
+
+/-- An input sees a point only through its size and the vertices of the input in it. -/
+theorem Inp.val_congr (a : Inp n) {p p' : Finset (Fin n)} (hc : p.card = p'.card)
+    (hi : p ∩ a.verts = p' ∩ a.verts) : a.val p = a.val p' := by
+  cases a with
+  | x j =>
+    simp only [Inp.verts] at hi
+    have hj : j ∈ p ↔ j ∈ p' := by
+      constructor
+      · intro h
+        have h1 : j ∈ p ∩ {j} := mem_inter.mpr ⟨h, mem_singleton_self j⟩
+        rw [hi] at h1
+        exact (mem_inter.mp h1).1
+      · intro h
+        have h1 : j ∈ p' ∩ {j} := mem_inter.mpr ⟨h, mem_singleton_self j⟩
+        rw [← hi] at h1
+        exact (mem_inter.mp h1).1
+    simp only [Inp.val, hj]
+  | P j =>
+    simp only [Inp.verts] at hi
+    simp only [Inp.val, thr, card_sdiff_congr hc hi]
+  | Q j =>
+    simp only [Inp.verts] at hi
+    simp only [Inp.val, thr, card_sdiff_congr hc hi]
+  | T => simp only [Inp.val, thr, hc]
+  | U j l h =>
+    simp only [Inp.verts] at hi
+    simp only [Inp.val, thr, card_sdiff_congr hc hi]
+  | R j l h =>
+    simp only [Inp.verts] at hi
+    simp only [Inp.val, thr, card_sdiff_congr hc hi]
+  | V j l h =>
+    simp only [Inp.verts] at hi
+    simp only [Inp.val, thr, card_sdiff_congr hc hi]
+
+/-- An input mentioning two vertices sees a point only through the number of its other
+vertices. -/
+theorem Inp.val_congr_two (a : Inp n) (h2 : a.verts.card = 2) {p p' : Finset (Fin n)}
+    (hc : (p \ a.verts).card = (p' \ a.verts).card) : a.val p = a.val p' := by
+  cases a with
+  | x j => simp [Inp.verts] at h2
+  | P j => simp [Inp.verts] at h2
+  | Q j => simp [Inp.verts] at h2
+  | T => simp [Inp.verts] at h2
+  | U j l h =>
+    simp only [Inp.verts] at hc
+    simp only [Inp.val, thr, hc]
+  | R j l h =>
+    simp only [Inp.verts] at hc
+    simp only [Inp.val, thr, hc]
+  | V j l h =>
+    simp only [Inp.verts] at hc
+    simp only [Inp.val, thr, hc]
+
+theorem inter_eq_inter_of {p p' E : Finset (Fin n)} (h : ∀ x ∈ E, (x ∈ p ↔ x ∈ p')) :
+    p ∩ E = p' ∩ E := by
+  ext x
+-- github.com/jkivilin/pequalnp-related-findings · pathfinding/sp422/lean/GlueSlices.lean · wm__gh_jkivilin_125c5ba4_4
+  simp only [mem_inter]
+  constructor
+  · rintro ⟨h1, h2⟩
+    exact ⟨(h x h2).1 h1, h2⟩
+  · rintro ⟨h1, h2⟩
+    exact ⟨(h x h2).2 h1, h2⟩
+
+/-! ### The separation steps -/
+
+/-- La2, lower bound (sp406): an input that mentions neither `w` nor `w'`, is `1` on the good
+pair `{w, w'}` and `0` on the bad pair `{i, w}` mentions `i` (it is `P_i` or some `R_il`). -/
+theorem Inp.mem_verts_of_sep_pair {a : Inp n} {i w w' : Fin n} (hiw : i ≠ w) (hww : w ≠ w')
+    (hw : w ∉ a.verts) (hw' : w' ∉ a.verts)
+    (hq : a.val {w, w'} = true) (hb : a.val {i, w} = false) : i ∈ a.verts := by
+  by_contra hi
+  have h := a.val_congr (p := {w, w'}) (p' := {i, w}) (by rw [card_pair hww, card_pair hiw])
+    (inter_eq_inter_of fun x hx => by
+      have h1 : x ≠ w := fun e => hw (e ▸ hx)
+      have h2 : x ≠ w' := fun e => hw' (e ▸ hx)
+      have h3 : x ≠ i := fun e => hi (e ▸ hx)
+      simp [h1, h2, h3])
+  rw [hq, hb] at h
+  exact Bool.noConfusion h
+
+/-- Lb2, lower bound (sp406): an input that mentions neither `w` nor `w'`, is `1` on the good
+triple `{i, w, w'}` and `0` on the bad triple `{i, v, w}` mentions `v` (it is `Q_v`, `R_iv` or
+some `V_vl` with `l ≠ i`). -/
+theorem Inp.mem_verts_of_sep_triple {a : Inp n} {i v w w' : Fin n} (hiv : i ≠ v)
+    (hiw : i ≠ w) (hiw' : i ≠ w') (hvw : v ≠ w) (hww : w ≠ w')
+    (hw : w ∉ a.verts) (hw' : w' ∉ a.verts)
+    (hg : a.val {i, w, w'} = true) (hb : a.val {i, v, w} = false) : v ∈ a.verts := by
+  by_contra hv
+  have h := a.val_congr (p := {i, w, w'}) (p' := {i, v, w})
+    (by rw [card_eq_three.mpr ⟨i, w, w', hiw, hiw', hww, rfl⟩,
+      card_eq_three.mpr ⟨i, v, w, hiv, hiw, hvw, rfl⟩])
+    (inter_eq_inter_of fun x hx => by
+      have h1 : x ≠ w := fun e => hw (e ▸ hx)
+      have h2 : x ≠ w' := fun e => hw' (e ▸ hx)
+      have h3 : x ≠ v := fun e => hv (e ▸ hx)
+      simp [h1, h2, h3])
+  rw [hg, hb] at h
+  exact Bool.noConfusion h
+
+/-- Lb2, lower bound (sp406): an input that mentions neither `w` nor `w'` and separates both
+`(i, v)` and `(i', v)` with `i ≠ i'` does not mention `i` (a single `R_iv` separates only
+`(i, v)`; a `V_vl` separates `(i, v)` only for `i ≠ l`). -/
+theorem Inp.not_mem_verts_of_sep_triple_two {a : Inp n} {i i' v w w' : Fin n}
+    (hii : i ≠ i') (hiv : i ≠ v) (hi'v : i' ≠ v) (hiw : i ≠ w) (hiw' : i ≠ w')
+    (hi'w : i' ≠ w) (hvw : v ≠ w) (hvw' : v ≠ w') (hww : w ≠ w')
+    (hw : w ∉ a.verts) (hw' : w' ∉ a.verts)
+    (hg : a.val {i, w, w'} = true) (hb : a.val {i, v, w} = false)
+    (hb' : a.val {i', v, w} = false) : i ∉ a.verts := by
+  intro hi
+  have hv := Inp.mem_verts_of_sep_triple hiv hiw hiw' hvw hww hw hw' hg hb
+  have hE : a.verts = {i, v} := by
+    symm
+    apply eq_of_subset_of_card_le
+    · intro x hx
+      simp only [mem_insert, mem_singleton] at hx
+      rcases hx with rfl | rfl
+      · exact hi
+      · exact hv
+    · rw [card_pair hiv]
+      exact a.card_verts_le
+  have e1 : ({i', v, w} : Finset (Fin n)) \ {i, v} = {i', w} := by
+    ext x
+    simp only [mem_sdiff, mem_insert, mem_singleton]
+    constructor
+    · rintro ⟨h | h | h, hn⟩
+      · exact Or.inl h
+      · exact absurd (Or.inr h) hn
+      · exact Or.inr h
+    · rintro (rfl | rfl)
+      · refine ⟨Or.inl rfl, ?_⟩
+        rintro (h | h)
+        · exact hii h.symm
+        · exact hi'v h
+      · refine ⟨Or.inr (Or.inr rfl), ?_⟩
+        rintro (h | h)
+        · exact hiw h.symm
+        · exact hvw h.symm
+  have e2 : ({i, w, w'} : Finset (Fin n)) \ {i, v} = {w, w'} := by
+    ext x
+    simp only [mem_sdiff, mem_insert, mem_singleton]
+    constructor
+    · rintro ⟨h | h | h, hn⟩
+      · exact absurd (Or.inl h) hn
+      · exact Or.inl h
+      · exact Or.inr h
+    · rintro (rfl | rfl)
+      · refine ⟨Or.inr (Or.inl rfl), ?_⟩
+        rintro (h | h)
+        · exact hiw h.symm
+        · exact hvw h.symm
+      · refine ⟨Or.inr (Or.inr rfl), ?_⟩
+        rintro (h | h)
+        · exact hiw' h.symm
+        · exact hvw' h.symm
+  have h := a.val_congr_two (by rw [hE, card_pair hiv]) (p := {i', v, w}) (p' := {i, w, w'})
+    (by rw [hE, e1, e2, card_pair hi'w, card_pair hww])
+  rw [hb', hg] at h
+  exact Bool.noConfusion h
+
+/-! ### The counting step of Lb2 -/
+
+/-- The counting step of sp406 (Lb2, corrected version): if every `v ∈ S` lies in some `E a`,
+`a ∈ D`, with `E a ∩ S = {v}`, or in `E a` for two different `a ∈ D`, and every `E a` has at
+most two elements, then `|S| ≤ |D|`. Each `a` gives weight `2 / |E a ∩ S|` to every element
+of `E a ∩ S` (at most `2` in all), and every `v ∈ S` receives at least `2`. -/
+theorem card_le_of_cover {α β : Type} [DecidableEq β] (S : Finset β) (D : Finset α)
+    (E : α → Finset β) (hE : ∀ a, (E a).card ≤ 2)
+    (hcov : ∀ v ∈ S, (∃ a ∈ D, v ∈ E a ∧ (E a ∩ S).card = 1) ∨
+      (∃ a₁ ∈ D, ∃ a₂ ∈ D, a₁ ≠ a₂ ∧ v ∈ E a₁ ∧ v ∈ E a₂)) :
+    S.card ≤ D.card := by
+  classical
+  let f : α → β → ℕ := fun a v => if v ∈ E a then 2 / (E a ∩ S).card else 0
+  have hlow : ∀ v ∈ S, 2 ≤ ∑ a ∈ D, f a v := by
+    intro v hv
+    rcases hcov v hv with ⟨a, ha, hva, h1⟩ | ⟨a₁, ha₁, a₂, ha₂, hne, hv₁, hv₂⟩
+    · have h2 : f a v = 2 := by simp [f, hva, h1]
+      calc 2 = f a v := h2.symm
+        _ ≤ ∑ a ∈ D, f a v :=
+          single_le_sum (f := fun a => f a v) (fun _ _ => Nat.zero_le _) ha
+    · have hge : ∀ a, v ∈ E a → 1 ≤ f a v := by
+        intro a hva
+        have hc1 : 1 ≤ (E a ∩ S).card := card_pos.mpr ⟨v, mem_inter.mpr ⟨hva, hv⟩⟩
+        have hc2 : (E a ∩ S).card ≤ 2 := (card_le_card inter_subset_left).trans (hE a)
+        have hc : (E a ∩ S).card = 1 ∨ (E a ∩ S).card = 2 := by omega
+        simp only [f, hva, ↓reduceIte]
+        rcases hc with hc | hc <;> simp [hc]
+      have hsub : ({a₁, a₂} : Finset α) ⊆ D := by
+        intro x hx
+        simp only [mem_insert, mem_singleton] at hx
+        rcases hx with rfl | rfl
+        · exact ha₁
+        · exact ha₂
+      have h1 : f a₁ v + f a₂ v ≤ ∑ a ∈ D, f a v :=
+        calc f a₁ v + f a₂ v = ∑ a ∈ {a₁, a₂}, f a v :=
+              (sum_pair (f := fun a => f a v) hne).symm
+          _ ≤ ∑ a ∈ D, f a v := sum_le_sum_of_subset (f := fun a => f a v) hsub
+      have h2 := hge a₁ hv₁
+      have h3 := hge a₂ hv₂
+      omega
+  have hup : ∀ a ∈ D, ∑ v ∈ S, f a v ≤ 2 := by
+    intro a _
+    have h1 : ∑ v ∈ S, f a v = (S ∩ E a).card * (2 / (E a ∩ S).card) := by
+      simp only [f]
+      rw [← sum_filter, filter_mem_eq_inter, sum_const, smul_eq_mul]
+    rw [h1, inter_comm]
+    exact Nat.mul_div_le 2 _
+  have h1 : ∑ _v ∈ S, 2 ≤ ∑ v ∈ S, ∑ a ∈ D, f a v := sum_le_sum hlow
+  rw [sum_comm] at h1
+  have h2 : ∑ a ∈ D, ∑ v ∈ S, f a v ≤ ∑ _a ∈ D, 2 := sum_le_sum hup
+  simp only [sum_const, smul_eq_mul] at h1 h2
+  omega
+
+/-! ### The lower bounds (A1, B1) -/
+
+/-- La2, lower bound (sp406), for a function monotone in a set `D` of at most `s + 1`
+inputs. -/
+theorem pair_lower_bound_of_read_set {k : ℕ} (hn : 2 * k + 1 ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) (F : (Inp n → Bool) → Bool) (hc : PairCorrectFn S F) (s : ℕ)
+    (D : Finset (Inp n)) (hD : D.card ≤ s + 1)
+    (hmono : ∀ inp inp' : Inp n → Bool, (∀ a ∈ D, inp a = true → inp' a = true) →
+      F inp = true → F inp' = true) : (k + 1) / 2 - 1 ≤ s := by
+  classical
+  by_contra hlt
+  push Not at hlt
+  have hMcard : (D.biUnion Inp.verts).card ≤ D.card * 2 :=
+    card_biUnion_le_card_mul _ _ _ (fun a _ => a.card_verts_le)
+  have hSM : (S ∪ D.biUnion Inp.verts).card + 2 ≤ n := by
+    have h1 := card_union_le S (D.biUnion Inp.verts)
+    omega
+  have hcompl : 1 < ((S ∪ D.biUnion Inp.verts)ᶜ).card := by
+    rw [card_compl, Fintype.card_fin]
+    omega
+  obtain ⟨w, hw, w', hw', hww⟩ := one_lt_card.mp hcompl
+  simp only [mem_compl, mem_union, not_or] at hw hw'
+  have hwD : ∀ a ∈ D, w ∉ a.verts := fun a ha h => hw.2 (mem_biUnion.mpr ⟨a, ha, h⟩)
+  have hw'D : ∀ a ∈ D, w' ∉ a.verts := fun a ha h => hw'.2 (mem_biUnion.mpr ⟨a, ha, h⟩)
+  -- every vertex of `S` is mentioned by a read input
+  have hcov : S ⊆ D.biUnion Inp.verts := by
+    intro i hi
+    have hiw : i ≠ w := fun h => hw.1 (h ▸ hi)
+    have hq : F (fun a => a.val {w, w'}) = true := by
+      rw [hc _ (card_pair hww), disjoint_left]
+      intro z hz
+      simp only [mem_insert, mem_singleton] at hz
+      rcases hz with rfl | rfl
+      · exact hw.1
+      · exact hw'.1
+    have hb : F (fun a => a.val {i, w}) = false := by
+      rw [← Bool.not_eq_true, hc _ (card_pair hiw), disjoint_left]
+      intro h
+      exact h (mem_insert_self i {w}) hi
+    obtain ⟨a, ha, haq, hab⟩ := exists_separating_input hmono hq hb
+    exact mem_biUnion.mpr
+      ⟨a, ha, Inp.mem_verts_of_sep_pair hiw hww (hwD a ha) (hw'D a ha) haq hab⟩
+  have h1 := card_le_card hcov
+  omega
+
+/-- Lb2, lower bound (sp406, with the hypothesis `s ≤ k - 2` refuted), for a function
+monotone in a set `D` of at most `s + 1` inputs. -/
+theorem triple_lower_bound_of_read_set {k : ℕ} (hk : 3 ≤ k) (hn : 3 * k ≤ n)
+    (S : Finset (Fin n)) (hS : S.card = k) (F : (Inp n → Bool) → Bool)
+    (hc : TripleCorrectFn S F) (s : ℕ) (D : Finset (Inp n)) (hD : D.card ≤ s + 1)
+    (hmono : ∀ inp inp' : Inp n → Bool, (∀ a ∈ D, inp a = true → inp' a = true) →
+      F inp = true → F inp' = true) : k - 1 ≤ s := by
+  classical
+  by_contra hlt
+  push Not at hlt
+  have hMcard : (D.biUnion Inp.verts).card ≤ D.card * 2 :=
+    card_biUnion_le_card_mul _ _ _ (fun a _ => a.card_verts_le)
+  have hSM : (S ∪ D.biUnion Inp.verts).card + 2 ≤ n := by
+    have h1 := card_union_le S (D.biUnion Inp.verts)
+    omega
+  have hcompl : 1 < ((S ∪ D.biUnion Inp.verts)ᶜ).card := by
+    rw [card_compl, Fintype.card_fin]
+    omega
+  obtain ⟨w, hw, w', hw', hww⟩ := one_lt_card.mp hcompl
+  simp only [mem_compl, mem_union, not_or] at hw hw'
+  have hwD : ∀ a ∈ D, w ∉ a.verts := fun a ha h => hw.2 (mem_biUnion.mpr ⟨a, ha, h⟩)
+  have hw'D : ∀ a ∈ D, w' ∉ a.verts := fun a ha h => hw'.2 (mem_biUnion.mpr ⟨a, ha, h⟩)
+  have hneS : ∀ x ∈ S, ∀ y : Fin n, y ∉ S → x ≠ y := fun x hx y hy h => hy (h ▸ hx)
+  -- every ordered pair `(i, v)` of `S` is separated by a read input that mentions `v`
+  have hsep : ∀ i ∈ S, ∀ v ∈ S, i ≠ v → ∃ a ∈ D, v ∈ a.verts ∧
+      a.val {i, w, w'} = true ∧ a.val {i, v, w} = false := by
+    intro i hi v hv hiv
+    have hiw := hneS i hi w hw.1
+    have hiw' := hneS i hi w' hw'.1
+    have hvw := hneS v hv w hw.1
+    have hg : F (fun a => a.val {i, w, w'}) = true := by
+      rw [hc _ (card_eq_three.mpr ⟨i, w, w', hiw, hiw', hww, rfl⟩)]
+      have hsub : ({i, w, w'} : Finset (Fin n)) ∩ S ⊆ {i} := by
+        intro x hx
+        simp only [mem_inter, mem_insert, mem_singleton] at hx ⊢
+        rcases hx with ⟨rfl | rfl | rfl, hx⟩
+        · rfl
+        · exact absurd hx hw.1
+        · exact absurd hx hw'.1
+      simpa using card_le_card hsub
+    have hb : F (fun a => a.val {i, v, w}) = false := by
+      rw [← Bool.not_eq_true, hc _ (card_eq_three.mpr ⟨i, v, w, hiv, hiw, hvw, rfl⟩)]
+      have hsub : ({i, v} : Finset (Fin n)) ⊆ {i, v, w} ∩ S := by
+        intro x hx
+        simp only [mem_insert, mem_singleton] at hx
+        simp only [mem_inter, mem_insert, mem_singleton]
+        rcases hx with rfl | rfl
+        · exact ⟨Or.inl rfl, hi⟩
+        · exact ⟨Or.inr (Or.inl rfl), hv⟩
+-- github.com/jkivilin/pequalnp-related-findings · pathfinding/sp422/lean/GlueSlices.lean · wm__gh_jkivilin_125c5ba4_5
+      have h1 := card_le_card hsub
+      rw [card_pair hiv] at h1
+      omega
+    obtain ⟨a, ha, hag, hab⟩ := exists_separating_input hmono hg hb
+    exact ⟨a, ha, Inp.mem_verts_of_sep_triple hiv hiw hiw' hvw hww (hwD a ha) (hw'D a ha)
+      hag hab, hag, hab⟩
+  -- every `v ∈ S` is served by one input with no other element of `S`, or by two inputs
+  have hcov : ∀ v ∈ S, (∃ a ∈ D, v ∈ a.verts ∧ (a.verts ∩ S).card = 1) ∨
+      (∃ a₁ ∈ D, ∃ a₂ ∈ D, a₁ ≠ a₂ ∧ v ∈ a₁.verts ∧ v ∈ a₂.verts) := by
+    intro v hv
+    by_cases h2 : ∃ a₁ ∈ D, ∃ a₂ ∈ D, a₁ ≠ a₂ ∧ v ∈ a₁.verts ∧ v ∈ a₂.verts
+    · exact Or.inr h2
+    left
+    have huniq : ∀ a₁ ∈ D, ∀ a₂ ∈ D, v ∈ a₁.verts → v ∈ a₂.verts → a₁ = a₂ := by
+      intro a₁ h₁ a₂ h₂ hv₁ hv₂
+      by_contra hne
+      exact h2 ⟨a₁, h₁, a₂, h₂, hne, hv₁, hv₂⟩
+    obtain ⟨i₀, hi₀, hi₀v⟩ := exists_mem_ne (show 1 < S.card by omega) v
+    obtain ⟨a, ha, hva, -, -⟩ := hsep i₀ hi₀ v hv hi₀v
+    refine ⟨a, ha, hva, ?_⟩
+    have hEq : a.verts ∩ S = {v} := by
+      ext x
+      simp only [mem_inter, mem_singleton]
+      constructor
+      · rintro ⟨hxa, hxS⟩
+        by_contra hxv
+        have hne : ((S.erase v).erase x).Nonempty := by
+          rw [← card_pos, card_erase_of_mem (mem_erase.mpr ⟨hxv, hxS⟩),
+            card_erase_of_mem hv]
+          omega
+        obtain ⟨i', hi'⟩ := hne
+        rw [mem_erase, mem_erase] at hi'
+        obtain ⟨hi'x, hi'v, hi'S⟩ := hi'
+        obtain ⟨b, hb, hvb, hgb, hbb⟩ := hsep x hxS v hv hxv
+        obtain ⟨b', hb', hvb', -, hbb'⟩ := hsep i' hi'S v hv hi'v
+        have e1 : b = a := huniq b hb a ha hvb hva
+        have e2 : b' = a := huniq b' hb' a ha hvb' hva
+        rw [e1] at hgb hbb
+        rw [e2] at hbb'
+        exact Inp.not_mem_verts_of_sep_triple_two (Ne.symm hi'x) hxv hi'v
+          (hneS x hxS w hw.1) (hneS x hxS w' hw'.1) (hneS i' hi'S w hw.1)
+          (hneS v hv w hw.1) (hneS v hv w' hw'.1) hww (hwD a ha) (hw'D a ha)
+          hgb hbb hbb' hxa
+      · rintro rfl
+        exact ⟨hva, hv⟩
+    rw [hEq, card_singleton]
+  have hk' := card_le_of_cover S D Inp.verts Inp.card_verts_le hcov
+  omega
+
+/-- **A1: sp406 Theorem 2, La2 lower bound.** For `n ≥ 2k + 2`, a monotone circuit over the
+inputs of model 2 that is correct on all pairs has at least `⌈k/2⌉ - 1` gates. -/
+theorem pair_lower_bound {k : ℕ} (hn : 2 * k + 2 ≤ n) (S : Finset (Fin n)) (hS : S.card = k)
+    (c : Circ (Inp n)) (hc : PairCorrectFn S c.eval) : (k + 1) / 2 - 1 ≤ c.size := by
+  obtain ⟨D, hD, hmono⟩ := c.exists_read_set
+  exact pair_lower_bound_of_read_set (by omega) S hS c.eval hc c.size D hD hmono
+
+/-- A1 with the weaker hypothesis `n ≥ 2k + 1` (what the proof uses). -/
+theorem pair_lower_bound' {k : ℕ} (hn : 2 * k + 1 ≤ n) (S : Finset (Fin n)) (hS : S.card = k)
+    (c : Circ (Inp n)) (hc : PairCorrectFn S c.eval) : (k + 1) / 2 - 1 ≤ c.size := by
+  obtain ⟨D, hD, hmono⟩ := c.exists_read_set
+  exact pair_lower_bound_of_read_set hn S hS c.eval hc c.size D hD hmono
+
+/-- **B1: sp406 Theorem 2, Lb2 lower bound.** For `k ≥ 3` and `n ≥ 10k`, a monotone circuit
+over the inputs of model 2 that is correct on all triples has at least `k - 1` gates. -/
+theorem triple_lower_bound {k : ℕ} (hk : 3 ≤ k) (hn : 10 * k ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) (c : Circ (Inp n)) (hc : TripleCorrectFn S c.eval) :
+    k - 1 ≤ c.size := by
+  obtain ⟨D, hD, hmono⟩ := c.exists_read_set
+  exact triple_lower_bound_of_read_set hk (by omega) S hS c.eval hc c.size D hD hmono
+
+/-- B1 with the weaker hypothesis `n ≥ 3k` (what the proof uses). -/
+theorem triple_lower_bound' {k : ℕ} (hk : 3 ≤ k) (hn : 3 * k ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) (c : Circ (Inp n)) (hc : TripleCorrectFn S c.eval) :
+    k - 1 ≤ c.size := by
+  obtain ⟨D, hD, hmono⟩ := c.exists_read_set
+  exact triple_lower_bound_of_read_set hk hn S hS c.eval hc c.size D hD hmono
+
+/-- A1, gate-list model. -/
+theorem pair_lower_bound_dag {k : ℕ} (hn : 2 * k + 2 ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) (c : Dag (Inp n)) (hc : PairCorrectFn S c.eval) :
+    (k + 1) / 2 - 1 ≤ c.size := by
+  obtain ⟨D, hD, hmono⟩ := c.exists_read_set
+  exact pair_lower_bound_of_read_set (by omega) S hS c.eval hc c.size D hD hmono
+
+/-- B1, gate-list model. -/
+theorem triple_lower_bound_dag {k : ℕ} (hk : 3 ≤ k) (hn : 10 * k ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) (c : Dag (Inp n)) (hc : TripleCorrectFn S c.eval) :
+    k - 1 ≤ c.size := by
+  obtain ⟨D, hD, hmono⟩ := c.exists_read_set
+  exact triple_lower_bound_of_read_set hk (by omega) S hS c.eval hc c.size D hD hmono
+
+/-! ### La2, upper bound (A2): the AND of `R` over a matching of `S` -/
+
+/-- The input `R_ab` for `a ≠ b`, in either order (`P_a` if `a = b`). -/
+def Rpair (a b : Fin n) : Inp n :=
+  if h : a < b then .R a b h else if h' : b < a then .R b a h' else .P a
+
+private theorem wm__gh_jkivilin_125c5ba4_5 : True := trivial
+
+theorem Rpair_pair {a b : Fin n} (hab : a ≠ b) {p : Finset (Fin n)} (hp : p.card = 2) :
+    (Rpair a b).val p = true ↔ (a ∉ p ∧ b ∉ p) := by
+  have key : ∀ (j l : Fin n) (h : j < l), (Inp.R j l h).val p = true ↔ (j ∉ p ∧ l ∉ p) := by
+    intro j l h
+    rw [R_pair h hp, disjoint_right]
+    simp
+  unfold Rpair
+  split_ifs with h h'
+  · exact key a b h
+  · rw [key b a h']
+    exact and_comm
+  · exact absurd ((lt_or_gt_of_ne hab).resolve_left h) h'
+
+/-- Pair up consecutive vertices of the list; a last unpaired vertex `a` gives `P_a`. -/
+def matchInputs : List (Fin n) → List (Inp n)
+  | [] => []
+  | [a] => [.P a]
+  | a :: b :: rest => Rpair a b :: matchInputs rest
+
+theorem matchInputs_length : ∀ L : List (Fin n), (matchInputs L).length = (L.length + 1) / 2
+  | [] => by simp [matchInputs]
+  | [_] => by simp [matchInputs]
+  | a :: b :: rest => by
+    simp only [matchInputs, List.length_cons, matchInputs_length rest]
+    omega
+
+theorem matchInputs_val {p : Finset (Fin n)} (hp : p.card = 2) :
+    ∀ L : List (Fin n), L.Nodup →
+      ((∀ a ∈ matchInputs L, a.val p = true) ↔ ∀ x ∈ L, x ∉ p)
+  | [], _ => by simp [matchInputs]
+  | [a], _ => by simp [matchInputs, P_pair a hp]
+  | a :: b :: rest, hL => by
+    have hab : a ≠ b := fun h => (List.nodup_cons.mp hL).1 (by simp [h])
+    have hrest : rest.Nodup := (List.nodup_cons.mp (List.nodup_cons.mp hL).2).2
+    simp only [matchInputs, List.forall_mem_cons, Rpair_pair hab hp,
+      matchInputs_val hp rest hrest]
+    tauto
+
+/-- The AND of `R` over a matching of `S` (with one `P` if `|S|` is odd). -/
+noncomputable def pairCircuit (S : Finset (Fin n)) : Circ (Inp n) :=
+  Circ.andAll .T (matchInputs S.toList)
+
+theorem pairCircuit_size (S : Finset (Fin n)) : (pairCircuit S).size = (S.card + 1) / 2 - 1 := by
+  rw [pairCircuit, Circ.andAll_size, matchInputs_length, length_toList]
+
+theorem matchInputs_ne_nil {S : Finset (Fin n)} (hk : 1 ≤ S.card) :
+    matchInputs S.toList ≠ [] := by
+  intro h
+  have h1 := congrArg List.length h
+  rw [matchInputs_length, length_toList, List.length_nil] at h1
+  omega
+
+theorem forall_toList_iff_disjoint (S p : Finset (Fin n)) :
+    (∀ x ∈ S.toList, x ∉ p) ↔ Disjoint p S := by
+  rw [disjoint_right]
+  constructor
+  · intro h x hx
+    exact h x (mem_toList.mpr hx)
+  · intro h x hx
+    exact h (mem_toList.mp hx)
+
+/-- La2, upper bound: the matching circuit is correct on pairs. -/
+theorem pairCircuit_correct {S : Finset (Fin n)} (hk : 1 ≤ S.card) :
+    PairCorrectFn S (pairCircuit S).eval := by
+  intro p hp
+  rw [pairCircuit, Circ.andAll_eval _ (matchInputs_ne_nil hk)]
+  exact (matchInputs_val hp _ (nodup_toList S)).trans (forall_toList_iff_disjoint S p)
+
+/-- **A2: sp406 Theorem 2, La2 upper bound.** For `k ≥ 1` some monotone circuit over the
+inputs of model 2 is correct on all pairs and has `⌈k/2⌉ - 1` gates. -/
+theorem pair_upper_bound {k : ℕ} (hk : 1 ≤ k) (S : Finset (Fin n)) (hS : S.card = k) :
+    ∃ c : Circ (Inp n), PairCorrectFn S c.eval ∧ c.size = (k + 1) / 2 - 1 :=
+  ⟨pairCircuit S, pairCircuit_correct (by omega), by rw [pairCircuit_size, hS]⟩
+
+/-- **sp406 Theorem 2, La2 exactly.** For `k ≥ 1` and `n ≥ 2k + 2` the least number of gates
+of a monotone circuit over the inputs of model 2 that is correct on all pairs is
+`⌈k/2⌉ - 1`. -/
+theorem pair_size_exact {k : ℕ} (hk : 1 ≤ k) (hn : 2 * k + 2 ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) :
+    IsLeast {s : ℕ | ∃ c : Circ (Inp n), PairCorrectFn S c.eval ∧ c.size = s}
+      ((k + 1) / 2 - 1) := by
+  constructor
+  · exact ⟨pairCircuit S, pairCircuit_correct (by omega), by rw [pairCircuit_size, hS]⟩
+  · rintro s ⟨c, hc, rfl⟩
+    exact pair_lower_bound hn S hS c hc
+
+/-- The matching circuit as a gate list. -/
+noncomputable def pairDag (S : Finset (Fin n)) : Dag (Inp n) :=
+  Dag.andChain (m := (matchInputs S.toList).length - 1)
+    (fun i => (matchInputs S.toList).getD i.val .T)
+
+theorem pairDag_size (S : Finset (Fin n)) : (pairDag S).size = (S.card + 1) / 2 - 1 := by
+  simp [pairDag, Dag.andChain, matchInputs_length, length_toList]
+
+theorem pairDag_correct {S : Finset (Fin n)} (hk : 1 ≤ S.card) :
+    PairCorrectFn S (pairDag S).eval := by
+  intro p hp
+  have hlen : (matchInputs S.toList).length = (matchInputs S.toList).length - 1 + 1 := by
+    rw [matchInputs_length, length_toList]
+    omega
+  rw [pairDag, Dag.andChain_eval, Dag.forall_getD hlen Inp.T (fun a => a.val p = true)]
+  exact (matchInputs_val hp _ (nodup_toList S)).trans (forall_toList_iff_disjoint S p)
+
+/-- A2, gate-list model. -/
+theorem pair_upper_bound_dag {k : ℕ} (hk : 1 ≤ k) (S : Finset (Fin n)) (hS : S.card = k) :
+    ∃ c : Dag (Inp n), PairCorrectFn S c.eval ∧ c.size = (k + 1) / 2 - 1 :=
+  ⟨pairDag S, pairDag_correct (by omega), by rw [pairDag_size, hS]⟩
+
+/-- La2 exactly, gate-list model. -/
+theorem pair_size_exact_dag {k : ℕ} (hk : 1 ≤ k) (hn : 2 * k + 2 ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) :
+    IsLeast {s : ℕ | ∃ c : Dag (Inp n), PairCorrectFn S c.eval ∧ c.size = s}
+      ((k + 1) / 2 - 1) := by
+  constructor
+  · exact ⟨pairDag S, pairDag_correct (by omega), by rw [pairDag_size, hS]⟩
+  · rintro s ⟨c, hc, rfl⟩
+    exact pair_lower_bound_dag hn S hS c hc
+
+/-! ### Lb2, upper bound (B2)
+
+On triples `Q_v = [v ∉ t]`. Going through the vertices `v₁, v₂, …` of `S`, keep two wires:
+`f` = "at most one of the vertices so far is in `t`" and `z` = "none is". The next vertex `v`
+gives `f' = (f ∧ Q_v) ∨ z` and `z' = z ∧ Q_v` (three gates; the last vertex needs only `f'`,
+two gates). The start is `f = Q_{v₁} ∨ Q_{v₂}`, `z = Q_{v₁} ∧ Q_{v₂}`. For `k ≥ 3` this is
+`2 + 3 (k - 3) + 2 = 3k - 5` gates. (sp406 uses prefix and suffix ANDs with `4k - 7` gates.) -/
+
+/-- None of the vertices of `L` is in `t`. -/
+def NoneIn (L : List (Fin n)) (t : Finset (Fin n)) : Prop := ∀ v ∈ L, v ∉ t
+
+/-- At most one of the vertices of `L` is in `t`. -/
+def AtMostOneIn (L : List (Fin n)) (t : Finset (Fin n)) : Prop :=
+  ∀ u ∈ L, ∀ v ∈ L, u ∈ t → v ∈ t → u = v
+
+theorem noneIn_cons {v : Fin n} {L : List (Fin n)} {t : Finset (Fin n)} :
+    NoneIn (v :: L) t ↔ v ∉ t ∧ NoneIn L t := List.forall_mem_cons
+
+theorem atMostOneIn_of_noneIn {L : List (Fin n)} {t : Finset (Fin n)} (h : NoneIn L t) :
+    AtMostOneIn L t :=
+  fun u hu _ _ hut _ => absurd hut (h u hu)
+
+theorem atMostOneIn_cons {v : Fin n} {L : List (Fin n)} {t : Finset (Fin n)} (hv : v ∉ L) :
+    AtMostOneIn (v :: L) t ↔ (v ∉ t ∧ AtMostOneIn L t) ∨ (v ∈ t ∧ NoneIn L t) := by
+  constructor
+  · intro h
+    by_cases hvt : v ∈ t
+    · right
+      refine ⟨hvt, fun u hu hut => ?_⟩
+      have := h u (List.mem_cons_of_mem v hu) v (by simp) hut hvt
+      exact hv (this ▸ hu)
+    · left
+      exact ⟨hvt, fun u hu x hx hut hxt =>
+        h u (List.mem_cons_of_mem v hu) x (List.mem_cons_of_mem v hx) hut hxt⟩
+  · rintro (⟨hvt, h⟩ | ⟨hvt, h⟩) u hu x hx hut hxt
+-- github.com/jkivilin/pequalnp-related-findings · pathfinding/sp422/lean/GlueSlices.lean · wm__gh_jkivilin_125c5ba4_6
+    · rw [List.mem_cons] at hu hx
+      rcases hu with rfl | hu
+      · exact absurd hut hvt
+      rcases hx with rfl | hx
+      · exact absurd hxt hvt
+      exact h u hu x hx hut hxt
+    · rw [List.mem_cons] at hu hx
+      rcases hu with rfl | hu
+      · rcases hx with rfl | hx
+        · rfl
+        · exact absurd hxt (h x hx)
+      · exact absurd hut (h u hu)
+
+private theorem wm__gh_jkivilin_125c5ba4_6 : True := trivial
+
+theorem atMostOneIn_toList (S t : Finset (Fin n)) :
+    AtMostOneIn S.toList t ↔ (t ∩ S).card ≤ 1 := by
+  rw [card_le_one]
+  simp only [AtMostOneIn, mem_toList, mem_inter]
+  constructor
+  · rintro h a ⟨hat, haS⟩ b ⟨hbt, hbS⟩
+    exact h a haS b hbS hat hbt
+  · intro h u hu v hv hut hvt
+    exact h u ⟨hut, hu⟩ v ⟨hvt, hv⟩
+
+theorem gateVal_true (u v : Bool) : Circ.gateVal true u v = (u && v) := rfl
+
+theorem gateVal_false (u v : Bool) : Circ.gateVal false u v = (u || v) := rfl
+
+/-- The chain: with wires `f`, `z` (and `q x` the wire of `Q_x`), process the vertex `v` and
+then the list `L`; output the final `f`. -/
+def tripleChain : {κ : Type} → (Fin n → κ) → κ → κ → Fin n → List (Fin n) → Circ κ
+  | _, q, f, z, v, [] => .gate true f (q v) (.gate false none (some z) (.out none))
+  | _, q, f, z, v, v' :: rest =>
+    .gate true f (q v) (.gate false none (some z)
+      (.gate true (some (some z)) (some (some (q v)))
+        (tripleChain (fun x => some (some (some (q x)))) (some none) none v' rest)))
+
+theorem tripleChain_size : ∀ (L : List (Fin n)) {κ : Type} (q : Fin n → κ) (f z : κ)
+    (v : Fin n), (tripleChain q f z v L).size = 3 * L.length + 2
+  | [], _, _, _, _, _ => by simp [tripleChain, Circ.size]
+  | v' :: rest, _, q, f, z, v => by
+    simp only [tripleChain, Circ.size, tripleChain_size rest, List.length_cons]
+    omega
+
+theorem tripleChain_eval (t : Finset (Fin n)) : ∀ (L : List (Fin n)) (v : Fin n),
+    (v :: L).Nodup → ∀ {κ : Type} (q : Fin n → κ) (f z : κ) (inp : κ → Bool),
+    (∀ x, inp (q x) = true ↔ x ∉ t) → (inp z = true → inp f = true) →
+    ((tripleChain q f z v L).eval inp = true ↔
+      (inp f = true ∧ NoneIn (v :: L) t) ∨ (inp z = true ∧ AtMostOneIn (v :: L) t))
+  | [], v, _, _, q, f, z, inp, hq, _ => by
+    have h1 : NoneIn [v] t ↔ v ∉ t := by simp [NoneIn]
+    have h2 : AtMostOneIn [v] t := by
+      intro u hu x hx _ _
+      simp only [List.mem_singleton] at hu hx
+      rw [hu, hx]
+    simp only [tripleChain, Circ.eval, Circ.extend, gateVal_true, gateVal_false]
+    rw [h1, ← hq v]
+    simp [h2]
+  | v' :: rest, v, hL, _, q, f, z, inp, hq, hzf => by
+    have hv : v ∉ v' :: rest := (List.nodup_cons.mp hL).1
+    have hL' : (v' :: rest).Nodup := (List.nodup_cons.mp hL).2
+    have hNA := @atMostOneIn_of_noneIn _ (v' :: rest) t
+    simp only [tripleChain, Circ.eval, Circ.extend]
+    rw [tripleChain_eval t rest v' hL']
+    · rw [noneIn_cons (L := v' :: rest), atMostOneIn_cons hv]
+      simp only [Circ.extend, gateVal_true, gateVal_false, Bool.and_eq_true, Bool.or_eq_true]
+      rw [hq v]
+      tauto
+    · intro x
+      exact hq x
+    · simp only [Circ.extend, gateVal_true, gateVal_false, Bool.and_eq_true, Bool.or_eq_true]
+      tauto
+
+/-- The Lb2 circuit for the vertex list `L` (meant for `L.length ≥ 3`). -/
+def tripleCircuitOfList : List (Fin n) → Circ (Inp n)
+  | v₁ :: v₂ :: v₃ :: rest =>
+    .gate false (.Q v₁) (.Q v₂) (.gate true (some (.Q v₁)) (some (.Q v₂))
+      (tripleChain (fun x => some (some (.Q x))) (some none) none v₃ rest))
+  | _ => .out .T
+
+theorem tripleCircuitOfList_size : ∀ L : List (Fin n), 3 ≤ L.length →
+    (tripleCircuitOfList L).size = 3 * L.length - 5
+  | _ :: _ :: _ :: rest, _ => by
+    simp only [tripleCircuitOfList, Circ.size, tripleChain_size, List.length_cons]
+    omega
+  | [], h | [_], h | [_, _], h => by simp at h
+
+theorem tripleCircuitOfList_eval {t : Finset (Fin n)} (ht : t.card = 3) :
+    ∀ L : List (Fin n), 3 ≤ L.length → L.Nodup →
+      ((tripleCircuitOfList L).eval (fun a => a.val t) = true ↔ AtMostOneIn L t)
+  | v₁ :: v₂ :: v₃ :: rest, _, hL => by
+    have hv₁ : v₁ ∉ v₂ :: v₃ :: rest := (List.nodup_cons.mp hL).1
+    have hL₂ : (v₂ :: v₃ :: rest).Nodup := (List.nodup_cons.mp hL).2
+    have hv₂ : v₂ ∉ v₃ :: rest := (List.nodup_cons.mp hL₂).1
+    have hL₃ : (v₃ :: rest).Nodup := (List.nodup_cons.mp hL₂).2
+    have hNA := @atMostOneIn_of_noneIn _ (v₃ :: rest) t
+    simp only [tripleCircuitOfList, Circ.eval, Circ.extend]
+    rw [tripleChain_eval t rest v₃ hL₃]
+    · rw [atMostOneIn_cons hv₁, atMostOneIn_cons hv₂, noneIn_cons (L := v₃ :: rest)]
+      simp only [Circ.extend, gateVal_true, gateVal_false, Bool.and_eq_true, Bool.or_eq_true]
+      rw [Q_triple v₁ ht, Q_triple v₂ ht]
+      tauto
+    · intro x
+      exact Q_triple x ht
+    · simp only [Circ.extend, gateVal_true, gateVal_false, Bool.and_eq_true, Bool.or_eq_true]
+      tauto
+  | [], h, _ | [_], h, _ | [_, _], h, _ => by simp at h
+
+/-- The Lb2 circuit for `S`. -/
+noncomputable def tripleCircuit (S : Finset (Fin n)) : Circ (Inp n) :=
+  tripleCircuitOfList S.toList
+
+theorem tripleCircuit_size {S : Finset (Fin n)} (hk : 3 ≤ S.card) :
+    (tripleCircuit S).size = 3 * S.card - 5 := by
+  rw [tripleCircuit, tripleCircuitOfList_size _ (by rw [length_toList]; exact hk),
+    length_toList]
+
+/-- Lb2, upper bound: the chain circuit is correct on triples. -/
+theorem tripleCircuit_correct {S : Finset (Fin n)} (hk : 3 ≤ S.card) :
+    TripleCorrectFn S (tripleCircuit S).eval := by
+  intro p hp
+  rw [tripleCircuit, tripleCircuitOfList_eval hp _ (by rw [length_toList]; exact hk)
+    (nodup_toList S), atMostOneIn_toList]
+
+/-- **B2: sp406 Theorem 2, Lb2 upper bound.** For `k ≥ 3` some monotone circuit over the
+inputs of model 2 is correct on all triples and has at most `4k - 7` gates. -/
+theorem triple_upper_bound {k : ℕ} (hk : 3 ≤ k) (S : Finset (Fin n)) (hS : S.card = k) :
+    ∃ c : Circ (Inp n), TripleCorrectFn S c.eval ∧ c.size ≤ 4 * k - 7 :=
+  ⟨tripleCircuit S, tripleCircuit_correct (by omega), by
+    rw [tripleCircuit_size (by omega), hS]
+    omega⟩
+
+/-- The circuit of `triple_upper_bound` has `3k - 5` gates. -/
+theorem triple_upper_bound_three_mul {k : ℕ} (hk : 3 ≤ k) (S : Finset (Fin n))
+    (hS : S.card = k) :
+    ∃ c : Circ (Inp n), TripleCorrectFn S c.eval ∧ c.size = 3 * k - 5 :=
+  ⟨tripleCircuit S, tripleCircuit_correct (by omega), by rw [tripleCircuit_size (by omega), hS]⟩
+
+/-! ### From straight-line programs to gate lists
+
+`Circ.toDag` compiles a `Circ` into a `Dag` with the same number of gates and the same
+function; it transfers the upper bounds to the gate-list model (used for B2 and C). -/
+
+namespace Dag
+
+variable {ι : Type}
+
+/-- Two gate lists that agree on their first `m` gates have the same gate values there. -/
+theorem gateValue_congr {c c' : Dag ι} {m : ℕ} (hm : m ≤ c.size) (hm' : m ≤ c'.size)
+    (hand : ∀ (g : ℕ) (h : g < m), c.isAnd ⟨g, by omega⟩ = c'.isAnd ⟨g, by omega⟩)
+    (hl : ∀ (g : ℕ) (h : g < m), lift (c.left ⟨g, by omega⟩) = lift (c'.left ⟨g, by omega⟩))
+    (hr : ∀ (g : ℕ) (h : g < m),
+      lift (c.right ⟨g, by omega⟩) = lift (c'.right ⟨g, by omega⟩))
+    (inp : ι → Bool) : ∀ g : ℕ, g < m → c.gateValue inp g = c'.gateValue inp g := by
+  intro g
+  induction g using Nat.strong_induction_on with
+  | _ g ih =>
+    intro hg
+    have hw : ∀ w : ι ⊕ ℕ, (∀ j : ℕ, Sum.inr j = w → j < g) →
+        c.wireValue inp w = c'.wireValue inp w := by
+      intro w hw
+      cases w with
+      | inl a => rfl
+      | inr j =>
+        have hj := hw j rfl
+        exact ih j hj (by omega)
+    rw [gateValue_eq c inp (by omega : g < c.size), gateValue_eq c' inp (by omega : g < c'.size),
+      hand g hg, hl g hg, hr g hg]
+    congr 1
+    · exact hw _ (fun j hj => lt_of_inr_eq_lift hj)
+    · exact hw _ (fun j hj => lt_of_inr_eq_lift hj)
+
+theorem lift_map_castLE {m m' : ℕ} (h : m ≤ m') (w : ι ⊕ Fin m) :
+    lift (Sum.map id (Fin.castLE h) w) = lift w := by
+  cases w <;> rfl
+
+/-- Append one gate (AND if `b`) on the wires `l`, `r`. -/
+def snoc (d : Dag ι) (b : Bool) (l r : ι ⊕ Fin d.size) : Dag ι where
+  size := d.size + 1
+  isAnd g := if h : g.val < d.size then d.isAnd ⟨g.val, h⟩ else b
+  left g := if h : g.val < d.size then d.left ⟨g.val, h⟩
+    else Sum.map id (Fin.castLE (by omega)) l
+  right g := if h : g.val < d.size then d.right ⟨g.val, h⟩
+    else Sum.map id (Fin.castLE (by omega)) r
+  out := Sum.map id Fin.castSucc d.out
+
+theorem snoc_gateValue_lt (d : Dag ι) (b : Bool) (l r : ι ⊕ Fin d.size) (inp : ι → Bool)
+    {g : ℕ} (hg : g < d.size) : (d.snoc b l r).gateValue inp g = d.gateValue inp g :=
+  gateValue_congr (c := d.snoc b l r) (c' := d) (m := d.size) (Nat.le_succ _) le_rfl
+    (fun g h => by simp [snoc, h]) (fun g h => by simp [snoc, h])
+    (fun g h => by simp [snoc, h]) inp g hg
+
+theorem snoc_wireValue (d : Dag ι) (b : Bool) (l r : ι ⊕ Fin d.size) (inp : ι → Bool)
+    (w : ι ⊕ Fin d.size) : (d.snoc b l r).wireValue inp (lift w) = d.wireValue inp (lift w) := by
+  cases w with
+  | inl a => rfl
+  | inr j => exact snoc_gateValue_lt d b l r inp j.isLt
+
+theorem snoc_gateValue_last (d : Dag ι) (b : Bool) (l r : ι ⊕ Fin d.size) (inp : ι → Bool) :
+    (d.snoc b l r).gateValue inp d.size =
+      Circ.gateVal b (d.wireValue inp (lift l)) (d.wireValue inp (lift r)) := by
+  have hlt : d.size < (d.snoc b l r).size := Nat.lt_succ_self d.size
+  rw [gateValue_eq (d.snoc b l r) inp hlt]
+  have h1 : (d.snoc b l r).isAnd ⟨d.size, hlt⟩ = b := by simp [snoc]
+  have h2 : lift ((d.snoc b l r).left ⟨d.size, hlt⟩) = lift l := by
+    simp only [snoc, lt_irrefl, ↓reduceDIte]
+    exact lift_map_castLE _ l
+  have h3 : lift ((d.snoc b l r).right ⟨d.size, hlt⟩) = lift r := by
+    simp only [snoc, lt_irrefl, ↓reduceDIte]
+    exact lift_map_castLE _ r
+  rw [h1, h2, h3, snoc_wireValue, snoc_wireValue]
+
+/-- The wire map after appending a gate: `none` is the new gate. -/
+def snocEnv (d : Dag ι) (b : Bool) (l r : ι ⊕ Fin d.size) {κ : Type}
+    (env : κ → ι ⊕ Fin d.size) : Option κ → ι ⊕ Fin (d.snoc b l r).size
+  | none => .inr ⟨d.size, Nat.lt_succ_self _⟩
+  | some a => Sum.map id (Fin.castLE (Nat.le_succ _)) (env a)
+
+/-- The same gates with another output wire. -/
+def setOut (d : Dag ι) (o : ι ⊕ Fin d.size) : Dag ι := { d with out := o }
+
+theorem setOut_eval (d : Dag ι) (o : ι ⊕ Fin d.size) (inp : ι → Bool) :
+    (d.setOut o).eval inp = d.wireValue inp (lift o) := by
+  cases o with
+  | inl a => rfl
+  | inr j =>
+    exact gateValue_congr (c := d.setOut (.inr j)) (c' := d) (m := d.size) le_rfl le_rfl
+      (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) inp j.val j.isLt
+
+/-- The gate list with no gates and output `a`. -/
+def empty (a : ι) : Dag ι where
+  size := 0
+  isAnd g := g.elim0
+  left g := g.elim0
+  right g := g.elim0
+  out := .inl a
+
+end Dag
+
+/-- Compile a straight-line program on top of the gate list `d`; `env` gives the wire of `d`
+for each wire of the program. -/
+def Circ.compile {ι : Type} : {κ : Type} → Circ κ → (d : Dag ι) → (κ → ι ⊕ Fin d.size) →
+    Dag ι
+  | _, .out a, d, env => d.setOut (env a)
+  | _, .gate b l r rest, d, env =>
+    rest.compile (d.snoc b (env l) (env r)) (d.snocEnv b (env l) (env r) env)
+
+theorem Circ.compile_size {ι : Type} : ∀ {κ : Type} (c : Circ κ) (d : Dag ι)
+    (env : κ → ι ⊕ Fin d.size), (c.compile d env).size = d.size + c.size
+  | _, .out _, _, _ => rfl
+  | _, .gate b l r rest, d, env => by
+-- github.com/jkivilin/pequalnp-related-findings · pathfinding/sp422/lean/GlueSlices.lean · wm__gh_jkivilin_125c5ba4_7
+    rw [Circ.compile, Circ.compile_size rest]
+    simp only [Dag.snoc, Circ.size]
+    omega
+
+private theorem wm__gh_jkivilin_125c5ba4_7 : True := trivial
+
+theorem Circ.compile_eval {ι : Type} : ∀ {κ : Type} (c : Circ κ) (d : Dag ι)
+    (env : κ → ι ⊕ Fin d.size) (inp : ι → Bool),
+    (c.compile d env).eval inp = c.eval (fun x => d.wireValue inp (Dag.lift (env x)))
+  | _, .out a, d, env, inp => by
+    rw [Circ.compile, Dag.setOut_eval]
+    rfl
+  | _, .gate b l r rest, d, env, inp => by
+    rw [Circ.compile, Circ.compile_eval rest, Circ.eval]
+    congr 1
+    funext o
+    cases o with
+    | none =>
+      show (d.snoc b (env l) (env r)).gateValue inp d.size = _
+      rw [Dag.snoc_gateValue_last]
+      rfl
+    | some a =>
+      show (d.snoc b (env l) (env r)).wireValue inp
+          (Dag.lift (Sum.map id (Fin.castLE (Nat.le_succ _)) (env a))) =
+        d.wireValue inp (Dag.lift (env a))
+      rw [Dag.lift_map_castLE, Dag.snoc_wireValue]
+
+/-- Some wire of the program (the output of the empty gate list it is compiled onto). -/
+def Circ.someWire {ι : Type} : Circ ι → ι
+  | .out a => a
+  | .gate _ l _ _ => l
+
+/-- The straight-line program as a gate list. -/
+def Circ.toDag {ι : Type} (c : Circ ι) : Dag ι :=
+  c.compile (Dag.empty c.someWire) (fun a => .inl a)
+
+theorem Circ.toDag_size {ι : Type} (c : Circ ι) : c.toDag.size = c.size := by
+  rw [Circ.toDag, Circ.compile_size]
+  simp [Dag.empty]
+
+theorem Circ.toDag_eval {ι : Type} (c : Circ ι) : c.toDag.eval = c.eval := by
+  funext inp
+  rw [Circ.toDag, Circ.compile_eval]
+  rfl
+
+/-- **B2, gate-list model.** -/
+theorem triple_upper_bound_dag {k : ℕ} (hk : 3 ≤ k) (S : Finset (Fin n)) (hS : S.card = k) :
+    ∃ c : Dag (Inp n), TripleCorrectFn S c.eval ∧ c.size ≤ 4 * k - 7 := by
+  obtain ⟨c, hc, hs⟩ := triple_upper_bound hk S hS
+  exact ⟨c.toDag, by rw [Circ.toDag_eval]; exact hc, by rw [Circ.toDag_size]; exact hs⟩
+
+/-- **sp406 Theorem 2, Lb2 range.** For `k ≥ 3` and `n ≥ 10k` the least number of gates of a
+monotone circuit over the inputs of model 2 that is correct on all triples lies in
+`[k - 1, 4k - 7]`. -/
+theorem triple_size_bounds {k : ℕ} (hk : 3 ≤ k) (hn : 10 * k ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) {b : ℕ}
+    (hb : IsLeast {s : ℕ | ∃ c : Circ (Inp n), TripleCorrectFn S c.eval ∧ c.size = s} b) :
+    k - 1 ≤ b ∧ b ≤ 4 * k - 7 := by
+  obtain ⟨c, hc, rfl⟩ := hb.1
+  obtain ⟨c', hc', hs'⟩ := triple_upper_bound hk S hS
+  exact ⟨triple_lower_bound hk hn S hS c hc, (hb.2 ⟨c', hc', rfl⟩).trans hs'⟩
+
+/-- Lb2 range, gate-list model. -/
+theorem triple_size_bounds_dag {k : ℕ} (hk : 3 ≤ k) (hn : 10 * k ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) {b : ℕ}
+    (hb : IsLeast {s : ℕ | ∃ c : Dag (Inp n), TripleCorrectFn S c.eval ∧ c.size = s} b) :
+    k - 1 ≤ b ∧ b ≤ 4 * k - 7 := by
+  obtain ⟨c, hc, rfl⟩ := hb.1
+  obtain ⟨c', hc', hs'⟩ := triple_upper_bound_dag hk S hS
+  exact ⟨triple_lower_bound_dag hk hn S hS c hc, (hb.2 ⟨c', hc', rfl⟩).trans hs'⟩
+
+/-! ### Lb2, a smaller upper bound: the pair-step chain
+
+On triples `R_uv = [at most one of u, v is in t]` and `V_uv = [neither is in t]` are free
+inputs (`R_triple`, `V_triple`). Start `f = R_{v₁v₂}`, `z = V_{v₁v₂}` (no gates); each next
+pair `(u, v)` gives `f' = (f ∧ V_uv) ∨ (z ∧ R_uv)` and `z' = z ∧ V_uv` (4 gates; 3 for the
+last pair, which needs no `z'`); a last single vertex `v` gives `f' = (f ∧ Q_v) ∨ z` (2 gates).
+For `k ≥ 3` this is `2k - 5` gates for even `k` and `2k - 4` for odd `k`. (Planner's review of
+sp422, item 4.) -/
+
+/-- The input `V_ab` for `a ≠ b`, in either order (`Q_a` if `a = b`). -/
+def Vpair (a b : Fin n) : Inp n :=
+  if h : a < b then .V a b h else if h' : b < a then .V b a h' else .Q a
+
+theorem Rpair_triple {a b : Fin n} (hab : a ≠ b) {t : Finset (Fin n)} (ht : t.card = 3) :
+    (Rpair a b).val t = true ↔ ¬(a ∈ t ∧ b ∈ t) := by
+  have key : ∀ (j l : Fin n) (h : j < l), (Inp.R j l h).val t = true ↔ ¬(j ∈ t ∧ l ∈ t) := by
+    intro j l h
+    rw [R_triple h ht, insert_subset_iff, singleton_subset_iff]
+  unfold Rpair
+  split_ifs with h h'
+  · exact key a b h
+  · rw [key b a h']
+    exact not_congr and_comm
+  · exact absurd ((lt_or_gt_of_ne hab).resolve_left h) h'
+
+theorem Vpair_triple {a b : Fin n} (hab : a ≠ b) {t : Finset (Fin n)} (ht : t.card = 3) :
+    (Vpair a b).val t = true ↔ (a ∉ t ∧ b ∉ t) := by
+  have key : ∀ (j l : Fin n) (h : j < l), (Inp.V j l h).val t = true ↔ (j ∉ t ∧ l ∉ t) := by
+    intro j l h
+    rw [V_triple h ht, disjoint_right]
+    simp
+  unfold Vpair
+  split_ifs with h h'
+  · exact key a b h
+  · rw [key b a h']
+    exact and_comm
+  · exact absurd ((lt_or_gt_of_ne hab).resolve_left h) h'
+
+theorem noneIn_nil (t : Finset (Fin n)) : NoneIn ([] : List (Fin n)) t :=
+  fun _ hv => absurd hv List.not_mem_nil
+
+theorem atMostOneIn_singleton (v : Fin n) (t : Finset (Fin n)) : AtMostOneIn [v] t := by
+  intro u hu x hx _ _
+  simp only [List.mem_singleton] at hu hx
+  rw [hu, hx]
+
+/-- The pair-step chain: with wires `f`, `z` (and `r x y`, `w x y`, `q x` the wires of `R_xy`,
+`V_xy`, `Q_x`), process the list two vertices at a time; output the final `f`. -/
+def pairChain : {κ : Type} → (Fin n → Fin n → κ) → (Fin n → Fin n → κ) → (Fin n → κ) →
+    κ → κ → List (Fin n) → Circ κ
+  | _, _, _, _, f, _, [] => .out f
+  | _, _, _, q, f, z, [v] => .gate true f (q v) (.gate false none (some z) (.out none))
+  | _, r, w, _, f, z, [u, v] =>
+    .gate true f (w u v) (.gate true (some z) (some (r u v))
+      (.gate false (some none) none (.out none)))
+  | _, r, w, q, f, z, u :: v :: x :: rest =>
+    .gate true f (w u v) (.gate true (some z) (some (r u v))
+      (.gate false (some none) none
+        (.gate true (some (some (some z))) (some (some (some (w u v))))
+          (pairChain (fun a b => some (some (some (some (r a b)))))
+            (fun a b => some (some (some (some (w a b)))))
+            (fun a => some (some (some (some (q a))))) (some none) none (x :: rest)))))
+
+theorem pairChain_size : ∀ (L : List (Fin n)) {κ : Type} (r w : Fin n → Fin n → κ)
+    (q : Fin n → κ) (f z : κ),
+    (pairChain r w q f z L).size = 2 * L.length + L.length % 2 - 1
+  | [], _, _, _, _, _, _ => by simp [pairChain, Circ.size]
+  | [_], _, _, _, _, _, _ => by simp [pairChain, Circ.size]
+  | [_, _], _, _, _, _, _, _ => by simp [pairChain, Circ.size]
+  | _ :: _ :: x :: rest, _, r, w, q, f, z => by
+    simp only [pairChain, Circ.size, pairChain_size (x :: rest), List.length_cons]
+    omega
+
+theorem pairChain_eval (t : Finset (Fin n)) : ∀ (L : List (Fin n)), L.Nodup →
+    ∀ {κ : Type} (r w : Fin n → Fin n → κ) (q : Fin n → κ) (f z : κ) (inp : κ → Bool),
+    (∀ x y, x ≠ y → (inp (r x y) = true ↔ ¬(x ∈ t ∧ y ∈ t))) →
+    (∀ x y, x ≠ y → (inp (w x y) = true ↔ (x ∉ t ∧ y ∉ t))) →
+    (∀ x, inp (q x) = true ↔ x ∉ t) → (inp z = true → inp f = true) →
+    ((pairChain r w q f z L).eval inp = true ↔
+      (inp f = true ∧ NoneIn L t) ∨ (inp z = true ∧ AtMostOneIn L t))
+  | [], _, _, _, _, _, f, z, inp, _, _, _, hzf => by
+    have h1 := noneIn_nil t
+    simp only [pairChain, Circ.eval]
+    constructor
+    · intro h
+      exact Or.inl ⟨h, h1⟩
+    · rintro (⟨h, -⟩ | ⟨h, -⟩)
+      · exact h
+      · exact hzf h
+  | [v], _, _, _, _, q, f, z, inp, _, _, hq, _ => by
+    have h1 : NoneIn [v] t ↔ v ∉ t := by simp [NoneIn]
+    simp only [pairChain, Circ.eval, Circ.extend, gateVal_true, gateVal_false]
+    rw [h1, ← hq v]
+    simp [atMostOneIn_singleton]
+  | [u, v], hL, _, r, w, _, f, z, inp, hr, hw, _, _ => by
+    have hu : u ∉ [v] := (List.nodup_cons.mp hL).1
+    have huv : u ≠ v := fun h => hu (by simp [h])
+    simp only [pairChain, Circ.eval, Circ.extend, gateVal_true, gateVal_false,
+      Bool.and_eq_true, Bool.or_eq_true]
+    rw [hr u v huv, hw u v huv, atMostOneIn_cons hu]
+    simp only [noneIn_cons, noneIn_nil, atMostOneIn_singleton, and_true]
+    tauto
+  | u :: v :: x :: rest, hL, _, r, w, q, f, z, inp, hr, hw, hq, hzf => by
+    have hu : u ∉ v :: x :: rest := (List.nodup_cons.mp hL).1
+    have hL₂ : (v :: x :: rest).Nodup := (List.nodup_cons.mp hL).2
+    have hv : v ∉ x :: rest := (List.nodup_cons.mp hL₂).1
+    have hL₃ : (x :: rest).Nodup := (List.nodup_cons.mp hL₂).2
+    have huv : u ≠ v := fun h => hu (by simp [h])
+    have hNA := @atMostOneIn_of_noneIn _ (x :: rest) t
+    simp only [pairChain, Circ.eval, Circ.extend]
+    rw [pairChain_eval t (x :: rest) hL₃]
+    · rw [atMostOneIn_cons hu, atMostOneIn_cons hv, noneIn_cons (L := v :: x :: rest),
+        noneIn_cons (L := x :: rest)]
+      simp only [Circ.extend, gateVal_true, gateVal_false, Bool.and_eq_true, Bool.or_eq_true]
+      rw [hr u v huv, hw u v huv]
+      tauto
+    · intro a b hab
+      exact hr a b hab
+    · intro a b hab
+      exact hw a b hab
+    · intro a
+      exact hq a
+    · simp only [Circ.extend, gateVal_true, gateVal_false, Bool.and_eq_true, Bool.or_eq_true]
+      tauto
+
+/-- The pair-step circuit for the vertex list `L` (meant for `L.length ≥ 2`). -/
+def pairStepCircuitOfList : List (Fin n) → Circ (Inp n)
+  | v₁ :: v₂ :: rest => pairChain Rpair Vpair Inp.Q (Rpair v₁ v₂) (Vpair v₁ v₂) rest
+  | _ => .out .T
+
+theorem pairStepCircuitOfList_size : ∀ L : List (Fin n), 2 ≤ L.length →
+    (pairStepCircuitOfList L).size = 2 * L.length + L.length % 2 - 5
+  | _ :: _ :: rest, _ => by
+    simp only [pairStepCircuitOfList, pairChain_size, List.length_cons]
+    omega
+  | [], h | [_], h => by simp at h
+
+theorem pairStepCircuitOfList_eval {t : Finset (Fin n)} (ht : t.card = 3) :
+    ∀ L : List (Fin n), 2 ≤ L.length → L.Nodup →
+      ((pairStepCircuitOfList L).eval (fun a => a.val t) = true ↔ AtMostOneIn L t)
+  | v₁ :: v₂ :: rest, _, hL => by
+    have hv₁ : v₁ ∉ v₂ :: rest := (List.nodup_cons.mp hL).1
+    have hL₂ : (v₂ :: rest).Nodup := (List.nodup_cons.mp hL).2
+    have hv₂ : v₂ ∉ rest := (List.nodup_cons.mp hL₂).1
+    have hL₃ : rest.Nodup := (List.nodup_cons.mp hL₂).2
+    have h12 : v₁ ≠ v₂ := fun h => hv₁ (by simp [h])
+    have hNA := @atMostOneIn_of_noneIn _ rest t
+    simp only [pairStepCircuitOfList]
+    rw [pairChain_eval t rest hL₃]
+    · rw [Rpair_triple h12 ht, Vpair_triple h12 ht, atMostOneIn_cons hv₁, atMostOneIn_cons hv₂,
+        noneIn_cons (L := rest)]
+      tauto
+    · intro a b hab
+      exact Rpair_triple hab ht
+    · intro a b hab
+      exact Vpair_triple hab ht
+    · intro a
+      exact Q_triple a ht
+    · rw [Rpair_triple h12 ht, Vpair_triple h12 ht]
+      tauto
+  | [], h, _ | [_], h, _ => by simp at h
+
+/-- The pair-step circuit for `S`. -/
+noncomputable def pairStepCircuit (S : Finset (Fin n)) : Circ (Inp n) :=
+  pairStepCircuitOfList S.toList
+
+theorem pairStepCircuit_size {S : Finset (Fin n)} (hk : 2 ≤ S.card) :
+    (pairStepCircuit S).size = 2 * S.card + S.card % 2 - 5 := by
+  rw [pairStepCircuit, pairStepCircuitOfList_size _ (by rw [length_toList]; exact hk),
+    length_toList]
+
+theorem pairStepCircuit_correct {S : Finset (Fin n)} (hk : 2 ≤ S.card) :
+    TripleCorrectFn S (pairStepCircuit S).eval := by
+  intro p hp
+  rw [pairStepCircuit, pairStepCircuitOfList_eval hp _ (by rw [length_toList]; exact hk)
+    (nodup_toList S), atMostOneIn_toList]
+
+/-- **Lb2 upper bound, pair-step chain, exact size.** For `k ≥ 2` some monotone circuit over the
+inputs of model 2 is correct on all triples and has `2k - 5` gates for even `k`, `2k - 4` for
+odd `k` (`0` for `k = 2`). -/
+theorem triple_upper_bound_pairstep_exact {k : ℕ} (hk : 2 ≤ k) (S : Finset (Fin n))
+-- github.com/jkivilin/pequalnp-related-findings · pathfinding/sp422/lean/GlueSlices.lean · wm__gh_jkivilin_125c5ba4_8
+    (hS : S.card = k) :
+    ∃ c : Circ (Inp n), TripleCorrectFn S c.eval ∧ c.size = 2 * k - 5 + k % 2 :=
+  ⟨pairStepCircuit S, pairStepCircuit_correct (by omega), by
+    rw [pairStepCircuit_size (by omega), hS]
+    omega⟩
+
+/-- **Lb2 upper bound, pair-step chain.** For `k ≥ 3` some monotone circuit over the inputs of
+model 2 is correct on all triples and has at most `2k - 4` gates. -/
+theorem triple_upper_bound_pairstep {k : ℕ} (hk : 3 ≤ k) (S : Finset (Fin n))
+    (hS : S.card = k) :
+    ∃ c : Circ (Inp n), TripleCorrectFn S c.eval ∧ c.size ≤ 2 * k - 4 := by
+  obtain ⟨c, hc, hs⟩ := triple_upper_bound_pairstep_exact (by omega) S hS
+  exact ⟨c, hc, by omega⟩
+
+/-- The pair-step bounds, gate-list model (exact size). -/
+theorem triple_upper_bound_pairstep_exact_dag {k : ℕ} (hk : 2 ≤ k) (S : Finset (Fin n))
+    (hS : S.card = k) :
+    ∃ c : Dag (Inp n), TripleCorrectFn S c.eval ∧ c.size = 2 * k - 5 + k % 2 := by
+  obtain ⟨c, hc, hs⟩ := triple_upper_bound_pairstep_exact hk S hS
+  exact ⟨c.toDag, by rw [Circ.toDag_eval]; exact hc, by rw [Circ.toDag_size]; exact hs⟩
+
+/-- The pair-step bound, gate-list model. -/
+theorem triple_upper_bound_pairstep_dag {k : ℕ} (hk : 3 ≤ k) (S : Finset (Fin n))
+    (hS : S.card = k) :
+    ∃ c : Dag (Inp n), TripleCorrectFn S c.eval ∧ c.size ≤ 2 * k - 4 := by
+  obtain ⟨c, hc, hs⟩ := triple_upper_bound_pairstep_exact_dag (by omega) S hS
+  exact ⟨c, hc, by omega⟩
+
+/-- B1 with `n ≥ 3k`, gate-list model. -/
+theorem triple_lower_bound_dag' {k : ℕ} (hk : 3 ≤ k) (hn : 3 * k ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) (c : Dag (Inp n)) (hc : TripleCorrectFn S c.eval) :
+    k - 1 ≤ c.size := by
+  obtain ⟨D, hD, hmono⟩ := c.exists_read_set
+  exact triple_lower_bound_of_read_set hk hn S hS c.eval hc c.size D hD hmono
+
+/-- **Lb2 range.** For `k ≥ 3` and `n ≥ 3k` the least number of gates of a monotone circuit over
+the inputs of model 2 that is correct on all triples lies in `[k - 1, 2k - 4]`. -/
+theorem triple_size_bounds' {k : ℕ} (hk : 3 ≤ k) (hn : 3 * k ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) {b : ℕ}
+    (hb : IsLeast {s : ℕ | ∃ c : Circ (Inp n), TripleCorrectFn S c.eval ∧ c.size = s} b) :
+    k - 1 ≤ b ∧ b ≤ 2 * k - 4 := by
+  obtain ⟨c, hc, rfl⟩ := hb.1
+  obtain ⟨c', hc', hs'⟩ := triple_upper_bound_pairstep hk S hS
+  exact ⟨triple_lower_bound' hk hn S hS c hc, (hb.2 ⟨c', hc', rfl⟩).trans hs'⟩
+
+/-- Lb2 range with the parity of `k`: `k - 1 ≤ Lb2 ≤ 2k - 5 + [k odd]`. -/
+theorem triple_size_bounds_parity {k : ℕ} (hk : 3 ≤ k) (hn : 3 * k ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) {b : ℕ}
+    (hb : IsLeast {s : ℕ | ∃ c : Circ (Inp n), TripleCorrectFn S c.eval ∧ c.size = s} b) :
+    k - 1 ≤ b ∧ b ≤ 2 * k - 5 + k % 2 := by
+  obtain ⟨c, hc, rfl⟩ := hb.1
+  obtain ⟨c', hc', hs'⟩ := triple_upper_bound_pairstep_exact (by omega) S hS
+  exact ⟨triple_lower_bound' hk hn S hS c hc, hs' ▸ hb.2 ⟨c', hc', rfl⟩⟩
+
+/-- Lb2 range, gate-list model. -/
+theorem triple_size_bounds_dag' {k : ℕ} (hk : 3 ≤ k) (hn : 3 * k ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) {b : ℕ}
+    (hb : IsLeast {s : ℕ | ∃ c : Dag (Inp n), TripleCorrectFn S c.eval ∧ c.size = s} b) :
+    k - 1 ≤ b ∧ b ≤ 2 * k - 4 := by
+  obtain ⟨c, hc, rfl⟩ := hb.1
+  obtain ⟨c', hc', hs'⟩ := triple_upper_bound_pairstep_dag hk S hS
+  exact ⟨triple_lower_bound_dag' hk hn S hS c hc, (hb.2 ⟨c', hc', rfl⟩).trans hs'⟩
+
+/-- **Lb2 at `k = 3`.** For `n ≥ 9` the least size of a monotone circuit over the inputs of
+model 2 that is correct on all triples is `2`. -/
+theorem triple_size_exact_three (S : Finset (Fin n)) (hS : S.card = 3) (hn : 9 ≤ n) :
+    IsLeast {s : ℕ | ∃ c : Circ (Inp n), TripleCorrectFn S c.eval ∧ c.size = s} 2 := by
+  obtain ⟨c, hc, hs⟩ := triple_upper_bound_pairstep_exact (k := 3) (by norm_num) S hS
+  refine ⟨⟨c, hc, by rw [hs]⟩, ?_⟩
+  rintro s ⟨c', hc', rfl⟩
+  exact triple_lower_bound' (k := 3) le_rfl (by omega) S hS c' hc'
+
+/-- **Lb2 at `k = 4`.** For `n ≥ 12` the least size of a monotone circuit over the inputs of
+model 2 that is correct on all triples is `3`. -/
+theorem triple_size_exact_four (S : Finset (Fin n)) (hS : S.card = 4) (hn : 12 ≤ n) :
+    IsLeast {s : ℕ | ∃ c : Circ (Inp n), TripleCorrectFn S c.eval ∧ c.size = s} 3 := by
+  obtain ⟨c, hc, hs⟩ := triple_upper_bound_pairstep_exact (k := 4) (by norm_num) S hS
+  refine ⟨⟨c, hc, by rw [hs]⟩, ?_⟩
+  rintro s ⟨c', hc', rfl⟩
+  exact triple_lower_bound' (k := 4) (by norm_num) (by omega) S hS c' hc'
+
+/-- Lb2 at `k = 3`, gate-list model. -/
+theorem triple_size_exact_three_dag (S : Finset (Fin n)) (hS : S.card = 3) (hn : 9 ≤ n) :
+    IsLeast {s : ℕ | ∃ c : Dag (Inp n), TripleCorrectFn S c.eval ∧ c.size = s} 2 := by
+  obtain ⟨c, hc, hs⟩ := triple_upper_bound_pairstep_exact_dag (k := 3) (by norm_num) S hS
+  refine ⟨⟨c, hc, by rw [hs]⟩, ?_⟩
+  rintro s ⟨c', hc', rfl⟩
+  exact triple_lower_bound_dag' (k := 3) le_rfl (by omega) S hS c' hc'
+
+/-- Lb2 at `k = 4`, gate-list model. -/
+theorem triple_size_exact_four_dag (S : Finset (Fin n)) (hS : S.card = 4) (hn : 12 ≤ n) :
+    IsLeast {s : ℕ | ∃ c : Dag (Inp n), TripleCorrectFn S c.eval ∧ c.size = s} 3 := by
+  obtain ⟨c, hc, hs⟩ := triple_upper_bound_pairstep_exact_dag (k := 4) (by norm_num) S hS
+  refine ⟨⟨c, hc, by rw [hs]⟩, ?_⟩
+  rintro s ⟨c', hc', rfl⟩
+  exact triple_lower_bound_dag' (k := 4) (by norm_num) (by omega) S hS c' hc'
+
+/-! ### The corollary (C): the glue excess -/
+
+/-- Least values of the circuit sizes exist when some circuit has the property. -/
+theorem exists_isLeast_size {P : Circ (Inp n) → Prop} (h : ∃ c, P c) :
+    ∃ m, IsLeast {s : ℕ | ∃ c : Circ (Inp n), P c ∧ c.size = s} m := by
+  obtain ⟨c, hc⟩ := h
+  have hne : ({s : ℕ | ∃ c : Circ (Inp n), P c ∧ c.size = s} : Set ℕ).Nonempty :=
+    ⟨c.size, c, hc, rfl⟩
+  exact ⟨sInf _, Nat.sInf_mem hne, fun m hm => Nat.sInf_le hm⟩
+
+/-- **C: sp406 corollary (excess).** For `k ≥ 3` and `n ≥ k ^ 2`, let `g`, `a`, `b` be the
+least numbers of gates of monotone circuits over the inputs of model 2 that are correct on
+both slices, on all pairs, on all triples. Then `g - a - b ≥ C(k,2) - 5k` (both sides with
+truncated subtraction on `ℕ`). -/
+theorem glue_excess {k : ℕ} (hk : 3 ≤ k) (hn : k ^ 2 ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) {g a b : ℕ}
+    (hg : IsLeast {s : ℕ | ∃ c : Circ (Inp n), Correct S c ∧ c.size = s} g)
+    (ha : IsLeast {s : ℕ | ∃ c : Circ (Inp n), PairCorrectFn S c.eval ∧ c.size = s} a)
+    (hb : IsLeast {s : ℕ | ∃ c : Circ (Inp n), TripleCorrectFn S c.eval ∧ c.size = s} b) :
+    k.choose 2 - 5 * k ≤ g - a - b := by
+  have hg' : g = k.choose 2 - 1 := hg.unique (glue_size_exact (by omega) hn S hS)
+  obtain ⟨c₁, hc₁, hs₁⟩ := pair_upper_bound (by omega : 1 ≤ k) S hS
+  obtain ⟨c₂, hc₂, hs₂⟩ := triple_upper_bound hk S hS
+  have ha' : a ≤ c₁.size := ha.2 ⟨c₁, hc₁, rfl⟩
+  have hb' : b ≤ c₂.size := hb.2 ⟨c₂, hc₂, rfl⟩
+  omega
+
+/-- C, the arithmetic alone: `C(k,2) - 1` minus the two upper bounds `⌈k/2⌉ - 1` (A2) and
+`4k - 7` (B2) is at least `C(k,2) - 5k` (truncated subtraction on `ℕ`). -/
+theorem glue_excess_arith {k : ℕ} (hk : 3 ≤ k) :
+    k.choose 2 - 5 * k ≤ k.choose 2 - 1 - ((k + 1) / 2 - 1) - (4 * k - 7) := by
+  omega
+
+/-- C, with the least values shown to exist. -/
+theorem glue_excess_exists {k : ℕ} (hk : 3 ≤ k) (hn : k ^ 2 ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) :
+    ∃ g a b : ℕ,
+      IsLeast {s : ℕ | ∃ c : Circ (Inp n), Correct S c ∧ c.size = s} g ∧
+      IsLeast {s : ℕ | ∃ c : Circ (Inp n), PairCorrectFn S c.eval ∧ c.size = s} a ∧
+      IsLeast {s : ℕ | ∃ c : Circ (Inp n), TripleCorrectFn S c.eval ∧ c.size = s} b ∧
+      k.choose 2 - 5 * k ≤ g - a - b := by
+  have hp : ∃ c : Circ (Inp n), PairCorrectFn S c.eval := by
+    obtain ⟨c, hc, -⟩ := pair_upper_bound (by omega : 1 ≤ k) S hS
+    exact ⟨c, hc⟩
+  have ht : ∃ c : Circ (Inp n), TripleCorrectFn S c.eval := by
+    obtain ⟨c, hc, -⟩ := triple_upper_bound hk S hS
+    exact ⟨c, hc⟩
+  obtain ⟨a, ha⟩ := exists_isLeast_size hp
+  obtain ⟨b, hb⟩ := exists_isLeast_size ht
+  have hg := glue_size_exact (by omega) hn S hS
+  exact ⟨_, a, b, hg, ha, hb, glue_excess hk hn S hS hg ha hb⟩
+
+/-- C, gate-list model. -/
+theorem glue_excess_dag {k : ℕ} (hk : 3 ≤ k) (hn : k ^ 2 ≤ n) (S : Finset (Fin n))
+    (hS : S.card = k) {g a b : ℕ}
+    (hg : IsLeast {s : ℕ | ∃ c : Dag (Inp n), DagCorrect S c ∧ c.size = s} g)
+    (ha : IsLeast {s : ℕ | ∃ c : Dag (Inp n), PairCorrectFn S c.eval ∧ c.size = s} a)
+    (hb : IsLeast {s : ℕ | ∃ c : Dag (Inp n), TripleCorrectFn S c.eval ∧ c.size = s} b) :
+    k.choose 2 - 5 * k ≤ g - a - b := by
+  have hg' : g = k.choose 2 - 1 := hg.unique (glue_size_exact_dag (by omega) hn S hS)
+  obtain ⟨c₁, hc₁, hs₁⟩ := pair_upper_bound_dag (by omega : 1 ≤ k) S hS
+  obtain ⟨c₂, hc₂, hs₂⟩ := triple_upper_bound_dag hk S hS
+  have ha' : a ≤ c₁.size := ha.2 ⟨c₁, hc₁, rfl⟩
+  have hb' : b ≤ c₂.size := hb.2 ⟨c₂, hc₂, rfl⟩
+  omega
+
+
+/-! ### Instances -/
+
+/-- `k = 3`, `n = 30`: a circuit correct on triples has at least `2` gates. -/
+example (S : Finset (Fin 30)) (hS : S.card = 3) (c : Circ (Inp 30))
+    (hc : TripleCorrectFn S c.eval) : 2 ≤ c.size :=
+  triple_lower_bound (k := 3) le_rfl (by norm_num) S hS c hc
+
+/-- `k = 5`, `n = 12`: a circuit correct on pairs has at least `2` gates. -/
+example (S : Finset (Fin 12)) (hS : S.card = 5) (c : Dag (Inp 12))
+    (hc : PairCorrectFn S c.eval) : 2 ≤ c.size :=
+  pair_lower_bound_dag (k := 5) (by norm_num) S hS c hc
+
+end GlueSlices
+
+#print axioms GlueSlices.correctFn_iff
+#print axioms GlueSlices.pair_lower_bound
+#print axioms GlueSlices.pair_lower_bound'
+#print axioms GlueSlices.pair_lower_bound_dag
+#print axioms GlueSlices.pair_upper_bound
+#print axioms GlueSlices.pair_upper_bound_dag
+#print axioms GlueSlices.pair_size_exact
+#print axioms GlueSlices.pair_size_exact_dag
+#print axioms GlueSlices.triple_lower_bound
+#print axioms GlueSlices.triple_lower_bound'
+#print axioms GlueSlices.triple_lower_bound_dag
+#print axioms GlueSlices.triple_upper_bound
+#print axioms GlueSlices.triple_upper_bound_three_mul
+#print axioms GlueSlices.glue_excess
+#print axioms GlueSlices.glue_excess_exists
+#print axioms GlueSlices.glue_size_exact
+#print axioms GlueSlices.glue_size_exact_dag
+#print axioms GlueSlices.Circ.toDag_size
+#print axioms GlueSlices.Circ.toDag_eval
+#print axioms GlueSlices.triple_upper_bound_dag
+#print axioms GlueSlices.triple_size_bounds
+#print axioms GlueSlices.triple_size_bounds_dag
+#print axioms GlueSlices.glue_excess_dag
+#print axioms GlueSlices.glue_excess_arith
+#print axioms GlueSlices.triple_upper_bound_pairstep
+#print axioms GlueSlices.triple_upper_bound_pairstep_exact
+#print axioms GlueSlices.triple_upper_bound_pairstep_dag
+#print axioms GlueSlices.triple_upper_bound_pairstep_exact_dag
+#print axioms GlueSlices.triple_lower_bound_dag'
+#print axioms GlueSlices.triple_size_bounds'
+#print axioms GlueSlices.triple_size_bounds_parity
+#print axioms GlueSlices.triple_size_bounds_dag'
+#print axioms GlueSlices.triple_size_exact_three
+#print axioms GlueSlices.triple_size_exact_four
+#print axioms GlueSlices.triple_size_exact_three_dag
+#print axioms GlueSlices.triple_size_exact_four_dag
+
+-- End of pathfinding/sp422/lean/GlueSlices.lean. Source: github.com/jkivilin/pequalnp-related-findings (jkivilin), Apache-2.0. wm__gh_jkivilin_125c5ba4

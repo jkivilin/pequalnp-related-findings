@@ -23,7 +23,7 @@ What this changes in NOTES.md:
    recursion as Chen-Tell's Theorem 19 (2018). sp405 already said "nothing new"; the earlier
    reference is now identified.
 2. In ACC0 far more than sp405 states is true for solvable monoids: for regular languages in ACC0 that are not NC1-hard the slides give O(n g_d(n)^2) wires
-   (g_d an iterated-star function); for all of ACC0, O(n^(1+ε)). So with MOD gates the
+   (g_d an iterated-star function); for every regular language in ACC0, O(n^(1+ε)). So with MOD gates the
    "must fail for every solvable monoid" requirement holds with enormous room.
 3. For THRESHOLD circuits the slides give nothing beyond what follows from ACC0 circuits by
    replacing MOD gates (which costs wires); so sp405's open question about the true base for

@@ -1,5 +1,5 @@
 # SP419: state
-2026-12-22 12:12:31 UTC, Fable (AI model); not reviewed; proof not yet checked by a proof checker.
+2026-12-22 12:12:31 UTC, Fable (AI model); reviewed (Opus 5.5); proof drat-trim VERIFIED (see below).
 [computed] XOR_5 has no De Morgan formula of depth 5 (UNSAT, 1150.9 s, DRUP proof 3.4 GB,
 checksums in NOTES.md); with the composition bound, D(XOR_5) = 6. Controls for n = 2, 3, 4 agree
 with the known depths. Whether the value is in the literature was not established.

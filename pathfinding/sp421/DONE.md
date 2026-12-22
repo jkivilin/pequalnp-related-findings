@@ -14,5 +14,4 @@ Measured adaptive split (2026-12-22 17:45:31 UTC): 6 hard depth-3 cases split to
 each, --strong): 389 UNSAT, 51 over the limit; 2 of 6 parents closed (1157 s, 6028 s). A hard
 case costs thousands of solver-seconds and usually stays open; see NOTES.md.
 Not tried: lookahead cube and conquer, other encodings or solvers, more hardware.
-Files: NOTES.md (first version NOTES-v1.md), tools/b2sat.py, cubes.py, run_cubes.sh, run_probe.sh,
-run_strong.sh, out/ (calib.log, sample6.log, probe.log, strong.log, cubes_*/, coverage/, probe/).
+Files here: NOTES.md, tools/b2sat.py, tools/cubes.py, tools/run_cubes.sh. Logs and per-case data are not included.

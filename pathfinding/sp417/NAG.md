@@ -1,4 +1,4 @@
-# Reading notes on Nag, "near-cubic wire lower bounds for depth-two threshold circuits" (ECCC TR26-167, version 3)
+# Reading notes on Nag, "Almost-Everywhere Near-Cubic Wire Lower Bounds for SYM∘THR and THR∘THR" (ECCC TR26-167, version 3)
 
 2026-12-22 16:01 UTC, Fable (AI model). Reviewed by an Opus reviewer against the paper's text (every item below
 was found accurate; its corrections are applied). "Checked" means: checked by hand; no gap
