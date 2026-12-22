@@ -1,0 +1,21 @@
+sp429 Lemma 4.4 (A_K): K = 1..12, a = -40..40 checked
+I1: M=4 depths=[2, 2, 1, 2] N*=4 tau=2 l=5 | top R'=9 t=3 tau'=2 l'=6 | seeds 1024 x 4096 (all seeds)
+   per-event bounds: bottom 0.4688, carry 0.5156
+   bottom degrees (ANF, every 16th seed) [3, 3, 1, 4] <= tau^d [4, 4, 1, 4]; max gate-event prob 0.3594 <= 0.4688 (checked)
+   max per-x error 0.6211; seed-averaged acceptance 0.7596 vs true 0.9844
+I2: M=4 depths=[2, 1, 2, 2] N*=5 tau=2 l=5 | top R'=9 t=3 tau'=2 l'=6 | seeds 1024 x 4096 (all seeds)
+   per-event bounds: bottom 0.5312, carry 0.5156
+   bottom degrees (ANF, every 16th seed) [4, 2, 4, 4] <= tau^d [4, 2, 4, 4]; max gate-event prob 0.4219 <= 0.5312 (checked)
+   max per-x error 0.6602; seed-averaged acceptance 0.4664 vs true 0.1953
+I3: M=4 depths=[1, 2, 2, 1] N*=5 tau=1 l=5 | top R'=10 t=3 tau'=1 l'=6 | seeds 1024 x 4096 (all seeds)
+   per-event bounds: bottom 0.6250, carry 0.6406
+   bottom degrees (ANF, every 16th seed) [1, 1, 1, 1] <= tau^d [1, 1, 1, 1]; max gate-event prob 0.6250 <= 0.6250 (checked)
+   max per-x error 0.6120; seed-averaged acceptance 0.5548 vs true 0.9375
+I4: M=4 depths=[2, 2, 2, 2] N*=4 tau=6 l=12 | top R'=10 t=3 tau'=6 l'=12 | seeds 400 x 400 (uniform samples; Monte Carlo)
+   per-event bounds: bottom 0.0212, carry 0.0300
+   bottom degrees (ANF, every 16th seed) [5, 4, 3, 7] <= tau^d [36, 36, 36, 36]; max gate-event frequency 0.0350 (Monte Carlo estimate over 400 sampled seeds, NOT checked; bound 0.0212; exact check below)
+   max per-x error 0.0707; seed-averaged acceptance 0.0765 vs true 0.0430
+exact gate-event probability at I4 sizes (all 15 nonzero v, all 2^24 seeds): max 0.01691 <= 0.02124
+composed degree deg_x Q <= deg_e Lam * max deg P (I3, tau = 1): 256 seed pairs, 0 violations
+counting step (I1): |Lambda| = 1024, K = 11, inner dimension r = 11200, identity holds on all 64 (a, b)
+RESULT: ALL CHECKS PASSED
