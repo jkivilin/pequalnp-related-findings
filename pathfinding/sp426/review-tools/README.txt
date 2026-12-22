@@ -1,0 +1,1 @@
+Reviewer (Opus 5.5) controls, 2026-12-22: gluer.py (sp402 glue5.py adapted to all Thr_j(x - R), |R| <= 3, plus variables; vertex-signature symmetry off) and check.py (independent brute force over all circuits of at most 2 gates, plus witness evaluation). log.txt is the run log. k5_n16_s2 UNSAT: drat-trim s VERIFIED (main agent).
