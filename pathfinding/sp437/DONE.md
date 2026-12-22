@@ -14,3 +14,5 @@ This is NOT a new lower bound:
 - Lemma S is an optional refinement; sp429's Lemma 4.2 suffices (Remark 4.6).
 Assumed: Bertrand's postulate, the unary nondeterministic time hierarchy, Coppersmith's threshold, and sp429's imports.
 Files: PLAN.md, PROOF.md (v2 plus three wording fixes), REVIEW.md (the planner's review), checks/ (toy checks with outputs).
+
+Added 2026-12-23: also compare Viola (ECCC TR20-015, Definition 6 and Corollary 7, read at source): an E^NP function needs t ≥ n²/log^{O(h)} s for depth-h, size-s circuits of And/Or/Parity/Sym/Ltf gates in which the product of Sym/Ltf fan-ins along every root-leaf path is at most t. Here the path product is M times the bottom fan-in; Viola's Corollary 7 covers the circuits where that is at most n²/polylog.

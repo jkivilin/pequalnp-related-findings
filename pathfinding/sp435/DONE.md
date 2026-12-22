@@ -12,3 +12,5 @@ Scope, stated plainly:
 - Not NP; the method localizes.
 No prior statement was found in the literature searched.
 Files: PLAN.md, PROOF.md (v3), REVIEW.md (the planner's review), toy435.py with its output.
+
+Added 2026-12-23: also compare Viola (ECCC TR20-015, Definition 6 and Corollary 7, read at source): an E^NP function needs t ≥ n²/log^{O(h)} s for depth-h, size-s circuits of And/Or/Parity/Sym/Ltf gates in which the product of Sym/Ltf fan-ins along every root-leaf path is at most t. Here bottom threshold gates have fan-in up to n, so the path product is about M·F·n; Viola's Corollary 7 therefore overlaps T2 only when MF ≤ n/polylog.
