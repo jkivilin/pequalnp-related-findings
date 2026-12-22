@@ -128,3 +128,29 @@ refuting a size below the minimum (or finding a circuit at the minimum).
     element must therefore be taken over all minimum circuits, as said. If the rewiring
     leaves gate k unused, the circuit was not minimum.
 Encoding cost: (6) adds one variable per pair of gates and row.
+
+## Measured adaptive split (queue item I), 2026-12-22 17:45:31 UTC [computed, under fate, 14 in parallel]
+tools/run_adaptive.sh, out/adaptive/: 6 of the 16 depth-3 cases of MOD_3 r=1 (n = 6, 12 gates) that
+timed out at 600 s under --strong (chosen pseudo-randomly, fixed seed), each split to depth 4
+(440 sub-cases in all), 300 s per sub-case, --strong. 41 minutes wall.
+  parent                      | sub-cases | UNSAT | over 300 s | solver-s of the closed ones
+  0:0:1:4,1:2:6:4,2:3:7:6     | 50        | 45    | 5          | 2514
+  0:0:1:4,1:2:3:8,2:4:6:2     | 85        | 85    | 0          | 6028
+  0:0:1:4,1:2:6:6,2:1:7:4     | 50        | 50    | 0          | 1157
+  0:0:1:4,1:0:1:8,2:1:2:6     | 100       | 78    | 22         | 2008
+  0:0:1:2,1:2:6:6,2:3:7:6     | 50        | 44    | 6          | 3101
+  0:0:1:2,1:0:2:2,2:0:2:6     | 105       | 87    | 18         | 3347
+Totals: 389 UNSAT (157 of them in under 1 s), 0 SAT, 51 over the limit; 18,155 solver-seconds
+on the closed sub-cases plus 51 x 300 = 15,300 s spent on the open ones. Two of the six hard
+parents closed completely (1157 s and 6028 s); four keep between 5 and 22 open sub-cases.
+What this measures: a hard depth-3 case costs thousands of solver-seconds at depth 4 and is
+then, in four cases of six, still not closed. What it does not measure: the cost of the 51
+open sub-cases (unknown, above 300 s each).
+Arithmetic on these measurements, labelled as such and not as a forecast: the sample of 28
+had 16 hard cases (57%); if the 9625 cases behave like the sample, about 5500 are hard; at
+the measured 33,455 s per 6 hard cases (closed plus limit time) that is at least
+5500 x 5576 s = 3.1e7 solver-seconds, about 355 CPU-days, before the open sub-cases. On the
+14 threads available this is several weeks, for one of the two MOD_3 residues, with no
+measured end. This is the multi-day scale for which the coordinator's rule requires asking
+first. My recommendation: keep parked; it becomes worth planning only with a much stronger
+method (lookahead cube and conquer, or a different encoding) or more hardware.
