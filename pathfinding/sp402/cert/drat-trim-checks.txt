@@ -1,0 +1,52 @@
+== size 1
+c detected empty clause; start verification via backward checking
+c 1043 of 11842 clauses in core                            
+c 9 of 533 lemmas in core using 2530 resolution steps
+c 0 RAT lemmas in core; 0 redundant literals in core lemmas
+s VERIFIED
+c verification time: 0.025 seconds
+== size 2
+c detected empty clause; start verification via backward checking
+c 2793 of 30405 clauses in core                            
+c 361 of 1880 lemmas in core using 60685 resolution steps
+c 0 RAT lemmas in core; 61 redundant literals in core lemmas
+s VERIFIED
+c verification time: 0.033 seconds
+== size 3
+c detected empty clause; start verification via backward checking
+c 9177 of 45884 clauses in core                            
+c 2070 of 3575 lemmas in core using 442607 resolution steps
+c 0 RAT lemmas in core; 1468 redundant literals in core lemmas
+s VERIFIED
+c verification time: 0.063 seconds
+== size 4
+c detected empty clause; start verification via backward checking
+c 21140 of 61503 clauses in core                            
+c 12840 of 26172 lemmas in core using 2174098 resolution steps
+c 0 RAT lemmas in core; 49235 redundant literals in core lemmas
+s VERIFIED
+c verification time: 0.367 seconds
+== size 5
+c detected empty clause; start verification via backward checking
+c 36750 of 93638 clauses in core                            
+c 36225 of 62236 lemmas in core using 7594671 resolution steps
+c 0 RAT lemmas in core; 171914 redundant literals in core lemmas
+s VERIFIED
+c verification time: 1.576 seconds
+== size 6
+c detected empty clause; start verification via backward checking
+c 43777 of 112905 clauses in core                            
+c 200349 of 328006 lemmas in core using 37946693 resolution steps
+c 0 RAT lemmas in core; 849223 redundant literals in core lemmas
+s VERIFIED
+c verification time: 12.576 seconds
+== size 7
+c detected empty clause; start verification via backward checking
+c 68367 of 132344 clauses in core                            
+c 2201212 of 3445682 lemmas in core using 337963490 resolution steps
+c 0 RAT lemmas in core; 8415001 redundant literals in core lemmas
+s VERIFIED
+c verification time: 262.762 seconds
+== size 8 (vertex symmetry)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 59:59.35
+	Maximum resident set size (kbytes): 4687680

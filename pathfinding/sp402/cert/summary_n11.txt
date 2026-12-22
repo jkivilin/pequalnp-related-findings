@@ -1,0 +1,9 @@
+size  result  rows_used  search_sec  cnf_sha256[:16]  drup_bytes  drup_sha256[:16]  file
+1 UNSAT 24 0.0 0359ab01d09960a6 4160 1bc02829ae68e57b out/k5/k5_n11_s1.cnf/.drup
+2 UNSAT 32 0.0 4d5032fb7f4e4442 402761 ad1ade0be02d8a6b out/k5/k5_n11_s2.cnf/.drup
+3 UNSAT 32 0.1 d752ef654f571972 1062390 62ed8f340c219484 out/k5/k5_n11_s3.cnf/.drup
+4 UNSAT 32 0.3 b6de890e8c4493ed 11251020 3e86fba47c759ba1 out/k5/k5_n11_s4.cnf/.drup
+5 UNSAT 40 3.0 d14b675fc39975bf 34279212 804378b5bd9fbe4b out/k5/k5_n11_s5.cnf/.drup
+6 UNSAT 40 15.9 74a2585a6a71e96d 169166649 9836d58909ae0cbe out/k5/k5_n11_s6.cnf/.drup
+7 UNSAT 40 208.9 ae559072e89b560d 1537747094 1bfd2b9f06c42952 out/k5/k5_n11_s7.cnf/.drup
+8 UNSAT 54 1809.0 777161cb32bc6232 9817852103 7a0d1f335a391ab6 out/k5_sym/k5_n11_s8.cnf/.drup
