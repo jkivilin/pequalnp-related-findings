@@ -1,0 +1,3 @@
+- 2026-12-22 04:06:02 UTC started 406 (is the glue excess unbounded?). Found a short argument by hand: every pair of S forces its own input R_ik. Checking k = 3 with the 402 tool.
+- 2026-12-22 04:06:56 UTC NOTES.md, DONE.md written: Theorems 1-2 by hand; k = 3 check under fate matches.
+- 2026-12-22 04:11:28 UTC review corrections applied (NOTES-v1.md kept).
