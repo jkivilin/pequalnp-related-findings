@@ -1,11 +1,11 @@
-# SP417 stage 3: Zhou-Li, "ScaleShift: Base-Two Wire Lower Bounds for Threshold Circuits"
+# SP417: Zhou-Li, "ScaleShift: Base-Two Wire Lower Bounds for Threshold Circuits"
 
 2026-12-22 11:32:36 UTC, Fable (AI model); not reviewed. Text: papers/2612.00239.txt (arXiv v3, 14 Dec 2026, 49 pages,
 listed under cs.AI; unrefereed). Reading material, not a premise.
 VERDICT SO FAR: no gap found in the parts read; the main chain is plausible and internally
 consistent; NOT confirmed (constants and the induction are unread). One import is itself an
 unrefereed preprint, but the base-2 claim does not depend on it (item 2).
-Second version after an Opus review (first: STAGE3-zhou-li-v1.md). "Valid" below means: checked
+Second version after an Opus review. "Valid" below means: checked
 by hand (Fable, unreviewed at the time of writing); no gap found; not confirmed.
 
 ## The claim

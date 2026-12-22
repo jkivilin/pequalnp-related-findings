@@ -53,7 +53,7 @@ Then the YES set has 2^(O~(s)) = 2^(N^o(1)) elements, and:
     reductions with at least m^(1 - o(1)) queries escape it.
 (b) Pi = a time-hierarchy language inside P. Buhrman-Hitchcock does not apply. But
     fine-grained P-hardness of MCSP^A under small-space reductions is the
-    Allender-Holden-type statement, which already implies P != NP: circular.
+    Allender-Holden-Kabanets-type statement, which already implies P != NP: circular.
 
 ## 3. What is known about such hardness [cited]
 - MW 80-83, 125-129 (Thm 1.1): "For every delta < 1/2, there is no TIME(n^delta)

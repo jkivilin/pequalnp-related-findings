@@ -1,6 +1,6 @@
 # SP411: coverage completion of the sp410 lookout
 
-2026-12-22 05:04:02 UTC, Fable (AI model); not reviewed.
+2026-12-22 05:04:02 UTC, Fable (AI model); reviewed (Opus 5.5; notes in DONE.md).
 RESULT IN ONE LINE: nothing in the added listings meets, or partly meets, a reopen
 condition. ECCC is still down, so the 2026 ECCC reports remain unchecked.
 
@@ -26,7 +26,7 @@ Read level: A = abstract only; T = title only.
 ## Table
 | Item | Reopen condition | Status | Refereed | AI-assisted | Read |
 |---|---|---|---|---|---|
-| Zhou-Li, "ScaleShift: Base-Two Wire Lower Bounds for Threshold Circuits", arXiv 2612.00239 (cs.AI; v2) | parity cap (sp400) | no: a lower bound for PARITY, with base 2 in place of 2.414 against the upper bound 1.618; a parity bound cannot beat the parity cap. If correct it narrows the parity gap to [1.618, 2]. Also claims exponent 32/19 at depth two and a formula-vs-circuit separation for threshold circuits from depth five | no | not stated in the abstract | A |
+| Zhou-Li, "ScaleShift: Base-Two Wire Lower Bounds for Threshold Circuits", arXiv 2612.00239 (cs.AI; v3, 14 Dec 2026) | parity cap (sp400) | no: a lower bound for PARITY, with base 2 in place of 2.414 against the upper bound 1.618; a parity bound cannot beat the parity cap. If correct it narrows the parity gap to [1.618, 2]. Also claims exponent 32/19 at depth two and a formula-vs-circuit separation for threshold circuits from depth five | no | not stated in the abstract | A |
 | Bucic-He-Lee, "Proof of the Erdos-Szemeredi sunflower conjecture", arXiv 2610.26686 (math.CO) | none directly (sunflower lemmas feed monotone lower bounds; cf. sp408's seed bound) | no | no | not stated | A |
 | Saraiva-Haeusler, arXiv 2607.20186 (cs.LO; LSFA 2026): dag-like natural-deduction proofs as Boolean circuits, in Lean | proof-complexity side items | no | workshop proceedings | not stated | A |
 | Akbar Tabatabai, arXiv 2609.00422 (cs.LO): exponential gaps between intuitionistic linear Extended Frege systems | proof-complexity side items | no: substructural logics, not classical bounded-depth Frege | no | not stated | A |
@@ -71,7 +71,7 @@ All 34 skipped titles re-read; six abstracts fetched 2026-12-22 11:55:37-11:55:4
 (file times) and read (A). Nothing meets or partly meets a reopen condition.
 | Item | Reopen condition | Status | Refereed | AI-assisted | Read |
 |---|---|---|---|---|---|
-| Li-Zhong, "Short Point Lists for CNFs and Stronger Constant-Depth Circuit Hardness", arXiv 2610.27127: depth-d AND/OR lower bound 2^(Omega((n log n)^(1/(d-1)))) for three explicit polynomial-time functions; a correlation bound improving the parity one | none of the reopen conditions. Bears on our hardness-profile chart (sp387, item "explicit-frontier": no explicit function above the parity curve): if correct it is the first bound above the parity curve, by a log factor inside the exponent; the exponent 1/(d-1) itself is unchanged, so the conditions of sp385 (tau_D D unbounded; one fixed delta at every depth) are not affected | no (chart note) | no | one of the three functions is "OpenAI's polynomial evaluator"; AI use by the authors not stated | A |
+| Li-Zhong, "Short Point Lists for CNFs and Stronger Constant-Depth Circuit Hardness", arXiv 2610.27127: depth-d AND/OR lower bound 2^(Omega((n log n)^(1/(d-1)))) for three explicit polynomial-time functions; a correlation bound improving the parity one | none of the reopen conditions. Bears on our hardness-profile chart (sp387, item "explicit-frontier": no explicit function above the parity curve): claimed above the parity curve by (log n)^(1/(d−1)) in the exponent; Chukhin 2026 (unrefereed) already claims (n log n/log log n)^(1/(d−1)) (sp417); the exponent 1/(d-1) itself is unchanged, so the conditions of sp385 (tau_D D unbounded; one fixed delta at every depth) are not affected | no (chart note) | no | one of the three functions is "OpenAI's polynomial evaluator"; AI use by the authors not stated | A |
 | Lecomte-Ramakrishnan, "Optimal Shallow Circuits for Majority", arXiv 2609.34029: depth-d circuits of size 2^(O(n^(1/(d-1)))) for every symmetric function | none. An UPPER bound: Majority is not harder than parity for AC0 up to constants in the exponent; removes Majority as a candidate for exceeding the parity curve (sp387) | no (chart note) | no | yes: "a simple construction, found by GPT-6 Astra" | A |
 | Goeller-Manuel, "Rational Reductions and Regular Languages of Constant Circuit Complexity", arXiv 2609.18484 | solvable vs non-solvable; wires | no: constant versus logarithmic gate count of regular languages; companion of arXiv 2611.03615 (Addendum 1) | no | not stated | A |
 | Li-Ren-Zhong, "Many Proof Complexity Generators Inside One Demi-Bits Generator", arXiv 2609.23228 | proof-complexity side items; range avoidance (sp384) | no: turns demi-bits generators into proof complexity generators (Pajor's lemma) and gives hardness of Avoid in restricted settings; a conditional / structural result, not a lower-bound technique for our routes | no | not stated | A |
@@ -82,5 +82,5 @@ With this, every title in sp410's cs.CC list that contains "circuit", "formula",
 complexity" or "regular language" has been looked at. The limits stated above remain: a
 title-level scan; ECCC unchecked.
 For the coordinator: the two chart notes may deserve a line in the profile data of
-sp387/sp389 (Li-Zhong as a claimed first bound above the parity curve; Lecomte-Ramakrishnan
+sp387/sp389 (Li-Zhong as a claimed bound above the parity curve, after Chukhin 2026, see sp417; Lecomte-Ramakrishnan
 as an upper bound for Majority), both unrefereed and abstract-only here.

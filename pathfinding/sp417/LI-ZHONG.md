@@ -1,8 +1,8 @@
-# SP417 stage 4: Li-Zhong, "Short Point Lists for CNFs and Stronger Constant-Depth Circuit Hardness"
+# SP417: Li-Zhong, "Short Point Lists for CNFs and Stronger Constant-Depth Circuit Hardness"
 
 2026-12-22 11:34:03 UTC, Fable (AI model); not reviewed. Text: papers/2610.27127.txt (arXiv v1, 19 Oct 2026, cs.CC;
 unrefereed). Reading material, not a premise.
-Second version after an Opus review (first: STAGE4-li-zhong-v1.md). "Checked" below means:
+Second version after an Opus review. "Checked" below means:
 checked by hand (Fable, unreviewed at the time of writing); no gap found; not confirmed.
 VERDICT SO FAR: the paper's new ingredient (Theorem 2.1) and the transfer lemmas are checked
 by hand, no gap found; the parameter arithmetic of the worst-case theorem for inverse trace is
