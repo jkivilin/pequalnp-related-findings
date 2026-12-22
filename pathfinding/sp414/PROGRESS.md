@@ -1,0 +1,2 @@
+- 2026-12-22 11:16:22 UTC started 414 (queue item 1: map of the algorithmic method's frontier).
+- 2026-12-22 11:18:14 UTC NOTES.md, DONE.md written (transfer theorems incl. MW Thm 1.4 for NP; frontier table; open Problem A).
