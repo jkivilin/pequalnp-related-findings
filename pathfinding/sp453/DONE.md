@@ -7,6 +7,7 @@ The proof assembles known tools on the sp429/sp435 pipeline:
 - Williams' batch evaluation;
 - the Chen–Williams / Bathie–Williams transfer, with the PCPP verifier time imported from BGHSV.
 Results:
+- T1, T2 and T2′ hold for every top fan-in from 1 to m^(2−δ); the n^(2/3) below concerns novelty only.
 - T2: for every δ ∈ (0,1) and d ≥ 1, E^NP contains a language that, for infinitely many m, has no circuit made of one arbitrary-weight threshold gate with at most m^(2−δ) wires over depth-d AC0[⊕] circuits of size 2^(m^(δ/(64d))).
 - T2′: the same for two threshold layers with MF ≤ m^(2−δ).
 - T1, the deterministic estimator behind it: error 1/n, time 2^(n − n^(δ/16)).
