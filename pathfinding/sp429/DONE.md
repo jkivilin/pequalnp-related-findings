@@ -16,6 +16,6 @@ Where the statement can add something (literature check 2026-12-22, partly secon
 - At three layers it adds something only outside known results:
   - for AC0[m] tops, ACW16 Cor. 1.1 covers up to n^{2−δ} bottom gates;
   - for majority tops, Kane–Williams Thm 1.3 covers MF below about n^1.5;
-  - Håstad–Goldmann (Thm 5) give 2^Ω(n/F) for inner product with small middle fan-in F. That is for unweighted bottom gates; extending it to threshold bottoms looks plausible but is unchecked.
+  - Håstad–Goldmann (Thm 5) give 2^Ω(n/F) for inner product with small middle fan-in F, for majority-like tops, any middle gates and unweighted counting bottoms; an extension to arbitrary-weight threshold bottoms looks plausible but is unchecked. It does not touch parity or general symmetric tops.
 - Superpolynomial bounds for explicit functions remain open even for MAJ∘MAJ∘MAJ (and THR∘THR); Chen–Tal–Wang (STOC 2026, not read here) reportedly reach n^{2.5−ε} gates for THR∘THR.
 Assumed or unchecked: Bertrand's postulate; the unary nondeterministic time hierarchy (exact form); Coppersmith's threshold; the proofs (not the statements) of BW24 and CW19 imports; the original weight-bound papers.
