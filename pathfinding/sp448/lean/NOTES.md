@@ -5,7 +5,7 @@ Lines 1-4371 are side-project446's `GlueSlicesK3.lean` byte for byte (sha256 0d7
 checked as a prefix); the part `## sp449` is appended (lines 4372-4723, 352 lines).
 
 ## Build
-`fate run --mem 8G --name l449 -- nice bash build.sh` (`build.sh`: `cd ~/sources/pequalnp/pequalnp-proofs/lean
+`fate run --mem 8G --name l449 -- nice bash build.sh` (`build.sh`: `cd <pequalnp-proofs checkout>/lean
 && $HOME/.elan/bin/lake env lean <abs path of GlueSlicesK4.lean>`). MemAvailable 25.0 GB before the run.
 - Final file: 4723 lines, sha256 `361eded7d378eb8fae174c393486cb6514914a53a0b212b1b90801eca7caf81f`.
 - Result: exit 0, no errors, no warnings; 10.1 s wall, 7.2 GB peak RSS (`build.log`, `time.log`).

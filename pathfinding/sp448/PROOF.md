@@ -2,7 +2,7 @@
 
 2026-12-22, v2, executor claude-opus-5-5 (plan: Fable, PLAN.md). v1 kept as PROOF-v1.md.
 Status: AI-proved, AI-reviewed (planner + independent), not refereed. Theorem A's Kraft and slot lemmas are
-compiled in Lean; the assembly is a paper proof. Theorem B is conditional on Sergeev's theorem (statement
+compiled in Lean; the assembly is a paper proof here; Theorem A's assembly was later also proved in Lean (lean/GlueSlicesK4.lean, see DONE.md). Theorem B is conditional on Sergeev's theorem (statement
 checked, proof not).
 Labels: [proved here] = full argument below; [checked by script] = tools/*.py, output in out/, read after the
 run; [quoted: source] = taken from the named source, not re-derived here; [open] = not settled.

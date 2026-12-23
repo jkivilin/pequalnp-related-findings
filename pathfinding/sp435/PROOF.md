@@ -50,8 +50,7 @@ Already covered by others, NOT claimed as new:
    2^(n^eps) middle LTFs of unbounded fan-in under an AC0[m] top of size 2^(n^eps); T2 allows an arbitrary-weight LTF
    top of fan-in up to n^(2-delta), but at most M middle gates and M F <= n^(2-delta) middle wires;
  - majority-type top: Kane-Williams Theorem 1.3 (quoted in sp429 Section 2: "There is no MAJ o LTF o LTF circuit of
-   o(n^(3/2) / log^3 n) gates or o(n^(5/2) / log^(7/2) n) wires that computes B_n", B_n in P; by sp445 the argument does
-   not depend on which symmetric top is used). It covers every such circuit with few GATES (top, middle, distinct
+   o(n^(3/2) / log^3 n) gates or o(n^(5/2) / log^(7/2) n) wires that computes B_n", B_n in P). It covers every such circuit with few GATES (top, middle, distinct
    bottom gates; bottom gates may be shared, so M F can be far above n^1.5) OR few WIRES (e.g. n^1.6 bottom gates of
    fan-in n^0.8);
  - either fan-in 1 (M = 1 or F = 1): the class is THR o THR with at most n^(2-delta) bottom gates; there T2 is implied by

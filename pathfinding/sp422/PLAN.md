@@ -51,7 +51,7 @@ B2. Prefix and suffix ANDs of Q over an enumeration of S, then k - 1 ORs; Circ n
 
 ## Rules
 No sorry, no native_decide, standard axioms only (print axioms at the end). Compile from
-~/sources/pequalnp/pequalnp-proofs/lean with
+<pequalnp-proofs checkout>/lean with
   fate run --mem 10G --name sp422 -- nice $HOME/.elan/bin/lake env lean FILE
 one compile at a time. Name theorems exactly; do not restate a theorem in words more strongly
 than its Lean statement. Report measured time, not estimates.

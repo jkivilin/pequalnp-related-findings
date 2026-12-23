@@ -1,3 +1,5 @@
+> Correction 2026-12-23: the E^NP lower bound (T2/T2′) is implied by Viola ECCC TR20-015 Cor. 7 at least for small bottom-size exponents; see DONE.md. Novelty statements below are withdrawn.
+
 # SP453 PROOF: one arbitrary-weight threshold gate of fan-in up to n^(2-delta) over AC0[parity] (ASSEMBLES KNOWN TOOLS)
 
 2026-12-22/23, version 3 (v1, v2 kept as PROOF-v1.md, PROOF-v2.md). AI-generated (Fable planner, Claude Opus 5.5 executor), AI-reviewed

@@ -68,7 +68,7 @@ the wire count of the given family, since blocks are disjoint.
 
 ## Rules
 No sorry, no native_decide, standard axioms only (print axioms). Compile from
-~/sources/pequalnp/pequalnp-proofs/lean with
+<pequalnp-proofs checkout>/lean with
   fate run --mem 10G --name sp423 -- nice $HOME/.elan/bin/lake env lean FILE
 one compile at a time. Name theorems exactly in the notes; do not describe a theorem in words
 more strongly than its Lean statement. Report measured time.

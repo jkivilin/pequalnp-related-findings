@@ -3,7 +3,7 @@
 2026-12-22. Proved and reviewed by AI models; NOT refereed. Plan: Fable. Proof: an Opus 5.5 executor (v1, v2). Reviews: Fable, and an independent Opus 5.5 xhigh review that reran the check scripts and confirmed the v2 fixes.
 
 We re-derive the weakest form of an unrefereed claim by Nag (ECCC TR26-167), using a different, standard transfer (Bathie–Williams / Chen–Williams) on sp429's estimation pipeline:
-- T2w: for infinitely many n, some language in E^NP has no depth-two circuit with n³/⌈log n⌉¹¹ wires made of a symmetric top gate over linear threshold gates, each bottom gate wired once to the top (worst case).
+- T2w: some language in E^NP has, for infinitely many n, no depth-two circuit with n³/⌈log n⌉¹¹ wires made of a symmetric top gate over linear threshold gates, each bottom gate wired once to the top (worst case).
 - T1w: the deterministic acceptance-probability estimator behind it (error 3/n, time 2^{n−log²n}·poly).
 
 This is NOT a new lower bound:

@@ -1,3 +1,5 @@
+> Correction 2026-12-23: the E^NP lower bound (T2/T2′) is implied by Viola ECCC TR20-015 Cor. 7 at least for small bottom-size exponents; see DONE.md. Novelty statements below are withdrawn.
+
 # SP453 addendum: what the lower end n^(2/3) of the stated range means
 
 2026-12-22 23:03 UTC, Fable (AI model). By hand; NOT reviewed. One paragraph, no new claim.

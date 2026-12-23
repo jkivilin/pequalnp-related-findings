@@ -6,7 +6,7 @@ docstring, plus the new part `## sp431` at the end (lines 2189–3563, 1375 line
 
 ## Build
 `fate run --mem 8G --name l431 -- nice bash build.sh`; `build.sh` runs
-`cd ~/sources/pequalnp/pequalnp-proofs/lean && $HOME/.elan/bin/lake env lean <file>`
+`cd <pequalnp-proofs checkout>/lean && $HOME/.elan/bin/lake env lean <file>`
 (Lean 4.36.0 + that checkout's Mathlib).
 - Final file: 3563 lines, sha256
   `2b09b7ac3c4b780bd9f5be8a7fcedadf1002861331a68672ee597e4e414da3b3`.

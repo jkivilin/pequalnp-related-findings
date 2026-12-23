@@ -10,7 +10,7 @@ Class: THR o THR o THR with top fan-in M and middle fan-in F, unrestricted botto
 Already covered by others, so NOT to be claimed as new:
  - top fan-in M <= n^eps for small eps: Alman-Chan-Williams Corollary 1.1 (the top gate fits in AC0[m] of size 2^(n^eps));
  - majority (small-weight) top with M F below about n^1.5: Kane-Williams Theorem 1.3, for a function in P (their
-   bound counts gates; and by sp445 their argument does not care which symmetric top is used);
+   bound counts gates);
  - majority top, small middle fan-in, unweighted bottoms: Hastad-Goldmann Theorem 5 (exponential, function in P).
 Possibly new: arbitrary-weight top with M > n^eps, and majority tops with n^1.5 < M F <= n^(2-delta); E^NP only; infinitely
 often; worst case. Not a wire bound.
