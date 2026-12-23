@@ -16,7 +16,7 @@ binary tree of depth D (pad with constants), so "no assignment of the complete d
 | threshold-2 on 7 inputs | 5 | depth 4 refuted in sp425 (proof checked there) | depth-5 formula, out/res.jsonl |
 | MOD3 residue 1 on 6 inputs ([weight = 1 mod 3]) | 6 | depth 5 refuted: out/cnfs.tar.gz:mod3_1_n6_d5_order.cnf, sha256 7c5b3edd9c17...; native CaDiCaL 18 min; binary DRAT 1.2 GB; drat-trim "s VERIFIED" in 361 s [per coordinator] | depth-6 formula, out/res.jsonl |
 | MOD3 residue 0 on 6 inputs | 6 | depth 5 refuted: out/cnfs.tar.gz:mod3_0_n6_d5_order.cnf, sha256 efff0e85c160...; solver log out/certs/mod3_0_n6_d5_order.solve.txt ("s UNSATISFIABLE"); checker log out/certs/mod3_0_n6_d5_order.check.txt: 37 831 560 lemmas, "s VERIFIED", verification time 1412 s; DRAT sha256 fb050e79fa57..., file deleted after the check [per coordinator; logs read by me] | depth-6 formula, out/res.jsonl |
-| MAJ on 7 inputs | at least 5 (depth 4: sp425's review); depth 5 instance out/cnfs.tar.gz:maj_n7_d5_order.cnf (sha256 30ef7e92dce5...) STILL RUNNING at the coordinator; no claim |
+| MAJ on 7 inputs | at least 5 (depth 4: sp425's review); depth 5 instance out/cnfs.tar.gz:maj_n7_d5_order.cnf (sha256 30ef7e92dce5...) not decided: CaDiCaL stopped at its 6-hour limit (2026-12-23, no answer); no claim |
 Residue 2 on 6 inputs: also 6 [by hand]: complementing all six inputs sends weight w to 6 - w, and 6 - w = 1 mod 3
 exactly when w = 2 mod 3, so the residue-2 function is the residue-1 function on complemented inputs, and
 negated leaves are free in this model. (Not run separately.) Known from sp425's review: every MOD3 residue on
