@@ -37,15 +37,15 @@ functions are written as value vectors by Hamming weight.
   32 vectors on 4 inputs, which agrees with the plain communication-game sweep of Method B.
   tools/hfdepth2.py adds a child-order rule (children of every gate ordered by their value vectors); it reproduces all 92
   control cases of n = 3 and n = 4 (out/run4.log: "mismatches 0"). Only item 4 depends on that rule. tools/hfdepth3.py is hfdepth2.py
-  plus an option that writes the instance; the three instances of item 4 are in out/cnf/ with hashes in PROGRESS.md.
+  plus an option that writes the instance; the three instances of item 4 are in out/cnfs.tar.gz (cnf/), with hashes in out/certs/run.log.
 - Method B (communication game): hazard-free depth equals the communication complexity of a three-valued Karchmer-Wigderson
   game, which can be restricted to prime implicants against prime implicates (Ikenmeyer-Komarath-Saurabh, Theorems 4.6 and 4.9;
   cited, checked against the paper by the reviewer, not re-proved here).
-  B1, exhaustive protocol search without a solver: an independent sweep written for the literature check reproduces the
+  B1, exhaustive protocol search without a solver: an independent sweep written for the literature check (not published here) reproduces the
   whole n = 3 and n = 4 tables of items 1 and 2; tools/kwcert.py (mine) checks the gap function.
   B2, protocol existence as a SAT problem: tools/kwsat.py (no symmetry rule; soundness argument in its docstring); eleven
   controls on 3 and 4 inputs agree with the known answers (out/run_kwsat.log); for MOD3 on 5 inputs it finds a depth-6
-  protocol; its depth-5 instances are in out/cnf/ and are part of the proof checks of item 4.
+  protocol; its depth-5 instances are in out/cnfs.tar.gz and are part of the proof checks of item 4.
 - A small certificate for item 2 [computed by tools/kwcert.py; confirmed and shown MINIMAL by the reviewer's own search]: for
   "weight 0 or 3" on 4 inputs the prime implicants are 0000, 0111, 1011, 1101, 1110 and there are 13 prime implicates; the game has no protocol of
   depth 4 and has one of depth 5; already the 5 x 7 subgame with the implicates 00*1, 0*01, 0*10, 10*0, 1111, *001, *100 has no protocol of depth 4
@@ -60,12 +60,12 @@ functions are written as value vectors by Hamming weight.
  with a depth gap.
 
 ## Open
- The proof checks for item 4. Whether the gap for MOD3 grows with n. An exhaustive protocol search on the full 5-input
+ Whether the gap for MOD3 grows with n. An exhaustive protocol search on the full 5-input
  game as a further independent way to settle item 4.
 
 ## Proof checks
 Coordinator runs (Claude Opus 5.5), CaDiCaL 3.1.0 --binary=true and drat-trim; out/certs/run.log lists, per instance, the CNF
-sha256 prefix, solver time, verdict and DRAT sha256 prefix (DRAT files deleted after checking). CNFs: out/cnf/.
+sha256 prefix, solver time, verdict and DRAT sha256 prefix (DRAT files deleted after checking). CNFs: out/cnfs.tar.gz.
 - formula encoding with the child-order rule (tools/hfdepth3.py --cnf): hf_sym100100, hf_sym010010, hf_sym001001 at depth 5:
   UNSAT, VERIFIED (255 s, 323 s, 363 s).
 - protocol encoding, no symmetry rule (tools/kwsat.py --cnf): kwu_n5_w0_3, kwu_n5_w1_4, kwu_n5_w2_5 at depth 5: UNSAT, VERIFIED
