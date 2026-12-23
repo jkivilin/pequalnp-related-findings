@@ -1,0 +1,11 @@
+sym:000001 n 5 D 5 depth 3 OK
+sym:011111 n 5 D 5 depth 3 OK
+sym:100000 n 5 D 5 depth 3 OK
+sym:111110 n 5 D 5 depth 3 OK
+sym:001111 n 5 D 5 depth 5 OK
+sym:111100 n 5 D 5 depth 5 OK
+sym:000011 n 5 D 5 depth 5 OK
+sym:110000 n 5 D 5 depth 5 OK
+sym:100001 n 5 D 5 depth 4 OK
+sym:011110 n 5 D 5 depth 4 OK
+checked 10 wrong 0

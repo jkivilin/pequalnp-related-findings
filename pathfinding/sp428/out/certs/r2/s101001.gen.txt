@@ -1,0 +1,1 @@
+{"func": "sym:101001", "n": 5, "D": 5, "root": "free", "order": true, "sym": false, "cnf": "s101001.cnf", "vars": 3423, "clauses": 23361, "sha256": "d5bb1762f9a1580efb88592a9a37a90b2ac9202a0962883a5b09fe1922dc48f3"}

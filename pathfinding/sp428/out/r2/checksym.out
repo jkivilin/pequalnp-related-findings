@@ -1,0 +1,18 @@
+sym:100100 n 5 D 5 depth 5 OK
+sym:001010 n 5 D 6 depth 6 OK
+sym:001011 n 5 D 6 depth 6 OK
+sym:010100 n 5 D 6 depth 6 OK
+sym:010110 n 5 D 6 depth 6 OK
+sym:011010 n 5 D 6 depth 6 OK
+sym:100101 n 5 D 6 depth 6 OK
+sym:101001 n 5 D 6 depth 6 OK
+sym:101011 n 5 D 6 depth 6 OK
+sym:110100 n 5 D 6 depth 6 OK
+sym:110101 n 5 D 6 depth 6 OK
+sym:010101 n 5 D 6 depth 6 OK
+sym:101010 n 5 D 6 depth 6 OK
+sym:00101 n 4 D 5 depth 5 OK
+sym:01011 n 4 D 5 depth 5 OK
+sym:10100 n 4 D 5 depth 5 OK
+sym:11010 n 4 D 5 depth 5 OK
+checked 17 wrong 0

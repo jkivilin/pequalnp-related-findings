@@ -1,0 +1,12 @@
+sym:001010 cnf=caf5dcfd85b9b178 solve_rc=20 s UNSATISFIABLE 923s check=s VERIFIED drat=3de97dca1dbdffdb
+sym:001011 cnf=dc980ee6fecf7387 solve_rc=20 s UNSATISFIABLE 1042s check=s VERIFIED drat=038ff4bf30c7ee22
+sym:010100 cnf=992beee4c09e3b02 solve_rc=20 s UNSATISFIABLE 250s check=s VERIFIED drat=498ce824c55ba24b
+sym:010101 cnf=9df4efe3e31b2035 solve_rc=20 s UNSATISFIABLE 287s check=s VERIFIED drat=965bec4841ed7f9a
+sym:010110 cnf=3e826edc54f36d45 solve_rc=20 s UNSATISFIABLE 262s check=s VERIFIED drat=07b498e16e28db2d
+sym:011010 cnf=71a61d2d5487ac99 solve_rc=20 s UNSATISFIABLE 812s check=s VERIFIED drat=faf0e2558f750ce6
+sym:100101 cnf=f40db644741a3527 solve_rc=20 s UNSATISFIABLE 1011s check=s VERIFIED drat=5d7e1e3233c5cd11
+sym:101001 cnf=d5bb1762f9a1580e solve_rc=20 s UNSATISFIABLE 337s check=s VERIFIED drat=9b3a9215c98d4971
+sym:101010 cnf=16a49961d39ea70f solve_rc=20 s UNSATISFIABLE 334s check=s VERIFIED drat=c3fb4beca7339c0b
+sym:101011 cnf=29f45043103fe207 solve_rc=20 s UNSATISFIABLE 280s check=s VERIFIED drat=1b33bdaf7a54ff58
+sym:110100 cnf=54f88ffd818a0e89 solve_rc=20 s UNSATISFIABLE 813s check=s VERIFIED drat=ecf89ce7b2b230e3
+sym:110101 cnf=dc2501302d6da41e solve_rc=20 s UNSATISFIABLE 648s check=s VERIFIED drat=06e3191e879e18b0

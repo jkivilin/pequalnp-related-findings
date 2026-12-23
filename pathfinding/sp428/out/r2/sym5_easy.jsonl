@@ -1,0 +1,10 @@
+{"func": "sym:000001", "n": 5, "D": 5, "result": "SAT", "formula": "(((x1 & x2) & (x3 & x4)) & x5)", "source": "by hand"}
+{"func": "sym:011111", "n": 5, "D": 5, "result": "SAT", "formula": "(((x1 | x2) | (x3 | x4)) | x5)", "source": "by hand"}
+{"func": "sym:100000", "n": 5, "D": 5, "result": "SAT", "formula": "(((~x1 & ~x2) & (~x3 & ~x4)) & ~x5)", "source": "by hand"}
+{"func": "sym:111110", "n": 5, "D": 5, "result": "SAT", "formula": "(((~x1 | ~x2) | (~x3 | ~x4)) | ~x5)", "source": "by hand"}
+{"func": "sym:001111", "n": 5, "D": 5, "result": "SAT", "formula": "(((((x1 | x2) | x3) & (x4 | x5)) | ((x1 | x4) & ((x2 | x3) | x5))) | (x2 & x3))", "source": "by hand"}
+{"func": "sym:111100", "n": 5, "D": 5, "result": "SAT", "formula": "(((((~x1 | ~x2) | ~x3) & (~x4 | ~x5)) | ((~x1 | ~x4) & ((~x2 | ~x3) | ~x5))) | (~x2 & ~x3))", "source": "by hand"}
+{"func": "sym:000011", "n": 5, "D": 5, "result": "SAT", "formula": "(((((x1 & x2) & x3) | (x4 & x5)) & ((x1 & x4) | ((x2 & x3) & x5))) & (x2 | x3))", "source": "by hand"}
+{"func": "sym:110000", "n": 5, "D": 5, "result": "SAT", "formula": "(((((~x1 & ~x2) & ~x3) | (~x4 & ~x5)) & ((~x1 & ~x4) | ((~x2 & ~x3) & ~x5))) & (~x2 | ~x3))", "source": "by hand"}
+{"func": "sym:100001", "n": 5, "D": 5, "result": "SAT", "formula": "((((x1 & x2) & (x3 & x4)) & x5) | (((~x1 & ~x2) & (~x3 & ~x4)) & ~x5))", "source": "by hand"}
+{"func": "sym:011110", "n": 5, "D": 5, "result": "SAT", "formula": "((((x1 | x2) | (x3 | x4)) | x5) & (((~x1 | ~x2) | (~x3 | ~x4)) | ~x5))", "source": "by hand"}
