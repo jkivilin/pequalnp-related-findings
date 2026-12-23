@@ -31,3 +31,5 @@ here; those instances (512 rows and more at depth 7) are beyond what our encoder
 Literature [per a literature gate run on 2026-12-23 by an AI executor]: no table of these depths was found (Knuth's
 exercise covers n <= 4; no OEIS sequence); the known exact formula SIZE of XOR_5 (28 leaves, Rychkov) does not
 decide its depth, since 28 <= 32.
+
+Russian-language literature (sweep 2026-12-23): no depth result found. Formula SIZES: XOR_5 = 28 (Rychkov 1994), XOR_6 = 40 (Cherukhin 2008; Rychkov 2014 without computer); Rychkov's lower bounds n²+2 and n²+3 give D(XOR_6), D(XOR_7) ≥ 6 independently of Khrapchenko's argument above. Rychkov (2015–2025) describes all minimal parity formulas at n = 5, which might give a human proof for 28-leaf formulas, though not for 29–32 leaves.

@@ -21,6 +21,7 @@ exist in EDA tooling, not searched): A = 10 for the NPN classes 0x1669 and 0x166
 Files: NOTES.md, DONE.md, PROGRESS.md, tools/aigfree.py, tools/join.py, out/, papers/.
 
 **Literature gate (2026-12-23):** these values are not new. Knuth, TAOCP 4A §7.1.2, exercise 20 and its answer (R. Schroeppel, 2004), already gives the full canalizing cost distribution (AND-inverter size with free complements) for all 4-variable functions, including the four cost-10 classes. OEIS A401174 (2026-10-16) has the same counts and a DRAT-checked proof that 9 gates are not enough for 0x1669 and 0x166b. Our formula-size column matches Knuth's L̂. Our certification below is an independent re-check only.
+Russian-language literature (sweep 2026-12-23): Kombarov (2011–13, Diskretnaya Matematika / Diskretnyi Analiz) describes all minimal parity circuits, including in this A(f) model; Sergeev 2018 shows depth 3 suffices asymptotically for unbounded fan-in AND/OR.
 
 ## Certification of A = 10 for NPN classes 0x1669 and 0x166b (coordinator, 2026-12-21)
 
