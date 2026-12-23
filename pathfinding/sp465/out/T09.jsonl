@@ -1,0 +1,93 @@
+{"func": "tt:00", "n": 3, "D": 0, "mode": "plain", "order": true, "rows": 8, "vars": 24, "clauses": 173, "sec": 0.0, "result": "SAT", "formula": "0", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:00", "n": 3, "D": 0, "mode": "hf", "order": true, "rows": 27, "vars": 62, "clauses": 515, "sec": 0.0, "result": "SAT", "formula": "0", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:01", "n": 3, "D": 0, "mode": "plain", "order": true, "rows": 8, "vars": 24, "clauses": 173, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:01", "n": 3, "D": 1, "mode": "plain", "order": true, "rows": 8, "vars": 81, "clauses": 473, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:01", "n": 3, "D": 2, "mode": "plain", "order": true, "rows": 8, "vars": 195, "clauses": 1073, "sec": 0.0, "result": "SAT", "formula": "((~x3 & ~x2) & (~x1 | ~x1))", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:01", "n": 3, "D": 0, "mode": "hf", "order": true, "rows": 27, "vars": 62, "clauses": 515, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:01", "n": 3, "D": 1, "mode": "hf", "order": true, "rows": 27, "vars": 233, "clauses": 1461, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:01", "n": 3, "D": 2, "mode": "hf", "order": true, "rows": 27, "vars": 575, "clauses": 3353, "sec": 0.0, "result": "SAT", "formula": "((~x3 | ~x3) & (~x2 & ~x1))", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:03", "n": 3, "D": 0, "mode": "plain", "order": true, "rows": 8, "vars": 24, "clauses": 173, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:03", "n": 3, "D": 1, "mode": "plain", "order": true, "rows": 8, "vars": 81, "clauses": 473, "sec": 0.0, "result": "SAT", "formula": "(~x3 & ~x2)", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:03", "n": 3, "D": 0, "mode": "hf", "order": true, "rows": 27, "vars": 62, "clauses": 515, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:03", "n": 3, "D": 1, "mode": "hf", "order": true, "rows": 27, "vars": 233, "clauses": 1461, "sec": 0.0, "result": "SAT", "formula": "(~x3 & ~x2)", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:06", "n": 3, "D": 0, "mode": "plain", "order": true, "rows": 8, "vars": 24, "clauses": 173, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:06", "n": 3, "D": 1, "mode": "plain", "order": true, "rows": 8, "vars": 81, "clauses": 473, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:06", "n": 3, "D": 2, "mode": "plain", "order": true, "rows": 8, "vars": 195, "clauses": 1073, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:06", "n": 3, "D": 3, "mode": "plain", "order": true, "rows": 8, "vars": 423, "clauses": 2273, "sec": 0.0, "result": "SAT", "formula": "(((x1 & ~x2) & (~x3 & 1)) | ((0 | x2) & (~x3 & ~x1)))", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:06", "n": 3, "D": 0, "mode": "hf", "order": true, "rows": 27, "vars": 62, "clauses": 515, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:06", "n": 3, "D": 1, "mode": "hf", "order": true, "rows": 27, "vars": 233, "clauses": 1461, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:06", "n": 3, "D": 2, "mode": "hf", "order": true, "rows": 27, "vars": 575, "clauses": 3353, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:06", "n": 3, "D": 3, "mode": "hf", "order": true, "rows": 27, "vars": 1259, "clauses": 7137, "sec": 0.0, "result": "SAT", "formula": "(((x1 | x2) & (~x3 & ~x2)) | ((0 | x2) & (~x3 & ~x1)))", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:07", "n": 3, "D": 0, "mode": "plain", "order": true, "rows": 8, "vars": 24, "clauses": 173, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:07", "n": 3, "D": 1, "mode": "plain", "order": true, "rows": 8, "vars": 81, "clauses": 473, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:07", "n": 3, "D": 2, "mode": "plain", "order": true, "rows": 8, "vars": 195, "clauses": 1073, "sec": 0.0, "result": "SAT", "formula": "((~x3 & ~x2) | (~x3 & ~x1))", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:07", "n": 3, "D": 0, "mode": "hf", "order": true, "rows": 27, "vars": 62, "clauses": 515, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:07", "n": 3, "D": 1, "mode": "hf", "order": true, "rows": 27, "vars": 233, "clauses": 1461, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:07", "n": 3, "D": 2, "mode": "hf", "order": true, "rows": 27, "vars": 575, "clauses": 3353, "sec": 0.0, "result": "SAT", "formula": "((~x3 | ~x3) & (~x2 | ~x1))", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:0f", "n": 3, "D": 0, "mode": "plain", "order": true, "rows": 8, "vars": 24, "clauses": 173, "sec": 0.0, "result": "SAT", "formula": "~x3", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:0f", "n": 3, "D": 0, "mode": "hf", "order": true, "rows": 27, "vars": 62, "clauses": 515, "sec": 0.0, "result": "SAT", "formula": "~x3", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:16", "n": 3, "D": 0, "mode": "plain", "order": true, "rows": 8, "vars": 24, "clauses": 173, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:16", "n": 3, "D": 1, "mode": "plain", "order": true, "rows": 8, "vars": 81, "clauses": 473, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:16", "n": 3, "D": 2, "mode": "plain", "order": true, "rows": 8, "vars": 195, "clauses": 1073, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:16", "n": 3, "D": 3, "mode": "plain", "order": true, "rows": 8, "vars": 423, "clauses": 2273, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:16", "n": 3, "D": 4, "mode": "plain", "order": true, "rows": 8, "vars": 879, "clauses": 4673, "sec": 0.0, "result": "SAT", "formula": "((((x1 | x2) & (~x3 & ~x3)) | ((x3 | x3) & (x1 | x3))) & (((~x3 & 1) | (~x2 & ~x2)) & ((~x3 & ~x2) | (~x1 | ~x1))))", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:16", "n": 3, "D": 0, "mode": "hf", "order": true, "rows": 27, "vars": 62, "clauses": 515, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:16", "n": 3, "D": 1, "mode": "hf", "order": true, "rows": 27, "vars": 233, "clauses": 1461, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:16", "n": 3, "D": 2, "mode": "hf", "order": true, "rows": 27, "vars": 575, "clauses": 3353, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:16", "n": 3, "D": 3, "mode": "hf", "order": true, "rows": 27, "vars": 1259, "clauses": 7137, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:16", "n": 3, "D": 4, "mode": "hf", "order": true, "rows": 27, "vars": 2627, "clauses": 14705, "sec": 0.0, "result": "SAT", "formula": "((((x2 & x2) & (~x3 & ~x1)) & ((0 & x1) | (0 | x2))) | (((x1 & ~x2) & (~x3 | ~x3)) | ((x1 | x3) & (~x2 & ~x1))))", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:17", "n": 3, "D": 0, "mode": "plain", "order": true, "rows": 8, "vars": 24, "clauses": 173, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:17", "n": 3, "D": 1, "mode": "plain", "order": true, "rows": 8, "vars": 81, "clauses": 473, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:17", "n": 3, "D": 2, "mode": "plain", "order": true, "rows": 8, "vars": 195, "clauses": 1073, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:17", "n": 3, "D": 3, "mode": "plain", "order": true, "rows": 8, "vars": 423, "clauses": 2273, "sec": 0.0, "result": "SAT", "formula": "(((0 & x1) | (~x3 & ~x1)) | ((~x3 & ~x2) | (~x2 & ~x1)))", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:17", "n": 3, "D": 0, "mode": "hf", "order": true, "rows": 27, "vars": 62, "clauses": 515, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:17", "n": 3, "D": 1, "mode": "hf", "order": true, "rows": 27, "vars": 233, "clauses": 1461, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:17", "n": 3, "D": 2, "mode": "hf", "order": true, "rows": 27, "vars": 575, "clauses": 3353, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:17", "n": 3, "D": 3, "mode": "hf", "order": true, "rows": 27, "vars": 1259, "clauses": 7137, "sec": 0.0, "result": "SAT", "formula": "(((~x3 & ~x2) & (~x3 | ~x3)) | ((~x3 | ~x2) & (0 | ~x1)))", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:18", "n": 3, "D": 0, "mode": "plain", "order": true, "rows": 8, "vars": 24, "clauses": 173, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:18", "n": 3, "D": 1, "mode": "plain", "order": true, "rows": 8, "vars": 81, "clauses": 473, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:18", "n": 3, "D": 2, "mode": "plain", "order": true, "rows": 8, "vars": 195, "clauses": 1073, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:18", "n": 3, "D": 3, "mode": "plain", "order": true, "rows": 8, "vars": 423, "clauses": 2273, "sec": 0.0, "result": "SAT", "formula": "(((0 | x1) & (x2 & ~x3)) | ((x3 & ~x2) & (x3 & ~x1)))", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:18", "n": 3, "D": 0, "mode": "hf", "order": true, "rows": 27, "vars": 62, "clauses": 515, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:18", "n": 3, "D": 1, "mode": "hf", "order": true, "rows": 27, "vars": 233, "clauses": 1461, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:18", "n": 3, "D": 2, "mode": "hf", "order": true, "rows": 27, "vars": 575, "clauses": 3353, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:18", "n": 3, "D": 3, "mode": "hf", "order": true, "rows": 27, "vars": 1259, "clauses": 7137, "sec": 0.0, "result": "SAT", "formula": "(((x1 & x2) & (x1 & ~x3)) | ((x3 & ~x2) & (x3 & ~x1)))", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:19", "n": 3, "D": 0, "mode": "plain", "order": true, "rows": 8, "vars": 24, "clauses": 173, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:19", "n": 3, "D": 1, "mode": "plain", "order": true, "rows": 8, "vars": 81, "clauses": 473, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:19", "n": 3, "D": 2, "mode": "plain", "order": true, "rows": 8, "vars": 195, "clauses": 1073, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:19", "n": 3, "D": 3, "mode": "plain", "order": true, "rows": 8, "vars": 423, "clauses": 2273, "sec": 0.0, "result": "SAT", "formula": "(((x1 & 1) & (x2 & ~x3)) | ((0 | ~x2) & (x2 | ~x1)))", "boolean_ok": true, "hazard_free": false}
+{"func": "tt:19", "n": 3, "D": 0, "mode": "hf", "order": true, "rows": 27, "vars": 62, "clauses": 515, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:19", "n": 3, "D": 1, "mode": "hf", "order": true, "rows": 27, "vars": 233, "clauses": 1461, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:19", "n": 3, "D": 2, "mode": "hf", "order": true, "rows": 27, "vars": 575, "clauses": 3353, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:19", "n": 3, "D": 3, "mode": "hf", "order": true, "rows": 27, "vars": 1259, "clauses": 7137, "sec": 0.0, "result": "SAT", "formula": "(((x1 | ~x2) & (1 & 1)) & ((x2 & ~x3) | (~x2 & ~x1)))", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:1b", "n": 3, "D": 0, "mode": "plain", "order": true, "rows": 8, "vars": 24, "clauses": 173, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:1b", "n": 3, "D": 1, "mode": "plain", "order": true, "rows": 8, "vars": 81, "clauses": 473, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:1b", "n": 3, "D": 2, "mode": "plain", "order": true, "rows": 8, "vars": 195, "clauses": 1073, "sec": 0.0, "result": "SAT", "formula": "((x1 | ~x2) & (~x3 | ~x1))", "boolean_ok": true, "hazard_free": false}
+{"func": "tt:1b", "n": 3, "D": 0, "mode": "hf", "order": true, "rows": 27, "vars": 62, "clauses": 515, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:1b", "n": 3, "D": 1, "mode": "hf", "order": true, "rows": 27, "vars": 233, "clauses": 1461, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:1b", "n": 3, "D": 2, "mode": "hf", "order": true, "rows": 27, "vars": 575, "clauses": 3353, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:1b", "n": 3, "D": 3, "mode": "hf", "order": true, "rows": 27, "vars": 1259, "clauses": 7137, "sec": 0.0, "result": "SAT", "formula": "(((~x3 & ~x3) & (x1 | ~x2)) | ((0 | ~x2) & (~x1 & ~x1)))", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:1e", "n": 3, "D": 0, "mode": "plain", "order": true, "rows": 8, "vars": 24, "clauses": 173, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:1e", "n": 3, "D": 1, "mode": "plain", "order": true, "rows": 8, "vars": 81, "clauses": 473, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:1e", "n": 3, "D": 2, "mode": "plain", "order": true, "rows": 8, "vars": 195, "clauses": 1073, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:1e", "n": 3, "D": 3, "mode": "plain", "order": true, "rows": 8, "vars": 423, "clauses": 2273, "sec": 0.0, "result": "SAT", "formula": "(((x1 | x2) & (~x3 & ~x3)) | ((x3 & ~x2) & (x3 & ~x1)))", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:1e", "n": 3, "D": 0, "mode": "hf", "order": true, "rows": 27, "vars": 62, "clauses": 515, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:1e", "n": 3, "D": 1, "mode": "hf", "order": true, "rows": 27, "vars": 233, "clauses": 1461, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:1e", "n": 3, "D": 2, "mode": "hf", "order": true, "rows": 27, "vars": 575, "clauses": 3353, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:1e", "n": 3, "D": 3, "mode": "hf", "order": true, "rows": 27, "vars": 1259, "clauses": 7137, "sec": 0.0, "result": "SAT", "formula": "(((x1 | x2) & (~x3 | ~x3)) | ((x1 | x3) & (~x2 & ~x1)))", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:3c", "n": 3, "D": 0, "mode": "plain", "order": true, "rows": 8, "vars": 24, "clauses": 173, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:3c", "n": 3, "D": 1, "mode": "plain", "order": true, "rows": 8, "vars": 81, "clauses": 473, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:3c", "n": 3, "D": 2, "mode": "plain", "order": true, "rows": 8, "vars": 195, "clauses": 1073, "sec": 0.0, "result": "SAT", "formula": "((x2 | x3) & (~x3 | ~x2))", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:3c", "n": 3, "D": 0, "mode": "hf", "order": true, "rows": 27, "vars": 62, "clauses": 515, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:3c", "n": 3, "D": 1, "mode": "hf", "order": true, "rows": 27, "vars": 233, "clauses": 1461, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:3c", "n": 3, "D": 2, "mode": "hf", "order": true, "rows": 27, "vars": 575, "clauses": 3353, "sec": 0.0, "result": "SAT", "formula": "((x2 | x3) & (~x3 | ~x2))", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:69", "n": 3, "D": 0, "mode": "plain", "order": true, "rows": 8, "vars": 24, "clauses": 173, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:69", "n": 3, "D": 1, "mode": "plain", "order": true, "rows": 8, "vars": 81, "clauses": 473, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:69", "n": 3, "D": 2, "mode": "plain", "order": true, "rows": 8, "vars": 195, "clauses": 1073, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:69", "n": 3, "D": 3, "mode": "plain", "order": true, "rows": 8, "vars": 423, "clauses": 2273, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:69", "n": 3, "D": 4, "mode": "plain", "order": true, "rows": 8, "vars": 879, "clauses": 4673, "sec": 0.0, "result": "SAT", "formula": "((((x1 | ~x3) | (x2 | ~x3)) & ((~x3 | ~x1) | (~x2 | ~x1))) & (((x3 & ~x2) | (x3 & ~x1)) | ((x1 | ~x2) & (x2 | ~x1))))", "boolean_ok": true, "hazard_free": true}
+{"func": "tt:69", "n": 3, "D": 0, "mode": "hf", "order": true, "rows": 27, "vars": 62, "clauses": 515, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:69", "n": 3, "D": 1, "mode": "hf", "order": true, "rows": 27, "vars": 233, "clauses": 1461, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:69", "n": 3, "D": 2, "mode": "hf", "order": true, "rows": 27, "vars": 575, "clauses": 3353, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:69", "n": 3, "D": 3, "mode": "hf", "order": true, "rows": 27, "vars": 1259, "clauses": 7137, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:69", "n": 3, "D": 4, "mode": "hf", "order": true, "rows": 27, "vars": 2627, "clauses": 14705, "sec": 0.0, "result": "SAT", "formula": "((((x1 & ~x2) | (0 | ~x3)) | ((x2 & ~x1) | (~x3 | ~x3))) & (((x3 & ~x2) | (x3 & ~x1)) | ((x1 | ~x2) & (x2 | ~x1))))", "boolean_ok": true, "hazard_free": true}
