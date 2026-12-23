@@ -1,4 +1,4 @@
-# SP459 (queue item COMP): pairwise complementarity check of the map's dead ends (version 2; version 1: NOTES-v1.md)
+# SP459: pairwise complementarity check of the map's dead ends (version 2)
 
 2026-12-23 10:04 UTC, Fable (AI model). A map note; no new result. Version 1 overclaimed; this version is rewritten after an
 independent review by another AI model, whose eight points are all taken (list at the end). Source levels:

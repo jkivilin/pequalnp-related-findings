@@ -1,9 +1,9 @@
-# SP460 (queue item GAME): scouting map note on game comonads, cohomological CSP algorithms and symmetric computation
-# (version 2; version 1 with its addendum: NOTES-v1.md)
+# SP460: scouting map note on game comonads, cohomological CSP algorithms and symmetric computation
+# (version 2)
 
 2026-12-23 10:13 UTC, Fable (AI model). A literature-first scouting note for the map; no result of ours. Version 1 had one wrong
 statement and two overclaims; this version is rewritten after an independent review by another AI model, whose
-six points are all taken. Source levels: [abstract] = I read the arXiv abstract (papers/abs_*.html); [review] =
+six points are all taken. Source levels: [abstract] = I read the arXiv abstract; [review] =
 stated by the reviewer from sources it read, NOT read by me; [recalled] = from my training memory, unchecked.
 No paper was read in full by me. Statements marked [review] or [recalled] need a source check before any reuse.
 
@@ -58,7 +58,7 @@ No paper was read in full by me. Statements marked [review] or [recalled] need a
    Polynomial Time bounded colour classes are open beyond the abelian and dihedral cases (arXiv 2010.12182) [review].
  - "No logic captures P" would imply P != NP [recalled], so it is at least as hard; limits of single logics say nothing.
 ## 4. Relation to the walls on our map (corrected)
- - This is not a new kind of wall. It is the RESTRICTED-MODEL kind of side-project459_workdir/NOTES.md (its row I and
+ - This is not a new kind of wall. It is the RESTRICTED-MODEL kind of sp459/MAP.md (its row I and
    the "model" column): symmetric devices in place of monotone ones. The equivalences of Section 1 tie it to
    LP / SDP hierarchies and proof complexity, which are already neighbours of our map.
  - Transfer from symmetric to general computation (corrected from "none known"): NO WORST-CASE transfer is known.
@@ -78,4 +78,4 @@ No paper was read in full by me. Statements marked [review] or [recalled] need a
  one exists" and the determinant sentence replaced by the Cai-Fuerer-Immerman counterexample; 3 the Lichter-Pago details and
  the removal of Choiceless Polynomial Time and of the CSP algorithm result from "exponential bounds"; 4 the
  characteristic and uniformity precisions; 5 the missing literature and "not a new wall type"; 6 the superseded
- preprint and the unrefereed 2026 claim. Sources of the review: its scratch directory rev460 (not read by me).
+ preprint and the unrefereed 2026 claim.

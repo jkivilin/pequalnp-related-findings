@@ -59,8 +59,8 @@ unrefereed claim.
 ## The separate overlap for sp435 through sign rank (the coordinator's point (b)): confirmed [by hand]
 If the bottom gates have polynomially bounded weights, a middle gate reading F of them has, as a matrix, at most
 n^(O(F)) distinct rows (the row is determined by the F partial sums on Alice's side), so real rank at most n^(O(F)). A top
-threshold gate over M such gates gives sign rank at most M n^(O(F)) + 1. Inner product has sign rank 2^(n/2)
-(Forster) [from memory]. So M >= 2^(n/2 - O(F log n)): for F <= c n / log n the three-layer bound holds even for a function in P,
+threshold gate over M such gates gives sign rank at most M n^(O(F)) + 1. Inner product with the split n/2 : n/2 has sign rank sqrt(N) = 2^(n/4)
+(Forster) [from memory]. So M >= 2^(n/4 - O(F log n)): for F <= c n / log n the three-layer bound holds even for a function in P,
 exponentially. This needs polynomial bottom weights; with arbitrary weights the number of distinct rows is not
 bounded. The narrowing of sp435's entry is right.
 ## What this route does not give
@@ -70,4 +70,4 @@ bounded. The narrowing of sp435's entry is right.
 ## Lesson
 The lower-bound halves of sp429 and sp435 were proved by the algorithmic method with our own estimators, while a
 rank argument on top of a 2020 rigidity theorem gives more with less. My literature gates for both plans did
-not include "rigidity" at all. Added to the start-up list: BHPT 2020 and Alman-Chen 2019.
+not include "rigidity" at all.

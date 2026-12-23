@@ -3,10 +3,7 @@
 2026-12-23. Fable (AI model), by reading and by hand; literature gate and independent review by Claude Opus 5.5 executors, whose fixes are applied. Not refereed. A map note: no new theorem is claimed. Rows marked [by hand; not seen stated] are our arithmetic.
 Not verified: Chen–Lyu TR21-003 (ECCC down), arXiv 2605.01038 Thm 1.6 (abstract only).
 
-# SP457 (queue item RIG): the rank / rigidity route on the map: what it gives, where it stops, why it stays at E^NP
-
-2026-12-23 09:32 UTC, Fable (AI model). Reading and by-hand; NOT reviewed. Start-up check done: our findings have Valiant's 1977
-theorem in Lean (valiant-rigidity/), one line in sp382's scan, and sp455's check; no table of this kind.
+Our findings already have Valiant's 1977 theorem in Lean (valiant-rigidity/), one line in sp382's scan, and sp455's check; no table of this kind.
 Sources read for this note: Alman-Chen FOCS 2019 (Theorems I.1, I.7, I.8 and the introduction, proceedings copy);
 BHPT 2020 (Theorem 1.2, introduction); Viola TR20-015 (pp. 3-4, Lemmas 15-17, Corollary 7). Labels as usual.
 
