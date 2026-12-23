@@ -1,0 +1,8 @@
+sym:100100 D=5 TIMEOUT_OR_ERROR
+{"func": "sym:100100", "n": 5, "D": 6, "mode": "hf", "rows": 243, "vars": 62553, "clauses": 561730, "sec": 82.4, "result": "SAT", "boolean_ok": true, "hazard_free": true}
+sym:010010 D=5 TIMEOUT_OR_ERROR
+{"func": "sym:010010", "n": 5, "D": 6, "mode": "hf", "rows": 243, "vars": 62553, "clauses": 561730, "sec": 240.1, "result": "SAT", "boolean_ok": true, "hazard_free": true}
+sym:001001 D=5 TIMEOUT_OR_ERROR
+{"func": "sym:001001", "n": 5, "D": 6, "mode": "hf", "rows": 243, "vars": 62553, "clauses": 561730, "sec": 12.3, "result": "SAT", "boolean_ok": true, "hazard_free": true}
+{"func": "maj", "n": 5, "D": 5, "mode": "hf", "rows": 243, "vars": 31033, "clauses": 279650, "sec": 0.3, "result": "SAT", "boolean_ok": true, "hazard_free": true}
+{"func": "maj", "n": 5, "D": 6, "mode": "hf", "rows": 243, "vars": 62553, "clauses": 561730, "sec": 1.9, "result": "SAT", "boolean_ok": true, "hazard_free": true}

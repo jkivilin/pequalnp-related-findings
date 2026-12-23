@@ -1,0 +1,288 @@
+{"func": "sym:00000", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "SAT", "formula": "0", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:00000", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "SAT", "formula": "0", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:00001", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00001", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00001", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "SAT", "formula": "((x3 & x4) & (x2 & x1))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:00001", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00001", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00001", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "SAT", "formula": "((x2 & x4) & (x1 & x3))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:00010", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00010", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00010", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00010", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00010", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.0, "result": "SAT", "formula": "((((~x1 | ~x2) & (x4 & x3)) | ((x4 | x3) & (x2 & x1))) & (((~x2 | ~x3) & (1 & x1)) | ((~x1 | ~x4) & (x3 & x2))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:00010", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00010", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00010", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00010", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00010", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.1, "result": "SAT", "formula": "((((x1 & x3) | (x2 & x4)) & ((x2 & ~x3) | (x2 | x4))) & (((~x3 | ~x4) | (~x2 | ~x1)) & ((~x4 | 1) & (x1 | x3))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:00011", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00011", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00011", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00011", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "SAT", "formula": "(((x1 & x4) & (x2 | x3)) | ((x1 | x4) & (x2 & x3)))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:00011", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00011", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00011", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00011", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "SAT", "formula": "(((x2 | x1) & (x3 & x4)) | ((x4 | x3) & (x2 & x1)))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:00100", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00100", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00100", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00100", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00100", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.1, "result": "SAT", "formula": "((((~x3 | ~x1) & (x1 | x3)) | ((x2 | ~x4) & (x4 | ~x2))) & (((~x1 & ~x3) | (~x4 | ~x2)) & ((x4 | x2) | (x1 & x3))))", "boolean_ok": true, "hazard_free": false}
+{"func": "sym:00100", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00100", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00100", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00100", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00100", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.2, "result": "SAT", "formula": "((((x2 | x4) & (~x1 | ~x3)) & ((x3 | x1) & (~x2 | ~x4))) | (((x1 & ~x2) | (~x1 & x4)) & ((~x3 | ~x4) & (x2 | x3))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:00101", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00101", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00101", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00101", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00101", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.5, "result": "UNSAT"}
+{"func": "sym:00101", "n": 4, "D": 5, "mode": "plain", "rows": 16, "vars": 2367, "clauses": 17696, "sec": 0.1, "result": "SAT", "formula": "(((((~x1 | ~x4) | (x2 & x3)) & ((~x3 | x1) & (x2 & x4))) | (((x1 | x3) & (~x4 & x2)) & ((~x3 | ~x1) & (0 | 1)))) | ((((~x3 | x4) | (x1 | x2)) & ((x1 & ~x2) | (~x2 & x3))) & (((x3 & ~x2) | (~x3 & x4)) & ((1 & ~x4) | (~x3 | ~x1)))))", "boolean_ok": true, "hazard_free": false}
+{"func": "sym:00101", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00101", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00101", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00101", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00101", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.7, "result": "UNSAT"}
+{"func": "sym:00101", "n": 4, "D": 5, "mode": "hf", "rows": 81, "vars": 10557, "clauses": 83606, "sec": 0.4, "result": "SAT", "formula": "(((((x1 | x3) & (~x3 | x4)) & ((~x4 | ~x2) | (x1 & x3))) | (((~x4 & x3) | (0 & 0)) | ((x4 & x2) & (~x1 & ~x3)))) & ((((x1 | x2) & (x3 | x4)) | ((x2 | x4) & (~x4 | ~x2))) & (((x2 & x4) | (0 | ~x3)) | ((~x1 | ~x2) & (~x4 | ~x1)))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:00110", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00110", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00110", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00110", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00110", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.0, "result": "SAT", "formula": "((((x1 | x4) | (x3 & x2)) & ((x1 & x4) | (x2 | x3))) & (((x2 | ~x2) & (1 & 1)) & ((~x4 | ~x3) | (~x2 | ~x1))))", "boolean_ok": true, "hazard_free": false}
+{"func": "sym:00110", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00110", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00110", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00110", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00110", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.2, "result": "SAT", "formula": "((((x2 | x1) & (1 | ~x2)) | ((~x2 | ~x1) & (x4 & x3))) & (((~x4 | ~x1) | (~x3 | ~x2)) & ((x4 | x3) | (x1 & x2))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:00111", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00111", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00111", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00111", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "SAT", "formula": "(((x3 | x1) | (x2 & x4)) & ((x2 | x4) | (x1 & x3)))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:00111", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00111", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00111", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:00111", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "SAT", "formula": "(((x2 & x4) | (x1 & x3)) | ((x1 | x3) & (x2 | x4)))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:01000", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01000", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01000", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01000", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01000", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.0, "result": "SAT", "formula": "((((x1 | x2) | (x3 | 0)) & ((~x1 & ~x4) & (~x2 | ~x3))) | (((~x1 | ~x4) & (x4 | x1)) & ((~x2 | 0) & (~x3 | 0))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:01000", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01000", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01000", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01000", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01000", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.1, "result": "SAT", "formula": "((((0 | 0) | (~x1 & ~x3)) | ((~x3 | ~x1) & (~x4 & ~x2))) & (((~x3 & ~x4) | (1 & ~x2)) & ((x2 | x3) | (x4 | x1))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:01001", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01001", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01001", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01001", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01001", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.2, "result": "SAT", "formula": "((((x3 | x2) | (x1 | x4)) & ((x3 & x1) | (~x2 | ~x4))) & (((~x3 & ~x1) | (x4 & x2)) | ((~x3 | ~x1) & (~x2 & ~x4))))", "boolean_ok": true, "hazard_free": false}
+{"func": "sym:01001", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01001", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01001", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01001", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01001", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.6, "result": "UNSAT"}
+{"func": "sym:01001", "n": 4, "D": 5, "mode": "hf", "rows": 81, "vars": 10557, "clauses": 83606, "sec": 0.3, "result": "SAT", "formula": "(((((x3 & ~x1) | (x4 | x2)) & ((~x2 & ~x4) | (1 & ~x1))) | (((x3 & x4) | (x1 & ~x2)) & ((~x4 | ~x1) | (x2 & x3)))) & ((((0 | 0) | (~x4 & ~x3)) | ((~x3 | ~x4) & (~x1 & ~x2))) | (((x4 & x3) & (x1 & x2)) | ((~x3 & ~x2) & (x2 | x3)))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:01010", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01010", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01010", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01010", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01010", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.1, "result": "SAT", "formula": "((((x1 & ~x2) | (x3 & ~x4)) | ((x2 & ~x1) | (~x3 & x4))) & (((x4 | ~x3) & (x3 | ~x4)) | ((x1 & x2) | (~x2 & ~x1))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:01010", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01010", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01010", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01010", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01010", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.2, "result": "SAT", "formula": "((((~x4 & x3) | (x4 & ~x3)) & ((x2 & x1) | (~x2 & ~x1))) | (((~x1 | ~x2) & (x4 | ~x3)) & ((x2 | x1) & (~x4 | x3))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:01011", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01011", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01011", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01011", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01011", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.4, "result": "UNSAT"}
+{"func": "sym:01011", "n": 4, "D": 5, "mode": "plain", "rows": 16, "vars": 2367, "clauses": 17696, "sec": 0.1, "result": "SAT", "formula": "(((((~x4 & ~x1) | (x3 | ~x2)) & ((x4 & ~x3) | (x2 & 1))) | (((0 | x3) & (~x1 | x4)) | ((x4 | ~x2) & (~x3 & x1)))) & ((((x2 | ~x4) & (x1 | ~x2)) | ((x2 & ~x1) & (~x3 | x4))) | (((~x1 & ~x3) | (x1 | x1)) & ((~x1 & ~x2) | (x4 & x3)))))", "boolean_ok": true, "hazard_free": false}
+{"func": "sym:01011", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01011", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01011", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01011", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01011", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.6, "result": "UNSAT"}
+{"func": "sym:01011", "n": 4, "D": 5, "mode": "hf", "rows": 81, "vars": 10557, "clauses": 83606, "sec": 0.3, "result": "SAT", "formula": "(((((x3 & x1) | (~x2 & ~x3)) & ((x1 & ~x3) | (x4 | x2))) | (((~x3 & ~x1) | (x4 | ~x2)) & ((~x1 & x3) | (x2 & 1)))) & ((((~x1 & ~x3) & (~x4 | x3)) | ((x4 & x3) & (1 & x1))) | (((~x1 & ~x3) & (~x2 | 0)) | ((x3 | x1) & (~x4 | x2)))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:01100", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01100", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01100", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01100", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01100", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.0, "result": "SAT", "formula": "((((~x3 & x1) | (x2 & ~x1)) | ((x4 | 0) | (x3 & ~x2))) & (((~x3 | ~x4) | (~x2 & ~x1)) & ((~x1 | ~x4) | (~x2 & x1))))", "boolean_ok": true, "hazard_free": false}
+{"func": "sym:01100", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01100", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01100", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01100", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01100", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.2, "result": "SAT", "formula": "((((x1 | x3) | (x2 | x4)) & ((~x4 & ~x2) | (~x3 & ~x1))) | (((~x1 | ~x3) & (~x2 | ~x4)) & ((x2 | x4) | (x1 | x3))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:01101", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01101", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01101", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01101", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01101", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.2, "result": "SAT", "formula": "((((~x1 & ~x3) & (x4 | x2)) | ((x1 & x4) & (x3 & x2))) | (((x3 | x1) & (~x2 | ~x4)) & ((~x1 | ~x3) | (~x4 & ~x2))))", "boolean_ok": true, "hazard_free": false}
+{"func": "sym:01101", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01101", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01101", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01101", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01101", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.6, "result": "UNSAT"}
+{"func": "sym:01101", "n": 4, "D": 5, "mode": "hf", "rows": 81, "vars": 10557, "clauses": 83606, "sec": 0.3, "result": "SAT", "formula": "(((((~x3 & ~x1) | (~x4 | ~x2)) | ((x1 & x3) | (~x3 & x3))) & (((~x3 | ~x1) | (x4 & x2)) | ((~x3 | ~x2) & (~x4 | ~x3)))) & ((((~x2 | ~x3) & (x1 | x4)) | ((x2 | x3) & (~x4 | x1))) | (((x2 & x2) & (~x1 & ~x3)) | ((~x2 & x3) | (0 & 1)))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:01110", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01110", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01110", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01110", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "SAT", "formula": "(((~x2 | ~x3) | (~x1 | ~x4)) & ((x1 | x2) | (x3 | x4)))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:01110", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01110", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01110", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01110", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "SAT", "formula": "(((x3 | x2) | (x1 | x4)) & ((~x2 | ~x4) | (~x3 | ~x1)))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:01111", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01111", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01111", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "SAT", "formula": "((x1 | x2) | (x4 | x3))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:01111", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01111", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:01111", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "SAT", "formula": "((x2 | x3) | (x4 | x1))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:10000", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10000", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10000", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "SAT", "formula": "((~x3 & ~x2) & (~x4 & ~x1))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:10000", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10000", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10000", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "SAT", "formula": "((~x1 & ~x4) & (~x3 & ~x2))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:10001", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10001", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10001", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10001", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "SAT", "formula": "(((~x4 | x2) & (x1 | ~x2)) & ((x3 | ~x1) & (~x3 | x4)))", "boolean_ok": true, "hazard_free": false}
+{"func": "sym:10001", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10001", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10001", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10001", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "SAT", "formula": "(((~x1 & ~x3) & (~x2 & ~x4)) | ((x2 & x4) & (x3 & x1)))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:10010", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10010", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10010", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10010", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10010", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.1, "result": "SAT", "formula": "((((~x4 & ~x1) | (x2 & x3)) | ((x3 | x2) & (x1 & x4))) & (((~x1 | ~x3) | (~x4 | ~x2)) & ((x4 | x1) | (~x3 & ~x2))))", "boolean_ok": true, "hazard_free": false}
+{"func": "sym:10010", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10010", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10010", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10010", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10010", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.7, "result": "UNSAT"}
+{"func": "sym:10010", "n": 4, "D": 5, "mode": "hf", "rows": 81, "vars": 10557, "clauses": 83606, "sec": 0.4, "result": "SAT", "formula": "(((((~x1 | ~x2) | (~x4 | ~x3)) & ((x1 | x4) & (x2 | x4))) | (((x1 | ~x3) | (~x4 & ~x3)) & ((x1 | ~x4) & (0 | ~x1)))) & ((((~x2 | ~x3) | (~x4 & 1)) & ((x1 & x4) & (x2 | x3))) | (((x2 & x3) & (x4 | x1)) | ((~x1 & ~x2) & (~x3 & ~x4)))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:10011", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10011", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10011", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10011", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10011", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.0, "result": "SAT", "formula": "((((~x2 & ~x3) & (~x1 & ~x3)) & ((~x4 & ~x4) & (x2 | ~x3))) | (((x4 | x3) & (x1 & x2)) | ((x1 | x2) & (x3 & x4))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:10011", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10011", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10011", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10011", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10011", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.2, "result": "SAT", "formula": "((((~x4 & ~x1) & (~x2 & ~x3)) | ((x3 | x2) & (x1 | x4))) & (((~x2 & ~x3) & (~x4 & ~x1)) | ((x1 & x4) | (x2 & x3))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:10100", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10100", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10100", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10100", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10100", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.3, "result": "UNSAT"}
+{"func": "sym:10100", "n": 4, "D": 5, "mode": "plain", "rows": 16, "vars": 2367, "clauses": 17696, "sec": 0.0, "result": "SAT", "formula": "(((((0 & ~x1) | (~x3 & x3)) | ((x3 | ~x2) & (~x4 & ~x1))) | (((~x3 | x1) & (0 | x4)) | ((x1 | ~x2) & (x2 | x3)))) & ((((~x2 | ~x1) | (~x3 & ~x4)) & ((~x3 | x1) | (x4 | x2))) & (((~x3 & x1) & (1 & ~x2)) | ((~x1 & x3) | (x2 | ~x4)))))", "boolean_ok": true, "hazard_free": false}
+{"func": "sym:10100", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10100", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10100", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10100", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10100", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.6, "result": "UNSAT"}
+{"func": "sym:10100", "n": 4, "D": 5, "mode": "hf", "rows": 81, "vars": 10557, "clauses": 83606, "sec": 0.0, "result": "SAT", "formula": "(((((x4 | x3) & (~x4 | ~x3)) & ((1 | 1) & (x2 | x1))) & (((1 & x4) & (~x2 | 0)) | ((~x2 | ~x1) & (~x1 | x3)))) | ((((~x3 | ~x3) & (x1 | ~x4)) | ((x4 & x3) & (~x1 & x3))) & (((x1 & ~x4) | (~x2 & 1)) & ((~x1 & 1) | (x2 & 1)))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:10101", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10101", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10101", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10101", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10101", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.1, "result": "SAT", "formula": "((((~x4 | ~x1) & (x4 | x1)) | ((~x2 | x3) & (~x3 | x2))) & (((x3 | x2) & (~x2 | ~x3)) | ((~x1 & ~x4) | (x1 & x4))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:10101", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10101", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10101", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10101", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10101", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.3, "result": "SAT", "formula": "((((~x3 & x2) | (~x4 & ~x1)) | ((x3 & ~x2) | (x4 & x1))) & (((~x3 & ~x2) | (x1 & ~x4)) | ((~x1 & x4) | (x2 & x3))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:10110", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10110", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10110", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10110", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10110", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.2, "result": "SAT", "formula": "((((x1 & x3) | (x4 | x2)) & ((x1 | x3) & (~x2 | ~x4))) | (((x4 & x2) & (~x3 | ~x1)) | ((~x3 & ~x1) & (~x4 & ~x2))))", "boolean_ok": true, "hazard_free": false}
+{"func": "sym:10110", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10110", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10110", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10110", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10110", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.8, "result": "UNSAT"}
+{"func": "sym:10110", "n": 4, "D": 5, "mode": "hf", "rows": 81, "vars": 10557, "clauses": 83606, "sec": 0.3, "result": "SAT", "formula": "(((((~x1 | ~x4) & (x2 | ~x3)) | ((x1 & x2) & (~x3 | ~x1))) & (((x2 & x3) | (x1 & x2)) | ((~x1 & ~x3) & (~x4 & ~x2)))) | ((((x4 & x2) | (x3 | x1)) | ((0 | ~x4) | (0 | ~x4))) & (((x4 & 1) | (x3 & x1)) & ((~x1 | ~x3) | (~x2 | ~x4)))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:10111", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10111", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10111", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10111", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10111", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.0, "result": "SAT", "formula": "((((~x1 | x3) & (~x4 | x1)) & ((~x2 & x1) | (~x3 & ~x2))) | (((x1 | x2) & (x4 | 0)) | ((x3 | x1) & (x2 | x4))))", "boolean_ok": true, "hazard_free": false}
+{"func": "sym:10111", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10111", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10111", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10111", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:10111", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.1, "result": "SAT", "formula": "((((x2 | x1) | (x3 & x4)) | ((~x3 & ~x1) & (~x4 & ~x1))) & (((~x2 | x3) & (~x1 | x3)) | ((x4 | x1) & (x2 | x4))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:11000", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11000", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11000", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11000", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "SAT", "formula": "(((~x2 & ~x3) & (~x4 | ~x1)) | ((~x2 | ~x3) & (~x1 & ~x4)))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:11000", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11000", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11000", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11000", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "SAT", "formula": "(((~x3 & ~x1) | (~x4 & ~x2)) & ((~x2 & ~x1) | (~x3 & ~x4)))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:11001", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11001", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11001", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11001", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11001", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.0, "result": "SAT", "formula": "((((x2 | ~x3) & (~x4 & ~x3)) | ((~x1 & ~x2) | (x2 & x1))) & (((1 & x4) & (x1 & x3)) | ((~x2 & ~x3) | (~x4 & ~x1))))", "boolean_ok": true, "hazard_free": false}
+{"func": "sym:11001", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11001", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11001", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11001", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11001", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.2, "result": "SAT", "formula": "((((x1 & x4) & (x2 & x3)) | ((~x4 | ~x3) & (~x2 & ~x1))) | (((x2 & ~x4) & (~x3 & ~x1)) | ((~x1 | ~x2) & (~x3 & ~x4))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:11010", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11010", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11010", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11010", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11010", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.5, "result": "UNSAT"}
+{"func": "sym:11010", "n": 4, "D": 5, "mode": "plain", "rows": 16, "vars": 2367, "clauses": 17696, "sec": 0.1, "result": "SAT", "formula": "(((((1 & x3) & (~x4 | ~x3)) | ((x1 & ~x2) | (~x3 & ~x1))) | (((x1 & x2) | (x3 | 0)) & ((x2 & x3) | (~x3 & x4)))) & ((((x2 & x1) | (~x2 & ~x1)) & ((x2 & ~x4) | (~x3 | ~x1))) | (((~x1 | ~x2) & (x2 | x1)) & ((x4 & x3) | (~x3 & ~x4)))))", "boolean_ok": true, "hazard_free": false}
+{"func": "sym:11010", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11010", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11010", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11010", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11010", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.7, "result": "UNSAT"}
+{"func": "sym:11010", "n": 4, "D": 5, "mode": "hf", "rows": 81, "vars": 10557, "clauses": 83606, "sec": 0.3, "result": "SAT", "formula": "(((((x4 & x2) | (~x1 & ~x3)) | ((x2 | x4) & (x3 & x1))) | (((0 | 0) | (~x2 & ~x1)) | ((~x4 & ~x2) | (0 | 0)))) & ((((x2 & x3) & (~x4 | ~x1)) | ((~x3 & ~x2) | (~x3 & x1))) | (((x4 & x3) & (~x2 & x1)) | ((~x1 & 1) & (~x4 & 1)))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:11011", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11011", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11011", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11011", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11011", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.0, "result": "SAT", "formula": "((((~x4 | x3) & (x1 | ~x2)) | ((x2 & x4) | (~x3 & ~x1))) & (((~x2 | x3) & (~x3 | x2)) | ((~x4 | x1) & (~x1 | x4))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:11011", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11011", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11011", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11011", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11011", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.2, "result": "SAT", "formula": "((((~x1 | x4) & (x1 | ~x4)) | ((x3 & x2) | (~x3 & ~x2))) & (((~x4 | x3) | (x2 | ~x1)) & ((~x3 | ~x2) | (x1 | x4))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:11100", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11100", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11100", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11100", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "SAT", "formula": "(((~x1 | ~x3) & (~x2 | ~x4)) | ((~x3 | ~x4) & (~x2 | ~x1)))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:11100", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11100", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11100", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11100", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "SAT", "formula": "(((~x1 & ~x4) | (~x2 | ~x3)) & ((~x3 & ~x2) | (~x4 | ~x1)))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:11101", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11101", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11101", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11101", "n": 4, "D": 3, "mode": "plain", "rows": 16, "vars": 567, "clauses": 4304, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11101", "n": 4, "D": 4, "mode": "plain", "rows": 16, "vars": 1167, "clauses": 8768, "sec": 0.0, "result": "SAT", "formula": "((((~x1 | ~x2) & (~x1 | x4)) & ((~x1 | x4) & (~x3 | ~x4))) | (((~x3 | ~x2) | (x4 & x1)) & ((x3 & x2) | (~x1 | ~x4))))", "boolean_ok": true, "hazard_free": false}
+{"func": "sym:11101", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11101", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11101", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11101", "n": 4, "D": 3, "mode": "hf", "rows": 81, "vars": 2517, "clauses": 20294, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11101", "n": 4, "D": 4, "mode": "hf", "rows": 81, "vars": 5197, "clauses": 41398, "sec": 0.1, "result": "SAT", "formula": "((((~x4 | ~x3) | (~x1 & ~x2)) & ((~x1 | ~x2) | (~x3 & ~x4))) | (((x2 & x4) | (~x3 | ~x1)) & ((x3 & ~x4) | (x1 & x3))))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:11110", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11110", "n": 4, "D": 1, "mode": "plain", "rows": 16, "vars": 117, "clauses": 956, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11110", "n": 4, "D": 2, "mode": "plain", "rows": 16, "vars": 267, "clauses": 2072, "sec": 0.0, "result": "SAT", "formula": "((~x4 | ~x1) | (~x3 | ~x2))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:11110", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11110", "n": 4, "D": 1, "mode": "hf", "rows": 81, "vars": 507, "clauses": 4466, "sec": 0.0, "result": "UNSAT"}
+{"func": "sym:11110", "n": 4, "D": 2, "mode": "hf", "rows": 81, "vars": 1177, "clauses": 9742, "sec": 0.0, "result": "SAT", "formula": "((~x1 | ~x2) | (~x3 | ~x4))", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:11111", "n": 4, "D": 0, "mode": "plain", "rows": 16, "vars": 42, "clauses": 398, "sec": 0.0, "result": "SAT", "formula": "1", "boolean_ok": true, "hazard_free": true}
+{"func": "sym:11111", "n": 4, "D": 0, "mode": "hf", "rows": 81, "vars": 172, "clauses": 1828, "sec": 0.0, "result": "SAT", "formula": "1", "boolean_ok": true, "hazard_free": true}

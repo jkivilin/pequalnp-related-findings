@@ -1,0 +1,17 @@
+control n=3 weights 1 depth 3 expected UNSAT got UNSAT
+control n=3 weights 1 depth 4 expected SAT got SAT
+control n=3 weights 0,1 depth 2 expected UNSAT got UNSAT
+control n=3 weights 0,1 depth 3 expected SAT got SAT
+control n=3 weights 0 depth 2 expected SAT got SAT
+control n=4 weights 0,3 depth 4 expected UNSAT got UNSAT
+control n=4 weights 0,3 depth 5 expected SAT got SAT
+control n=4 weights 2 depth 3 expected UNSAT got UNSAT
+control n=4 weights 2 depth 4 expected SAT got SAT
+control n=4 weights 0,2 depth 4 expected UNSAT got UNSAT
+control n=4 weights 0,2 depth 5 expected SAT got SAT
+target n=5 weights 0,3 depth 6 got SAT 13:45:51
+target n=5 weights 0,3 depth 5 got UNSAT 13:54:25
+target n=5 weights 1,4 depth 6 got SAT 13:54:35
+target n=5 weights 1,4 depth 5 got UNSAT 14:01:36
+target n=5 weights 2,5 depth 6 got SAT 14:01:38
+target n=5 weights 2,5 depth 5 got UNSAT 14:09:47

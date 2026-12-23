@@ -1,0 +1,6 @@
+kwu_n5_w1_4_d5 cnf=e8c4f7e194e182d4 rc=20 s UNSATISFIABLE 1169s check=s VERIFIED drat=c6e66c77713d63eb 14:12
+kwu_n5_w0_3_d5 cnf=ceb365d420e6e229 rc=20 s UNSATISFIABLE 1245s check=s VERIFIED drat=08c33c4682a019d7 14:15
+hf_sym100100_n5_d5_order cnf=3c266f0885ccbc19 rc=20 s UNSATISFIABLE 255s check=s VERIFIED drat=1075d93c84e10cb2 14:20
+hf_sym010010_n5_d5_order cnf=a5ceafb7a26373c8 rc=20 s UNSATISFIABLE 323s check=s VERIFIED drat=188b98c7dfc7ed7e 14:27
+hf_sym001001_n5_d5_order cnf=4872e636bb533e25 rc=20 s UNSATISFIABLE 363s check=s VERIFIED drat=c28806a6ff4c0da3 14:34
+kwu_n5_w2_5_d5 cnf=4acac71e291e3c6d rc=20 s UNSATISFIABLE 1193s check=s VERIFIED drat=bdcafea769bf3575 14:41

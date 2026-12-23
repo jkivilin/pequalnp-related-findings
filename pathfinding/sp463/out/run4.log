@@ -1,0 +1,4 @@
+controls done, mismatches 0, cases 92
+{"func": "sym:100100", "n": 5, "D": 5, "mode": "hf", "order": true, "rows": 243, "vars": 46099, "clauses": 324817, "sec": 167.6, "result": "UNSAT"}
+{"func": "sym:010010", "n": 5, "D": 5, "mode": "hf", "order": true, "rows": 243, "vars": 46099, "clauses": 324817, "sec": 222.7, "result": "UNSAT"}
+{"func": "sym:001001", "n": 5, "D": 5, "mode": "hf", "order": true, "rows": 243, "vars": 46099, "clauses": 324817, "sec": 287.2, "result": "UNSAT"}

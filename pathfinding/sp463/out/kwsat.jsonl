@@ -1,0 +1,17 @@
+{"n": 3, "weights": [1], "d": 3, "rows": 3, "cols": 4, "vars": 260, "clauses": 548, "sec": 0.0, "result": "UNSAT"}
+{"n": 3, "weights": [1], "d": 4, "rows": 3, "cols": 4, "vars": 540, "clauses": 1132, "sec": 0.0, "result": "SAT", "protocol_checked": true}
+{"n": 3, "weights": [0, 1], "d": 2, "rows": 3, "cols": 3, "vars": 96, "clauses": 193, "sec": 0.0, "result": "UNSAT"}
+{"n": 3, "weights": [0, 1], "d": 3, "rows": 3, "cols": 3, "vars": 208, "clauses": 413, "sec": 0.0, "result": "SAT", "protocol_checked": true}
+{"n": 3, "weights": [0], "d": 2, "rows": 1, "cols": 3, "vars": 48, "clauses": 79, "sec": 0.0, "result": "SAT", "protocol_checked": true}
+{"n": 4, "weights": [0, 3], "d": 4, "rows": 5, "cols": 13, "vars": 2364, "clauses": 6573, "sec": 0.3, "result": "UNSAT"}
+{"n": 4, "weights": [0, 3], "d": 5, "rows": 5, "cols": 13, "vars": 4812, "clauses": 13341, "sec": 0.1, "result": "SAT", "protocol_checked": true}
+{"n": 4, "weights": [2], "d": 3, "rows": 6, "cols": 8, "vars": 857, "clauses": 2408, "sec": 0.0, "result": "UNSAT"}
+{"n": 4, "weights": [2], "d": 4, "rows": 6, "cols": 8, "vars": 1777, "clauses": 4960, "sec": 0.2, "result": "SAT", "protocol_checked": true}
+{"n": 4, "weights": [0, 2], "d": 4, "rows": 7, "cols": 8, "vars": 2040, "clauses": 5512, "sec": 0.4, "result": "UNSAT"}
+{"n": 4, "weights": [0, 2], "d": 5, "rows": 7, "cols": 8, "vars": 4152, "clauses": 11192, "sec": 0.2, "result": "SAT", "protocol_checked": true}
+{"n": 5, "weights": [0, 3], "d": 6, "rows": 11, "cols": 25, "vars": 37576, "clauses": 122439, "sec": 1.1, "result": "SAT", "protocol_checked": true}
+{"n": 5, "weights": [0, 3], "d": 5, "rows": 11, "cols": 25, "vars": 18632, "clauses": 60807, "sec": 513.9, "result": "UNSAT"}
+{"n": 5, "weights": [1, 4], "d": 6, "rows": 10, "cols": 32, "vars": 43669, "clauses": 142464, "sec": 9.7, "result": "SAT", "protocol_checked": true}
+{"n": 5, "weights": [1, 4], "d": 5, "rows": 10, "cols": 32, "vars": 21653, "clauses": 70752, "sec": 421.2, "result": "UNSAT"}
+{"n": 5, "weights": [2, 5], "d": 6, "rows": 11, "cols": 25, "vars": 37576, "clauses": 122439, "sec": 1.2, "result": "SAT", "protocol_checked": true}
+{"n": 5, "weights": [2, 5], "d": 5, "rows": 11, "cols": 25, "vars": 18632, "clauses": 60807, "sec": 489.3, "result": "UNSAT"}
