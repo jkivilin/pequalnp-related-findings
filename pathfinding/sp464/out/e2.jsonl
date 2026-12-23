@@ -1,0 +1,152 @@
+{"func": "tt:e8", "n": 3, "D": 1, "root": "free", "order": true, "sym": false, "vars": 49, "clauses": 265, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:e8", "n": 3, "D": 2, "root": "free", "order": true, "sym": false, "vars": 115, "clauses": 593, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:e8", "n": 3, "D": 3, "root": "free", "order": true, "sym": false, "vars": 247, "clauses": 1249, "sec": 0.0, "result": "SAT", "formula": "(((0 & x2) | (x3 | x2)) & ((x3 | x1) & (x2 | x1)))", "nonconst_leaves": 7}
+{"func": "tt:96", "n": 3, "D": 1, "root": "free", "order": true, "sym": false, "vars": 49, "clauses": 265, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:96", "n": 3, "D": 2, "root": "free", "order": true, "sym": false, "vars": 115, "clauses": 593, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:96", "n": 3, "D": 3, "root": "free", "order": true, "sym": false, "vars": 247, "clauses": 1249, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:96", "n": 3, "D": 4, "root": "free", "order": true, "sym": false, "vars": 511, "clauses": 2561, "sec": 0.0, "result": "SAT", "formula": "((((x3 & 1) | (x2 & ~x1)) | ((x1 & ~x2) & (x3 | x1))) & (((~x1 & ~x2) | (~x1 & ~x3)) | ((x2 & x1) | (~x3 & ~x3))))", "nonconst_leaves": 15}
+{"func": "tt:d8", "n": 3, "D": 1, "root": "free", "order": true, "sym": false, "vars": 49, "clauses": 265, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:d8", "n": 3, "D": 2, "root": "free", "order": true, "sym": false, "vars": 115, "clauses": 593, "sec": 0.0, "result": "SAT", "formula": "((x3 & ~x1) | (x2 & x1))", "nonconst_leaves": 4}
+{"func": "tt:16", "n": 3, "D": 1, "root": "free", "order": true, "sym": false, "vars": 49, "clauses": 265, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:16", "n": 3, "D": 2, "root": "free", "order": true, "sym": false, "vars": 115, "clauses": 593, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:16", "n": 3, "D": 3, "root": "free", "order": true, "sym": false, "vars": 247, "clauses": 1249, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:16", "n": 3, "D": 4, "root": "free", "order": true, "sym": false, "vars": 511, "clauses": 2561, "sec": 0.0, "result": "SAT", "formula": "((((x3 | x2) & (~x1 & 1)) & ((~x1 | ~x2) & (~x2 | ~x3))) | (((0 & 1) | (0 & 1)) | ((x1 & ~x2) & (~x3 | ~x3))))", "nonconst_leaves": 11}
+{"func": "tt:8000000000000000", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:8000000000000000", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:8000000000000000", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "SAT", "formula": "(((x6 | x6) & (x4 & x3)) & ((x5 | x5) & (x2 & x1)))", "nonconst_leaves": 8}
+{"func": "tt:eee0eee0eee00000", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:eee0eee0eee00000", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:eee0eee0eee00000", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "SAT", "formula": "(((x6 | x5) & (1 & 1)) & ((x4 | x3) & (x2 | x1)))", "nonconst_leaves": 6}
+{"func": "tt:66006600000", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:66006600000", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:66006600000", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:66006600000", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.4, "result": "SAT", "formula": "((((x5 & ~x4) & (x3 | ~x2)) | ((x6 | x5) & (~x3 | ~x4))) & (((x4 | x3) & (x2 | x1)) & ((~x1 | ~x2) & (~x5 | ~x6))))", "nonconst_leaves": 16}
+{"func": "tt:fffff888f888f888", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:fffff888f888f888", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:fffff888f888f888", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "SAT", "formula": "(((0 & x3) | (x4 & x3)) | ((x6 & x5) | (x2 & x1)))", "nonconst_leaves": 7}
+{"func": "tt:fffffffffffffffe", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:fffffffffffffffe", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:fffffffffffffffe", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "SAT", "formula": "(((x4 & ~x3) | (x5 | x1)) | ((x6 | x2) | (x3 | x1)))", "nonconst_leaves": 8}
+{"func": "tt:6ff6ffffffff6ff6", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:6ff6ffffffff6ff6", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:6ff6ffffffff6ff6", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:6ff6ffffffff6ff6", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.1, "result": "SAT", "formula": "((((0 & 1) | (0 & 1)) | ((x6 & ~x5) | (x3 & ~x4))) | (((x4 & ~x3) | (x2 & ~x1)) | ((x5 & ~x6) | (x1 & ~x2))))", "nonconst_leaves": 12}
+{"func": "tt:f888800080008000", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:f888800080008000", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:f888800080008000", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:f888800080008000", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.2, "result": "SAT", "formula": "((((x6 & x3) & (~x1 | ~x2)) & ((x5 & x4) & (~x1 | ~x2))) | (((x6 & x5) | (x4 & x3)) & ((0 | 0) | (x2 & x1))))", "nonconst_leaves": 14}
+{"func": "tt:fffefffefffeeee0", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:fffefffefffeeee0", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:fffefffefffeeee0", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:fffefffefffeeee0", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.0, "result": "SAT", "formula": "((((x6 | x5) | (x2 | x1)) & ((x3 | x2) | (x4 | x1))) & (((x6 | x5) | (x4 | x3)) | ((~x1 & ~x2) & (~x2 & ~x3))))", "nonconst_leaves": 16}
+{"func": "tt:6606ff66ff60660", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:6606ff66ff60660", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:6606ff66ff60660", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:6606ff66ff60660", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.9, "result": "UNSAT"}
+{"func": "tt:6606ff66ff60660", "n": 6, "D": 5, "root": "free", "order": true, "sym": false, "vars": 6495, "clauses": 49505, "sec": 5.7, "result": "SAT", "formula": "(((((x5 & ~x3) & (x4 & ~x6)) | ((x5 & ~x6) & (x3 & ~x4))) | (((x4 & ~x1) | (x3 & ~x1)) & ((0 | x2) & (~x3 | ~x4)))) | ((((x6 & ~x5) | (x5 & ~x6)) & ((x2 | x1) & (~x1 | ~x2))) | (((x4 | x3) & (~x3 | ~x4)) & ((x6 & ~x5) | (x1 & ~x2)))))", "nonconst_leaves": 31}
+{"func": "tt:8777788878887888", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:8777788878887888", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:8777788878887888", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:8777788878887888", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.5, "result": "UNSAT"}
+{"func": "tt:8777788878887888", "n": 6, "D": 5, "root": "free", "order": true, "sym": false, "vars": 6495, "clauses": 49505, "sec": 5.1, "result": "SAT", "formula": "(((((x6 & ~x3) | (x4 & ~x5)) & ((x5 | x3) & (~x1 | ~x2))) | (((x6 & x5) | (x4 & x3)) & ((~x1 | ~x2) & (~x4 | ~x6)))) | ((((x6 & x5) & (x3 & x2)) & ((x4 | ~x1) & (x1 | ~x4))) | (((x2 & ~x3) | (x2 & ~x4)) & ((x1 | ~x2) & (~x5 | ~x6)))))", "nonconst_leaves": 32}
+{"func": "tt:eee1eee1eee1111e", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:eee1eee1eee1111e", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:eee1eee1eee1111e", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:eee1eee1eee1111e", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.2, "result": "UNSAT"}
+{"func": "tt:eee1eee1eee1111e", "n": 6, "D": 5, "root": "free", "order": true, "sym": false, "vars": 6495, "clauses": 49505, "sec": 1.1, "result": "SAT", "formula": "(((((x4 | x3) & (~x2 & ~x6)) & ((x5 & x1) | (~x1 & ~x5))) | (((x6 | x2) & (~x1 & ~x4)) & ((~x3 & ~x5) & (~x2 | ~x6)))) | ((((x6 | x5) & (x2 | x1)) & ((x4 | x3) & (x6 | x2))) | (((x5 | x1) & (~x3 & ~x4)) & ((~x1 & ~x2) | (~x5 & ~x6)))))", "nonconst_leaves": 32}
+{"func": "tt:f777800080008000", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:f777800080008000", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:f777800080008000", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "SAT", "formula": "(((x6 & x5) | (x2 & x1)) & ((x4 & x3) | (~x1 | ~x2)))", "nonconst_leaves": 8}
+{"func": "tt:fff1fff1fff1eee0", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:fff1fff1fff1eee0", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:fff1fff1fff1eee0", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "SAT", "formula": "(((x6 | x5) | (x2 | x1)) & ((x4 | x3) | (~x1 & ~x2)))", "nonconst_leaves": 8}
+{"func": "tt:6609ff99ff90660", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:6609ff99ff90660", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:6609ff99ff90660", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:6609ff99ff90660", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.2, "result": "SAT", "formula": "((((x5 & ~x6) | (x2 & ~x1)) | ((x6 & ~x5) | (x1 & ~x2))) & (((x4 & ~x3) | (x2 & x1)) | ((x3 & ~x4) | (~x1 & ~x2))))", "nonconst_leaves": 16}
+{"func": "tt:777788878887888", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:777788878887888", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:777788878887888", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:777788878887888", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.8, "result": "UNSAT"}
+{"func": "tt:777788878887888", "n": 6, "D": 5, "root": "free", "order": true, "sym": false, "vars": 6495, "clauses": 49505, "sec": 1.7, "result": "SAT", "formula": "(((((x6 & x5) & (~x3 | ~x4)) & ((x6 | x5) & (~x1 | ~x2))) & (((x6 & x5) | (x6 & x2)) & ((x6 | x6) & (x6 | x6)))) | ((((x4 & x3) | (x2 & x1)) & ((~x1 | ~x3) | (~x2 | ~x4))) & (((x1 & ~x6) & (~x4 | ~x6)) | ((x6 | ~x1) & (~x5 | ~x6)))))", "nonconst_leaves": 32}
+{"func": "tt:100010001111e", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:100010001111e", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:100010001111e", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:100010001111e", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.2, "result": "UNSAT"}
+{"func": "tt:100010001111e", "n": 6, "D": 5, "root": "free", "order": true, "sym": false, "vars": 6495, "clauses": 49505, "sec": 0.5, "result": "SAT", "formula": "(((((x6 | x5) & (~x3 & ~x4)) | ((x3 | x2) & (~x4 & ~x5))) | (((x4 & ~x6) | (x2 | x1)) & ((~x2 & ~x5) & (~x1 | ~x4)))) & ((((x6 | x5) | (x4 | x3)) & ((~x1 & ~x2) & (~x3 | ~x6))) | (((~x3 & ~x5) | (~x3 & ~x5)) & ((x2 | ~x3) & (~x6 & ~x6)))))", "nonconst_leaves": 32}
+{"func": "tt:6996900990096996", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:6996900990096996", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:6996900990096996", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:6996900990096996", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.1, "result": "UNSAT"}
+{"func": "tt:6996900990096996", "n": 6, "D": 5, "root": "free", "order": true, "sym": false, "vars": 6495, "clauses": 49505, "sec": 350.2, "result": "UNSAT"}
+{"func": "tt:6996900990096996", "n": 6, "D": 6, "root": "free", "order": true, "sym": false, "vars": 13119, "clauses": 99521, "sec": 1210.4, "result": "SAT", "formula": "((((((x5 | x4) | (x3 & ~x6)) & ((x5 & ~x6) | (~x3 | ~x4))) | (((x6 & ~x5) & (x4 | ~x3)) | ((x2 | x1) & (~x1 | ~x2)))) & ((((x2 & x1) | (~x1 & ~x2)) & ((x3 | ~x4) | (~x5 & ~x6))) | (((x4 | ~x3) & (x5 | ~x6)) & ((x3 & ~x5) | (x6 | ~x4))))) & (((((x1 & ~x3) | (x4 | ~x2)) & ((x4 & x1) | (~x5 | ~x6))) | (((~x1 & ~x4) | (x3 | ~x2)) & ((x6 | x1) | (~x3 & ~x5)))) & ((((x6 & x5) & (x1 & ~x4)) | ((x6 & x3) | (x2 & ~x3))) | (((~x1 & ~x3) & (~x5 | ~x6)) | ((x4 | ~x5) & (~x1 | ~x6))))))", "nonconst_leaves": 64}
+{"func": "tt:8000000000000000", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:8000000000000000", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:8000000000000000", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "SAT", "formula": "(((x6 | x6) & (x4 & x3)) & ((x5 | x5) & (x2 & x1)))", "nonconst_leaves": 8}
+{"func": "tt:fefefefefefefe00", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:fefefefefefefe00", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:fefefefefefefe00", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "SAT", "formula": "(((x6 | x4) | (x5 | x4)) & ((x3 | x2) | (x3 | x1)))", "nonconst_leaves": 8}
+{"func": "tt:e8e8e800e8000000", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:e8e8e800e8000000", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:e8e8e800e8000000", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:e8e8e800e8000000", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.7, "result": "SAT", "formula": "((((x6 | x6) | (x5 & x4)) & ((x5 | x4) & (x3 | x2))) & (((x6 & x1) | (x3 & x2)) | ((x1 | x1) & (x4 | ~x2))))", "nonconst_leaves": 16}
+{"func": "tt:9600009600969600", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:9600009600969600", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:9600009600969600", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:9600009600969600", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.7, "result": "UNSAT"}
+{"func": "tt:9600009600969600", "n": 6, "D": 5, "root": "free", "order": true, "sym": false, "vars": 6495, "clauses": 49505, "sec": 38.8, "result": "SAT", "formula": "(((((x6 | x5) | (x6 | x4)) & ((x4 & ~x6) | (x5 | ~x4))) & (((x6 & x4) | (~x3 & ~x5)) | ((~x4 | ~x5) & (~x5 | ~x6)))) & ((((x3 & x1) | (x3 & ~x2)) | ((x2 & ~x1) | (x1 & ~x2))) & (((~x2 | ~x2) & (~x1 | ~x3)) | ((x2 | ~x3) & (x1 | ~x3)))))", "nonconst_leaves": 32}
+{"func": "tt:d8d800d8d8000000", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:d8d800d8d8000000", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:d8d800d8d8000000", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "SAT", "formula": "(((x6 | x4) & (x3 | x1)) & ((x2 | ~x1) & (x5 | ~x4)))", "nonconst_leaves": 8}
+{"func": "tt:1600161600", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:1600161600", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:1600161600", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:1600161600", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.9, "result": "UNSAT"}
+{"func": "tt:1600161600", "n": 6, "D": 5, "root": "free", "order": true, "sym": false, "vars": 6495, "clauses": 49505, "sec": 1.5, "result": "SAT", "formula": "(((((x6 | x5) & (~x4 & ~x5)) | ((x5 | x4) & (~x6 & 1))) & (((x2 & ~x1) & (x2 & ~x1)) | ((0 | x3) | (x1 & ~x2)))) & ((((~x2 | ~x3) & (~x4 | ~x5)) & ((~x2 & ~x6) | (~x1 | ~x3))) & (((~x1 | ~x3) | (~x4 & ~x5)) & ((x3 | x1) | (x2 | ~x5)))))", "nonconst_leaves": 30}
+{"func": "tt:ff80808080808080", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:ff80808080808080", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:ff80808080808080", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "SAT", "formula": "(((x6 & x5) & (x4 & x4)) | ((x3 & x1) & (x2 | x2)))", "nonconst_leaves": 8}
+{"func": "tt:fffffffffffffffe", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:fffffffffffffffe", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:fffffffffffffffe", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "SAT", "formula": "(((x4 & ~x3) | (x5 | x1)) | ((x6 | x2) | (x3 | x1)))", "nonconst_leaves": 8}
+{"func": "tt:ffffffe8ffe8e8e8", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:ffffffe8ffe8e8e8", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:ffffffe8ffe8e8e8", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:ffffffe8ffe8e8e8", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.1, "result": "SAT", "formula": "((((x6 & x4) | (x3 & x2)) | ((x6 & x5) | (x3 & x1))) | (((x4 & ~x2) & (x3 & x2)) | ((x5 & x4) | (x2 & x1))))", "nonconst_leaves": 16}
+{"func": "tt:ff9696ff96ffff96", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:ff9696ff96ffff96", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:ff9696ff96ffff96", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:ff9696ff96ffff96", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.2, "result": "UNSAT"}
+{"func": "tt:ff9696ff96ffff96", "n": 6, "D": 5, "root": "free", "order": true, "sym": false, "vars": 6495, "clauses": 49505, "sec": 8.1, "result": "SAT", "formula": "(((((x5 & ~x4) & (~x4 & ~x6)) | ((x3 & x1) & (x2 | x2))) | (((x6 & x5) & (x4 & 1)) | ((x3 & ~x2) & (~x1 | ~x3)))) | ((((x6 | x4) & (1 & 1)) & ((0 | ~x5) & (~x4 | ~x6))) | (((x2 & ~x1) | (x1 & ~x2)) & ((0 | ~x3) & (~x3 & 1)))))", "nonconst_leaves": 26}
+{"func": "tt:ffffd8ffffd8d8d8", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:ffffd8ffffd8d8d8", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:ffffd8ffffd8d8d8", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "SAT", "formula": "(((x6 & ~x4) | (x5 & x4)) | ((x3 | x1) & (x2 | ~x1)))", "nonconst_leaves": 8}
+{"func": "tt:161616ff16ffff16", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:161616ff16ffff16", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:161616ff16ffff16", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:161616ff16ffff16", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.2, "result": "UNSAT"}
+{"func": "tt:161616ff16ffff16", "n": 6, "D": 5, "root": "free", "order": true, "sym": false, "vars": 6495, "clauses": 49505, "sec": 0.9, "result": "SAT", "formula": "(((((x4 & ~x5) & (~x6 & 1)) | ((0 | x2) & (~x1 & ~x3))) & (((x5 | x4) & (~x4 | ~x5)) | ((x4 | x2) & (~x5 | 1)))) | ((((x5 & ~x6) & (~x4 | ~x4)) | ((x3 | x1) & (~x1 & ~x2))) | (((x6 | x4) & (~x4 & ~x5)) | ((x1 | x1) & (~x2 & ~x3)))))", "nonconst_leaves": 29}
+{"func": "tt:7f80808080808080", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:7f80808080808080", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:7f80808080808080", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:7f80808080808080", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.4, "result": "SAT", "formula": "((((x5 & x4) & (x6 | ~x5)) | ((x3 & x1) & (x2 | x2))) & (((x3 & ~x6) | (~x1 | ~x2)) | ((~x3 | ~x4) | (~x4 | ~x5))))", "nonconst_leaves": 16}
+{"func": "tt:1010101010101fe", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:1010101010101fe", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:1010101010101fe", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:1010101010101fe", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.0, "result": "SAT", "formula": "((((x3 | x2) & (x3 | ~x1)) | ((x6 | x4) | (x5 | x1))) & (((~x1 & ~x3) & (~x2 & 1)) | ((~x4 & 1) & (~x5 & ~x6))))", "nonconst_leaves": 14}
+{"func": "tt:171717e817e8e8e8", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:171717e817e8e8e8", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:171717e817e8e8e8", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:171717e817e8e8e8", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.9, "result": "UNSAT"}
+{"func": "tt:171717e817e8e8e8", "n": 6, "D": 5, "root": "free", "order": true, "sym": false, "vars": 6495, "clauses": 49505, "sec": 50.4, "result": "SAT", "formula": "(((((x6 | x5) & (~x1 | ~x3)) & ((x6 & x5) | (x4 & 1))) | (((x3 & x3) | (x2 & x1)) & ((x2 | x1) & (~x4 | ~x6)))) & ((((x5 & ~x4) | (x2 & ~x5)) & ((~x4 & ~x5) | (0 | ~x6))) | (((~x1 & ~x3) | (0 | ~x2)) & ((x3 & ~x5) | (~x1 | ~x3)))))", "nonconst_leaves": 29}
+{"func": "tt:2727d82727d8d8d8", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:2727d82727d8d8d8", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:2727d82727d8d8d8", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:2727d82727d8d8d8", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.2, "result": "SAT", "formula": "((((x6 & ~x4) | (x3 & ~x1)) | ((x5 & x4) | (x2 & x1))) & (((x4 & ~x5) | (x1 & ~x2)) | ((~x1 & ~x3) | (~x4 & ~x6))))", "nonconst_leaves": 16}
+{"func": "tt:161616e916e9e916", "n": 6, "D": 1, "root": "free", "order": true, "sym": false, "vars": 285, "clauses": 2615, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:161616e916e9e916", "n": 6, "D": 2, "root": "free", "order": true, "sym": false, "vars": 699, "clauses": 5741, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:161616e916e9e916", "n": 6, "D": 3, "root": "free", "order": true, "sym": false, "vars": 1527, "clauses": 11993, "sec": 0.0, "result": "UNSAT"}
+{"func": "tt:161616e916e9e916", "n": 6, "D": 4, "root": "free", "order": true, "sym": false, "vars": 3183, "clauses": 24497, "sec": 0.2, "result": "UNSAT"}
+{"func": "tt:161616e916e9e916", "n": 6, "D": 5, "root": "free", "order": true, "sym": false, "vars": 6495, "clauses": 49505, "sec": 394.1, "result": "UNSAT"}
+{"func": "tt:161616e916e9e916", "n": 6, "D": 5, "root": "free", "order": true, "sym": false, "vars": 6495, "clauses": 49505, "sec": 361.9, "result": "UNSAT"}
+{"func": "tt:161616e916e9e916", "n": 6, "D": 6, "root": "free", "order": true, "sym": false, "vars": 13119, "clauses": 99521, "sec": 2244.5, "result": "SAT", "formula": "((((((x6 & x4) | (x3 & x1)) | ((x5 | x2) & (~x2 | ~x5))) | (((x6 | x4) & (~x1 & ~x3)) | ((x3 | x1) & (~x4 & ~x6)))) & ((((x6 | x4) & (x3 | x1)) | ((~x1 & ~x2) & (~x4 & ~x6))) | (((x5 | x4) & (x3 | x2)) | ((~x3 & ~x5) & (~x2 | ~x6))))) & (((((x6 | x4) & (x1 | ~x4)) | ((x2 & ~x1) & (x6 | ~x4))) | (((x5 | x3) | (~x2 & ~x6)) & ((x4 | x1) | (~x3 | ~x5)))) & ((((x3 | x1) & (~x1 | ~x3)) & ((x6 | ~x3) & (~x2 | ~x4))) | (((~x1 | ~x4) & (~x3 | ~x6)) | ((~x4 & ~x5) | (~x5 & ~x6))))))", "nonconst_leaves": 64}

@@ -1,0 +1,4 @@
+ctl_MAJ3 3 e8
+ctl_XOR3 3 96
+ctl_MUX 3 d8
+ctl_EX1 3 16
