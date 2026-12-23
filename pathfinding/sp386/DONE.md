@@ -20,9 +20,11 @@ Krinkin's preprint (arXiv 2603.09379; exact AIG tables for the 222 NPN-4 classes
 exist in EDA tooling, not searched): A = 10 for the NPN classes 0x1669 and 0x166b, open in arXiv 2603.09379.
 Files: NOTES.md, DONE.md, PROGRESS.md, tools/aigfree.py, tools/join.py, out/, papers/.
 
+**Literature gate (2026-12-23):** these values are not new. Knuth, TAOCP 4A §7.1.2, exercise 20 and its answer (R. Schroeppel, 2004), already gives the full canalizing cost distribution (AND-inverter size with free complements) for all 4-variable functions, including the four cost-10 classes. OEIS A401174 (2026-10-16) has the same counts and a DRAT-checked proof that 9 gates are not enough for 0x1669 and 0x166b. Our formula-size column matches Knuth's L̂. Our certification below is an independent re-check only.
+
 ## Certification of A = 10 for NPN classes 0x1669 and 0x166b (coordinator, 2026-12-21)
 
-The two values new relative to Krinkin (arXiv 2603.09379) are now proof-checked. The reviewer's second encoding (review/kky.py, normal odd-weight gates, KKY style) at 9 gates was dumped to DIMACS (cert/kky_dump.py), solved by CaDiCaL 3.1.0 with DRAT output, and the proofs checked by drat-trim (commit 2e3b2dc0):
+The two values left open by Krinkin (arXiv 2603.09379) are now proof-checked. The reviewer's second encoding (review/kky.py, normal odd-weight gates, KKY style) at 9 gates was dumped to DIMACS (cert/kky_dump.py), solved by CaDiCaL 3.1.0 with DRAT output, and the proofs checked by drat-trim (commit 2e3b2dc0):
 
 | class | CNF (vars/clauses) | solve | proof size | drat-trim |
 |---|---|---|---|---|
