@@ -256,7 +256,7 @@ earlier literature check); 168 monotone functions with monotone depths 0..4 (6 /
  Monotone depth of all 7,581 monotone functions of 5 inputs by closure (count = Dedekind number M(5): control): depths 0..5 occur 7, 20, 180, 3132, 4241, 1 times; the single
  function of monotone depth 5 is in a class of orbit size 1 (MAJ_5, by sp425 / sp432). 180 classes (under permuting inputs) depend on all five inputs. For each, one SAT
  instance asks for a De Morgan formula, negations allowed, one level below the monotone depth: all 180 UNSAT, none undecided.
- | T07 | ours ("negations never help the depth of a monotone function", small-n form) | monotone depth = De Morgan depth for every monotone function of at most 5 inputs | holds | 168 functions at 4 inputs by table; 180 classes at 5 inputs by solver (functions on fewer inputs are covered by the smaller tables) |
+ | T07 | ours ("negations never help the depth of a monotone function", small-n form) | monotone depth = De Morgan depth for every monotone function of at most 5 inputs | holds | 168 functions at 4 inputs by table; all 5-input classes by exhaustive closure without solver (sp466 result 1; the 180 solver answers agree) (functions on fewer inputs are covered by the smaller tables) |
  Known to be false asymptotically (literature check). So the smallest counterexample has at least 6 inputs. Six inputs: 7,828,354 monotone functions (Dedekind M(6)) in 16,353
  classes; a closure over them is beyond a simple bounded run, and I have not designed one. Recorded as an open, well-posed question: the least n at which some
  monotone function has De Morgan depth below its monotone depth.

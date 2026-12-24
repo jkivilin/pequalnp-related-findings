@@ -1,0 +1,2 @@
+ctl_MAJ3 n=3 B=4 expected UNSAT got UNSAT 13:38:14
+ctl_MAJ3 n=3 B=5 expected SAT got SAT 13:38:14

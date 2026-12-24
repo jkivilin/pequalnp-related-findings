@@ -1,0 +1,6 @@
+control: 180 of 180 classes agree with the table
+depth 3 SAT count 39 mean sec 0.01 max sec 0.02
+depth 3 UNSAT count 61 mean sec 0.01 max sec 0.03
+depth 4 SAT count 294 mean sec 0.10 max sec 0.41
+depth 4 UNSAT count 6 mean sec 0.47 max sec 0.56
+depth 5 SAT count 20 mean sec 0.53 max sec 0.85

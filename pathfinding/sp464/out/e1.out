@@ -1,0 +1,2 @@
+pairs (f, g) on 2 + 2 inputs with both depending on both inputs: 100
+pairs with L(f o g) != L(f) L(g): 0

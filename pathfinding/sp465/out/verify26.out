@@ -1,0 +1,28 @@
+monotone depth <= 3: 38212 | De Morgan depth <= 2: 6724
+e8a8e800e8888000 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 18 orbit 720 OK
+eac8e880e8c0c000 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 21 orbit 720 OK
+eaeaea80ea808080 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 24 orbit 60 OK
+eee8e888eaa0c000 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 25 orbit 360 OK
+eee8e8a0ee808880 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 26 orbit 720 OK
+eee8e8a0ee88a000 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 26 orbit 720 OK
+eee8e8a8ea888888 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 28 orbit 90 OK
+eee8e8a8eac0c080 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 27 orbit 360 OK
+eee8e8e0eaa0c000 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 26 orbit 720 OK
+eee8e8e0eea0a080 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 28 orbit 360 OK
+eeeaeaa8eac0c800 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 29 orbit 720 OK
+eeeaeac0ecc8e080 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 30 orbit 720 OK
+eeeaeee8eee8a888 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 36 orbit 90 OK
+feeaeac8eee0ea00 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 34 orbit 720 OK
+feeaeae8eee0ea00 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 35 orbit 720 OK
+feeaeae8fc88c000 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 31 orbit 360 OK
+feeaece8eee0e000 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 33 orbit 360 OK
+feeaeee0eeeac880 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 36 orbit 360 OK
+feeafce8fce8a888 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 37 orbit 360 OK
+feeafce8fee8c8c0 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 38 orbit 720 OK
+feeafce8fee8cc80 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 38 orbit 720 OK
+feeafeeafeeaa880 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 40 orbit 60 OK
+feeefae8fea8f080 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 38 orbit 720 OK
+feeefee0feeaa880 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 39 orbit 360 OK
+feeefee8feeee8a0 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 43 orbit 720 OK
+fefefee8feeefa88 formula ok True depth 4 negated leaves 1 monotone True all vars True M>=5 True D>=4 True minterm count 46 orbit 720 OK
+ALL OK | functions in these classes: 13260

@@ -1,0 +1,5 @@
+ctl_MAJ3 n=3 B=4 expected UNSAT got UNSAT "sec": 0.0 13:44:01
+ctl_MAJ3 n=3 B=5 expected SAT got SAT "sec": 0.0 13:44:01
+ctl_XOR3 n=3 B=9 expected UNSAT got UNSAT "sec": 22.7 13:44:24
+ctl_XOR3 n=3 B=10 expected SAT got SAT "sec": 0.0 13:44:24
+ctl_XOR4 n=4 B=16 expected SAT got SAT "sec": 152.9 13:46:57

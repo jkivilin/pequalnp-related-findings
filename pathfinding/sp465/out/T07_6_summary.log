@@ -1,0 +1,25 @@
+round 0: classes 16143 monotone SAT (settled, M = D): 11589 monotone UNSAT (candidates): 4554 max sec 3.8
+round 0: candidates 4554 De Morgan SAT = COUNTEREXAMPLES: 26 De Morgan UNSAT (go one level up): 4528 max sec 9.8
+  COUNTEREXAMPLE e8a8e800e8888000 De Morgan depth 4 < monotone depth; ((((x5 | x4) & (x3 | x1)) & ((x3 | x2) & (x2 | x1))) & (((x6 | x5) & (x4 | ~x3)) | ((x3 & x1) & (x6 | x2))))
+  COUNTEREXAMPLE eac8e880e8c0c000 De Morgan depth 4 < monotone depth; ((((x6 & x1) & (x5 | x3)) | ((x5 & x3) | (x4 & x2))) & (((x6 | x5) & (x4 & x1)) | ((x2 | x2) & (x3 | ~x4))))
+  COUNTEREXAMPLE eaeaea80ea808080 De Morgan depth 4 < monotone depth; ((((x6 | x5) & (x4 | x1)) & ((x4 & x1) | (x3 & x2))) | (((x5 & x1) | (x3 & x2)) & ((x6 & x5) | (x1 & ~x5))))
+  COUNTEREXAMPLE eee8e888eaa0c000 De Morgan depth 4 < monotone depth; ((((x6 & x2) | (x5 & x1)) & ((x4 | x3) & (x5 | x1))) | (((x6 & x1) | (x3 & x2)) & ((x3 | x2) & (x4 | ~x3))))
+  COUNTEREXAMPLE eee8e8a0ee808880 De Morgan depth 4 < monotone depth; ((((x6 & x2) & (x5 | x4)) | ((x4 | x3) & (x1 | ~x6))) & (((x5 & x4) & (x2 | x1)) | ((x6 & x3) | (x2 & x1))))
+  COUNTEREXAMPLE eee8e8a0ee88a000 De Morgan depth 4 < monotone depth; ((((x5 & x2) & (x4 | x1)) | ((x6 & x3) | (x4 & x1))) & (((x6 & x2) & (x5 | x4)) | ((x5 | x3) & (x1 | ~x6))))
+  COUNTEREXAMPLE eee8e8a8ea888888 De Morgan depth 4 < monotone depth; ((((x6 & x3) & (x2 | x1)) | ((x5 & x4) | (x2 & x1))) & (((x5 & x2) & (x6 | x3)) | ((x4 | x1) & (x1 | ~x5))))
+  COUNTEREXAMPLE eee8e8a8eac0c080 De Morgan depth 4 < monotone depth; ((((x6 & x1) & (x3 | x2)) | ((x5 & x4) | (x3 & x2))) & (((x5 & x2) & (x6 | x3)) | ((x4 | x1) & (x1 | ~x5))))
+  COUNTEREXAMPLE eee8e8e0eaa0c000 De Morgan depth 4 < monotone depth; ((((x6 & x3) | (x5 & x1)) | ((x4 & x2) & (x6 | x3))) & (((x6 & x2) & (x5 | x3)) | ((x4 | x3) & (x1 | ~x6))))
+  COUNTEREXAMPLE eee8e8e0eea0a080 De Morgan depth 4 < monotone depth; ((((x5 | x4) & (x2 | x1)) | ((x3 & ~x5) & (x6 | x2))) & (((x6 & x2) & (x3 | x1)) | ((x5 & x4) | (x3 & x1))))
+  COUNTEREXAMPLE eeeaeaa8eac0c800 De Morgan depth 4 < monotone depth; ((((x6 & x1) | (x3 & x2)) & ((x5 | x4) | (x3 & ~x2))) | (((x6 & x2) | (x4 & x1)) & ((x5 & x4) | (x2 & x1))))
+  COUNTEREXAMPLE eeeaeac0ecc8e080 De Morgan depth 4 < monotone depth; ((((x6 & ~x1) | (x5 | x4)) & ((x6 & x1) | (x3 & x2))) | (((x5 & x2) & (x4 | x1)) | ((x3 & x1) & (x4 | x2))))
+  COUNTEREXAMPLE eeeaeee8eee8a888 De Morgan depth 4 < monotone depth; ((((x6 | x5) & (x2 | x1)) & ((x4 | x3) | (x2 & x1))) | (((x4 & x3) | (x5 | x2)) & ((x6 & x1) | (x1 & ~x5))))
+  COUNTEREXAMPLE feeaeac8eee0ea00 De Morgan depth 4 < monotone depth; ((((x5 & x3) & (x6 | ~x4)) | ((x6 | x4) & (x2 | x1))) & (((x5 & x1) | (x4 | x2)) & ((x5 & x4) | (x3 | x1))))
+  COUNTEREXAMPLE feeaeae8eee0ea00 De Morgan depth 4 < monotone depth; ((((x5 & x3) & (x6 | ~x4)) | ((x6 | x4) & (x2 | x1))) & (((x5 | x3) & (x4 | x1)) | ((x4 | x2) & (x3 | x1))))
+  COUNTEREXAMPLE feeaeae8fc88c000 De Morgan depth 4 < monotone depth; ((((x6 & x1) | (x5 & x4)) & ((x4 & ~x5) | (x3 | x2))) | (((x5 & x1) & (x6 | x2)) | ((x6 | x4) & (x3 & x2))))
+  COUNTEREXAMPLE feeaece8eee0e000 De Morgan depth 4 < monotone depth; ((((x5 & x3) & (x6 | ~x4)) | ((x6 | x4) & (x2 | x1))) & (((x6 & x2) | (x5 | x3)) & ((x3 & x2) | (x4 | x1))))
+  COUNTEREXAMPLE feeaeee0eeeac880 De Morgan depth 4 < monotone depth; ((((x5 & x1) | (x4 & x3)) & ((x6 & x5) | (x2 | ~x4))) | (((x4 | x3) & (x2 | x1)) & ((x6 | x5) | (x2 & x1))))
+  COUNTEREXAMPLE feeafce8fce8a888 De Morgan depth 4 < monotone depth; ((((x6 | x5) & (x3 | x2)) & ((x3 & x2) | (x4 | x1))) | (((x4 & x3) | (x6 | x2)) & ((x1 & x1) & (x5 | ~x6))))
+  COUNTEREXAMPLE feeafce8fee8c8c0 De Morgan depth 4 < monotone depth; ((((x6 | x5) & (x3 | x2)) & ((x3 & x2) | (x4 | x1))) | (((x4 & x1) | (x6 | x3)) & ((x5 & x1) | (x2 & ~x6))))
+round 1: classes 4528 monotone SAT (settled, M = D): 4527 monotone UNSAT (candidates): 1 max sec 1.0
+round 1: candidates 1 De Morgan SAT = COUNTEREXAMPLES: 0 De Morgan UNSAT (go one level up): 1 max sec 0.2
+round 2: classes 1 monotone SAT (settled, M = D): 1 monotone UNSAT (candidates): 0 max sec 0.2

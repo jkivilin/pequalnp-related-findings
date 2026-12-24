@@ -1,0 +1,7 @@
+{"tt": "e8", "n": 3, "B": 4, "vars": 183, "clauses": 1139, "sec": 0.0, "result": "UNSAT"}
+{"tt": "e8", "n": 3, "B": 5, "vars": 244, "clauses": 1711, "sec": 0.0, "result": "SAT"}
+{"tt": "96", "n": 3, "B": 9, "vars": 528, "clauses": 5519, "sec": 18.1, "result": "UNSAT"}
+{"tt": "96", "n": 3, "B": 10, "vars": 609, "clauses": 6931, "sec": 0.2, "result": "SAT"}
+{"tt": "6996", "n": 4, "B": 16, "vars": 1737, "clauses": 31852, "sec": 242.6, "result": "SAT"}
+{"tt":"6996","B":15,"result":"TIMEOUT"}
+{"tt": "fee8e880", "n": 5, "B": 14, "vars": 2377, "clauses": 42529, "sec": 6.6, "result": "SAT"}

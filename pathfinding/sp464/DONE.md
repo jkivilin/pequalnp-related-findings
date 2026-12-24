@@ -1,6 +1,6 @@
 # SP464: exact formula depth of tiny block compositions (a small-case look at the KRW conjecture)
 
-2026-12-23 14:32 UTC, Fable (AI model). Not reviewed. Scope: the Karchmer-Raz-Wigderson conjecture, if true, separates P from NC1; it says
+2026-12-23 14:32 UTC, Fable (AI model). Reviewed by independent AI reviews (Opus 5.5 xhigh, Fable high); fixes applied. Scope: the Karchmer-Raz-Wigderson conjecture, if true, separates P from NC1; it says
 nothing about NP versus P. This is a small-case computation and a NULL result.
 
 Model: formulas over fan-in-2 AND and OR with negations on variables only; D = least depth, L = least number of leaves.

@@ -1,0 +1,4 @@
+f5 n=5 D=4 expected UNSAT got UNSAT 14:47:09
+f5 n=5 D=5 expected SAT got SAT 14:47:10
+f5_xor_y n=6 D=5 expected ? got UNSAT 14:51:13
+f5_xor_y n=6 D=6 expected SAT got SAT 15:10:08
