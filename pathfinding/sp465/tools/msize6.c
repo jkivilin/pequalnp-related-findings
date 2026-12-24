@@ -35,6 +35,7 @@ int main(int argc, char **argv) {
     lev[k] = out; nlev[k] = m; total += m; printf("size %d: %zu new, %zu total\n", k, m, total); fflush(stdout);
     if (total >= 7828352) { printf("all non-constant monotone functions reached\n"); break; }
   }
+  { const char *dump = getenv("MSIZE6_DUMP"); if (dump) { FILE *fh = fopen(dump, "w"); for (u64 i = 0; i <= HM; i++) if (K[i]) fprintf(fh, "%016llx %d\n", (unsigned long long)K[i], Vv[i]); fclose(fh); } }
   for (int a = 2; a < argc; a++) { u64 f = strtoull(argv[a], NULL, 16); int s = get(f); if (s) printf("%016llx monotone size %d\n", (unsigned long long)f, s); else printf("%016llx not reached (monotone size >= %d)\n", (unsigned long long)f, k); }
   return 0;
 }
