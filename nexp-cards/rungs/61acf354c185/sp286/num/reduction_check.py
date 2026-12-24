@@ -5,7 +5,7 @@ z_b = T_b(xi) + U_b(xi) V_b(xi)) is an F_2-combination of the functions in Ax
 (A + sum_j x_ij; x_ij (1 + A); x_ij (1 + A + x_i'j)). Functions are truth tables over all assignments xi.
 Also checks rho(d_b) = T_b for every block."""
 import sys, importlib.util
-spec = importlib.util.spec_from_file_location("php", "/home/jussi/sources/pequalnp/side-project286_workdir/num/php.py")
+spec = importlib.util.spec_from_file_location("php", "WORKDIR/num/php.py")
 php = importlib.util.module_from_spec(spec); spec.loader.exec_module(php)
 def par(x): return bin(x).count("1") & 1
 for N in (2, 3):

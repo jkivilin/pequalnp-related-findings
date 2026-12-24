@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """314: single files (python3 -I bundle.py). Drops import, #print and watermark lines; one `import Mathlib`."""
 import re
-W = "/home/jussi/sources/pequalnp/side-project314_workdir/"; W3 = "/home/jussi/sources/pequalnp/side-project300_workdir/"
+W = "WORKDIR/"; W3 = "WORKDIR/"
 def part(path):
     s = open(path).read()
     s = re.sub(r"^import .*\n", "", s, flags=re.M); s = re.sub(r"^#print .*\n", "", s, flags=re.M)

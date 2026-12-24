@@ -1,6 +1,6 @@
 #!/bin/bash
 # Compile the copied hub modules in order (skipping those already compiled); log to chain.log.
-W=/home/jussi/sources/pequalnp/side-project294_workdir
+W=WORKDIR
 cd $W
 while read m; do
   [ -f "$W/$m.olean" ] && continue

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Project 279: local searches at and beyond N = (K-1) m (run under fate). Output: num/batch2_*.out
-cd /home/jussi/sources/pequalnp/side-project279_workdir
+cd WORKDIR
 run() { timeout "$1" ./num/anneal $2 $3 $4 $5 $6 > num/batch2_N$2_m$3_K$4_s$6.out 2>&1 & }
 run 1500 12 4 4 100000 1
 run 1500 12 4 4 100000 2

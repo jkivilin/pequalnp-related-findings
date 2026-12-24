@@ -2,7 +2,7 @@
 """Project 279: k = 4 and 5 candidates G(x) = Tr_{E/F}(c x^(2^e+1)), E = F_(q^(k-1)) (python3 -I k4.py).
 Prints, per (m, k, e), the distribution of the largest isotropic dimension over a sample of c."""
 import sys, importlib.util, random
-spec = importlib.util.spec_from_file_location("iso", "/home/jussi/sources/pequalnp/side-project279_workdir/num/iso.py")
+spec = importlib.util.spec_from_file_location("iso", "WORKDIR/num/iso.py")
 iso = importlib.util.module_from_spec(spec); spec.loader.exec_module(iso)
 random.seed(1)
 for (m, k) in ((2, 4), (3, 4), (2, 5), (2, 6)):

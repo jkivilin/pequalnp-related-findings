@@ -2,8 +2,8 @@
 # Compile a module of this workdir to an .olean next to its source, or check a file. Usage:
 #   ./build.sh mod SP294F/Front      (module, root = this workdir)
 #   ./build.sh file lean/Bridge.lean
-W=/home/jussi/sources/pequalnp/side-project294_workdir
-cd /home/jussi/sources/pequalnp/pequalnp-proofs/lean || exit 1
+W=WORKDIR
+cd PEQUALNP_PROOFS/lean || exit 1
 export PATH="$HOME/.elan/bin:$PATH"
 LP=$(lake env printenv LEAN_PATH)
 LEANBIN=$(lake env which lean)

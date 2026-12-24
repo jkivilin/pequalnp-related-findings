@@ -4,7 +4,7 @@ Reading of the record (ours): for an accepted hand-in, `rests` lists the OG resu
 for other nodes `rests` is the pack of results on offer (37+ entries) and is not a dependency."""
 import json, glob, hashlib, sys, collections
 from classify import N, I
-HOUSE = {hashlib.sha256(open(f, 'rb').read()).hexdigest(): f.split('/lean/')[1] for f in glob.glob('/home/jussi/sources/pequalnp/pequalnp-proofs/lean/PEqualNP/Defs/*.lean')}
+HOUSE = {hashlib.sha256(open(f, 'rb').read()).hexdigest(): f.split('/lean/')[1] for f in glob.glob('PEQUALNP_PROOFS/lean/PEqualNP/Defs/*.lean')}
 def cat(k):
     i = I[k]
     if i['result'] in ('proved', 'refuted'):

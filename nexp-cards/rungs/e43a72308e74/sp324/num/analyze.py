@@ -4,7 +4,7 @@ import sys
 import numpy as np
 from math import comb, floor
 
-D = "/home/jussi/sources/pequalnp/side-project324_workdir/num/out/"
+D = "WORKDIR/num/out/"
 
 def run(name):
     lev = open(D + name + ".lev").read().split("\n")

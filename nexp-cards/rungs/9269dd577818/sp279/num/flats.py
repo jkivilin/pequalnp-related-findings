@@ -4,7 +4,7 @@
 (2) The counting inequality N_k >= 2^(n - t k) N_(k-1) and the degenerate bound, on random quadratic maps,
     where N_j = #{(x, u_1..u_j) : Q constant on x + span(u)} (all tuples, dependent ones included)."""
 import sys, random, itertools, importlib.util
-spec = importlib.util.spec_from_file_location("iso", "/home/jussi/sources/pequalnp/side-project279_workdir/num/iso.py")
+spec = importlib.util.spec_from_file_location("iso", "WORKDIR/num/iso.py")
 iso = importlib.util.module_from_spec(spec); spec.loader.exec_module(iso)
 
 def has_flat(S, k):

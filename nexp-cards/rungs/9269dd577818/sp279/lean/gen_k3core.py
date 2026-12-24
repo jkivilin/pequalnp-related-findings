@@ -35,8 +35,8 @@ X = c*be0*v; Y = a*be0 + c*de
 TIII = c**2*(de*(de+be0)) - a**2*be0**2
 k["III"] = two(TIII, c*be0**2*Ra - RII*(X + Y + c*be0))
 k["dep"] = two(c*((w+v)*(w+v+1)), Rb - Ra + (a - bb))      # with a = b: Rb - Ra + (a - b)
-src = open("/home/jussi/sources/pequalnp/side-project279_workdir/lean/K3Core.lean.in").read()
+src = open("WORKDIR/lean/K3Core.lean.in").read()
 for key, val in k.items(): src = src.replace("@@%s@@" % key, val)
 assert "@@" not in src, [l for l in src.split("\n") if "@@" in l]
-open("/home/jussi/sources/pequalnp/side-project279_workdir/lean/K3Core.lean", "w").write(src)
+open("WORKDIR/lean/K3Core.lean", "w").write(src)
 print("written", len(src))

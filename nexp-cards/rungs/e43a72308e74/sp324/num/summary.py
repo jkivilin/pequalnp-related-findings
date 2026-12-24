@@ -2,7 +2,7 @@
 import sys
 sys.argv = [sys.argv[0]]
 import importlib.util
-spec = importlib.util.spec_from_file_location("an", "/home/jussi/sources/pequalnp/side-project324_workdir/num/analyze.py")
+spec = importlib.util.spec_from_file_location("an", "WORKDIR/num/analyze.py")
 an = importlib.util.module_from_spec(spec); spec.loader.exec_module(an)
 import glob, os, re
 rows = []

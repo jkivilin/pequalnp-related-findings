@@ -4,7 +4,7 @@ FAMILY poly: G(x) = Tr_{E/F}(sum_{e in 1..3} c_e x^(2^e+1)), E = F_(q^R), random
 FAMILY twist: G(x) = Tr_{E/F}(c x^3) + L(x)^3-type: Tr_{E/F}(c x^3) + (Tr_{E/F}(d x))^(2^e+1), values in F.
 FAMILY rand: uniformly random quadratic map to m bits."""
 import sys, random, importlib.util
-spec = importlib.util.spec_from_file_location("iso", "/home/jussi/sources/pequalnp/side-project279_workdir/num/iso.py")
+spec = importlib.util.spec_from_file_location("iso", "WORKDIR/num/iso.py")
 iso = importlib.util.module_from_spec(spec); spec.loader.exec_module(iso)
 fam = sys.argv[1]; m = int(sys.argv[2]); R = int(sys.argv[3]); cnt = int(sys.argv[4]); random.seed(int(sys.argv[5]))
 N = m*R; q = 1 << m; size = 1 << N

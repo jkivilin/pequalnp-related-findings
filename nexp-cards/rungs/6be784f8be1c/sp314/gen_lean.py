@@ -4,7 +4,7 @@ the model field with 2^K elements (Zech table of F2[x]/(POLY), x primitive) with
 cut into blocks, and the vote test at k = K for the first ratio g^e with -(q+30)//9 <= kap <= -11."""
 import sys
 K = int(sys.argv[1]); POLY = int(sys.argv[2], 0); q = 1 << K; n = q - 1
-W = "/home/jussi/sources/pequalnp/side-project314_workdir/lean/SP314/"
+W = "WORKDIR/lean/SP314/"
 exp = [1] * n
 for i in range(1, n):
     v = exp[i-1] << 1

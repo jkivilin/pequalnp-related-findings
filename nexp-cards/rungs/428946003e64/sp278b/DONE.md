@@ -233,7 +233,7 @@ The y cap gives phi(Q) >= 1 - |Q|/32, so e.g. x lists inside one tag on > 61.4% 
 Heuristic (not proof): x lists that are random per blank are far from a counterexample (a pair at
 distance ~r per side survives with probability about g^r while there are about (N/r)^r partners).
 
-## Files (all in /home/jussi/sources/pequalnp/side-project278_workdir)
+## Files (all in <workdir sp278>)
 - DONE.md (this file), PROGRESS.md (log).
 - T1Core.lean: Lean core of T1 (compile: cd ~/sources/pequalnp/pequalnp-proofs/lean &&
   lake env lean <path>; standard axioms only, no sorry, no native_decide).

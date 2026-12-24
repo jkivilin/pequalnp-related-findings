@@ -5,7 +5,7 @@ FAMILY: trace  G(x) = Tr_{E/F}(c x^3), E = F_(q^(k-1))
         mix    G(x, z_1..) = Tr_{F_(q^2)/F}(c x^3) + sum theta_i z_i^3   (k - 1 = 2 + number of z)
 Prints {largest isotropic dimension (capped at k): count} over the sampled parameters, and examples below k."""
 import sys, random, itertools, importlib.util
-spec = importlib.util.spec_from_file_location("iso", "/home/jussi/sources/pequalnp/side-project279_workdir/num/iso.py")
+spec = importlib.util.spec_from_file_location("iso", "WORKDIR/num/iso.py")
 iso = importlib.util.module_from_spec(spec); spec.loader.exec_module(iso)
 
 def max_iso_fast(G, N, cap):

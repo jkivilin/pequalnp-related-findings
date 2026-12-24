@@ -189,7 +189,7 @@ they do not exercise this case.
 
 ## Files
 
-All in /home/jussi/sources/pequalnp/side-project332_workdir.
+All in <workdir sp332>.
 - PLAN.md (planner), PROGRESS.md (timestamped log), reproduce.sh (commands).
 - checker.py: exact checker (expansion over all permutations over Q, plus a
   Fraction Gaussian-elimination cross-check); --selftest covers R6, R4, a

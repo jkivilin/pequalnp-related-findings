@@ -3,7 +3,7 @@
 r = k - 1 (python3 -I diag.py M K). Prints the distribution of the largest common isotropic dimension (capped at k)
 over all (theta_2..theta_r) up to the obvious scalings (theta_1 = 1), for e_i = 1 and a few mixed exponents."""
 import sys, itertools, importlib.util
-spec = importlib.util.spec_from_file_location("iso", "/home/jussi/sources/pequalnp/side-project279_workdir/num/iso.py")
+spec = importlib.util.spec_from_file_location("iso", "WORKDIR/num/iso.py")
 iso = importlib.util.module_from_spec(spec); spec.loader.exec_module(iso)
 m = int(sys.argv[1]); k = int(sys.argv[2]); r = k-1; N = r*m; q = 1 << m
 mul, pw, exp, log = iso.gf_tables(m)
