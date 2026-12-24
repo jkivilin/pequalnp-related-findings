@@ -33,3 +33,18 @@
  even after filtering. The Python certificate for it runs in seconds; a kernel-checked version is a project of its own.
 ## What a hub statement should say about provenance
  The function and the formulas were found by a SAT search; the lower bounds were then certified by closure in two independent implementations. A Lean proof would be a third, kernel-checked route for S1.
+
+## A much smaller certificate (2026-12-24 00:01 UTC) [computed by tools/pattern_cert.py; the two facts by hand; not reviewed]
+ The 46 million AND tests are unnecessary. Two facts about monotone functions P, Q and a monotone f:
+  (OR)  if P, Q <= f then  P OR Q = f   iff every MINIMAL TRUE POINT of f is a true point of P or of Q;
+  (AND) if P, Q >= f then  P AND Q = f  iff every MAXIMAL FALSE POINT of f is a false point of P or of Q
+        (a monotone function that vanishes on all maximal false points of f vanishes on every false point of f).
+ f6 has 8 minimal true points and 9 maximal false points. So a depth-3 function matters only through its 8-bit pattern on the minimal true points (if it is below f6) or its
+ 9-bit pattern on the maximal false points (if it is above f6). Computed: the 284 functions below f6 have only 77 distinct patterns, and no two of them cover all 8 points; the
+ 9,593 functions above f6 have only 211 distinct patterns, and no two of them are disjoint (as sets of maximal false points where the function is TRUE).
+ Certificate for "M(f6) >= 5": the list L2 of the 498 monotone functions of depth at most 2, and two small pattern sets PiOr (77 eight-bit numbers), PiAnd (211 nine-bit numbers).
+ Kernel work: (i) L2 is closed over the 38 depth-1 functions (2 * 38^2 = 2,888 operations); (ii) for all a, b in L2 and both operations (2 * 498^2 = 496,008 results): if the result is
+ below f6 its pattern is in PiOr, if above f6 its pattern is in PiAnd (and likewise for the members of L2 themselves); (iii) 77^2 + 211^2 = 50,450 pair tests on small numbers.
+ That is about half a million bitwise operations on 64-bit numbers in all, instead of the 46 million unordered pair tests: plausibly within reach of a kernel-checked "decide"-style proof.
+ The two facts (OR) and (AND) need short proofs in Lean; they are also the reason the monotone Karchmer-Wigderson game lives on minimal true points against maximal false points
+ (an 8 x 9 matrix here), so a proof by exhaustive protocol search on that 8 x 9 game is an alternative route of similar size.

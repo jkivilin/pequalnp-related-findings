@@ -5,6 +5,7 @@
 
 Model: formulas over fan-in-2 AND and OR; constants allowed; depth = longest path. D(f) = least depth when negated variables are allowed as leaves
 (De Morgan formulas); M(f) = least depth of a monotone formula (no negations), for monotone f. Trivially D(f) <= M(f).
+A circuit of fan-in 2 and depth d unfolds into a formula of depth d, so D and M are equally the least circuit depths, and every statement below is also about circuit depth.
 
 ## Results
 1. [computed; certified without a solver by an independent review] For every monotone function f of at most 5 variables, D(f) = M(f).
@@ -18,6 +19,11 @@ Model: formulas over fan-in-2 AND and OR; constants allowed; depth = longest pat
    M(f) = 5 and D(f) = 4, and the depth-4 formula found uses exactly one negated literal. For all other classes M(f) = D(f).
    What is certified how: for each of the 26 classes, both D(f) = 4 and M(f) >= 5 are certified WITHOUT a solver (formula re-evaluated; closure lower bounds; tools/verify26.py, out/verify26.out: "ALL OK"); M(f) <= 5 by a
    monotone formula of depth 5 found by the solver and re-evaluated; M(f) <= 5 also follows without any solver from D(f) = 4 with one negated variable and the bound proved under Related work.
+   EXACTLY 26, first line of evidence: an independent exhaustive closure with no solver and no encoder (tools/gap.c, written by the nightly AI review and rerun by the coordinator with identical output;
+   out/gap6.out): all 7,828,354 monotone functions; monotone depth at most 0..4: 8, 38, 498, 38,212, 5,649,790 functions; De Morgan depth at most 3: 8,712,476 functions; 2,178,564 functions in 4,425
+   classes have M = 5 and none more; among them exactly 26 classes (13,260 functions) are an AND or OR of two De Morgan depth-3 functions; representatives identical to the table below.
+   The 26 classes are closed under duality: 13 dual pairs, none self-dual (tools/dual.py, out/dual.out). I read gap.c's output and the head of its source, not every line of it.
+   Second line of evidence (through the encoder), kept as recorded:
    That NO OTHER class has a gap: for every other class a monotone formula of some depth M was found and re-evaluated (so M(f) <= M; all formulas are saved in out/T07_6_mono_formulas.jsonl, one per class including the 26, 16,143 in all; tools/check_monoforms.py re-evaluates every one with its own parser: 0 incorrect), and D(f) >= M
    holds either by the restriction bound r(f) <= D(f) (11,589 classes, where M = r(f); this rests on the exact monotone-depth table of the 5-variable restrictions, tools/mono5.py and tools/mono6_classes.py, and on result 1) or because the De Morgan instances at every depth from r(f) to M - 1 are unsatisfiable (4,528 classes; 4,529 instances in all, since one class needs two depths). All 4,529 refutations are PROOF-CHECKED:
    CaDiCaL proofs verified by drat-trim, "s VERIFIED" for 4,529 of 4,529 (out/T07_6_drat_1.log to _4.log; at most 17 s per instance). tools/check_depths.py confirms from the record files that the refuted depths are exactly
@@ -54,6 +60,7 @@ Model: formulas over fan-in-2 AND and OR; constants allowed; depth = longest pat
    | fefefee8feeefa88 | 46 | 720 |
    (formulas for all 26: out/T07_6_counterexamples.txt)
 
+5. (Lean: to follow after the hub hand-in of the proposed task.)
 ## Evidence
 - Result 1, n <= 4: exact tables of D and M for all 65,536 functions of 4 variables by closure (168 monotone functions, no exception).
   n = 5, WITHOUT A SOLVER (certificate written by the independent review, tools/chk466n5_review.py; rerun by me with the same output): M for all 7,581 monotone functions by closure inside the monotone
@@ -76,7 +83,8 @@ Model: formulas over fan-in-2 AND and OR; constants allowed; depth = longest pat
 
 ## Related work [from a literature check by another AI model; sources not read by me]
  Compare Guo, Malkin, Oliveira, Rosen, "The Power of Negations in Cryptography" (TCC 2015; ECCC TR15-008): for monotone f and a circuit C with negations only at the inputs, depth(C) + t >= depth+(f), where t
- is the number of variables that appear negated; restated by Jukna and Lingas as "depth >= monotone depth - w". (Statement as reported by a literature check; proposition numbers not verified by us.) Our f has
+ is the number of variables that appear negated; cited here as restated by Jukna and Lingas (STACS 2019, p. 2): "depth >= monotone depth - w" (the original could not be reached; statement as reported
+ by a literature check; proposition numbers not verified by us). Our f has
  depth 4 with t = 1 and monotone depth 5: it meets this bound with equality at t = 1. A self-contained proof for formulas follows, so that nothing here depends on the cited text.
  A short self-contained proof of the bound for formulas [by hand; given here so that nothing depends on the printed proof]: let C be a De Morgan formula of depth d for a monotone f, and let x_j occur negated.
  Let C0 be C with every leaf NOT x_j replaced by 0, and C1 be C with every leaf x_j replaced by 0 and every leaf NOT x_j replaced by 1. Then f = C0 OR C1: C1 computes f with x_j set to 0, which is at most f by

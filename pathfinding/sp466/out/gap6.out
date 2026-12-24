@@ -1,0 +1,34 @@
+perm swaps 719
+monotone depth<=0..3: 8 38 498 38212
+monotone depth<=4: 5649790
+De Morgan depth<=0..3: 14 134 6724 8712476
+monotone functions of 6 variables: 7828354
+monotone depth exactly 0..4, >=5: 8 30 460 37714 5611578 2178564 ; gaps with M<=4: 0
+functions with M>=5: 2178564 in 4425 classes
+GAP e8a8e800e8888000 orbit 720 D<=4 (and/or 1) M=5
+GAP eac8e880e8c0c000 orbit 720 D<=4 (and/or 1) M=5
+GAP eaeaea80ea808080 orbit 60 D<=4 (and/or 3) M=5
+GAP eee8e888eaa0c000 orbit 360 D<=4 (and/or 2) M=5
+GAP eee8e8a0ee808880 orbit 720 D<=4 (and/or 1) M=5
+GAP eee8e8a0ee88a000 orbit 720 D<=4 (and/or 1) M=5
+GAP eee8e8a8ea888888 orbit 90 D<=4 (and/or 1) M=5
+GAP eee8e8a8eac0c080 orbit 360 D<=4 (and/or 1) M=5
+GAP eee8e8e0eaa0c000 orbit 720 D<=4 (and/or 1) M=5
+GAP eee8e8e0eea0a080 orbit 360 D<=4 (and/or 1) M=5
+GAP eeeaeaa8eac0c800 orbit 720 D<=4 (and/or 2) M=5
+GAP eeeaeac0ecc8e080 orbit 720 D<=4 (and/or 2) M=5
+GAP eeeaeee8eee8a888 orbit 90 D<=4 (and/or 2) M=5
+GAP feeaeac8eee0ea00 orbit 720 D<=4 (and/or 1) M=5
+GAP feeaeae8eee0ea00 orbit 720 D<=4 (and/or 1) M=5
+GAP feeaeae8fc88c000 orbit 360 D<=4 (and/or 2) M=5
+GAP feeaece8eee0e000 orbit 360 D<=4 (and/or 1) M=5
+GAP feeaeee0eeeac880 orbit 360 D<=4 (and/or 2) M=5
+GAP feeafce8fce8a888 orbit 360 D<=4 (and/or 2) M=5
+GAP feeafce8fee8c8c0 orbit 720 D<=4 (and/or 2) M=5
+GAP feeafce8fee8cc80 orbit 720 D<=4 (and/or 2) M=5
+GAP feeafeeafeeaa880 orbit 60 D<=4 (and/or 3) M=5
+GAP feeefae8fea8f080 orbit 720 D<=4 (and/or 2) M=5
+GAP feeefee0feeaa880 orbit 360 D<=4 (and/or 1) M=5
+GAP feeefee8feeee8a0 orbit 720 D<=4 (and/or 2) M=5
+GAP fefefee8feeefa88 orbit 720 D<=4 (and/or 2) M=5
+classes with M>=5: 4425 ; of them M>5: 0 ; in DM depth<=3: 0 ; with D<=4 (gap): 26 classes, 13260 functions ; max candidates 291403, max antichain 474
