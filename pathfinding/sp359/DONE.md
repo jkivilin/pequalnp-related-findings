@@ -170,7 +170,7 @@ theorem parity_bound_of_hyp49 (η w0) (h49 : Hyp49At η w0) (w) (hw : w0 ≤ w) 
 
 ## Files and hashes
 
-All files are in /home/jussi/sources/pequalnp/side-project359_workdir/.
+All files are in <workdir sp359>/.
 
 | file | sha256 |
 |---|---|

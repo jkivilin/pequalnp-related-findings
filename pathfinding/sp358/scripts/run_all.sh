@@ -1,7 +1,7 @@
 #!/bin/bash
 # Runs deletions_exact.py on every job: kinds f and del, general (cap 600 s) and monotone (cap 300 s).
 cd "$(dirname "$0")/.."
-PY=/home/jussi/sources/pequalnp/pnp-tools/venv/bin/python3
+PY=TOOLS/venv/bin/python3
 while read name n tab; do
   echo "$name $n $tab f gen"; echo "$name $n $tab del gen"
   echo "$name $n $tab f mono"; echo "$name $n $tab del mono"

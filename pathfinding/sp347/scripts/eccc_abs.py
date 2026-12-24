@@ -1,5 +1,5 @@
 import re,html,sys,subprocess,os
-D='/home/jussi/sources/pequalnp/side-project347_workdir/papers/search/'
+D='WORKDIR/papers/search/'
 for a in sys.argv[1:]:
     y,n=a.split('-')
     f=D+'eccc_abs_%s_%s.html'%(y,n)

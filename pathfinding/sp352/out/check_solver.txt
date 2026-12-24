@@ -4,7 +4,7 @@ q=2 n=4000 sparse top2 2.822986954410 2.819618765735 dense 2.822986954410 2.8196
 q=2 n=20000 k=4 top2 2.828472986971 2.826126268984  k=12,ncv=200 top2 2.828472986971 2.826126268984
 q=2 n=20000 k=4 top2 2.826956844528 2.826379823788  k=12,ncv=200 top2 2.826956844528 2.826379823788
 Traceback (most recent call last):
-  File "/home/jussi/sources/pequalnp/side-project352_workdir/scripts/check_solver.py", line 13, in <module>
+  File "<workdir sp352>/scripts/check_solver.py", line 13, in <module>
     w, V = np.linalg.eigh(A.toarray())
            ~~~~~~~~~~~~~~^^^^^^^^^^^^^
   File "/usr/lib/python3/dist-packages/numpy/linalg/_linalg.py", line 1677, in eigh

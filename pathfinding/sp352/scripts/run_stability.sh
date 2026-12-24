@@ -1,5 +1,5 @@
 #!/bin/sh
-W=/home/jussi/sources/pequalnp/side-project352_workdir
+W=WORKDIR
 export OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2
 for spec in 2000:12:1 2000:12:2 5000:5:3 5000:5:4; do
   n=$(echo $spec | cut -d: -f1); g=$(echo $spec | cut -d: -f2); sd=$(echo $spec | cut -d: -f3)

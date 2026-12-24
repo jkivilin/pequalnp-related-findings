@@ -1,6 +1,6 @@
 #!/bin/sh
 # T3 (i)/(ii) driver: one fate job per (q, n); results appended to out/edge_q{q}.tsv
-W=/home/jussi/sources/pequalnp/side-project352_workdir
+W=WORKDIR
 q=$1
 export OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4
 for spec in 2000:200 5000:200 20000:150 50000:60 100000:30 200000:10; do

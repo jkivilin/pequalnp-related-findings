@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, '/var/tmp/claude-1000/s/013314777500/scratchpad/rev364')
+sys.path.insert(0, 'SCRATCH/rev364')
 from check import *
 mp.dps = 300
 dG = mpf('0.2')

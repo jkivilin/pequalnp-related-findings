@@ -1,7 +1,7 @@
 """check_lean.py : rerun a sample of finished n = 5, 6 instances with --lean and compare all six
 sizes with the pair-encoding results in out/. Usage: check_lean.py COUNT"""
 import json, glob, random, subprocess, sys, os
-PY = "/home/jussi/sources/pequalnp/pnp-tools/venv/bin/python3"
+PY = "TOOLS/venv/bin/python3"
 files = sorted(glob.glob("out/G5_????.json")) + sorted(glob.glob("out/G6_????.json")) + sorted(glob.glob("out/G6_????m?.json"))
 random.Random(1).shuffle(files)
 os.makedirs("test_lean", exist_ok=True); bad = 0; n = 0

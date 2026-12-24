@@ -1,5 +1,5 @@
 import sys,urllib.request,urllib.parse,re,html,time,hashlib,os
-D='/home/jussi/sources/pequalnp/side-project347_workdir/papers/search/'
+D='WORKDIR/papers/search/'
 def q(query,n=40,start='202501010000'):
     sq='(%s) AND submittedDate:[%s TO 202612312359]'%(query,start)
     url='https://export.arxiv.org/api/query?'+urllib.parse.urlencode({'search_query':sq,'max_results':n,'sortBy':'submittedDate','sortOrder':'descending'})

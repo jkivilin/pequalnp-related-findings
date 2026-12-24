@@ -1,7 +1,7 @@
 #!/bin/bash
 # Upper bounds for the instances whose exact search hit the cap: descending sizes, 120 s per size.
 cd "$(dirname "$0")/.."
-PY=/home/jussi/sources/pequalnp/pnp-tools/venv/bin/python3
+PY=TOOLS/venv/bin/python3
 run1() {
   extra=""; [ "$5" = mono ] && extra="--mono"
   timeout 800 nice $PY -I scripts/deletions_exact.py run $1 $2 $3 $4 probe/out_hi $extra --down $6 --cap 600 --cap-step 120 >> probe/out_hi/log.txt 2>&1 || echo "$1 $4 $5 TIMEOUT_OR_ERROR" >> probe/out_hi/log.txt

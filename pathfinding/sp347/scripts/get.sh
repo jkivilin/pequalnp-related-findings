@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: get.sh arxiv ID | eccc YYYY NNN | url NAME URL
-P=/home/jussi/sources/pequalnp/side-project347_workdir/papers
+P=WORKDIR/papers
 UA="Mozilla/5.0 (X11; Linux x86_64) research-client"
 case "$1" in
  arxiv) n="arxiv_$2"; curl -sSL -m 90 -A "$UA" -o "$P/$n.abs.html" "https://arxiv.org/abs/$2"; curl -sSL -m 120 -A "$UA" -o "$P/$n.pdf" "https://arxiv.org/pdf/$2";;
