@@ -1,0 +1,45 @@
+size 2: 30 new, 36 total
+size 3: 160 new, 196 total
+size 4: 780 new, 976 total
+size 5: 3032 new, 4008 total
+size 6: 9764 new, 13772 total
+size 7: 31020 new, 44792 total
+size 8: 92834 new, 137626 total
+size 9: 240358 new, 377984 total
+size 10: 512030 new, 890014 total
+size 11: 966976 new, 1856990 total
+size 12: 1442336 new, 3299326 total
+size 13: 1692568 new, 4991894 total
+size 14: 1488056 new, 6479950 total
+size 15: 930918 new, 7410868 total
+size 16: 353024 new, 7763892 total
+size 17: 58352 new, 7822244 total
+size 18: 6062 new, 7828306 total
+size 19: 46 new, 7828352 total
+all non-constant monotone functions reached
+e8a8e800e8888000 monotone size 13
+eac8e880e8c0c000 monotone size 14
+eaeaea80ea808080 monotone size 11
+eee8e888eaa0c000 monotone size 14
+eee8e8a0ee808880 monotone size 13
+eee8e8a0ee88a000 monotone size 15
+eee8e8a8ea888888 monotone size 12
+eee8e8a8eac0c080 monotone size 14
+eee8e8e0eaa0c000 monotone size 15
+eee8e8e0eea0a080 monotone size 14
+eeeaeaa8eac0c800 monotone size 14
+eeeaeac0ecc8e080 monotone size 14
+eeeaeee8eee8a888 monotone size 12
+feeaeac8eee0ea00 monotone size 14
+feeaeae8eee0ea00 monotone size 14
+feeaeae8fc88c000 monotone size 15
+feeaece8eee0e000 monotone size 15
+feeaeee0eeeac880 monotone size 14
+feeafce8fce8a888 monotone size 14
+feeafce8fee8c8c0 monotone size 13
+feeafce8fee8cc80 monotone size 15
+feeafeeafeeaa880 monotone size 11
+feeefae8fea8f080 monotone size 15
+feeefee0feeaa880 monotone size 14
+feeefee8feeee8a0 monotone size 14
+fefefee8feeefa88 monotone size 13

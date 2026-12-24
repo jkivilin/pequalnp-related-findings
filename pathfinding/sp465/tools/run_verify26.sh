@@ -1,5 +1,5 @@
 cd "$(dirname "$0")/.."
-PY=${PY:-python3}
+PY=${PY:-/home/jussi/sources/pequalnp/pnp-tools/venv/bin/python3}
 python3 -I tools/verify26.py out/T07_6_counterexamples.txt | tee out/verify26.out
 # exact monotone depth: a monotone formula of depth 5 for each (solver; the formula is re-evaluated in the tool)
 : > out/T07_6_cx_mono5.jsonl

@@ -311,4 +311,44 @@ earlier literature check); 168 monotone functions with monotone depths 0..4 (6 /
  Round 1: for the 4,528 a monotone formula one level deeper exists for 4,527; round 2 settles the last class the same way. So EXACTLY 26 classes (13,260 functions) have D(f) < M(f).
  All 26 have D(f) = 4 and M(f) = 5, and each depth-4 formula found has exactly one negated literal. For all 26, both "D >= 4" and "M >= 5" are certified by closure without a solver,
  and the formulas are re-evaluated by an independent parser ("ALL OK"). Completeness of the list rests on 4,528 De Morgan instances reported unsatisfiable (solver answers).
+ Later evidence (sp466 result 4): all 4,529 refutations were proof-checked, and an independent exhaustive closure with no solver and no encoder gives the same 26 classes.
  | T07 | ours | monotone depth = De Morgan depth for monotone functions | holds for at most 5 inputs (closure); FAILS at 6 inputs for exactly 26 classes | sp466 |
+
+## T07s: do negations ever reduce the formula SIZE of a monotone function? (2026-12-24 01:07 UTC) [computed; origin: ours, the size form of T07; novelty not checked]
+ Model: formulas over AND / OR of fan-in 2; size = number of leaves; leaves are variables (monotone size) or variables and negated variables (De Morgan size); no constant leaves (the constant functions
+ appear at size 2 in the De Morgan closure, as x AND NOT x, and are not monotone-comparable; they are not among the functions compared). Statement tested: monotone size = De Morgan size for every monotone function.
+ - 3 and 4 inputs: holds for all 18 and all 166 non-constant monotone functions (exact De Morgan size tables of all functions against a monotone closure by size; tools/T07s.py).
+ - 5 inputs: HOLDS for all 7,579 non-constant monotone functions (the Dedekind number 7,581 minus the constants: control).
+   Monotone sizes by closure (tools/msize5.py): sizes 1..12 occur 5, 20, 80, 260, 542, 820, 1800, 1724, 1615, 530, 100, 82 times, size 13 never, size 14 once (majority of five).
+   De Morgan sizes by closure over ALL 2^32 truth tables up to size 13 (tools/dmsize5.c, a byte per truth table; out/dmsize5_k13.out): the number of 5-input functions of exact size 1..13 is
+   10, 82, 640, 4420, 24544, 117440, 515040, 1999608, 6598400, 19577332, 50822560, 114619264, 221301008. No monotone function is reached at a size below its monotone size; majority of five is not
+   reached at size 13 or less, and it has a 14-leaf formula, so its De Morgan size is exactly 14, agreeing with the Cox-Healy Boolean Oracle; reproved here by closure [see the two corrections below about the attribution].
+   Control: the functions that do not depend on the fifth input were compared with the exact 4-input table: 63,852 values agree, 1,682 are above 13 in the table and unreached here, 0 disagree.
+ - 6 inputs: NOT tested. The same closure would need a table over 2^64 truth tables; a different method is needed (for example, sizes of the 16,353 monotone classes by closure, and a search for smaller
+   De Morgan formulas only for the 26 classes where negations help DEPTH). The depth result does not transfer: a shallower formula with a negation need not be smaller.
+ Not reviewed. The values are exact in this model; with constants allowed as leaves nothing changes for non-constant functions [by hand: constants can be simplified away without adding leaves].
+ | T07s | ours | monotone formula size = De Morgan formula size for monotone functions | holds for at most 5 inputs (exhaustive closure) | this section |
+
+### T07s additions and one correction (2026-12-24 01:21 UTC), after an independent AI review of the computation (sound; an independent program reproduced all level counts)
+ CORRECTION. I wrote that 14 for majority of five is "the known value: Cox and Healy 2010". That attribution is not supported by the source: the post (R. Cox, "Minimal Boolean Formulas",
+ research.swtch.com/boolean, 2011) gives only the number of 5-input functions of each least size and never mentions majority or monotone functions [checked today through a fetch of the whole post].
+ The post links a lookup site built from the computation's tables, which presumably can answer the question for one function; I have not consulted it. So: the value 14 for the unrestricted De Morgan
+ formula size of majority of five is PROVED HERE by exhaustive closure (not reached at 13 leaves or fewer; a 14-leaf formula exists), and whether it is stated anywhere in print is not known to me.
+ Control against that post [counts relayed from the fetch]: its table of functions by number of operators, rows 1 to 12, equals our counts for sizes 2 to 13 (82, 640, 4420, ..., 221301008), with one
+ exception that is a misprint there: row 4 prints 25276 where its own cumulative column implies 24544, our value. Its row 0 (10 functions) is our size 1.
+ 6 inputs, monotone side only (tools/msize6.c, out/msize6.out) [computed, not reviewed]: monotone formula sizes of all 7,828,352 non-constant monotone functions by closure by size; the numbers of functions
+ of size 1..19 are 6, 30, 160, 780, 3032, 9764, 31020, 92834, 240358, 512030, 966976, 1442336, 1692568, 1488056, 930918, 353024, 58352, 6062, 46; the total is the Dedekind number minus 2 (control).
+ The largest monotone formula size on 6 inputs is 19 (46 functions). The 26 classes where negations help depth (T07) have monotone sizes 11 to 15; the function 0xe8a8e800e8888000 has monotone size 13,
+ so its 19-leaf monotone formula of depth 5 in sp466 is not size-optimal, and its depth-4 formula with one negation (16 leaves) is larger than its least monotone formula. Whether any of the 26 has a
+ De Morgan formula smaller than its monotone size is NOT decided: that needs De Morgan sizes of 6-input functions up to 14 leaves, out of reach for the closure used at 5 inputs.
+ Literature, from the review's gate [relayed, not read by me]: "monotone size = De Morgan size for at most 5 inputs" and "the least n where negations reduce formula size" were not found. Nearby, for
+ circuits and other bases: Knuth's table of optimal chains for 5-input symmetric functions, minimal majority-gate networks on 7 inputs, and Krichevskii's result that negations do not help threshold-2.
+ | T07s-6 | ours | (record) monotone formula sizes of all monotone 6-input functions; maximum 19 | computed | this section |
+
+### T07s: second correction (2026-12-24 01:25 UTC): the value 14 for majority of five IS known
+ My correction above went too far. The value is given by the Boolean Oracle of Cox and Healy, the lookup site linked from the post (a web tool over the exhaustive tables of the 2010 computation; not
+ peer-reviewed): for the truth table 0xfee8e880 it answers that a minimal formula over AND and OR (NOT free) requires 13 operators, that is 14 leaves [I read the saved answer page; the query was made
+ by the coordinator's literature gate]. Its witness, (v | ((x|w)&(y|z))) & ((x&w)|(y&z)|(v&(x|w)&(y|z))), is monotone with 14 leaves and computes majority of five [re-evaluated by me on all 32 inputs].
+ So: the earlier gate was right in substance and cited the post where it should have cited the oracle; the POST does not state the value, the ORACLE does.
+ Correct wording for majority of five: De Morgan formula size 14, agreeing with the Cox-Healy Boolean Oracle; reproved here by exhaustive closure. Not new as a value.
+ The statement of T07s for all monotone 5-input functions is unaffected; it is in principle derivable from the same tables, and a literature gate did not find it stated.

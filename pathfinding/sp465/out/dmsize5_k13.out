@@ -1,0 +1,15 @@
+size 1: 10
+size 2: 82
+size 3: 640
+size 4: 4420
+size 5: 24544
+size 6: 117440
+size 7: 515040
+size 8: 1999608
+size 9: 6598400
+size 10: 19577332
+size 11: 50822560
+size 12: 114619264
+size 13: 221301008
+monotone functions 7579 | De Morgan size < monotone size: 0 | undecided (monotone size > KMAX + 1): 0 | inconsistent: 0
+control against the 4-input table: 63852 agree, 1682 beyond KMAX and unreached, 0 disagree
