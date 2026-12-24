@@ -339,7 +339,7 @@ earlier literature check); 168 monotone functions with monotone depths 0..4 (6 /
  6 inputs, monotone side only (tools/msize6.c, out/msize6.out) [computed, not reviewed]: monotone formula sizes of all 7,828,352 non-constant monotone functions by closure by size; the numbers of functions
  of size 1..19 are 6, 30, 160, 780, 3032, 9764, 31020, 92834, 240358, 512030, 966976, 1442336, 1692568, 1488056, 930918, 353024, 58352, 6062, 46; the total is the Dedekind number minus 2 (control).
  The largest monotone formula size on 6 inputs is 19 (46 functions). The 26 classes where negations help depth (T07) have monotone sizes 11 to 15; the function 0xe8a8e800e8888000 has monotone size 13,
- so its 19-leaf monotone formula of depth 5 in sp466 is not size-optimal, and its depth-4 formula with one negation (16 leaves) is larger than its least monotone formula. Whether any of the 26 has a
+ so its 20-leaf monotone formula of depth 5 in sp466 is not size-optimal, and its depth-4 formula with one negation (16 leaves) is larger than its least monotone formula. Whether any of the 26 has a
  De Morgan formula smaller than its monotone size is NOT decided: that needs De Morgan sizes of 6-input functions up to 14 leaves, out of reach for the closure used at 5 inputs.
  Literature, from the review's gate [relayed, not read by me]: "monotone size = De Morgan size for at most 5 inputs" and "the least n where negations reduce formula size" were not found. Nearby, for
  circuits and other bases: Knuth's table of optimal chains for 5-input symmetric functions, minimal majority-gate networks on 7 inputs, and Krichevskii's result that negations do not help threshold-2.
@@ -355,7 +355,9 @@ earlier literature check); 168 monotone functions with monotone depths 0..4 (6 /
 
 ## T14: does every monotone function have ONE monotone formula of least depth and least size? (2026-12-24 01:53 UTC) [computed; origin: ours; elementary, probably folklore; novelty not checked; not reviewed]
  Model as in T07s: AND / OR of fan-in 2, variable leaves, size = leaves. For every monotone function and every size bound k the least depth of a monotone formula with at most k leaves was computed
- by closure (tools/mpareto.c; sizes complete up to 24, well past the largest least size 14 and past any size at which depth still improved).
+ by closure (tools/mpareto.c; sizes complete up to 24). This is exact: every monotone function of 5 inputs has monotone depth at most 5 (only majority reaches 5), a formula of depth at
+ most 4 has at most 16 leaves, and a depth-5 formula for majority exists with 14 leaves; so nothing can change above 24 leaves. (out/mpareto5.out lists all 1,200 functions only when the
+ program is built with -DSHOW=100000; see tools/BUILD.md.)
  - 3 and 4 inputs: HOLDS for all 18 and 166 non-constant monotone functions (out/mpareto3.out, out/mpareto4.out).
  - 5 inputs: FAILS for 1,200 of 7,579 functions, in 22 classes under permuting inputs (out/mpareto5.out). Smallest example [checked by hand]: f = x1 AND (x2 OR x3 x4 x5), truth table a8888888: its
    only formulas with 5 leaves have depth 4, and depth 3 needs 6 leaves: (x1 x2) OR ((x1 x3)(x4 x5)).
@@ -366,10 +368,21 @@ earlier literature check); 168 monotone functions with monotone depths 0..4 (6 /
  | T14 | ours | a monotone formula of least depth and least size at once exists for every monotone function | holds for at most 4 inputs; FAILS at 5 inputs for 1,200 functions (22 classes); one extra leaf always suffices there | this section |
 
 ### T07s at 6 inputs, partial (2026-12-24 02:03 UTC) [computed; not reviewed]
- De Morgan sizes of 6-input functions by closure in a hash table (tools/dmsize6.c, out/dmsize6_k8.out): complete up to size 8 (the numbers of functions of exact size 1..8 are 12, 121, 1280, 12990,
+ De Morgan sizes of 6-input functions by closure in a hash table (tools/dmsize6.c, out/dmsize6_k8.out; its input out/msize6_all.txt, the monotone size of every function, is 156 MB and is
+ not kept in published copies: tools/run_dmsize6.sh regenerates it): complete up to size 8 (the numbers of functions of exact size 1..8 are 12, 121, 1280, 12990,
  118144, 978816, 7552800, 55909768; the constant 0, reached at size 2, is not counted), then ONE more level computed for the monotone targets only (nothing stored).
  Result: every monotone 6-input function of monotone size at most 10 (890,014 of the 7,828,352) has De Morgan size equal to its monotone size: none is reached below its monotone size, and
  0 inconsistencies (every function of monotone size at most 9 is reached at exactly that size, which is also a check of the two programs against each other).
  Undecided: the 6,938,338 functions of monotone size 11 to 19, among them all 26 depth-gap classes (sizes 11 to 15). The levels grow by a factor of about 7.4, so size 9 in full would need about
  4 x 10^8 stored tables and size 10 about 3 x 10^9: one more level is possible with more memory, not five.
  So at 6 inputs: negations help DEPTH for exactly 26 classes (T07), and do not help SIZE for any function of monotone size at most 10; whether they help size for a larger function is open here.
+
+## T14b: the same question for formulas WITH negations (De Morgan formulas) (2026-12-24 02:52 UTC) [computed; origin: ours; novelty not checked; not reviewed]
+ For every function of 3 and 4 inputs and every size bound, the least depth of a formula (AND / OR of fan-in 2; leaves x_i, NOT x_i) with at most that many leaves (tools/dpareto.c; only the points
+ where the least depth drops are combined, which is complete because both subformulas of a formula are dominated by such points; sizes up to 40, the last drop is at 16 leaves).
+ Control: the least size and the least depth of all 65,534 non-constant 4-input functions agree with our two exact tables (out/fsize4.npy, out/depth4.npy): 65,534 of 65,534 for both.
+ - 3 inputs: HOLDS for all 256 functions: a formula of least size and least depth at once always exists.
+ - 4 inputs: FAILS for 3,264 of the 65,536 functions. The depth gain is always one level; the price is one extra leaf for 3,072 functions and two extra leaves for 192. First in table order:
+   truth table 001e, least size 7 at depth 4, depth 3 at 8 leaves (out/dpareto4.out).
+ Compare T14 (monotone formulas): there the first failure is at 5 inputs and one extra leaf always suffices; with negations the first failure is at 4 inputs and two extra leaves can be needed.
+ | T14b | ours | a De Morgan formula of least depth and least size at once exists for every function | holds for 3 inputs; FAILS at 4 inputs for 3,264 functions (one or two extra leaves buy one level) | this section |
