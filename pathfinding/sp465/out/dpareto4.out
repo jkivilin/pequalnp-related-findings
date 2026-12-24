@@ -1,0 +1,23 @@
+size 2: 50 Pareto points
+size 3: 256 Pareto points
+size 4: 940 Pareto points
+size 5: 2048 Pareto points
+size 6: 5248 Pareto points
+size 7: 9056 Pareto points
+size 8: 13176 Pareto points
+size 9: 10592 Pareto points
+size 10: 11920 Pareto points
+size 11: 5472 Pareto points
+size 12: 6848 Pareto points
+size 13: 1440 Pareto points
+size 14: 1472 Pareto points
+size 15: 128 Pareto points
+size 16: 146 Pareto points
+TRADEOFF 001e least size 7 needs depth 4; depth 3 needs size 8
+TRADEOFF 002d least size 7 needs depth 4; depth 3 needs size 8
+TRADEOFF 0036 least size 7 needs depth 4; depth 3 needs size 8
+TRADEOFF 0039 least size 7 needs depth 4; depth 3 needs size 8
+TRADEOFF 004b least size 7 needs depth 4; depth 3 needs size 8
+TRADEOFF 0056 least size 7 needs depth 4; depth 3 needs size 8
+N = 4: functions with a formula 65536 (of 65536; the constants appear at size 2 as x AND NOT x, x OR NOT x) | with a size-depth tradeoff 3264 | largest depth gain 1 | largest number of extra leaves needed 2 | last size with any depth drop 16 (KM = 40)
+functions by number of extra leaves needed for least depth: 1:3072 2:192

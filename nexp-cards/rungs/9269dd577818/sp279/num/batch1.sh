@@ -1,6 +1,6 @@
 #!/bin/bash
 # Project 279: batch of isotropic searches (run under fate). Output: num/batch1.out
-cd WORKDIR
+cd WORKDIR || exit 1
 {
 timeout 1200 python3 -I num/fast.py trace 3 4 120 | tail -1
 timeout 2400 python3 -I num/fast.py diag 4 4 9 | tail -1

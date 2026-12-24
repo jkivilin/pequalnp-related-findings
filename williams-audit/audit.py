@@ -2,9 +2,11 @@
 """Audit of the Williams tree: which nodes the top theorem actually depends on, and how each is settled.
 Reading of the record (ours): for an accepted hand-in, `rests` lists the OG results its proof imports (0 to 3 entries);
 for other nodes `rests` is the pack of results on offer (37+ entries) and is not a dependency."""
-import json, glob, hashlib, sys, collections
+import json, glob, hashlib, sys, collections, os
 from classify import N, I
-HOUSE = {hashlib.sha256(open(f, 'rb').read()).hexdigest(): f.split('/lean/')[1] for f in glob.glob('PEQUALNP_PROOFS/lean/PEqualNP/Defs/*.lean')}
+_DEFS = glob.glob(os.path.join(os.environ.get('PEQUALNP_PROOFS', 'pequalnp-proofs'), 'lean/PEqualNP/Defs/*.lean'))
+assert _DEFS, 'set PEQUALNP_PROOFS to a pequalnp-proofs checkout'
+HOUSE = {hashlib.sha256(open(f, 'rb').read()).hexdigest(): f.split('/lean/')[1] for f in _DEFS}
 def cat(k):
     i = I[k]
     if i['result'] in ('proved', 'refuted'):

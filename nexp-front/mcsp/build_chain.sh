@@ -1,7 +1,7 @@
 #!/bin/bash
 # Compile the copied hub modules in order (skipping those already compiled); log to chain.log.
 W=WORKDIR
-cd $W
+cd "$W" || exit 1
 while read m; do
   [ -f "$W/$m.olean" ] && continue
   s=$(date +%s)

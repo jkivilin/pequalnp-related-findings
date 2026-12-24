@@ -1,0 +1,9 @@
+size 2: 26 Pareto points
+size 3: 64 Pareto points
+size 4: 30 Pareto points
+size 5: 80 Pareto points
+size 6: 32 Pareto points
+size 8: 16 Pareto points
+size 10: 2 Pareto points
+N = 3: functions with a formula 256 (of 256; the constants appear at size 2 as x AND NOT x, x OR NOT x) | with a size-depth tradeoff 0 | largest depth gain 0 | largest number of extra leaves needed 0 | last size with any depth drop 10 (KM = 40)
+functions by number of extra leaves needed for least depth:
