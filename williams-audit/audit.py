@@ -6,7 +6,7 @@ import json, glob, hashlib, sys, collections, os
 from classify import N, I
 _DEFS = glob.glob(os.path.join(os.environ.get('PEQUALNP_PROOFS', 'pequalnp-proofs'), 'lean/PEqualNP/Defs/*.lean'))
 assert _DEFS, 'set PEQUALNP_PROOFS to a pequalnp-proofs checkout'
-HOUSE = {hashlib.sha256(open(f, 'rb').read()).hexdigest(): f.split('/lean/')[1] for f in _DEFS}
+HOUSE = {hashlib.sha256(open(f, 'rb').read()).hexdigest(): f.rsplit('/lean/', 1)[1] for f in _DEFS}
 def cat(k):
     i = I[k]
     if i['result'] in ('proved', 'refuted'):

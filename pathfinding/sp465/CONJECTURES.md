@@ -377,7 +377,7 @@ earlier literature check); 168 monotone functions with monotone depths 0..4 (6 /
  4 x 10^8 stored tables and size 10 about 3 x 10^9: one more level is possible with more memory, not five.
  So at 6 inputs: negations help DEPTH for exactly 26 classes (T07), and do not help SIZE for any function of monotone size at most 10; whether they help size for a larger function is open here.
 
-## T14b: the same question for formulas WITH negations (De Morgan formulas) (2026-12-24 02:52 UTC) [computed; origin: ours; novelty not checked; not reviewed]
+## T14b: the same question for formulas WITH negations (De Morgan formulas) (2026-12-24 02:52 UTC) [computed; origin: ours; novelty not checked; reviewed: fresh rebuild and rerun, plus a separate program with a different method giving the same counts]
  For every function of 3 and 4 inputs and every size bound, the least depth of a formula (AND / OR of fan-in 2; leaves x_i, NOT x_i) with at most that many leaves (tools/dpareto.c; only the points
  where the least depth drops are combined, which is complete because both subformulas of a formula are dominated by such points; sizes up to 40, the last drop is at 16 leaves).
  Control: the least size and the least depth of all 65,534 non-constant 4-input functions agree with our two exact tables (out/fsize4.npy, out/depth4.npy): 65,534 of 65,534 for both.
