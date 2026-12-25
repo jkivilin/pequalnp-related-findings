@@ -314,7 +314,7 @@ earlier literature check); 168 monotone functions with monotone depths 0..4 (6 /
  Later evidence (sp466 result 4): all 4,529 refutations were proof-checked, and an independent exhaustive closure with no solver and no encoder gives the same 26 classes.
  | T07 | ours | monotone depth = De Morgan depth for monotone functions | holds for at most 5 inputs (closure); FAILS at 6 inputs for exactly 26 classes | sp466 |
 
-## T07s: do negations ever reduce the formula SIZE of a monotone function? (2026-12-24 01:07 UTC) [computed; origin: ours, the size form of T07; novelty not checked]
+## T07s: do negations ever reduce the formula SIZE of a monotone function? (2026-12-24 01:07 UTC) [computed; origin: ours, the size form of T07; the small-case statement was not found in the literature by a gate; NOT expected to hold for large n (unverified pointer from a review: Cavalar and Oliveira, arXiv 2305.06821, a monotone function in AC0 with large monotone depth; not read by me, and the step from depth to size was not checked)]
  Model: formulas over AND / OR of fan-in 2; size = number of leaves; leaves are variables (monotone size) or variables and negated variables (De Morgan size); no constant leaves (the constant functions
  appear at size 2 in the De Morgan closure, as x AND NOT x, and are not monotone-comparable; they are not among the functions compared). Statement tested: monotone size = De Morgan size for every monotone function.
  - 3 and 4 inputs: holds for all 18 and all 166 non-constant monotone functions (exact De Morgan size tables of all functions against a monotone closure by size; tools/T07s.py).
@@ -353,7 +353,7 @@ earlier literature check); 168 monotone functions with monotone depths 0..4 (6 /
  Correct wording for majority of five: De Morgan formula size 14, agreeing with the Cox-Healy Boolean Oracle; reproved here by exhaustive closure. Not new as a value.
  The statement of T07s for all monotone 5-input functions is unaffected; it is in principle derivable from the same tables, and a literature gate did not find it stated.
 
-## T14: does every monotone function have ONE monotone formula of least depth and least size? (2026-12-24 01:53 UTC) [computed; origin: ours; elementary, probably folklore; novelty not checked; not reviewed]
+## T14: does every monotone function have ONE monotone formula of least depth and least size? (2026-12-24 01:53 UTC) [computed; origin: ours for the least n and the counts only; reviewed by an independent closure; PRIOR WORK, relayed and not read by me: Commentz-Walter, "Size-depth tradeoff in monotone Boolean formulae", Acta Informatica 12 (1979) 227-243: almost all members of an infinite family have no monotone formula optimal in both size and depth]
  Model as in T07s: AND / OR of fan-in 2, variable leaves, size = leaves. For every monotone function and every size bound k the least depth of a monotone formula with at most k leaves was computed
  by closure (tools/mpareto.c; sizes complete up to 24). This is exact: every monotone function of 5 inputs has monotone depth at most 5 (only majority reaches 5), a formula of depth at
  most 4 has at most 16 leaves, and a depth-5 formula for majority exists with 14 leaves; so nothing can change above 24 leaves. (out/mpareto5.out lists all 1,200 functions only when the
@@ -377,7 +377,7 @@ earlier literature check); 168 monotone functions with monotone depths 0..4 (6 /
  4 x 10^8 stored tables and size 10 about 3 x 10^9: one more level is possible with more memory, not five.
  So at 6 inputs: negations help DEPTH for exactly 26 classes (T07), and do not help SIZE for any function of monotone size at most 10; whether they help size for a larger function is open here.
 
-## T14b: the same question for formulas WITH negations (De Morgan formulas) (2026-12-24 02:52 UTC) [computed; origin: ours; novelty not checked; reviewed: fresh rebuild and rerun, plus a separate program with a different method giving the same counts]
+## T14b: the same question for formulas WITH negations (De Morgan formulas) (2026-12-24 02:52 UTC) [computed; origin: ours for the least n and the counts only; reviewed: fresh rebuild and rerun, plus a separate program with a different method giving the same counts; PRIOR WORK, relayed and not read by me: Commentz-Walter and Sattler, Acta Informatica 1980, the analogue of Commentz-Walter 1979 for formulas with negations (known to us from a catalogue entry only)]
  For every function of 3 and 4 inputs and every size bound, the least depth of a formula (AND / OR of fan-in 2; leaves x_i, NOT x_i) with at most that many leaves (tools/dpareto.c; only the points
  where the least depth drops are combined, which is complete because both subformulas of a formula are dominated by such points; sizes up to 40, the last drop is at 16 leaves).
  Control: the least size and the least depth of all 65,534 non-constant 4-input functions agree with our two exact tables (out/fsize4.npy, out/depth4.npy): 65,534 of 65,534 for both.
