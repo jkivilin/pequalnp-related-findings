@@ -60,7 +60,16 @@ A circuit of fan-in 2 and depth d unfolds into a formula of depth d, so D and M 
    | fefefee8feeefa88 | 46 | 720 |
    (formulas for all 26: out/T07_6_counterexamples.txt)
 
-5. (Lean: to follow after the hub hand-in of the proposed task.)
+5. [Lean-checked, for f alone] lean/SP466.lean (one self-contained file, Mathlib plus inline definitions; sha256 40f138a79d79548e... as published, with watermark comments; 8bbd2094f3c14244... before watermarking) proves theorem SP466.S1 for the function f of result 2:
+   (exists phi : F 6, phi.depth <= 4 /\ phi.eval = f6) /\ (exists psi : F 6, psi.Monotone /\ psi.depth = 5 /\ psi.eval = f6) /\ (forall psi : F 6, psi.Monotone -> psi.eval = f6 -> 5 <= psi.depth),
+   where F n is formulas with literals, constants and binary AND / OR, depth counts gates on the longest path, Monotone means no negated literal, and f6 is given by the truth table
+   0xe8a8e800e8888000 with bit t the value at the input whose i-th coordinate is bit i of t. Axioms: propext, Classical.choice, Quot.sound; no sorry, no native_decide (kernel-only decide).
+   Build: 10.4 s wall before watermarking; the published watermarked file was recompiled (34.7 s on a loaded machine) with the same axioms, and the cross-check rerun on it passes (lean/build.out). I read the statement and the definitions: they say what result 2 says.
+   What it does NOT cover: D(f) >= 4 (so "depth exactly 4" is Lean-checked only as "at most 4"; the lower bound 4 stays [computed] by closure), the other 25 classes, results 1, 3 and 4.
+   Proof route: monotone formulas of depth <= 2 have truth tables in an explicit list of 498; a depth-3 function below f is seen only through its values on the 8 minimal true points of f
+   (77 patterns occur), one above f only through its values on the 9 maximal false points (211 patterns); no two of the 77 patterns together cover all 8 points, and every two of the
+   211 patterns are both true at some common point; so f is neither an OR nor an AND of two depth-3 monotone functions.
+   The data in the file is cross-checked by a script sharing no code with the generator (tools/xcheck_lean_data.py, lean/xcheck.out). Notes: lean/LEAN-NOTES.md. Statement and definitions read by the coordinator; no other review. Published here because the hub task proposed for it did not open before this project closed.
 ## Evidence
 - Result 1, n <= 4: exact tables of D and M for all 65,536 functions of 4 variables by closure (168 monotone functions, no exception).
   n = 5, WITHOUT A SOLVER (certificate written by the independent review, tools/chk466n5_review.py; rerun by me with the same output): M for all 7,581 monotone functions by closure inside the monotone
