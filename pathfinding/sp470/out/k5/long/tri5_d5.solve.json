@@ -1,0 +1,14 @@
+{
+ "name": "tri5_d5",
+ "func": "tri5",
+ "mode": "dm",
+ "depth": 5,
+ "cnf_sha256": "c62693455097c70368b7401c26713c3cafc8699d0a84c2ac8dcafc3d32ed3915",
+ "cap_sec": 43200,
+ "started": "2026-12-24 13:17:22 UTC",
+ "solver_rc": 124,
+ "solve_sec": 43200.0,
+ "proof_bytes": 12805275648,
+ "result": "TIMEOUT",
+ "finished": "2026-12-25 01:17:22 UTC"
+}

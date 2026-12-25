@@ -1,0 +1,1 @@
+The 27 CNFs (58 MB gzipped) are not included. tools/k5run.py regenerates them; their sha256s are in results.jsonl. The partial proof of the 12-hour tri5_d5 run was deleted on timeout; nothing was checked for it.
