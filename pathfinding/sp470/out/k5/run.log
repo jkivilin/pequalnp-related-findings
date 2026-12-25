@@ -1,0 +1,58 @@
+to 24.12.UTC 2026 04.09.34 +0000
+06:09:34 c6_dm4 start
+06:09:38 c6_dm4 SAT solve 4s  
+06:09:38 c6_m4 start
+06:09:39 c6_m4 UNSAT solve 0s VERIFIED 0.2
+06:09:39 c10_dm4 start
+06:09:59 c10_dm4 SAT solve 19s  
+06:09:59 c10_m4 start
+06:10:05 c10_m4 UNSAT solve 4s VERIFIED 0.9
+06:10:05 th2_m4 start
+06:10:15 th2_m4 UNSAT solve 8s VERIFIED 1.4
+06:10:15 th2_d4 start
+06:10:30 th2_d4 UNSAT solve 11s VERIFIED 2.1
+06:10:30 th2_m6 start
+06:10:56 th2_m6 SAT solve 22s  
+06:10:56 th2_m5 start
+07:10:58 th2_m5 TIMEOUT solve 3600s  
+07:10:58 th2_d5 start
+08:11:01 th2_d5 TIMEOUT solve 3600s  
+08:11:01 tri5_m4 start
+08:11:05 tri5_m4 UNSAT solve 3s VERIFIED 0.6
+08:11:05 tri5_m5 start
+08:13:18 tri5_m5 UNSAT solve 116s VERIFIED 14.0
+08:13:18 tri5_d4 start
+08:13:50 tri5_d4 UNSAT solve 25s VERIFIED 5.8
+08:13:50 tri5_d5 start
+09:13:52 tri5_d5 TIMEOUT solve 3600s  
+09:13:52 tri5_d6 skip: SAT (implied by tri5_m6_hand mono d6)
+09:13:52 slice3_m4 start
+09:14:02 slice3_m4 UNSAT solve 7s VERIFIED 1.4
+09:14:02 slice4_m4 start
+09:14:11 slice4_m4 UNSAT solve 6s VERIFIED 1.8
+09:14:11 slice5_m4 start
+09:14:23 slice5_m4 UNSAT solve 8s VERIFIED 2.2
+09:14:23 slice6_m4 start
+09:14:40 slice6_m4 UNSAT solve 12s VERIFIED 3.3
+09:14:40 slice3_d4 start
+09:15:09 slice3_d4 UNSAT solve 20s VERIFIED 6.6
+09:15:09 slice4_d4 start
+09:15:55 slice4_d4 UNSAT solve 35s VERIFIED 9.8
+09:15:55 slice5_d4 start
+09:16:25 slice5_d4 UNSAT solve 23s VERIFIED 5.4
+09:16:25 slice6_d4 start
+09:16:58 slice6_d4 UNSAT solve 26s VERIFIED 5.8
+09:16:58 slice3_m5 start
+10:17:01 slice3_m5 TIMEOUT solve 3600s  
+10:17:01 slice4_m5 start
+11:17:04 slice4_m5 TIMEOUT solve 3600s  
+11:17:04 slice5_m5 start
+12:17:06 slice5_m5 TIMEOUT solve 3600s  
+12:17:06 slice6_m5 start
+13:17:09 slice6_m5 TIMEOUT solve 3600s  
+13:17:09 slice3_d5 start
+14:17:12 slice3_d5 TIMEOUT solve 3600s  
+14:17:12 slice4_d5 start
+15:17:15 slice4_d5 TIMEOUT solve 3600s  
+driver exit 0
+to 24.12.UTC 2026 13.17.15 +0000

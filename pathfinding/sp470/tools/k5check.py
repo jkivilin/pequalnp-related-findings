@@ -5,7 +5,7 @@ import sys, os, hashlib, itertools, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import k5lib as L
 WORK = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ROOT = os.path.dirname(WORK)
-sys.path.insert(0, os.path.join(ROOT, "side-project466_workdir", "tools"))
+sys.path.insert(0, os.path.join(ROOT, "sp466", "tools") if os.path.isdir(os.path.join(ROOT, "sp466")) else os.path.join(ROOT, "side-project466_workdir", "tools"))
 import gen_t07_cnf as G
 
 out = {}

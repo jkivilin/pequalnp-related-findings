@@ -33,7 +33,7 @@ Nothing here is a new result. ETH-type hypotheses are not used.
  For CNFs that polynomial calculus over F2 refutes in constant degree (lifted Tseitin and its relatives), the best unrestricted Res(+) size bound is QUADRATIC (literature: w(w+1)/2; hub: n^2 / c), while exponential bounds
  are known only below depth about n^2. A superquadratic unrestricted bound for such a formula would be new; a superpolynomial one would be a major result. Plain Tseitin is easy for Res(+) (add the equations) [ours].
 ## 5. Candidate hub rows, from bounded to open
- H1 (cited, bounded): the general lifting form of the quadratic bound: for every CNF F all of whose resolution refutations have width at least w, and every G with IsIPLiftOf F G, every Res(+) refutation of G has at least
+ H1 (cited, bounded; superseded by Section 9, which gets only 4|pi| from the printed theorem): the general lifting form of the quadratic bound: for every CNF F all of whose resolution refutations have width at least w, and every G with IsIPLiftOf F G, every Res(+) refutation of G has at least
     w(w+1)/2 lines [cited: Itsykson-Podolskii-Shekhovtsov Thm 1.6, for 1-stifling gadgets; the hub's 4-bit inner product is 1-stifling per the L-pcx-072 plan file]. The hub has it only for one family (L-pcx-072).
     Needs: reading the paper's Section 7 in full; checking that the hub has "resolution width at least w" in usable form (L-pcx-008 uses width); checking that IsIPLiftOf is strong enough or which encoding is needed.
  H2 (cited, needs a Defs ruling): depth of a list-form refutation and the tradeoff "size S implies depth Omega(w^2 / log S)" (Cor. 1.3). Heavier; the definition of depth for the hub's list format must be proposed first.

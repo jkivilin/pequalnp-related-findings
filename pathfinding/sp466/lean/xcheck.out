@@ -1,0 +1,24 @@
+ok   f6 in the statement = F6 = 0xe8a8e800e8888000
+ok   NF6 is the complement of F6 on 64 bits
+ok   ALL64 is 64 ones
+ok   VAR i is the table of x_(i+1)
+ok   f6 is monotone
+ok   MINS = the 8 minimal true points (ascending)
+ok   MAXS = the 9 maximal false points (ascending)
+level sizes: [8, 38, 498, 38212]
+ok   level sizes 8, 38, 498, 38212
+ok   L0 in the Lean file (8 numbers, sorted, distinct) is exactly the level
+ok   L1 in the Lean file (38 numbers, sorted, distinct) is exactly the level
+ok   L2 in the Lean file (498 numbers, sorted, distinct) is exactly the level
+ok   the patterns stored with each L2 entry are its patterns on MINS and MAXS
+depth-3 tables below f6: 284 | above f6: 9593
+ok   284 below and 9,593 above f6
+ok   PiOr in the Lean file = the 77 patterns of the tables below f6
+ok   PiAnd in the Lean file = the 211 patterns of the tables above f6
+ok   MASKOR has exactly the bits of PiOr
+ok   MASKAND has exactly the bits of PiAnd
+ok   no two PiOr patterns cover all of MINS
+ok   no two PiAnd patterns are disjoint
+ok   f6 is not in the depth-3 level
+CROSS-CHECK PASSED
+wall 0.52 s, max RSS 42096 kB

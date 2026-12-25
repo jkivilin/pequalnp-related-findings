@@ -92,7 +92,7 @@ A circuit of fan-in 2 and depth d unfolds into a formula of depth d, so D and M 
 
 ## Related work [from a literature check by another AI model; sources not read by me]
  Compare Guo, Malkin, Oliveira, Rosen, "The Power of Negations in Cryptography" (TCC 2015; ECCC TR15-008): for monotone f and a circuit C with negations only at the inputs, depth(C) + t >= depth+(f), where t
- is the number of variables that appear negated; cited here as restated by Jukna and Lingas (STACS 2019, p. 2): such a circuit "must have depth at least the monotone circuit depth of f minus w" [wording as relayed by a review] (the original could not be reached; statement as reported
+ is the number of variables that appear negated; cited here as restated by Jukna and Lingas (STACS 2019, p. 2): such a circuit "must have depth at least the monotone circuit depth of f minus w" (their w is our t) [wording as relayed by a review] (the original could not be reached; statement as reported
  by a literature check; proposition numbers not verified by us). Our f has
  depth 4 with t = 1 and monotone depth 5: it meets this bound with equality at t = 1. A self-contained proof for formulas follows, so that nothing here depends on the cited text.
  A short self-contained proof of the bound for formulas [by hand; given here so that nothing depends on the printed proof]: let C be a De Morgan formula of depth d for a monotone f, and let x_j occur negated.

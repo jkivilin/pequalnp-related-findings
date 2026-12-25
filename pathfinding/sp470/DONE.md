@@ -42,4 +42,4 @@ toward P != NP and does not claim to. It followed one classical route to its wal
  Whether a negation saves a level for the triangle function on 5 vertices: OPEN (the depth-5 instance with negations timed out after 12 hours; no proof was checked, so nothing is claimed).
  Exact depths of the four genuine slices of that function (each at least 5; the depth-5 runs timed out; the depth-5 runs with negations for the slices k = 5 and 6 were skipped by plan).
  Whether negations reduce the formula SIZE of any slice function of 6 inputs (out of reach of our closure above 10 leaves).
- Review status (updated 2026-12-24 12:41 UTC): all six items and the wall statement have been checked by independent AI reviews; the fixes they asked for are applied. Nothing here is refereed.
+ Review status (updated 2026-12-24 12:41 UTC): all six items and the wall statement have been checked by independent AI reviews; the fixes they asked for are applied. Item 4 was corrected again on 2026-12-25 after the nightly review (Wegener Thm 13.1 applied to formulas); the corrected proof was checked by the coordinator and by a later review. Nothing here is refereed.

@@ -1,0 +1,5 @@
+40f138a79d79548eaba48b9b7d1ed3acd77c72de0bd7bfc700e411c6a47a87da  SP466.lean (watermarked)
+command: lake env lean SP466.lean (inside a pequalnp-proofs lean checkout)
+'SP466.S1' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall 34.67 s (machine under load); before watermarking 10.40 s, sha256 8bbd2094f3c14244a68d08874f1bfd7f60dc013c63d01f094fd822e5028ce68c
+cross-check: python3 -I tools/xcheck_lean_data.py lean/SP466.lean -> CROSS-CHECK PASSED

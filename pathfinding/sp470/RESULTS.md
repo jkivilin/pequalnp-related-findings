@@ -76,13 +76,13 @@ allowed as leaves. Everything about D below is inherited from sp466 (exactly 26 
  With negations: no formula of depth 4 (refuted, proof checked); depth 5: NOT decided (the instance timed out after one hour, and again after 12 hours with a native solver; the partial proof of that run was
  deleted and nothing was checked). So D(TRI5) is 5 or 6.
  The genuine slices (k = 3, 4, 5, 6): no monotone formula and no formula with negations of depth 4 (all eight refuted, proofs checked); every depth-5 instance timed out after one hour, monotone
- ones for all four slices and the one with negations tried so far. So for each slice M and D are at least 5 and otherwise undecided; no slice instance is extended.
+ ones for all four slices and the two with negations that were run (k = 3, 4; k = 5, 6 skipped by plan). So for each slice M and D are at least 5 and otherwise undecided; no slice instance is extended.
  From the executor's interim report (2026-12-24 13:18 UTC) [relayed]: controls first: the 6-input instances are byte-identical to those of sp466 and reproduce its answers, also when embedded in 10 inputs; for the
  threshold "at least 2 of 10" depth 4 is refuted, monotone depth 6 is found, and BOTH depth-5 instances time out after one hour, although both must be unsatisfiable (every formula for this function, with or without negations,
  needs at least 10 log2 10 > 33 leaves by the Krichevskii / Hansel bound, and depth 5 allows 32). So a one-hour timeout at depth 5 shows the reach of the solver, nothing about the function. For the slices, the
  depth-5 instances with negations were run for k = 3 and 4 only (timeouts); in all, 27 instances, 9.1 hours of solving, 61 seconds of proof checking. The long run of TRI5 at depth 5 with
  negations started at 13:17 UTC with a 12-hour cap; if it ends unsatisfiable with a proof too large to check, it will be reported as "unsatisfiable, unchecked", not as D = 6.
  Final report of the executor (2026-12-25 01:19 UTC) [relayed]: the 12-hour run of TRI5 at depth 5 with negations TIMED OUT. So D(TRI5) is 5 or 6, undecided. Totals: 27 instances in 9.1 hours of solving plus
- the 12-hour run; 61 seconds of proof checking; 21.1 hours of wall time. Its scripts (tools/k5*.py) use relative paths; tools/k5bench.py was written and never run.
+ the 12-hour run; 61 seconds of proof checking; 21.1 hours of wall time. Its scripts (tools/k5*.py) locate files relative to their own folder (solvers expected in ../ext/; see out/k5/README.txt); tools/k5bench.py was written and never run.
  What this answers of the plan's questions: (a) M(TRI5) = 6; whether D(TRI5) < M(TRI5) is open; (b) and (c) are not decided at 10 inputs: the method reaches depth 4 in seconds and does not reach
  depth 5 within an hour.

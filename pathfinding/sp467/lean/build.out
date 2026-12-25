@@ -1,0 +1,13 @@
+== 3b54a075c97b92454a50f78a06b9c99cf75a4086072ff774cce948e0d7eeed54  SP467Depth.lean
+'SP467.refutation_of_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP467.depth_le_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+== d14f51e35256acf26487530fedf3da137772f22015ec025628f38b283d78f6b7  SP467Cards.lean
+== 4145297d82715bcef4e3cf449385d5f2e475b987aebbe6d3b9c63703e6fd1964  SP467H1.lean
+== 2774b2652d84a9e96343d02277f11876850ab8c175f93f4becdc48dbe0479d32  leg1/SP467Width.lean
+'SP467Width.width_combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP467Width.width_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP467Width.control_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP467Width.control_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP467Width.control_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP467Width.control_combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SP467Width.control_width_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]

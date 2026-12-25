@@ -1,0 +1,20 @@
+monotone depth <= 0: 8 functions
+monotone depth <= 1: 38 functions
+monotone depth <= 2: 498 functions
+monotone depth <= 3: 38212 functions
+monotone depth <= 4: 5649790 functions
+k = 0: 2 slice functions; by monotone depth 0..5: 1 0 0 1 0 0
+k = 1: 64 slice functions; by monotone depth 0..5: 0 0 0 22 42 0
+k = 2: 32768 slice functions; by monotone depth 0..5: 0 0 0 0 27464 5304
+k = 3: 1048576 slice functions; by monotone depth 0..5: 0 0 0 0 304530 744046
+k = 4: 32768 slice functions; by monotone depth 0..5: 0 0 0 0 27464 5304
+k = 5: 64 slice functions; by monotone depth 0..5: 0 0 0 22 42 0
+k = 6: 2 slice functions; by monotone depth 0..5: 1 0 0 1 0 0
+triangle on K4: truth table ffe0c8c0a8a08800 monotone depth 4
+  slice k = 0: truth table fffffffffffffffe monotone depth 3
+  slice k = 1: truth table fffffffefffefee8 monotone depth 4
+  slice k = 2: truth table fffefee8fee8e880 monotone depth 5
+  slice k = 3: truth table ffe8e8c0e8a08800 monotone depth 5
+  slice k = 4: truth table fee0c880a8808000 monotone depth 4
+  slice k = 5: truth table e880800080000000 monotone depth 4
+  slice k = 6: truth table 8000000000000000 monotone depth 3

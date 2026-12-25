@@ -1,0 +1,17 @@
+sp466_identical_d3_dm [true, "3728bb3dff15532c"]
+sp466_identical_d3_mono [true, "53c21d9a372ff1e3"]
+sp466_identical_d4_dm [true, "0e9934e354b3e08d"]
+sp466_identical_d4_mono [true, "58c0d28eead682ee"]
+slice0 {"graphs": 1, "with_triangle": 0, "kind": "threshold >= 1"}
+slice1 {"graphs": 10, "with_triangle": 0, "kind": "threshold >= 2"}
+slice2 {"graphs": 45, "with_triangle": 0, "kind": "threshold >= 3"}
+slice3 {"graphs": 120, "with_triangle": 10, "kind": "genuine"}
+slice4 {"graphs": 210, "with_triangle": 70, "kind": "genuine"}
+slice5 {"graphs": 252, "with_triangle": 180, "kind": "genuine"}
+slice6 {"graphs": 210, "with_triangle": 200, "kind": "genuine"}
+slice7 {"graphs": 120, "with_triangle": 120, "kind": "threshold >= 7"}
+slice8 {"graphs": 45, "with_triangle": 45, "kind": "threshold >= 8"}
+slice9 {"graphs": 10, "with_triangle": 10, "kind": "threshold >= 9"}
+slice10 {"graphs": 1, "with_triangle": 1, "kind": "threshold >= 10"}
+tri5_hand {"depth": 6, "leaves": 30, "monotone": true, "eval_ok": true, "formula": "(((((e01 & (e02 & e12)) | (e01 & (e03 & e13))) | (e01 & (e04 & e14))) | ((e02 & (e03 & e23)) | (e02 & (e04 & e24)))) | ((((e03 & (e04 & e34)) | (e12 & (e13 & e23))) | (e12 & (e14 & e24))) | ((e13 & (e14 & e34)) | (e23 & (e24 & e34)))))"}
+th2_hand {"depth": 6, "leaves": 40, "eval_ok": true}
