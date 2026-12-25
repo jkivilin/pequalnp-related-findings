@@ -1,0 +1,14 @@
+V=47 K=7 P=7 F=5 exit 0: V=47 K=7 P=7 F=5: search complete, solutions 0, nodes 115202, sets tried 90673145
+V=47 K=7 P=7 F=12 exit 0: V=47 K=7 P=7 F=12: search complete, solutions 0, nodes 2, sets tried 4355
+V=47 K=7 P=7 F=19 exit 0: V=47 K=7 P=7 F=19: search complete, solutions 0, nodes 4, sets tried 8034
+V=47 K=7 P=7 F=26 exit 0: V=47 K=7 P=7 F=26: search complete, solutions 0, nodes 5, sets tried 9089
+V=47 K=7 P=7 F=33 exit 0: V=47 K=7 P=7 F=33: search complete, solutions 0, nodes 6, sets tried 5112
+V=47 K=7 P=7 F=40 exit 0: V=47 K=7 P=7 F=40: search complete, solutions 0, nodes 7, sets tried 440
+V=22 K=5 P=11 F=0 exit 0: V=22 K=5 P=11 F=0: search complete, solutions 0, nodes 101, sets tried 1650
+V=22 K=5 P=5 F=2 exit 0: V=22 K=5 P=5 F=2: search complete, solutions 0, nodes 50, sets tried 1676
+V=22 K=5 P=3 F=1 exit 0: V=22 K=5 P=3 F=1: search complete, solutions 0, nodes 2, sets tried 25
+V=22 K=5 P=7 F=1 exit 0: V=22 K=5 P=7 F=1: search complete, solutions 0, nodes 1, sets tried 104
+V=32 K=6 P=31 F=1 exit 0: V=32 K=6 P=31 F=1: search complete, solutions 0, nodes 1, sets tried 27405
+V=32 K=6 P=5 F=2 exit 0: V=32 K=6 P=5 F=2: search complete, solutions 0, nodes 91098, sets tried 521790
+V=33 K=6 P=11 F=0 exit 0: V=33 K=6 P=11 F=0: search complete, solutions 0, nodes 2881, sets tried 700097
+V=33 K=6 P=3 F=0 exit 143: 

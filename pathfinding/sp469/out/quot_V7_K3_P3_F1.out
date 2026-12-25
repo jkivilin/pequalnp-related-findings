@@ -1,0 +1,2 @@
+SOLUTION 1 recheck=1 blocks: [0,1,4] [0,2,5] [0,3,6] [1,2,3] [1,5,6] [2,4,6] [3,4,5]
+stopping after 1 solution(s); nodes 4

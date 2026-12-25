@@ -1,0 +1,48 @@
+quot2 V=47 K=7 P=3 F=29 exit 0 0s: V=47 K=7 P=3 F=29: search complete, solutions 0, nodes 37, sets tried 1467
+quot2 V=47 K=7 P=2 F=35 exit 0 0s: V=47 K=7 P=2 F=35: search complete, solutions 0, nodes 7, sets tried 144
+quot2 V=47 K=7 P=2 F=31 exit 0 0s: V=47 K=7 P=2 F=31: search complete, solutions 0, nodes 16, sets tried 412
+quot2 V=47 K=7 P=2 F=29 exit 0 0s: V=47 K=7 P=2 F=29: search complete, solutions 0, nodes 18, sets tried 751
+quot2 V=47 K=7 P=2 F=33 exit 0 0s: V=47 K=7 P=2 F=33: search complete, solutions 0, nodes 12, sets tried 235
+quot2 V=47 K=7 P=2 F=27 exit 0 0s: V=47 K=7 P=2 F=27: search complete, solutions 0, nodes 38, sets tried 1744
+quot2 V=47 K=7 P=3 F=26 exit 0 0s: V=47 K=7 P=3 F=26: search complete, solutions 0, nodes 62, sets tried 6302
+quot2 V=47 K=7 P=2 F=23 exit 0 0s: V=47 K=7 P=2 F=23: search complete, solutions 0, nodes 184, sets tried 13800
+quot2 V=47 K=7 P=3 F=23 exit 0 0s: V=47 K=7 P=3 F=23: search complete, solutions 0, nodes 64, sets tried 22082
+quot2 V=47 K=7 P=2 F=25 exit 0 0s: V=47 K=7 P=2 F=25: search complete, solutions 0, nodes 101, sets tried 5081
+quot2 V=47 K=7 P=2 F=21 exit 0 0s: V=47 K=7 P=2 F=21: search complete, solutions 0, nodes 648, sets tried 57169
+quot2 V=47 K=7 P=2 F=19 exit 0 0s: V=47 K=7 P=2 F=19: search complete, solutions 0, nodes 2820, sets tried 308788
+quot2 V=47 K=7 P=3 F=20 exit 0 0s: V=47 K=7 P=3 F=20: search complete, solutions 0, nodes 3984, sets tried 608839
+quot2 V=47 K=7 P=2 F=17 exit 0 1s: V=47 K=7 P=2 F=17: search complete, solutions 0, nodes 20608, sets tried 2304523
+quot2 V=47 K=7 P=3 F=17 exit 0 4s: V=47 K=7 P=3 F=17: search complete, solutions 0, nodes 109394, sets tried 11740358
+quot2 V=47 K=7 P=3 F=14 exit 0 292s: V=47 K=7 P=3 F=14: search complete, solutions 0, nodes 6266812, sets tried 761269233
+quot V=47 K=7 P=2 F=25 exit 143 17975s: 
+quot V=47 K=7 P=2 F=21 exit 143 17975s: 
+quot V=47 K=7 P=2 F=19 exit 143 17975s: 
+quot V=47 K=7 P=2 F=17 exit 143 17975s: 
+quot V=47 K=7 P=3 F=14 exit 143 17975s: 
+quot V=47 K=7 P=3 F=11 exit 143 18031s: 
+quot V=47 K=7 P=2 F=15 exit 143 18031s: 
+quot V=47 K=7 P=2 F=13 exit 143 18027s: 
+quot V=47 K=7 P=2 F=11 exit 143 56s: 
+quot V=47 K=7 P=5 F=7 exit 143 18031s: 
+quot2 V=47 K=7 P=5 F=7 exit 143 18031s: 
+quot V=47 K=7 P=2 F=9 exit 143 76s: 
+quot V=47 K=7 P=2 F=7 exit 143 76s: 
+quot2 V=47 K=7 P=2 F=1 exit 143 20s: 
+quot2 V=47 K=7 P=3 F=2 exit 143 18051s: 
+quot2 V=47 K=7 P=3 F=11 exit 124 72000s: 
+quot2 V=47 K=7 P=3 F=8 exit 124 72000s: 
+quot2 V=47 K=7 P=3 F=5 exit 124 72000s: 
+quot V=47 K=7 P=3 F=8 exit 124 72000s: 
+quot V=47 K=7 P=3 F=5 exit 124 72000s: 
+quot V=47 K=7 P=3 F=2 exit 124 72000s: 
+quot2 V=47 K=7 P=2 F=15 exit 124 72000s: 
+quot2 V=47 K=7 P=2 F=13 exit 124 72000s: 
+quot2 V=47 K=7 P=2 F=11 exit 124 72000s: 
+quot2 V=47 K=7 P=2 F=9 exit 124 72000s: 
+quot2 V=47 K=7 P=2 F=7 exit 124 72000s: 
+quot V=47 K=7 P=2 F=1 exit 124 72000s: 
+quot V=47 K=7 P=2 F=5 exit 124 72000s: 
+quot V=47 K=7 P=2 F=3 exit 124 72000s: 
+quot2 V=47 K=7 P=2 F=3 exit 124 72000s: 
+quot2 V=47 K=7 P=2 F=5 exit 124 72000s: 
+all cases finished

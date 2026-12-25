@@ -1,0 +1,39 @@
+quot2 V=47 K=7 P=3 F=32 exit 0 0s: V=47 K=7 P=3 F=32: search complete, solutions 0, nodes 3, sets tried 389
+quot2 V=47 K=7 P=5 F=32 exit 0 0s: V=47 K=7 P=5 F=32: search complete, solutions 0, nodes 2, sets tried 1209
+quot2 V=47 K=7 P=5 F=27 exit 0 0s: V=47 K=7 P=5 F=27: search complete, solutions 0, nodes 2, sets tried 2205
+quot2 V=47 K=7 P=5 F=42 exit 0 0s: V=47 K=7 P=5 F=42: search complete, solutions 0, nodes 2, sets tried 17
+quot2 V=47 K=7 P=5 F=37 exit 0 0s: V=47 K=7 P=5 F=37: search complete, solutions 0, nodes 2, sets tried 252
+quot2 V=47 K=7 P=3 F=44 exit 0 0s: V=47 K=7 P=3 F=44: search complete, solutions 0, nodes 2, sets tried 5
+quot2 V=47 K=7 P=3 F=35 exit 0 0s: V=47 K=7 P=3 F=35: search complete, solutions 0, nodes 3, sets tried 254
+quot2 V=47 K=7 P=3 F=41 exit 0 0s: V=47 K=7 P=3 F=41: search complete, solutions 0, nodes 3, sets tried 26
+quot2 V=47 K=7 P=3 F=38 exit 0 0s: V=47 K=7 P=3 F=38: search complete, solutions 0, nodes 3, sets tried 103
+quot2 V=47 K=7 P=2 F=37 exit 0 0s: V=47 K=7 P=2 F=37: search complete, solutions 0, nodes 4, sets tried 93
+quot2 V=47 K=7 P=2 F=39 exit 0 0s: V=47 K=7 P=2 F=39: search complete, solutions 0, nodes 4, sets tried 54
+quot2 V=47 K=7 P=2 F=45 exit 0 0s: V=47 K=7 P=2 F=45: search complete, solutions 0, nodes 2, sets tried 3
+quot2 V=47 K=7 P=2 F=41 exit 0 0s: V=47 K=7 P=2 F=41: search complete, solutions 0, nodes 4, sets tried 25
+quot2 V=47 K=7 P=2 F=43 exit 0 0s: V=47 K=7 P=2 F=43: search complete, solutions 0, nodes 3, sets tried 10
+quot V=45 K=7 P=5 F=0 exit 0 0s: stopping after 1 solution(s); nodes 31
+quot2 V=45 K=7 P=5 F=0 exit 0 0s: stopping after 1 solution(s); nodes 31
+quot V=50 K=7 P=5 F=0 exit 0 21s: stopping after 1 solution(s); nodes 821061
+quot V=47 K=7 P=5 F=2 exit 0 0s: V=47 K=7 P=5 F=2: search complete, solutions 0, nodes 5, sets tried 1555
+quot2 V=50 K=7 P=5 F=0 exit 0 21s: stopping after 1 solution(s); nodes 821061
+quot V=48 K=7 P=2 F=0 exit 0 31s: stopping after 1 solution(s); nodes 1724151
+quot2 V=48 K=7 P=2 F=0 exit 0 31s: stopping after 1 solution(s); nodes 1724151
+quot V=45 K=7 P=3 F=0 exit 0 267s: stopping after 1 solution(s); nodes 14527924
+quot2 V=45 K=7 P=3 F=0 exit 0 272s: stopping after 1 solution(s); nodes 14527924
+quot2 V=47 K=7 P=5 F=12 exit 0 38s: V=47 K=7 P=5 F=12: search complete, solutions 0, nodes 250454, sets tried 101533430
+quot2 V=47 K=7 P=5 F=17 exit 0 0s: V=47 K=7 P=5 F=17: search complete, solutions 0, nodes 227, sets tried 462236
+quot V=47 K=7 P=5 F=22 exit 0 631s: V=47 K=7 P=5 F=22: search complete, solutions 0, nodes 228895, sets tried 2850200959
+quot2 V=47 K=7 P=5 F=22 exit 0 0s: V=47 K=7 P=5 F=22: search complete, solutions 0, nodes 162, sets tried 34057
+quot V=33 K=6 P=3 F=0 exit 124 3600s: 
+quot V=49 K=7 P=7 F=0 exit 124 3600s: 
+quot V=48 K=7 P=3 F=0 exit 124 3600s: 
+quot V=57 K=8 P=7 F=1 exit 124 3600s: 
+quot2 V=49 K=7 P=7 F=0 exit 124 3600s: 
+quot2 V=33 K=6 P=3 F=0 exit 124 3600s: 
+quot2 V=48 K=7 P=3 F=0 exit 124 3600s: 
+quot2 V=57 K=8 P=7 F=1 exit 124 3600s: 
+quot2 V=47 K=7 P=5 F=2 exit 143 12s: 
+quot V=47 K=7 P=5 F=12 exit 143 12s: 
+quot V=47 K=7 P=5 F=17 exit 143 12s: 
+quot2 V=47 K=7 P=3 F=17 exit 0 4s: V=47 K=7 P=3 F=17: search complete, solutions 0, nodes 109394, sets tried 11740358

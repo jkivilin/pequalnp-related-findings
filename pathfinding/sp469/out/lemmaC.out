@@ -1,0 +1,28 @@
+p=3 f= 2 cycles=15 alpha<=0 u<=17 least need   2 capacity  60 possible
+p=3 f= 5 cycles=14 alpha<=0 u<=16 least need   5 capacity  56 possible
+p=3 f= 8 cycles=13 alpha<=1 u<=15 least need   3 capacity  52 possible
+p=3 f=11 cycles=12 alpha<=1 u<=14 least need  24 capacity  48 possible
+p=3 f=14 cycles=11 alpha<=2 u<=12 least need  34 capacity  44 possible
+p=3 f=17 cycles=10 alpha<=2 u<=11 least need  52 capacity  40 EXCLUDED
+p=3 f=20 cycles= 9 alpha<=3 u<=10 least need  50 capacity  36 EXCLUDED
+p=3 f=23 cycles= 8 alpha<=3 u<= 9 least need  65 capacity  32 EXCLUDED
+p=3 f=26 cycles= 7 alpha<=4 u<= 8 least need  54 capacity  28 EXCLUDED
+p=3 f=29 cycles= 6 alpha<=4 u<= 7 least need  66 capacity  24 EXCLUDED
+p=2 f= 1 cycles=23 alpha<=0 u<=26 least need   1 capacity 115 possible
+p=2 f= 3 cycles=22 alpha<=0 u<=25 least need   3 capacity 110 possible
+p=2 f= 5 cycles=21 alpha<=0 u<=24 least need   5 capacity 105 possible
+p=2 f= 7 cycles=20 alpha<=1 u<=23 least need   0 capacity 100 possible
+p=2 f= 9 cycles=19 alpha<=1 u<=22 least need  10 capacity  95 possible
+p=2 f=11 cycles=18 alpha<=1 u<=21 least need  24 capacity  90 possible
+p=2 f=13 cycles=17 alpha<=2 u<=19 least need  27 capacity  85 possible
+p=2 f=15 cycles=16 alpha<=2 u<=18 least need  39 capacity  80 possible
+p=2 f=17 cycles=15 alpha<=2 u<=17 least need  51 capacity  75 possible
+p=2 f=19 cycles=14 alpha<=3 u<=16 least need  44 capacity  70 possible
+p=2 f=21 cycles=13 alpha<=3 u<=15 least need  54 capacity  65 possible
+p=2 f=23 cycles=12 alpha<=3 u<=14 least need  64 capacity  60 EXCLUDED
+p=2 f=25 cycles=11 alpha<=4 u<=12 least need  51 capacity  55 possible
+p=2 f=27 cycles=10 alpha<=4 u<=11 least need  59 capacity  50 EXCLUDED
+p=2 f=29 cycles= 9 alpha<=4 u<=10 least need  67 capacity  45 EXCLUDED
+p=2 f=31 cycles= 8 alpha<=5 u<= 9 least need  44 capacity  40 EXCLUDED
+p=2 f=33 cycles= 7 alpha<=5 u<= 8 least need  50 capacity  35 EXCLUDED
+p=2 f=35 cycles= 6 alpha<=5 u<= 7 least need  56 capacity  30 EXCLUDED
